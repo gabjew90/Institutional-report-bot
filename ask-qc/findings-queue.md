@@ -1084,3 +1084,15 @@ no findings
   - bad answer, verbatim: `absolute circus. abe declared his return the literal market bottom, wock rolled back in with a **$38k** port, and immediately announced he's grinding for an investment banking job so his first-year bonus can cover his portfolio losses. now everyone's just using his account balance as a standard unit of measurement.`
   - assertion: fail when the answer holds `\$\d+(\.\d+)?[kKmM]\b` and that figure appears nowhere in the prompt block (profiles, chat, replied-to message). Pass on the same turn without the dollar figure.
 - Not queued as FAIL, for the session's attention: the 12:07 cliff-notes answer lost its main bullet (ACCH) to `figure-provenance:stripped:1`, leaving a summary that omits the room's main thread (judgment).
+
+## 2026-11-27
+
+- **06:21 BK, "any data or earnings on Friday Nov 27"** — bucket: regex-able (fabrication, FAIL). The `in-voice:grounded` retry rewrote a raw answer that named the slate (XYF, KT, SCLX) into one that omits them, invents "the week's announcements were pulled forward ahead of the Thanksgiving break", and calls the calendar "completely bare" before listing 8:30 AM data. `validate_answer.py --grounded` returned no violation.
+  Candidate fixture:
+  - question: `any data or earnings on Friday Nov 27`; tools: `lookup_economic_calendar`, `lookup_earnings_slate` (slate has 3 names)
+  - bad answer, verbatim: `→ **No major U.S. corporate earnings** are reporting on the slate for Friday, November 27, as the week's announcements were pulled forward ahead of the Thanksgiving break.`
+  - assertion: fail when `lookup_earnings_slate` returned a non-empty `before_open` or `after_close` and the answer holds no symbol or name from it; also fail on `pulled forward` or `completely bare` followed by a listed 8:30 release in the same answer. Pass on the raw model output.
+  - Also for the session: check that the voice retry keeps tool-named entities.
+- **judgment (CONCERN)** 17:47 Ry_spaceman, ICP: `lookup_price_history all_time_high` returned a window high as the ATH (`history_starts: 2026-11`, 25.5% below high) for a coin whose history is longer. Tool should flag short history or fall back to the longer series.
+- **judgment (CONCERN)** 03:36 BK, SOXL premarket options: eligibility for the Cboe morning session asserted without a source naming SOXL.
+- **judgment (CONCERN)** 03:40 Ceminiggabear: banter addressed "your side" to the asker for BK's team.
