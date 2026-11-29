@@ -76,6 +76,8 @@ def code_lines(meta: dict) -> list[str]:
     for d in sb.get("desks") or []:
         if isinstance(d, dict) and d.get("line"):
             out.append(d["line"])
+    # members' messages posted as written (discord_bot/room_lines.py)
+    out += [ln for ln in (meta or {}).get("room_said_lines") or [] if ln]
     return out
 
 

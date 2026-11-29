@@ -101,6 +101,9 @@ T_RECAP = "chat_recap"
 # Prefetch only: discord_bot/asked_fact.py, one search run in code for a fact
 # no feed carries: the clock time of a report and of its call (2026-11-21).
 T_FACT = "asked_fact"
+# Prefetch only: the conversation that names a stock, read from the chat log
+# (discord_bot/room_lines.py)
+T_ROOM_SAID = "room_said"
 ALL_TOOLS = {T_GOOGLE, T_CHAT, T_PROFILE, T_TRADES, T_PRICE, T_CHAIN, T_ECON, T_EDATE,
              T_SLATE, T_QUERY, T_HISTORY, T_FANTASY, T_ROOM, T_RESEARCH, T_SNAPSHOT,
              T_AUCTION}
@@ -1654,6 +1657,14 @@ def classify(question: str, *, fantasy_enabled: bool = False,
         fact = _af.parse(r.reask or _last_line(question), r.shape, sym)
         if fact:
             r.prefetch.append((T_FACT, fact))
+    # What the room said about the stock: the conversation is read from the
+    # chat log in code, and the messages the model picks are posted as written
+    # (discord_bot/room_lines.py, 2026-11-29 audit A2). Any shape, a reply
+    # under a stock answer included, when the asker's own words ask it.
+    from discord_bot import room_lines as _rl
+    _rl_sym = next((t for t in r.tickers if is_stock(t)), "")
+    if _rl_sym and _rl.asks(asker_text(question)) and not any(t == T_ROOM_SAID for t, _ in r.prefetch):
+        r.prefetch.append((T_ROOM_SAID, {"symbol": _rl_sym}))
     return r
 
 
@@ -2534,6 +2545,9 @@ def inject_text(tool: str, result: dict, has_images: bool = False) -> str:
                 + (f"\n(searched: {pubs})" if pubs else
                    "\n(the search returned no links: attribute a line only to the publisher it "
                    "names, and do not present a line with no publisher as confirmed)"))
+    if tool == T_ROOM_SAID:
+        from discord_bot import room_lines as _rl
+        return "[" + _rl.inject(result or {}) + "]"
     if tool == T_PRIMER:
         if (result or {}).get("status") == "ok":
             return f"[{lead}{tail}]\nBUSINESS OF {result.get('symbol')}:\n{result.get('primer')}"

@@ -5232,6 +5232,7 @@ async def _ask_02_call_model_with_tools(
     from discord_bot.event_returns import _execute_event_returns
     from discord_bot.price_stats import _execute_price_stats
     from discord_bot.asked_fact import _execute_asked_fact
+    from discord_bot.room_lines import _execute_room_said
     _prefetch_exec = {
         _ask_router.T_SLATE: _execute_earnings_slate,
         _ask_router.T_EDATE: _execute_earnings_date_prefetch,
@@ -5252,6 +5253,7 @@ async def _ask_02_call_model_with_tools(
         _ask_router.T_STATS: _execute_price_stats,
         _ask_router.T_FACT: _execute_asked_fact,
         _ask_router.T_RECAP: _execute_chat_recap,
+        _ask_router.T_ROOM_SAID: _execute_room_said,
     }
     _ask_meta["route_shape"] = _ask_route.shape
     # why this shape: a reading by the model starts "reader:" (2026-11-29
@@ -5394,6 +5396,9 @@ async def _ask_02_call_model_with_tools(
             _ask_meta.setdefault("fantasy_estimates", {}).update(_we(_pf_res))
             if _sides(_pf_res):
                 _ask_meta["fantasy_sides"] = _sides(_pf_res)
+        if _pf_tool == _ask_router.T_ROOM_SAID and _pf_res.get("status") == "ok":
+            # posted in phase 9 from the ids the model picks (room_lines.compose)
+            _ask_meta["room_said"] = _pf_res
         if _pf_tool == _ask_router.T_RECAP and _pf_res.get("status") == "ok":
             from discord_bot.chat_recap import coverage_line as _recap_line
             _ask_meta["recap_coverage"] = _recap_line(_pf_res)
@@ -8330,6 +8335,20 @@ async def _ask_09_rank_and_regen_guards(
             _ask_meta["cite_news"] = True
         _ask_meta["guards"].append("stock-body:" + _ask_meta["stock_body"]["state"]
                                    + (f":dropped-{_sb_dropped}" if _sb_dropped else ""))
+    # What the room said about the stock: the messages the model picked by id,
+    # posted as written with author and time, under its other lines
+    # (discord_bot/room_lines.py, 2026-11-29 audit A2).
+    if _ask_meta.get("room_said") and answer:
+        try:
+            from discord_bot import room_lines as _rl
+            answer, _rl_info = _rl.compose(answer, _ask_meta["room_said"])
+            _ask_meta["room_said_lines"] = _rl_info.get("lines") or []
+            _ask_meta["guards"].append(
+                f"room-said:picked-{_rl_info['picked']}"
+                + (":fallback" if _rl_info["fallback"] else "")
+                + (f":dropped-{_rl_info['dropped']}" if _rl_info["dropped"] else ""))
+        except Exception as e:
+            log.warning(f"/ask: room quotes failed (non-fatal): {e}")
     # After the lines are in: the label reads the answer the room sees.
     answer = _business_line_guard(answer, _ask_meta)
     if "outline" in _ask_meta.get("guards", []) and answer:

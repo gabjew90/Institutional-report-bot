@@ -1775,6 +1775,7 @@ from db_parts.ask import (  # noqa: E402,F401
 )
 from db_parts.chat import (  # noqa: E402,F401
     chat_window,
+    chat_mentions,
     PINNED_ALIASES,
     aliases_for,
     build_member_aliases,

@@ -730,12 +730,30 @@ def chat_window(channel_id: int, start_iso: str, end_iso: str, limit: int = 6000
     for a chat recap (discord_bot/chat_recap.py). posted_at is T-form with its
     offset, so a T-form bound compares correctly as text."""
     rows = _db.get_connection().execute(
-        """SELECT author_id, author_username, author_display, channel_name, content,
+        """SELECT id, author_id, author_username, author_display, channel_name, content,
                   image_ocr_text, posted_at
              FROM chat_messages
             WHERE channel_id = ? AND posted_at >= ? AND posted_at <= ?
             ORDER BY posted_at ASC LIMIT ?""",
         (int(channel_id), start_iso, end_iso, int(limit))).fetchall()
+    return [dict(r) for r in rows]
+
+
+def chat_mentions(words: list[str], since_iso: str, limit: int = 400) -> list[dict]:
+    """Stored messages since `since_iso` whose text contains any of `words`
+    (case-insensitive LIKE, newest first), for what the room said about a
+    stock (discord_bot/room_lines.py). The caller checks word boundaries."""
+    words = [w for w in words if w]
+    if not words:
+        return []
+    where = " OR ".join("lower(content) LIKE ?" for _ in words)
+    rows = _db.get_connection().execute(
+        f"""SELECT id, channel_id, author_id, author_username, author_display, channel_name,
+                   content, posted_at
+              FROM chat_messages
+             WHERE posted_at >= ? AND ({where})
+             ORDER BY posted_at DESC LIMIT ?""",
+        (since_iso, *[f"%{w.lower()}%" for w in words], int(limit))).fetchall()
     return [dict(r) for r in rows]
 
 
