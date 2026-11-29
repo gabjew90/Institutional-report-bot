@@ -29,6 +29,10 @@ pyflakes==3.4.0
 # (introduced ~2024); raw urllib hits HTTP 401 from Railway IPs.
 # yfinance handles the crumb-session dance internally.
 yfinance==1.7.0
+# yfinance's HTML parser. Pinned 2026-11-29 after a deploy failed: yfinance
+# takes any lxml >= 4.9, lxml 6.2.1 had no wheel for the worker, and pip
+# tried to compile it without libxml2. 6.2.0 is what the worker runs.
+lxml==6.2.0
 # Theme clustering's cosine math (report/theme_clusterer.py, 2026-10-27).
 # Already installed as a yfinance/pandas dependency; pinned here because
 # the clusterer now imports it directly. Same version as requirements.lock.
