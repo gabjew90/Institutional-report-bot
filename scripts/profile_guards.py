@@ -257,9 +257,22 @@ def strip_tag(line: str) -> str:
 
 
 # Profile bullets as the member's words plus a tag written by code (owner's
-# pick of 2026-11-20, to ship after three before-and-after samples). Off
-# until then: the writer's bracketed reading stays.
-QUOTE_TAG_BULLETS = False
+# pick of 2026-11-20; samples approved and switched on 2026-11-29). The
+# worker setting PROFILE_QUOTE_TAGS decides it; false keeps the writer's
+# bracketed reading. Tests set QUOTE_TAG_BULLETS to True or False directly.
+QUOTE_TAG_BULLETS: bool | None = None
+
+
+def quote_tags_on() -> bool:
+    if QUOTE_TAG_BULLETS is not None:
+        return QUOTE_TAG_BULLETS
+    try:
+        from config import settings
+        return bool(getattr(settings, "profile_quote_tags", False))
+    except Exception:
+        return False
+
+
 _QUOTE_MAX = 240     # a longer message is quoted by the writer's span only
 _ANSWER_MAX = 100
 
@@ -725,7 +738,7 @@ def apply(profile: str, user_id: int, verified_quotes: list[str] | None = None,
             # "constantly" from one message (run 7 M17), "whenever someone
             # asks" from one message (run 8 M19): the habit goes
             line = _drop_habit(line)
-        if QUOTE_TAG_BULLETS and found and any(a in sec for a in _ANCHORED_SECTIONS):
+        if quote_tags_on() and found and any(a in sec for a in _ANCHORED_SECTIONS):
             line = quote_line(found, user_id)
             if sources_out is not None:
                 sources_out[_norm(strip_tag(line))] = sorted({m["id"] for _, m, _ in found})

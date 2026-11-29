@@ -254,3 +254,14 @@ def test_quote_tag_says_after_for_a_non_reply_and_skips_chart_commands(monkeypat
     _post(ME, "i now own 2000 shares of this", 533, reply_to=parent)
     text, _ = G.apply("**Retarded takes.**\n- \"i now own 2000 shares\" — [boast]\n", ME, [])
     assert text.strip().endswith(", replying to BK)") and "fc qqq" not in text
+
+
+def test_quote_tags_follow_the_worker_setting(monkeypatch):
+    from config import settings
+    monkeypatch.setattr(G, "QUOTE_TAG_BULLETS", None)
+    monkeypatch.setattr(settings, "profile_quote_tags", False)
+    assert G.quote_tags_on() is False
+    monkeypatch.setattr(settings, "profile_quote_tags", True)
+    assert G.quote_tags_on() is True
+    monkeypatch.setattr(G, "QUOTE_TAG_BULLETS", False)
+    assert G.quote_tags_on() is False

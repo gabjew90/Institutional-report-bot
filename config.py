@@ -367,6 +367,13 @@ class Settings(BaseSettings):
     # nightly checks and storage are the same for both writers.
     profile_backend: str = "gemini"
     profile_lane_deadline_minutes: int = 40
+    # Profile bullets in Voice, takes and Recent personal life are the
+    # member's own message plus a tag written by code (the day, and what the
+    # message answered), not the writer's bracketed reading (owner,
+    # 2026-11-29). scripts/profile_guards.py reads it; the nightly sweep
+    # converts stored profiles. Setting it false keeps converted profiles as
+    # they are until the writer redoes them.
+    profile_quote_tags: bool = False
     # Image OCR for user profiles. When True, the backfill downloads up
     # to profile_image_cap most-recent images per user and sends them
     # alongside the text to Gemini (multipart). Vision extracts specific
