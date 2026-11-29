@@ -256,7 +256,77 @@ def strip_tag(line: str) -> str:
     return _TAG_RE.sub("", line)
 
 
-def _tag(msg: dict, user_id: int) -> str:
+# Profile bullets as the member's words plus a tag written by code (owner's
+# pick of 2026-11-20, to ship after three before-and-after samples). Off
+# until then: the writer's bracketed reading stays.
+QUOTE_TAG_BULLETS = False
+_QUOTE_MAX = 240     # a longer message is quoted by the writer's span only
+_ANSWER_MAX = 100
+
+
+def _clip(text: str, n: int) -> str:
+    t = " ".join((text or "").replace("(", "").replace(")", "").replace('"', "'").split())
+    if len(t) <= n:
+        return t
+    cut = t[:n].rsplit(" ", 1)[0]
+    return (cut or t[:n]) + "…"
+
+
+# a chart command or a bare link says nothing about what a line answered
+_NO_CONTEXT_RE = re.compile(r"^\s*(?:fc\s+\S+.*|\S*https?://\S+\s*)$", re.I)
+
+
+def _answered(msg: dict, user_id: int) -> tuple[str | None, str, bool]:
+    """(who, what, was a reply) the message answered: its reply parent by
+    someone else, else the message just before it in its channel when
+    someone else wrote it less than ten minutes earlier. A chart command or
+    a bare link is not context: the parent's text is then left out, and a
+    message before it is not counted. (None, '', False) when it answered
+    nobody."""
+    from datetime import datetime
+    conn = db.get_connection()
+    if msg.get("reply_parent_id"):
+        r = conn.execute(
+            "SELECT author_id, COALESCE(author_display, author_username), content "
+            "FROM chat_messages WHERE discord_message_id = ?", (msg["reply_parent_id"],)).fetchone()
+        if r and r[0] != user_id:
+            text = r[2] or ""
+            return r[1], ("" if _NO_CONTEXT_RE.match(text) else text), True
+    r = conn.execute(
+        "SELECT author_id, COALESCE(author_display, author_username), posted_at, content "
+        "FROM chat_messages WHERE channel_id = ? AND id < ? ORDER BY id DESC LIMIT 1",
+        (msg.get("channel_id"), msg["id"])).fetchone()
+    if not r or r[0] == user_id or not (r[3] or "").strip() or _NO_CONTEXT_RE.match(r[3] or ""):
+        return None, "", False
+    try:
+        gap = (datetime.fromisoformat(msg["posted_at"].replace("Z", "+00:00"))
+               - datetime.fromisoformat((r[2] or "").replace("Z", "+00:00"))).total_seconds()
+    except (ValueError, TypeError):
+        return None, "", False
+    return (r[1], r[3], False) if 0 <= gap <= _CTX_WINDOW_S else (None, "", False)
+
+
+def quote_line(found: list[tuple], user_id: int) -> str:
+    """A bullet in the member's own words: the text of each source message
+    (at most the two newest, oldest first; the writer's quoted span when the
+    message is long or the span came from a burst), and a tag from the newest:
+    the day it was said and what it answered, word for word. The writer's
+    reading of the message is not kept."""
+    by_id: dict = {}
+    for q, m, _ in found:
+        by_id.setdefault(m["id"], (m, q))
+    items = sorted(by_id.values(), key=lambda t: t[0]["posted_at"])[-2:]
+    parts = []
+    for m, q in items:
+        text = " ".join((m.get("content") or "").split())
+        if not text or len(text) > _QUOTE_MAX or _norm(q) not in _norm(text):
+            text = q
+        parts.append('"' + text.replace('"', "'") + '"')
+    newest = items[-1][0]
+    return "- " + " / ".join(parts) + _tag(newest, user_id, with_text=True)
+
+
+def _tag(msg: dict, user_id: int, with_text: bool = False) -> str:
     """' (said Nov 4, replying to X)', the date in New York time: a message
     posted 01:23 UTC on Nov 5 was said on the evening of Nov 4 (run 8 M16)."""
     from datetime import datetime, timezone
@@ -268,6 +338,14 @@ def _tag(msg: dict, user_id: int) -> str:
     if t.tzinfo is None:
         t = t.replace(tzinfo=timezone.utc)
     d = t.astimezone(ZoneInfo("America/New_York")).date()
+    if with_text:
+        who, what, reply = _answered(msg, user_id)
+        to = ""
+        if who:
+            to = f", {'replying to' if reply else 'after'} {_clip(who, 40)}"
+            if _clip(what, _ANSWER_MAX):
+                to += f': "{_clip(what, _ANSWER_MAX)}"'
+        return f" (said {d:%b} {d.day}{to})"
     replied_to, _ = _context(msg, user_id)
     to = f", replying to {replied_to}" if replied_to else ""
     return f" (said {d:%b} {d.day}{to})"
@@ -647,6 +725,12 @@ def apply(profile: str, user_id: int, verified_quotes: list[str] | None = None,
             # "constantly" from one message (run 7 M17), "whenever someone
             # asks" from one message (run 8 M19): the habit goes
             line = _drop_habit(line)
+        if QUOTE_TAG_BULLETS and found and any(a in sec for a in _ANCHORED_SECTIONS):
+            line = quote_line(found, user_id)
+            if sources_out is not None:
+                sources_out[_norm(strip_tag(line))] = sorted({m["id"] for _, m, _ in found})
+            keep.append(line)
+            continue
         if sources_out is not None and found:
             sources_out[_norm(line)] = sorted({m["id"] for _, m, _ in found})
         if found and any(s in sec for s in _TAG_SECTIONS):

@@ -212,3 +212,45 @@ def test_run7_a_pasta_with_a_double_space_is_still_a_pasta():
             "DIAMOND HANDS ONLY, PAPER HANDS GET LEFT AT THE STATION")
     _post(ME, meme, 540)
     assert G.is_copypasta("WE ARE ALL GONNA MAKE IT THE CANDLES", ME)
+
+
+def test_quote_tag_bullets_keep_the_members_words_and_tag_what_they_answered(monkeypatch):
+    """Owner's pick of 2026-11-20: the bullet is the member's own message and
+    a tag code writes from it, the writer's bracketed reading is not kept."""
+    monkeypatch.setattr(G, "QUOTE_TAG_BULLETS", True)
+    parent = _post(OTHER, "moved my girl (finally) into the new apartment", 530, name="Wock")
+    _post(ME, "amazing im about to end my relationship have fun king", 530, reply_to=parent)
+    prof = ("**Recent personal life.**\n"
+            "- Breakup: \"about to end my relationship\" — [announces his own breakup] {m1}\n")
+    src: dict = {}
+    text, dropped = G.apply(prof, ME, [], sources_out=src)
+    line = text.strip().splitlines()[-1]
+    assert "announces" not in line and "Breakup" not in line and "{m" not in line
+    assert line.startswith('- "amazing im about to end my relationship have fun king"')
+    assert re.search(r'\(said [A-Z][a-z]{2} \d{1,2}, replying to Wock: "moved my girl finally into the new apartment"\)$', line)
+    assert list(src.values()) and G._norm(G.strip_tag(line)) in src
+    # stable on a second pass, and read back with its citation for the writer
+    again, _ = G.apply(text, ME, [])
+    assert again == text
+    assert "{m" in G.with_citations(text, __import__("json").dumps(src))
+
+
+def test_quote_tag_uses_the_writers_span_for_a_long_message(monkeypatch):
+    monkeypatch.setattr(G, "QUOTE_TAG_BULLETS", True)
+    long = "word " * 60 + "the bottom is in for real this time"
+    _post(ME, long, 531)
+    text, _ = G.apply("**Retarded takes.**\n- \"the bottom is in for real\" — [wrong]\n", ME, [])
+    assert text.strip().splitlines()[-1].startswith('- "the bottom is in for real" (said ')
+    assert G._clip("a (b) \"c\" " + "x" * 200, 20).endswith("…")
+
+
+def test_quote_tag_says_after_for_a_non_reply_and_skips_chart_commands(monkeypatch):
+    monkeypatch.setattr(G, "QUOTE_TAG_BULLETS", True)
+    _post(OTHER, "who do I trust here", 532, name="Monsoon")
+    _post(ME, "dems full sweep no doubt", 532)
+    text, _ = G.apply("**Retarded takes.**\n- \"dems full sweep\" — [unhinged]\n", ME, [])
+    assert text.strip().endswith('(said ' + text.split("(said ")[1].split(",")[0] + ', after Monsoon: "who do I trust here")')
+    parent = _post(OTHER, "fc qqq 1", 533, name="BK")
+    _post(ME, "i now own 2000 shares of this", 533, reply_to=parent)
+    text, _ = G.apply("**Retarded takes.**\n- \"i now own 2000 shares\" — [boast]\n", ME, [])
+    assert text.strip().endswith(", replying to BK)") and "fc qqq" not in text
