@@ -12,19 +12,23 @@ had laid out a thesis. The turn had no chat search: a reply under a stock
 answer is a data shape, and the model quoted from the recent chat it was
 shown.
 
-The contract here is the ledger's: code fetches the conversation, the model
+The contract here is the ledger's: code fetches the conversation, a model
 picks which messages answer the question by their ids, code posts each
-picked message word for word with its author and time. The model never types
-a member's words.
+picked message word for word with its author and time. No model types a
+member's words.
 
 - `asks`: the asker's own words ask what the room said or thinks
 - `conversation`: the stored messages that name the stock, and the
   conversation after each, in the same channel (pure, from rows)
-- `inject`: the block the model sees, every message with its id
-- `compose`: the posted answer. The model's QUOTES line becomes code lines,
-  and a model line that puts in quote marks words no fetched message has is
-  dropped. When the model picked nothing, the messages that name the stock
-  are posted, newest first.
+- `pick`: one structured Flash-Lite call returns the ids of the messages
+  that state a view on the stock (spend `ask_room_pick`). The first live run
+  left the picking to the answering model, which ignored the instruction,
+  and the fallback posted questions to the bot.
+- `inject`: the block the answering model sees: the picked messages, which
+  code posts, and the rest of the conversation for its one-line summary
+- `compose`: the posted answer. The picked messages go under the model's
+  lines as code wrote them, and a model line that puts in quote marks words
+  no fetched message has is dropped. Nothing picked: a line says so.
 
 Replayed over the 1,016 questions logged since 2026-09-01: 2 match, both the
 A2 conversation.
@@ -54,7 +58,14 @@ _ASKS_RE = re.compile(
 _NOT_RE = re.compile(r"\bhow\s+many\b|\baverage\b|\bper\s+day\b", re.I)
 _CHART_RE = re.compile(r"^\s*fc\s", re.I)
 _QUOTES_RE = re.compile(r"^\s*(?:→\s*)?\**QUOTES:?\**\s*:?\s*(.*)$", re.I | re.M)
-_ID_RE = re.compile(r"\bm(\d+)\b")
+_MENTION_RE = re.compile(r"<@!?\d+>")
+PICK_TIMEOUT_S = 6.0
+PICK_INSTRUCTION = (
+    "You read a trading chat. Given a question and chat messages, each with an id, return the ids "
+    "of the messages in which a member states a view, a position, a price target, a plan or a reason "
+    "about the stock named. Leave out questions, messages to the bot, bare tickers, chart commands "
+    "and messages about something else, even when they sit in the same conversation. At most six "
+    "ids. None qualifies: return an empty list.")
 
 
 def asks(own: str) -> bool:
@@ -141,19 +152,22 @@ def stamp(iso: str) -> str:
 
 
 def inject(res: dict) -> str:
-    """The block the model sees."""
+    """The block the answering model sees."""
     sym = res.get("symbol") or "?"
     msgs = res.get("messages") or []
+    picked = set(res.get("picked") or [])
     head = (f"WHAT THE ROOM SAID ABOUT {sym}, read by the system from the stored chat of the last "
-            f"{res.get('days', DAYS)} days: each message that names {sym}, with the conversation "
-            f"after it. Pick the messages that state a view on {sym} (up to {MAX_QUOTES}) and write "
-            f"their ids on one line of your answer, exactly: QUOTES: m123, m456. The system posts "
-            f"each picked message word for word with its author and time. Do not quote members "
-            f"yourself and do not describe what a message says beyond your own one-line summary. "
-            f"A message that is about something else is not a view on {sym}.")
+            f"{res.get('days', DAYS)} days. The system posts the messages marked POSTED word for word "
+            f"with their authors and times under your answer. Write at most one line that sums up "
+            f"what they say, and do not quote members or restate their numbers yourself.")
     if not msgs:
-        return head + f"\n\nNo stored message in that window names {sym}. Say so."
-    lines = [f"[m{m['id']}] {m['author']}, {stamp(m['posted_at'])}: {m['text']}" for m in msgs]
+        return head + f"\n\nNo stored message in that window names {sym}. Say so in one line."
+    if res.get("pick_failed"):
+        head += " The system could not pick the messages this time: sum up the conversation in one line."
+    elif not picked:
+        head += f" No message states a view on {sym}: say the room has talked about it without one."
+    lines = [("POSTED " if m["id"] in picked else "") + f"{m['author']}, {stamp(m['posted_at'])}: {m['text']}"
+             for m in msgs]
     return head + "\n\n" + "\n".join(lines)
 
 
@@ -163,24 +177,85 @@ def _norm(s: str) -> str:
 
 
 def quote_line(m: dict) -> str:
-    text = " ".join(m["text"].split())
+    text = " ".join(_MENTION_RE.sub("@member", m["text"]).split())
     return f"→ **{m['author']}** ({stamp(m['posted_at'])}): \"{text}\""
 
 
+def pick_prompt(symbol: str, asked: str, msgs: list[dict]) -> str:
+    lines = [f"{m['id']}: {m['author']}: {m['text']}" for m in msgs]
+    return f"Stock: {symbol}\nQuestion: {asked or 'what has the room said about it'}\n\n" + "\n".join(lines)
+
+
+def read_pick(raw: str, msgs: list[dict]) -> list[int]:
+    """The ids of the pick call's answer that are fetched messages, at most
+    MAX_QUOTES, in the order given."""
+    import json
+    try:
+        ids = (json.loads(raw or "") or {}).get("ids") or []
+    except (ValueError, TypeError, AttributeError):
+        return []
+    known = {m["id"] for m in msgs}
+    out: list[int] = []
+    for i in ids:
+        try:
+            i = int(i)
+        except (TypeError, ValueError):
+            continue
+        if i in known and i not in out:
+            out.append(i)
+    return out[:MAX_QUOTES]
+
+
+_client = None
+
+
+async def pick(symbol: str, asked: str, msgs: list[dict]) -> list[int] | None:
+    """The messages that state a view on the stock, by one structured call.
+    None on a failure or a slow reply."""
+    import asyncio
+    global _client
+    if not msgs:
+        return []
+    try:
+        from google.genai import types
+        from config import settings
+        if _client is None:
+            from ai_analysis.usage_ledger import make_client
+            key = settings.google_ask_api_key or settings.google_api_key
+            if not key:
+                return None
+            _client = make_client("ask_room_pick", api_key=key)
+        safety = [types.SafetySetting(category=c, threshold=types.HarmBlockThreshold.BLOCK_NONE)
+                  for c in (types.HarmCategory.HARM_CATEGORY_HARASSMENT,
+                            types.HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+                            types.HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+                            types.HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT)]
+        config = types.GenerateContentConfig(
+            system_instruction=PICK_INSTRUCTION, safety_settings=safety, temperature=0.0,
+            max_output_tokens=120, response_mime_type="application/json",
+            response_schema={"type": "OBJECT",
+                             "properties": {"ids": {"type": "ARRAY", "items": {"type": "INTEGER"}}},
+                             "required": ["ids"]},
+            thinking_config=types.ThinkingConfig(thinking_level="MINIMAL"))
+        resp = await asyncio.wait_for(_client.aio.models.generate_content(
+            model=settings.ask_gemini_model or settings.gemini_model,
+            contents=pick_prompt(symbol, asked, msgs), config=config), PICK_TIMEOUT_S)
+        return read_pick((getattr(resp, "text", None) or "").strip(), msgs)
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).info(f"room quotes: no pick ({type(e).__name__})")
+        return None
+
+
 def compose(answer: str, res: dict) -> tuple[str, dict]:
-    """(the posted answer, what was done). The model's QUOTES line is
-    replaced by the picked messages as code wrote them, under the model's
-    other lines. A model line quoting words no fetched message carries goes."""
+    """(the posted answer, what was done). The picked messages go under the
+    model's lines as code wrote them. A model line quoting words no fetched
+    message carries goes, and so does a QUOTES line or an id the model wrote."""
     from discord_bot.answer_trace import quotes as _quotes
     msgs = {m["id"]: m for m in res.get("messages") or []}
-    info = {"picked": 0, "fallback": False, "dropped": 0}
-    picked: list[int] = []
-    for m in _QUOTES_RE.finditer(answer or ""):
-        for i in _ID_RE.findall(m.group(1)):
-            if int(i) in msgs and int(i) not in picked:
-                picked.append(int(i))
+    picked = [i for i in res.get("picked") or [] if i in msgs][:MAX_QUOTES]
+    info = {"picked": len(picked), "dropped": 0}
     body = _QUOTES_RE.sub("", answer or "")
-    # the model may also cite ids inline ("[m97043848]"): they are not for the room
     body = re.sub(r"\[?\bm\d{6,}\b\]?", "", body)
     fetched = _norm("\n".join(m["text"] for m in msgs.values()))
     keep = []
@@ -191,18 +266,21 @@ def compose(answer: str, res: dict) -> tuple[str, dict]:
             info["dropped"] += 1
             continue
         keep.append(para.strip())
-    if not picked:
-        info["fallback"] = True
-        picked = [m["id"] for m in sorted(msgs.values(), key=lambda m: str(m["posted_at"]), reverse=True)
-                  if m["names_it"]][:4]
-    picked = picked[:MAX_QUOTES]
-    info["picked"] = len(picked)
     sym = res.get("symbol") or ""
+    days = res.get("days", DAYS)
     if picked:
         lines = [f"→ **What chat said about {sym}** (from the stored messages):"]
         lines += [quote_line(msgs[i]) for i in sorted(picked, key=lambda i: str(msgs[i]["posted_at"]))]
+    elif msgs and res.get("pick_failed"):
+        n = res.get("conversations") or 1
+        lines = [f"→ {n} conversation{'s' if n != 1 else ''} in the last {days} days name **{sym}**. "
+                 f"The messages could not be sorted just now, so none is quoted."]
+    elif msgs:
+        n = res.get("conversations") or 1
+        lines = [f"→ {n} conversation{'s' if n != 1 else ''} in the last {days} days name **{sym}**, "
+                 f"and no message in {'them' if n != 1 else 'it'} states a view on it."]
     else:
-        lines = [f"→ No stored message from the last {res.get('days', DAYS)} days names **{sym}**."]
+        lines = [f"→ No stored message from the last {days} days names **{sym}**."]
     info["lines"] = lines
     return "\n\n".join([*keep, "\n".join(lines)]).strip(), info
 
@@ -230,4 +308,6 @@ async def _execute_room_said(args: dict) -> dict:
         return conversation(wins, pats), len(found)
 
     msgs, n = await asyncio.to_thread(_work)
-    return {"status": "ok", "symbol": sym, "days": DAYS, "conversations": n, "messages": msgs}
+    picked = await pick(sym, str(args.get("asked") or ""), msgs)
+    return {"status": "ok", "symbol": sym, "days": DAYS, "conversations": n, "messages": msgs,
+            "picked": picked or [], "pick_failed": picked is None}

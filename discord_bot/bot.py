@@ -8345,7 +8345,7 @@ async def _ask_09_rank_and_regen_guards(
             _ask_meta["room_said_lines"] = _rl_info.get("lines") or []
             _ask_meta["guards"].append(
                 f"room-said:picked-{_rl_info['picked']}"
-                + (":fallback" if _rl_info["fallback"] else "")
+                + (":pick-failed" if _ask_meta["room_said"].get("pick_failed") else "")
                 + (f":dropped-{_rl_info['dropped']}" if _rl_info["dropped"] else ""))
         except Exception as e:
             log.warning(f"/ask: room quotes failed (non-fatal): {e}")

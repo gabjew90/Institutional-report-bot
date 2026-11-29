@@ -1664,7 +1664,7 @@ def classify(question: str, *, fantasy_enabled: bool = False,
     from discord_bot import room_lines as _rl
     _rl_sym = next((t for t in r.tickers if is_stock(t)), "")
     if _rl_sym and _rl.asks(asker_text(question)) and not any(t == T_ROOM_SAID for t, _ in r.prefetch):
-        r.prefetch.append((T_ROOM_SAID, {"symbol": _rl_sym}))
+        r.prefetch.append((T_ROOM_SAID, {"symbol": _rl_sym, "asked": asker_text(question)[:300]}))
     return r
 
 

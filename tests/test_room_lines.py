@@ -25,6 +25,11 @@ CONVO = [
 ]
 
 
+def _res(picked=None):
+    return {"symbol": "ZZZQ", "days": 14, "conversations": 1, "picked": picked or [],
+            "messages": L.conversation([CONVO], L.terms("ZZZQ", "", WORDS))}
+
+
 def test_the_question_is_read_from_the_askers_words():
     assert L.asks("What is their plan to fix their debt problems Also what have people in chat said about that?")
     assert L.asks("Go deeper on what was said in chat, why should I invest here")
@@ -35,7 +40,8 @@ def test_the_question_is_read_from_the_askers_words():
 
 def test_the_router_adds_the_chat_read_to_a_stock_question():
     r = R.classify("what does everyone in chat think about $NVDA")
-    assert any(t == R.T_ROOM_SAID and a == {"symbol": "NVDA"} for t, a in r.prefetch)
+    assert any(t == R.T_ROOM_SAID and a["symbol"] == "NVDA" and "think" in a["asked"]
+               for t, a in r.prefetch)
     r = R.classify("what is NVDA's debt")
     assert not any(t == R.T_ROOM_SAID for t, _ in r.prefetch)
 
@@ -47,8 +53,9 @@ def test_a_message_names_the_stock_by_symbol_or_name():
     assert not L.names_it("fc $ZZZQ 1h", pats)          # a chart command
     assert not L.names_it("ZZZQX is another one", pats)
     # a symbol that is an English word is read only in capitals or as a cashtag
-    mu = L.terms("PAIN", "", WORDS)
-    assert L.names_it("PAIN calls", mu) and L.names_it("$pain", mu) and not L.names_it("so much pain", mu)
+    word = L.terms("PAIN", "", WORDS)
+    assert L.names_it("PAIN calls", word) and L.names_it("$pain", word)
+    assert not L.names_it("so much pain", word)
 
 
 def test_one_conversation_per_burst_and_the_window_after_it():
@@ -61,32 +68,46 @@ def test_one_conversation_per_burst_and_the_window_after_it():
     assert [m["id"] for m in msgs] == [2, 3, 4, 5, 6] and msgs[0]["names_it"]
 
 
-def test_the_block_lists_every_message_with_its_id():
-    res = {"symbol": "ZZZQ", "days": 14, "messages": L.conversation([CONVO], L.terms("ZZZQ", "", WORDS))}
-    text = L.inject(res)
-    assert "QUOTES: m123, m456" in text and "[m4] Abe, Nov 25, 5:08 PM ET: Full port worthy" in text
-    assert "Say so" in L.inject({"symbol": "ZZZQ", "messages": []})
+def test_the_block_marks_what_code_posts():
+    text = L.inject(_res([4, 5]))
+    assert "POSTED Abe, Nov 25, 5:08 PM ET: Full port worthy" in text
+    assert "Wock, Nov 25, 5:05 PM ET: What's the thesis behind this?" in text
+    assert "No message states a view" in L.inject(_res([]))
+    assert "Say so in one line" in L.inject({"symbol": "ZZZQ", "messages": []})
+
+
+def test_the_pick_keeps_fetched_ids_only():
+    msgs = _res()["messages"]
+    assert L.read_pick('{"ids": [5, 4, 999, "4", "x"]}', msgs) == [5, 4]
+    assert L.read_pick("not json", msgs) == [] and L.read_pick('{"ids": []}', msgs) == []
+    assert L.read_pick('{"ids": [2, 3, 4, 5, 6, 2, 1]}', msgs) == [2, 3, 4, 5, 6]
 
 
 def test_the_picked_messages_are_posted_as_written_and_misquotes_go():
-    res = {"symbol": "ZZZQ", "days": 14, "messages": L.conversation([CONVO], L.terms("ZZZQ", "", WORDS))}
-    answer = ('→ The room is split: one member wants a full position, others joke about the price.\n\n'
+    answer = ("→ One member wants a full position, others joke about the price.\n\n"
               '→ The room dismissed it as "total garbage" and "fatal pain".\n\n'
-              'QUOTES: m5, m4, m999')
-    out, info = L.compose(answer, res)
-    assert info == {"picked": 2, "fallback": False, "dropped": 1, "lines": info["lines"]}
-    assert "total garbage" not in out and "QUOTES" not in out and "m999" not in out
-    assert out.startswith("→ The room is split")
+              "QUOTES: m5, m4")
+    out, info = L.compose(answer, _res([5, 4]))
+    assert info["picked"] == 2 and info["dropped"] == 1
+    assert "total garbage" not in out and "QUOTES" not in out
+    assert out.startswith("→ One member wants a full position")
     assert '→ **Abe** (Nov 25, 5:08 PM ET): "Full port worthy"' in out
-    # oldest first, under a header
-    assert out.index("Full port worthy") < out.index("10k transfer")
+    assert out.index("Full port worthy") < out.index("10k transfer")       # oldest first
     assert "→ **What chat said about ZZZQ**" in out
 
 
-def test_with_no_pick_the_messages_naming_the_stock_are_posted():
-    res = {"symbol": "ZZZQ", "days": 14, "messages": L.conversation([CONVO], L.terms("ZZZQ", "", WORDS))}
-    out, info = L.compose("→ Mixed views.", res)
-    assert info["fallback"] and info["picked"] == 1 and '"Imagine ZZZQ at $1 a share"' in out
+def test_nothing_picked_says_so_and_posts_no_message():
+    out, info = L.compose("→ Mixed chatter.", _res([]))
+    assert info["picked"] == 0 and "Imagine" not in out
+    assert out.endswith(
+        "1 conversation in the last 14 days name **ZZZQ**, and no message in it states a view on it.")
+
+
+def test_a_failed_pick_is_not_reported_as_no_view():
+    res = dict(_res([]), pick_failed=True)
+    out, _ = L.compose("→ Mixed chatter.", res)
+    assert "could not be sorted just now" in out and "no message" not in out
+    assert "could not pick the messages this time" in L.inject(res)
 
 
 def test_nothing_stored_says_so():
@@ -94,14 +115,33 @@ def test_nothing_stored_says_so():
     assert out.endswith("→ No stored message from the last 14 days names **ZZZQ**.")
 
 
-def test_the_executor_reads_mentions_then_windows(monkeypatch):
+def test_a_mention_inside_a_posted_message_is_not_a_raw_id():
+    m = {"id": 1, "author": "A", "posted_at": "2026-11-25T22:00:00+00:00",
+         "text": "<@1422761344322502807> buy it"}
+    assert L.quote_line(m) == '→ **A** (Nov 25, 5:00 PM ET): "@member buy it"'
+
+
+def test_the_executor_reads_mentions_then_windows_then_picks(monkeypatch):
     import db
     calls = {}
-    monkeypatch.setattr(db, "chat_mentions", lambda words, since, limit=400: calls.setdefault("w", words) and CONVO)
+    monkeypatch.setattr(db, "chat_mentions",
+                        lambda words, since, limit=400: calls.setdefault("w", words) and CONVO)
     monkeypatch.setattr(db, "chat_window", lambda ch, lo, hi, limit=40: CONVO)
     from discord_bot import listed_symbols
     monkeypatch.setattr(listed_symbols, "name", lambda s: "Zedquant Health Inc")
     monkeypatch.setattr(listed_symbols, "english_words", lambda: WORDS)
-    res = asyncio.run(L._execute_room_said({"symbol": "$zzzq"}))
+
+    async def fake_pick(sym, asked, msgs):
+        calls["asked"] = asked
+        return [4]
+    monkeypatch.setattr(L, "pick", fake_pick)
+    res = asyncio.run(L._execute_room_said({"symbol": "$zzzq", "asked": "what does chat think"}))
     assert res["status"] == "ok" and res["symbol"] == "ZZZQ" and res["conversations"] == 1
     assert calls["w"] == ["zzzq", "zedquant"] and len(res["messages"]) == 5
+    assert res["picked"] == [4] and not res["pick_failed"] and calls["asked"] == "what does chat think"
+
+    async def failed_pick(sym, asked, msgs):
+        return None
+    monkeypatch.setattr(L, "pick", failed_pick)
+    res = asyncio.run(L._execute_room_said({"symbol": "ZZZQ"}))
+    assert res["picked"] == [] and res["pick_failed"]
