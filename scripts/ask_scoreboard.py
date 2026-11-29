@@ -50,6 +50,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from discord_bot import ask_router  # noqa: E402  (pure regex, no db)
+from discord_bot.answer_trace import parse_summary  # noqa: E402  (pure)
 
 import ask_outcomes  # noqa: E402  (same folder)
 
@@ -58,6 +59,8 @@ UNKNOWN = ask_router.UNKNOWN
 
 _ENTRY_RE = re.compile(r"^## (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) UTC\s*$", re.M)
 _ROUTE_RE = re.compile(r"^\*\*Route:\*\*\s*(.*)$", re.M)
+# where each fact of the answer came from (discord_bot/answer_trace.py, from 2026-11-29)
+_TRACE_RE = re.compile(r"^\*\*Trace:\*\*\s*(.*)$", re.M)
 _TYPE_RE = re.compile(r"^\*\*Type:\*\*\s*`([^`]+)`", re.M)
 _CHANNEL_RE = re.compile(r"^\*\*Asker:\*\*.* in #(.+)$", re.M)
 # "**Asker:** BK (`bankerkyle`) in #..." or "**Asker:** 2Pale in #..."
@@ -99,6 +102,8 @@ def parse_entry(ts: str, block: str) -> dict:
     head = block.split("<details>", 1)[0]
     route_m = _ROUTE_RE.search(head)
     route_line = route_m.group(1) if route_m else ""
+    trace_m = _TRACE_RE.search(head)
+    trace_line = trace_m.group(1) if trace_m else ""
     type_m = _TYPE_RE.search(head)
     chan_m = _CHANNEL_RE.search(head)
     asker_m = _ASKER_RE.search(head)
@@ -146,6 +151,9 @@ def parse_entry(ts: str, block: str) -> dict:
         "answer_changed": changed,
         "punctuation_only": differs and not changed,
         "has_route_line": bool(route_line),
+        "reason": (re.search(r"reason: (.*?)(?: · |$)", route_line) or [None, ""])[1],
+        "trace": trace_line,
+        "trace_counts": parse_summary(trace_line),
     }
 
 
@@ -228,6 +236,9 @@ def summarize(entries: list[dict], examples: int = 15) -> dict:
             "failed": sum(e["type"] == "failed" for e in es),
             "top_checks": checks.most_common(5),
             "top_tools": tools.most_common(5),
+            "traced": sum(bool(e["trace_counts"]) for e in es),
+            "unsourced_pct": _pct(sum(_unsourced(e) for e in es),
+                                  sum(bool(e["trace_counts"]) for e in es)),
         })
 
     fires: dict[str, list[dict]] = defaultdict(list)
@@ -245,7 +256,21 @@ def summarize(entries: list[dict], examples: int = 15) -> dict:
         })
 
     unknown = [e for e in entries if e["shape"] == UNKNOWN and e["kind"] != "BANTER"]
+    traced = [e for e in entries if e["trace_counts"]]
+    facts = {k: [sum(e["trace_counts"].get(k, (0, 0))[i] for e in traced) for i in (0, 1)]
+             for k in ("figures", "denials", "quotes")}
     return {
+        # routes the model's reading of the question chose (discord_bot/ask_reader.py)
+        "reader_routes": sum(e["reason"].startswith("reader:") for e in entries),
+        "reasons_logged": sum(bool(e["reason"]) for e in entries),
+        "traced": len(traced),
+        "unsourced_answers": sum(_unsourced(e) for e in traced),
+        "facts": facts,
+        "unsourced_examples": [
+            {"ts": e["ts"], "shape": group(e),
+             "question": ask_router._last_line(e["question"])[:120],
+             "trace": re.sub(r"^id \S+ · ", "", e["trace"])}
+            for e in [e for e in traced if _unsourced(e)][-examples:]],
         "asks": n,
         "first": entries[0]["ts"] if entries else None,
         "last": entries[-1]["ts"] if entries else None,
@@ -278,6 +303,11 @@ def summarize(entries: list[dict], examples: int = 15) -> dict:
     }
 
 
+def _unsourced(e: dict) -> bool:
+    """The posted answer carries a figure, denial or quote with no source."""
+    return any(total > sourced for sourced, total in (e.get("trace_counts") or {}).values())
+
+
 def _fmt_pairs(pairs) -> str:
     return ", ".join(f"{k} {v}" for k, v in pairs) or "—"
 
@@ -300,15 +330,30 @@ def render(s: dict) -> str:
         f"- Punctuation cleanup only: {s['punctuation_only']} ({_pct(s['punctuation_only'], n)}%)",
         f"- No check fired: {s['no_check']} ({_pct(s['no_check'], n)}%)",
         f"- Shape inferred by re-running the router: {s['inferred']} of {n}",
+    ]
+    if s["reasons_logged"]:
+        lines.append(f"- Routes chosen by the model's reading of the question: {s['reader_routes']} "
+                     f"of {s['reasons_logged']} with a logged reason")
+    if s["traced"]:
+        f = s["facts"]
+        lines += [
+            f"- Answers with a fact that has no source (a figure, a denial or a quote the turn "
+            f"did not see): {s['unsourced_answers']} of {s['traced']} traced "
+            f"({_pct(s['unsourced_answers'], s['traced'])}%)",
+            f"- Facts with a source: figures {f['figures'][0]} of {f['figures'][1]}, "
+            f"denials {f['denials'][0]} of {f['denials'][1]}, quotes {f['quotes'][0]} of {f['quotes'][1]}",
+        ]
+    lines += [
         "",
         "## By shape",
         "",
-        "| shape | asks | share | did not land | corrected | asked again | median s | p90 s | words changed | retried | failed | top checks | top tools |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| shape | asks | share | no source | did not land | corrected | asked again | median s | p90 s | words changed | retried | failed | top checks | top tools |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in s["shapes"]:
         lines.append(
-            f"| {r['shape']} | {r['asks']} | {r['share_pct']}% | {r['did_not_land_pct']}% | "
+            f"| {r['shape']} | {r['asks']} | {r['share_pct']}% | "
+            f"{(str(r['unsourced_pct']) + '%') if r['traced'] else '—'} | {r['did_not_land_pct']}% | "
             f"{r['corrected_pct']}% | "
             f"{r['reasked_pct']}% | {r['median_s']} | "
             f"{r['p90_s']} | {r['changed_pct']}% | {r['retried_pct']}% | {r['failed']} | "
@@ -323,6 +368,10 @@ def render(s: dict) -> str:
     for r in s["checks"]:
         lines.append(f"| {r['check']} | {r['fires']} | {r['share_pct']}% | "
                      f"{r['changed_pct']}% | {_fmt_pairs(r['shapes'])} |")
+    if s["unsourced_examples"]:
+        lines += ["", "## Latest answers with a fact that has no source", ""]
+        lines += [f"- {e['ts'][:16]} [{e['shape']}] {e['question']} → {e['trace']}"
+                  for e in s["unsourced_examples"]]
     if s["corrected_examples"]:
         lines += ["", "## Latest answers the asker corrected", ""]
         lines += [f"- {e['ts'][:16]} [{e['shape']}] {e['question']} → \"{e['correction']}\""

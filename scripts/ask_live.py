@@ -109,6 +109,15 @@ def _install_stubs(db, conn: sqlite3.Connection) -> None:
     # Nor is a consensus recorded from a harness run (report/report_consensus.py):
     # the channel's next question about the stock, or the daily job, records it.
     db.upsert_report_consensus = lambda *a, **k: None
+    # Nor is the turn written to /data/ask-ledger/ (discord_bot/answer_trace.py):
+    # the record is captured, and --json writes it out with the rest.
+    from discord_bot import answer_trace
+
+    def _write_ledger(base_dir, record):
+        CAPTURED["ledger"] = record
+        return None
+
+    answer_trace.write_ledger = _write_ledger
 
 
 def _chat_block(conn: sqlite3.Connection, channel_name: str, bot_user_id: int | None,
@@ -271,6 +280,10 @@ def main(argv: list[str]) -> int:
     print(f"route: {meta.get('route_shape', '?')}  grounded: {meta.get('grounded')}  "
           f"sources: {meta.get('sources')}  retries: {meta.get('retry_calls')}  "
           f"latency: {meta.get('latency_s')}s  guards: {meta.get('guards')}")
+    if meta.get("route_reason"):
+        print(f"reason: {meta['route_reason']}")
+    if meta.get("trace"):
+        print(f"trace: {meta['trace']}")
     if trace:
         print("tools:")
         for t in trace:
@@ -286,7 +299,7 @@ def main(argv: list[str]) -> int:
         with open(args.json, "w", encoding="utf-8") as h:
             json.dump({"question": question, "asker": asker_username, "channel": args.channel,
                        "chat_block": chat_block, "ask_log": log, "gemini_calls": CAPTURED["gemini_calls"],
-                       "out_meta": out_meta,
+                       "out_meta": out_meta, "ledger": CAPTURED.get("ledger"),
                        "answer": [getattr(e, "description", "") for e in embeds]},
                       h, default=str, indent=1)
         print(f"trace written: {args.json}")

@@ -4517,3 +4517,12 @@ What changes for the pulse when the switch is on: which notes are HIGH (about on
 
 
 **Switched on, 2026-11-28 12:18 UTC (owner: "Go").** `TRIAGE_BACKEND=claude_lane` set on the worker with `railway variable set`. The redeploy succeeded, `/healthz` answers 200, the worker's settings read `triage_backend = claude_lane` and the boot log has no error. Nothing was queued at the switch: the last note arrived 2026-11-26 22:08 UTC, before the holiday. The worker's hand-off before triage and its reading of triage records have run only in tests and in the runner rehearsal, so the first upload is the live test. What to read after it is in CLAUDE.md under Next Steps. To revert: set the variable to `gemini`. Notes already handed over still finish through the lane or its Gemini fallback.
+
+## 2026-11-29: audit run 14, then step 0 of the evidence ledger
+
+Audit run 14 (2026-11-20 00:14Z to 11-29 08:34Z): 56 asks, 45 profiles, 1 print, 5 calendar sheets. 21 of the 23 /ask findings were sentences the model worded. Every fantasy fact was right, because the table and the roster measure are computed and posted by code. The grounding retry replaced a correct draft three times. The outcome measure read 0 answers that did not land for the third audit in a row while 5 had. Report and owner decision in the session, not in this file (it quotes members).
+
+Owner, the same day, after a brainstorm on the harness: "do what you recommend", that is, the evidence ledger. The model never types a fact: code lays the facts out with their sources, the model picks among them and adds judgment, code posts the picked lines and checks the judgment sentences. Built in steps, each measured before the next.
+
+**Step 0, the measure** (`discord_bot/answer_trace.py`). Every posted answer is traced: figures, denials and quotes in the lines the model wrote, against what the turn saw, on the ask log Trace line. The full turn goes to `/data/ask-ledger/` on the worker for replay (45 days, not published). The scoreboard reports the share of answers with a fact that has no source. Known limits: a fact worded from a source but wrong in meaning (an article figure called a desk's, a quote about something else) passes, and a figure read from chat counts as sourced, as in the live guard.
+

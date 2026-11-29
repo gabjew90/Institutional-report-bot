@@ -434,6 +434,10 @@ def append_ask_interaction(
                 # the router on the logged question instead.
                 if meta.get("route_shape"):
                     bits.append(f"shape: {meta['route_shape']}")
+                # why the router chose it; "reader: ..." when the model's
+                # reading of the question replaced the patterns' route
+                if meta.get("route_reason"):
+                    bits.append(f"reason: {meta['route_reason']}")
                 if "grounded" in meta:
                     n_src = meta.get("sources") or 0
                     bits.append(
@@ -464,6 +468,10 @@ def append_ask_interaction(
                     "guards: " + (", ".join(guards) if guards else "—")
                 )
                 meta_line = "**Route:** " + " · ".join(bits) + "\n\n"
+                # where each figure, denial and quote came from
+                # (discord_bot/answer_trace.py, read by scripts/ask_trace.py)
+                if meta.get("trace"):
+                    meta_line += f"**Trace:** {meta['trace']}\n\n"
             except Exception:
                 meta_line = ""
 

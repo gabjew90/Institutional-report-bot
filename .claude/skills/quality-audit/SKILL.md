@@ -212,13 +212,26 @@ economic prints, omni-calendar, process. Same columns every time:
 - An area with no findings still appears, as one line: "checked N items, no
   findings".
 
+**Every finding shows what was actually asked and posted (owner, 2026-11-29).**
+Under each area's table, one block per finding, headed by its row number:
+the question as the member typed it (with the message it replied to when it
+was a reply), then the response as the bot posted it, both verbatim in a
+quote block, with the time. For a profile, print or calendar finding, where
+there is no question, show the exact published text (the profile line, the
+alert lines, the sheet row or X post). A long answer is shown whole unless it
+runs past about 15 lines, then the part the finding is about with "[...]"
+where text was left out. Replace a slur with "[slur]" and change nothing
+else. The table's evidence column keeps the source that proves the finding
+(the feed value, the log row, the member's message). The block is what the
+room saw.
+
 After the tables, a one-line count by class per area, then the design check:
 three or more code findings in one subsystem are one design problem; say so
 and propose the structural fix instead of the patches.
 
 **Before sending, check:** every row has a class of code, process or rule
 and nothing else; every area appears; every false-fact row cites the source
-that shows it false. Then walk the owner through the rows one at a time when
+that shows it false; every finding has its question-and-response block. Then walk the owner through the rows one at a time when
 they want that. Do not fix anything until the owner picks what to fix.
 
 ## 5. Record the run

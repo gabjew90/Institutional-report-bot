@@ -128,7 +128,27 @@ def test_render_has_both_tables(tmp_path):
     assert "## By shape" in out and "## By check" in out and "| business-line | 1 |" in out
     # the outcome leads: one number for answers that did not land
     assert "- Did not land (corrected, asked again, or no answer): 0 (0.0%)" in out
-    assert "| shape | asks | share | did not land | corrected | asked again |" in out
+    assert "| shape | asks | share | no source | did not land | corrected | asked again |" in out
+
+
+def test_a_trace_line_is_counted_by_shape():
+    """The Trace line (discord_bot/answer_trace.py, 2026-11-29) is the measure
+    of answers carrying a fact with no source."""
+    traced = ("\n**Asker:** a (`a`) in #general\n\n"
+              "**Route:** `WEB/FACT` · shape: unknown · reason: reader: price · ungrounded · 3.0s · guards: —\n\n"
+              "**Trace:** id 1 · figures 2 of 3 sourced (unsourced: 38.5) · denials 0 of 0 sourced · "
+              "quotes 0 of 0 sourced · code lines 0 of 2\n\n**Q:** why down\n\n**A:**\n\nanswer\n")
+    clean = traced.replace("figures 2 of 3 sourced (unsourced: 38.5)", "figures 3 of 3 sourced")
+    es = [S.parse_entry("2026-11-29 10:00:00", traced), S.parse_entry("2026-11-29 10:05:00", clean),
+          S.parse_entry("2026-11-29 10:09:00", traced.replace("**Trace:**", "**Not:**"))]
+    assert es[0]["reason"] == "reader: price" and es[0]["trace_counts"]["figures"] == (2, 3)
+    s = S.summarize(es)
+    assert s["traced"] == 2 and s["unsourced_answers"] == 1 and s["facts"]["figures"] == [5, 6]
+    out = S.render(s)
+    assert "- Answers with a fact that has no source" in out and ": 1 of 2 traced (50.0%)" in out
+    assert "| unknown/fact | 3 | 100.0% | 50.0% |" in out
+    assert "(unsourced: 38.5)" in out
+    assert "- Routes chosen by the model's reading of the question: 3 of 3 with a logged reason" in out
 
 
 def _block(hms: str) -> str:

@@ -5254,6 +5254,9 @@ async def _ask_02_call_model_with_tools(
         _ask_router.T_RECAP: _execute_chat_recap,
     }
     _ask_meta["route_shape"] = _ask_route.shape
+    # why this shape: a reading by the model starts "reader:" (2026-11-29
+    # audit P5: the log did not say when the reader changed a route)
+    _ask_meta["route_reason"] = _ask_route.reason
     _ask_meta["route_reask"] = _ask_route.reask
     # Read by the tool loop: a shape without chat search must not reach
     # chat through query_data either (2026-10-08 audit).
@@ -8562,7 +8565,9 @@ async def _ask_10_log_and_render(
     grounding_metadata,
     question,
     user_content,
-    user_id
+    user_id,
+    contents=None,
+    response=None,
 ):
     """Phase 10 of /ask (split 2026-09-01; text verbatim from
     _answer_with_gemini). Parameters are the locals the original
@@ -8655,6 +8660,47 @@ async def _ask_10_log_and_render(
     # room, not the evidence.
     _footers = evidence_footer + sources_footer
     full = (answer[:max(0, 4000 - len(_footers))] + _footers)[:4000]
+
+    # Where each figure, denial and quote of the posted answer came from
+    # (discord_bot/answer_trace.py, 2026-11-29, the evidence-ledger plan's
+    # step 0). Written on the ask log's Trace line, and the whole turn goes
+    # to /data/ask-ledger/ on the worker. Never changes the answer. It reads
+    # the part of the answer that fits the post.
+    try:
+        from discord_bot import answer_trace as _at
+        from discord_bot.ask_router import asker_text as _at_asker
+        from discord_bot.figure_provenance import supported_text as _at_sup
+        _at_backed = ("\n".join(_ask_meta.get("grounded_passages") or [])
+                      + "\n" + _at_sup(grounding_metadata))
+        _at_ev = _ask_evidence_text(contents, response, question, user_content) + "\n" + _at_backed
+        _at_data = (_ask_evidence_text(contents, response, "", user_content, chat=False)
+                    + "\n" + _at_backed)
+        _at_posted = _at.code_lines(_ask_meta)
+        _at_trace = await asyncio.to_thread(
+            _at.trace, answer[:max(0, 4000 - len(_footers))], _at_ev, data_evidence=_at_data,
+            posted=_at_posted, question=_at_asker(question))
+        _at_id = _at.new_id()
+        _ask_meta["trace"] = _at.summary(_at_trace, _at_id)
+        _at_tools, _at_blocks = _at.ledger_parts(contents, user_content)
+        _at_sources = []
+        for _c in (getattr(grounding_metadata, "grounding_chunks", None) or []):
+            _w = getattr(_c, "web", None)
+            if _w is not None:
+                _at_sources.append({"title": getattr(_w, "title", None),
+                                    "uri": getattr(_w, "uri", None)})
+        from pathlib import Path as _at_Path
+        _at_base = _at_Path(settings.pdf_download_dir).resolve().parent
+        await asyncio.to_thread(_at.write_ledger, _at_base, {
+            "id": _at_id, "asker_username": asker_username, "channel": channel_name,
+            "question": question, "answer": answer, "posted": full, "prompt": user_content,
+            "route": {k: _ask_meta.get(k) for k in ("route", "kind", "route_shape",
+                                                      "route_reason", "guards")},
+            "tool_trace": _ask_tool_trace, "tools": _at_tools, "blocks": _at_blocks,
+            "grounding": {"passages": _ask_meta.get("grounded_passages") or [],
+                          "backed": _at_sup(grounding_metadata), "sources": _at_sources},
+            "code_lines": _at_posted, "trace": _at_trace})
+    except Exception as e:
+        log.warning(f"/ask: answer trace failed (non-fatal): {e}")
 
     # Reconcile token budget with EVERYTHING actually spent — the
     # tool-call loop plus all retry calls (repetition, voice-strip,
@@ -9070,6 +9116,8 @@ async def _answer_with_gemini(
             question=question,
             user_content=user_content,
             user_id=user_id,
+            contents=contents,
+            response=response,
         )
     except Exception as e:
         # One automatic retry on TRANSIENT server-side failures (5xx /
