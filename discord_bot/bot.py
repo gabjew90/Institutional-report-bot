@@ -6822,8 +6822,28 @@ async def _ask_07_validation_ladder(
         and not _grounding_has_sources(grounding_metadata))
     if _cause_unsourced:
         _ground_trigger_web = True
+    # A factual draft that says something does not exist ("there's no real
+    # news about ...", "holds no stake") when nothing the turn fetched says
+    # so and no search ran: the search is forced, whatever the figures
+    # match (2026-11-29 audit A1: a member's news story was called made up
+    # with no search behind it, and the Wall Street Journal had it). Such a
+    # draft carries no figure, so the own-data rule below always let it by.
+    _denial_unsourced = False
+    try:
+        # a web question only: a chat recap saying "no news came up" is about
+        # the room, and a search would replace it with the web's answer
+        if (answer and _route_is_factual and needs_web
+                and not _grounding_has_sources(grounding_metadata)):
+            from discord_bot import absence_claims as _abs_net
+            _denial_unsourced = bool(_abs_net.check(answer, _ask_evidence_text(
+                contents, response, "", user_content, chat=False))[1])
+    except Exception as _dne:
+        log.warning(f"/ask: denial check before the search failed (non-fatal): {_dne}")
+    if _denial_unsourced:
+        _ground_trigger_web = True
+        _ask_meta["guards"].append("grounding:denial")
     if ((_ground_trigger_web or _ground_trigger_shape or _ground_trigger_calendar)
-            and not _cause_unsourced
+            and not _cause_unsourced and not _denial_unsourced
             and (_draft_on_own_data(answer, _ask_evidence_text(
                     contents, response, _bot_parent(question), user_content, chat=False))
                  or (_ground_trigger_web and _tool_sourced(
@@ -7317,7 +7337,15 @@ async def _ask_07_validation_ladder(
                        + "\n" + _abs_sup(grounding_metadata))
             _abs_out, _abs_cut = _abs.check(answer, _abs_ev)
             if _abs_cut and _abs_gutted(answer, _abs_out):
-                _ask_meta["guards"].append(f"absence-claim:stood-down:{len(_abs_cut)}")
+                # The denial is the answer. It is not posted with nothing
+                # behind it (2026-11-29 audit A1: it stood down here and
+                # told the room a reported story was made up). The search
+                # was forced before the ladder, so say what it gave.
+                answer = _abs.NO_ANSWER_GROUNDED if _grounding_has_sources(
+                    grounding_metadata) else _abs.NO_ANSWER_UNGROUNDED
+                _ask_meta["guards"].append(f"absence-claim:no-answer:{len(_abs_cut)}")
+                log.info(f"/ask: unbacked denial was the whole answer {_abs_cut[:2]}; "
+                         f"posted the no-answer line (q={question[:80]!r})")
             elif _abs_cut:
                 answer = _abs_out
                 _ask_meta["guards"].append(f"absence-claim:stripped:{len(_abs_cut)}")

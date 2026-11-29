@@ -103,6 +103,9 @@ def _content(s: str) -> set[str]:
 
 def _canned_lines() -> tuple[str, ...]:
     lines = list(data_footer._FALLBACK_PREFIXES)
+    # an answer that was only an unbacked denial is replaced by one of these
+    from discord_bot import absence_claims
+    lines += [absence_claims.NO_ANSWER_GROUNDED, absence_claims.NO_ANSWER_UNGROUNDED]
     try:
         from ask_response_validate import SAFE_REFUSAL  # same folder
         lines.append(SAFE_REFUSAL)

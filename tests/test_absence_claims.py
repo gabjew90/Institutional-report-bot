@@ -11,6 +11,26 @@ LIVE_10_28 = ("Direct DOD involvement functions through defense production grant
               "contracts rather than a direct equity ownership stake.")
 
 
+def test_a_denial_that_is_the_whole_answer_leaves_nothing_to_post():
+    """2026-11-29 audit A1, neutral text: a news story called made up with no
+    search behind it. The denial is the answer, so phase 7 posts a no-answer
+    line in its place (after the search the grounding net now forces)."""
+    from discord_bot.guard_floor import gutted
+    a = ("he made it up. there's no real news about the chief executive being in therapy, "
+         "he's just riffing on a fake catalyst to pump behavioral health names like "
+         "talkspace (**$TALK**) or lifestance (**$LFST**) as a joke.")
+    out, cut = A.check(a, "")
+    assert len(cut) == 1 and out == "he made it up." and gutted(a, out)
+    assert A.NO_ANSWER_UNGROUNDED.startswith("→ ") and A.NO_ANSWER_GROUNDED.startswith("→ ")
+
+
+def test_the_no_answer_lines_count_as_no_answer_in_the_outcome_measure():
+    import sys
+    sys.path.insert(0, "scripts")
+    import ask_outcomes
+    assert ask_outcomes.gave_up(A.NO_ANSWER_UNGROUNDED) and ask_outcomes.gave_up(A.NO_ANSWER_GROUNDED)
+
+
 def test_the_elmt_denials_are_found():
     assert A.denials(HARNESS) == [(
         "The Department of Defense holds no direct reported equity stake in the company.", "stake")]

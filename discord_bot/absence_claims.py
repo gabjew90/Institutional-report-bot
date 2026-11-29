@@ -44,6 +44,11 @@ _ANSWER_RE = re.compile(
     r"(?:announced|disclosed|reported|filed|signed|made|completed|confirmed)\b",
     re.I)
 _NOUN_RE = re.compile(r"\b" + _NOUN + r"\b", re.I)
+# Posted in place of an answer that was nothing but an unbacked denial
+# (2026-11-29 audit A1). The search is forced before this point, so the
+# line says what it gave.
+NO_ANSWER_GROUNDED = "→ I couldn't confirm or rule that out from the search results I got."
+NO_ANSWER_UNGROUNDED = "→ I couldn't confirm or rule that out: the search turned up nothing on it."
 _NEG_RE = re.compile(r"\b(?:no|not|none|never|without|zero|neither|nor)\b|n't\b", re.I)
 _SUPPORT_WINDOW = 8                # words between the negation and the noun in the evidence
 _SENT_RE = re.compile(r"(?<=[.!?])\s+")
