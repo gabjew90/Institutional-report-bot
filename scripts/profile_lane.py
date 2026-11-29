@@ -21,6 +21,10 @@ prints counts only, never a message or a profile.
            review packets (A and B shuffled, the key apart) pushed to
            review/<stamp>/ in the private repo
 
+The nightly refresh uses the same runner (fetch_nightly, PROFILE_BACKEND=
+claude_lane): it pushes nightly/<stamp>.jsonl.gz with each eligible
+member's prompt, dispatches the workflow on it and reads the drafts back.
+
 The worker's own token (GITHUB_TOKEN, fine-grained, Contents read and write
 on the private repo) does the pushes from the worker.
 """
@@ -87,7 +91,14 @@ def packets(rows: list[dict], seed: int) -> tuple[list[dict], dict]:
     return out, key
 
 
-_BUNDLE_RE = re.compile(r"^bundles/\d{8}T\d{6}Z\.jsonl\.gz$")
+_BUNDLE_RE = re.compile(r"^(bundles|nightly)/\d{8}T\d{6}Z\.jsonl\.gz$")
+WORKFLOW = "profile-lane.yml"
+
+
+def results_path(bundle_path: str) -> str:
+    """Where the runner writes a bundle's drafts: results/<stamp>.claude.jsonl.gz."""
+    stamp = bundle_path.rsplit("/", 1)[-1][: -len(".jsonl.gz")]
+    return f"results/{stamp}.claude.jsonl.gz"
 
 
 def messages_block(prompt: str) -> str:
@@ -199,6 +210,48 @@ def bundle(n: int, seed: int) -> str:
     return path
 
 
+def fetch_nightly(rows: list[dict], token: str, *, deadline_s: float = 2400, poll_s: float = 60,
+                  dispatch=None, sleep=time.sleep, clock=time.monotonic) -> tuple[dict[int, str], str]:
+    """The nightly refresh's Claude drafts (PROFILE_BACKEND=claude_lane).
+
+    `rows` are {user_id, prompt}. They go to the private repo as
+    nightly/<stamp>.jsonl.gz, the profile-lane workflow is dispatched on it,
+    and the drafts are read back from results/ until `deadline_s` passes.
+    Returns {user_id: reply text} for every member Claude wrote, and a note
+    for the log. Blocking: the refresh calls it in a thread. Never raises on
+    a missing result: an empty dict sends every member to Gemini."""
+    if not rows:
+        return {}, "no prompts"
+    if not token:
+        return {}, "GITHUB_TOKEN not set"
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    path = f"nightly/{stamp}.jsonl.gz"
+    put_file(path, _jsonl_gz(rows), f"profile refresh: {len(rows)} prompts", token)
+    if dispatch is None:
+        from github_bridge.workflow_dispatch import dispatch
+    status = dispatch(WORKFLOW, inputs={"bundle": path})
+    if status != 204:
+        return {}, f"dispatch answered {status}"
+    res, t0 = results_path(path), clock()
+    while clock() - t0 < deadline_s:
+        sleep(poll_s)
+        try:
+            data = get_file(res, token)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                continue
+            return {}, f"results read answered HTTP {e.code}"
+        except Exception as e:  # a network blip: try again next poll
+            print(f"profile lane: results read failed ({type(e).__name__}), retrying")
+            continue
+        out = {}
+        for r in _read_jsonl_gz(data):
+            if r.get("text"):
+                out[int(r["user_id"])] = r["text"]
+        return out, f"{len(out)} of {len(rows)} drafts"
+    return {}, f"no results after {int(deadline_s // 60)} minutes"
+
+
 # ------------------------------------------------------------ the runner
 
 def claude_call(prompt: str, cwd: str, timeout_s: int = 600) -> dict:
@@ -227,7 +280,7 @@ def claude_call(prompt: str, cwd: str, timeout_s: int = 600) -> dict:
 
 def claude(checkout: str, bundle_path: str, workers: int = 3) -> int:
     if not _BUNDLE_RE.match(bundle_path or ""):
-        print("claude: the bundle path is not bundles/<stamp>.jsonl.gz")
+        print("claude: the bundle path is not bundles/ or nightly/<stamp>.jsonl.gz")
         return 2
     rows = _read_jsonl_gz(Path(checkout, bundle_path).read_bytes())
     cwd = tempfile.mkdtemp(prefix="profile-lane-")
@@ -243,7 +296,7 @@ def claude(checkout: str, bundle_path: str, workers: int = 3) -> int:
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         out = list(ex.map(run, rows))
-    dest = Path(checkout, bundle_path.replace("bundles/", "results/").replace(".jsonl.gz", ".claude.jsonl.gz"))
+    dest = Path(checkout, results_path(bundle_path))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(_jsonl_gz(out))
     ok = [o for o in out if o.get("text")]
@@ -285,7 +338,7 @@ def compare(bundle_path: str, seed: int) -> None:
     import profile_trades
     token = os.environ["GITHUB_TOKEN"]
     rows = _read_jsonl_gz(get_file(bundle_path, token))
-    res_path = bundle_path.replace("bundles/", "results/").replace(".jsonl.gz", ".claude.jsonl.gz")
+    res_path = results_path(bundle_path)
     claude_by = {r["user_id"]: r for r in _read_jsonl_gz(get_file(res_path, token))}
     table, review = [], []
     for r in rows:

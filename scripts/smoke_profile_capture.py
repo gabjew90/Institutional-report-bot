@@ -267,7 +267,7 @@ def test_lint_retry_wired():
     assert "LINT FEEDBACK" in src, "feedback must reach the prompt"
     assert "_lint_profile(\n                            profile, len(msgs), claim_check\n                        )" in src \
         or "_lint_profile(" in src
-    win = src.split("the spec finally has", 1)[1][:7000]
+    win = src.split("the spec finally has", 1)[1][:9000]
     assert "lint_feedback=_fb" in win, "retry must carry the feedback"
     assert "keeping " in win and "prior profile" in win, \
         "hard residual must keep prior"

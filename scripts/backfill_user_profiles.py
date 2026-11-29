@@ -1651,6 +1651,59 @@ def build_profile_prompt(
     return prompt
 
 
+def _claude_draft(text: str | None, display_name: str):
+    """A Claude reply parsed the way Gemini's is, or None when it carries no
+    profile (the member is then written by Gemini)."""
+    if not text:
+        return None
+    parsed = parse_profile_response(text, display_name)
+    return parsed if parsed[0] else None
+
+
+def _lint_retry_wanted(from_claude: bool, hard: list, soft: list) -> bool:
+    """A Gemini draft is retried on any lint violation, as before. A Claude
+    draft is retried (by Gemini, with the violations as feedback) only on a
+    hard one: a soft violation is accepted with a log, so Gemini's retry
+    does not replace a Claude profile over a soft check."""
+    return bool(hard) if from_claude else bool(hard or soft)
+
+
+async def _claude_first_drafts(eligible, user_meta, existing_profiles, cold_uids,
+                               force: bool) -> tuple[dict[int, str], str]:
+    """Every eligible member's prompt, built as the Gemini path builds it,
+    written by Claude through the profile lane. {user_id: reply} and a note."""
+    from scripts import profile_lane
+
+    def _build():
+        rows = []
+        for uid, msgs in eligible:
+            meta = user_meta[uid]
+            existing = None if (force or uid in cold_uids) else existing_profiles.get(uid)
+            p = build_profile_prompt(meta["display_name"], msgs, username=meta.get("username", ""),
+                                     user_id=uid, existing_profile=existing)
+            if p:
+                rows.append({"user_id": uid, "prompt": p})
+        return rows
+
+    try:
+        rows = await asyncio.to_thread(_build)
+        texts, note = await asyncio.to_thread(
+            profile_lane.fetch_nightly, rows, settings.github_token,
+            deadline_s=60 * max(1, int(settings.profile_lane_deadline_minutes)))
+    except Exception as e:
+        texts, note = {}, f"lane failed ({type(e).__name__})"
+    if not texts:
+        try:
+            from discord_bot.ops_alert import ops_alert_sync
+            await asyncio.to_thread(
+                ops_alert_sync,
+                f"Profile refresh: no Claude drafts arrived ({note}). Gemini wrote tonight's profiles.",
+                dedupe_key="profile-claude-lane")
+        except Exception:
+            pass
+    return texts, note
+
+
 async def _generate_profile(
     gemini_client: genai.Client,
     display_name: str,
@@ -2393,9 +2446,20 @@ async def run(days: int, channels: list[str], *, force: bool = False) -> None:
                 f"- **Skipped:** {skipped_lurkers} lurkers, "
                 f"{skipped_stable} stable (fresh profiles)\n"
             )
+            # Claude writes the first drafts when the switch is on; anyone
+            # without a usable draft falls through to Gemini below.
+            _backend = (getattr(settings, "profile_backend", "") or "gemini").strip().lower()
+            claude_texts: dict[int, str] = {}
+            claude_drafted: set[int] = set()
+            if _backend == "claude_lane" and eligible:
+                claude_texts, _lane_note = await _claude_first_drafts(
+                    eligible, user_meta, existing_profiles, cold_uids, force)
+                print(f"Claude lane: {_lane_note}", flush=True)
             summary_lines.append(
                 f"- **Model:** "
-                f"{settings.profile_gemini_model or settings.gemini_model}\n"
+                f"{settings.profile_gemini_model or settings.gemini_model}"
+                + (f" (Claude lane: {len(claude_texts)} drafts)" if _backend == "claude_lane" else "")
+                + "\n"
             )
             summary_lines.append(
                 f"- **Vision (image OCR):** "
@@ -2443,6 +2507,22 @@ async def run(days: int, channels: list[str], *, force: bool = False) -> None:
                 )
                 return max(0, min(100, round(int(score) * _mult)))
 
+            async def _first_draft(uid, meta, msgs, existing, http_session):
+                parsed = _claude_draft(claude_texts.get(uid), meta["display_name"])
+                if parsed:
+                    claude_drafted.add(uid)
+                    return parsed
+                return await _generate_profile(
+                    gemini_client,
+                    meta["display_name"],
+                    msgs,
+                    username=meta.get("username", ""),
+                    http_session=http_session,
+                    images=images_by_user.get(uid, []),
+                    user_id=uid,
+                    existing_profile=existing,
+                )
+
             # One shared aiohttp session for all image downloads across
             # the batch. Lives for the duration of the Gemini loop.
             async with aiohttp.ClientSession() as http_session:
@@ -2467,16 +2547,7 @@ async def run(days: int, channels: list[str], *, force: bool = False) -> None:
                             None if (force or uid in cold_uids)
                             else existing_profiles.get(uid)
                         )
-                        tasks.append(_generate_profile(
-                            gemini_client,
-                            meta["display_name"],
-                            msgs,
-                            username=meta.get("username", ""),
-                            http_session=http_session,
-                            images=images_by_user.get(uid, []),
-                            user_id=uid,
-                            existing_profile=existing,
-                        ))
+                        tasks.append(_first_draft(uid, meta, msgs, existing, http_session))
                     results = await asyncio.gather(*tasks, return_exceptions=True)
                     # Single Gemini call per user returns
                     # (profile_text, trader_score, trader_rationale,
@@ -2723,61 +2794,78 @@ async def run(days: int, channels: list[str], *, force: bool = False) -> None:
                         _hard_v, _soft_v = _lint_profile(
                             profile, len(msgs), claim_check
                         )
+                        # A Claude draft that fails only on unanchored
+                        # bullets loses them before any retry, so Gemini
+                        # does not rewrite it over a trim.
+                        _from_claude = uid in claude_drafted
+                        if _from_claude and _hard_v:
+                            _trim = _drop_unanchored_bullets(profile)
+                            if _trim != profile:
+                                _t_claim = _verify_profile_claims(
+                                    _trim, None, meta.get("username", ""),
+                                    author_id=uid)
+                                _t_hard, _t_soft = _lint_profile(
+                                    _trim, len(msgs), _t_claim)
+                                if not _t_hard:
+                                    profile, claim_check = _trim, _t_claim
+                                    _hard_v, _soft_v = _t_hard, _t_soft
                         if _hard_v or _soft_v:
-                            _fb = "\n".join(
-                                f"- {v}" for v in (_hard_v + _soft_v)
-                            )
-                            print(
-                                f"  ⚠ {meta['display_name']}: lint "
-                                f"({len(_hard_v)} hard, {len(_soft_v)} "
-                                f"soft) — retrying with feedback",
-                                flush=True,
-                            )
-                            try:
-                                _r = await _generate_profile(
-                                    gemini_client,
-                                    meta["display_name"],
-                                    msgs,
-                                    username=meta.get("username", ""),
-                                    http_session=http_session,
-                                    images=images_by_user.get(uid, []),
-                                    user_id=uid,
-                                    existing_profile=(
-                                        None if (force or uid in cold_uids)
-                                        else existing_profiles.get(uid)
-                                    ),
-                                    lint_feedback=_fb,
+                            if _lint_retry_wanted(_from_claude, _hard_v, _soft_v):
+                                _fb = "\n".join(
+                                    f"- {v}" for v in (_hard_v + _soft_v)
                                 )
-                            except Exception as _r_err:
-                                print(f"    lint retry failed: {_r_err}",
-                                      flush=True)
-                                _r = (None, None, None, None, None)
-                            if _r and _r[0]:
-                                _r_claim = _verify_profile_claims(
-                                    _r[0], None, meta.get("username", ""),
-                                    author_id=uid,
+                                print(
+                                    f"  ⚠ {meta['display_name']}: lint "
+                                    f"({len(_hard_v)} hard, {len(_soft_v)} "
+                                    f"soft) — retrying with feedback",
+                                    flush=True,
                                 )
-                                _r_hard, _r_soft = _lint_profile(
-                                    _r[0], len(msgs), _r_claim
-                                )
-                                # Accept the retry only when it's strictly
-                                # better (never trade fewer hard for more
-                                # total violations).
-                                if (len(_r_hard) <= len(_hard_v)
-                                        and len(_r_hard) + len(_r_soft)
-                                        < len(_hard_v) + len(_soft_v)):
-                                    (profile, chatter_base, trader_rationale,
-                                     racial_humor_score, racism_rationale) = _r
-                                    trader_score = _final_trader_score(
-                                        uid, _score_n, chatter_base
+                                try:
+                                    _r = await _generate_profile(
+                                        gemini_client,
+                                        meta["display_name"],
+                                        msgs,
+                                        username=meta.get("username", ""),
+                                        http_session=http_session,
+                                        images=images_by_user.get(uid, []),
+                                        user_id=uid,
+                                        existing_profile=(
+                                            None if (force or uid in cold_uids)
+                                            else existing_profiles.get(uid)
+                                        ),
+                                        lint_feedback=_fb,
                                     )
-                                    racial_humor_score = _scaled_racism(
-                                        _score_n, racial_humor_score
-                                    )
-                                    claim_check = _r_claim
-                                    _hard_v, _soft_v = _r_hard, _r_soft
-                                    print("    lint retry improved — using it",
+                                except Exception as _r_err:
+                                    print(f"    lint retry failed: {_r_err}",
                                           flush=True)
+                                    _r = (None, None, None, None, None)
+                                if _r and _r[0]:
+                                    _r_claim = _verify_profile_claims(
+                                        _r[0], None, meta.get("username", ""),
+                                        author_id=uid,
+                                    )
+                                    _r_hard, _r_soft = _lint_profile(
+                                        _r[0], len(msgs), _r_claim
+                                    )
+                                    # Accept the retry only when it's strictly
+                                    # better (never trade fewer hard for more
+                                    # total violations).
+                                    if (len(_r_hard) <= len(_hard_v)
+                                            and len(_r_hard) + len(_r_soft)
+                                            < len(_hard_v) + len(_soft_v)):
+                                        (profile, chatter_base, trader_rationale,
+                                         racial_humor_score, racism_rationale) = _r
+                                        trader_score = _final_trader_score(
+                                            uid, _score_n, chatter_base
+                                        )
+                                        racial_humor_score = _scaled_racism(
+                                            _score_n, racial_humor_score
+                                        )
+                                        claim_check = _r_claim
+                                        _hard_v, _soft_v = _r_hard, _r_soft
+                                        claude_drafted.discard(uid)
+                                        print("    lint retry improved — using it",
+                                              flush=True)
                             if _hard_v:
                                 # A profile that fails only because some bullets
                                 # carry no anchor quote ships without those
@@ -3078,6 +3166,11 @@ async def run(days: int, channels: list[str], *, force: bool = False) -> None:
                         "skipped_lurkers": skipped_lurkers,
                         "skipped_stable": skipped_stable,
                         "store_rows_in_window": store_rows,
+                        "backend": _backend,
+                        "claude_drafts_received": len(claude_texts),
+                        # drafts that went through the checks as Claude's
+                        # (not replaced by a Gemini lint retry)
+                        "claude_drafts_kept": len(claude_drafted),
                     },
                 )
             except Exception as e:

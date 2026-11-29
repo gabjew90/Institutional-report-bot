@@ -9,6 +9,8 @@
 #
 # Dispatched by hand after `profile_lane.py bundle` ran on the worker:
 #   gh workflow run profile-lane.yml -f bundle=bundles/<stamp>.jsonl.gz
+# and by the worker's nightly refresh when PROFILE_BACKEND=claude_lane, with
+# bundle=nightly/<stamp>.jsonl.gz (scripts/profile_lane.py :: fetch_nightly).
 # No schedule and no push trigger: Railway waits for every run on the pushed
 # commit before it deploys.
 name: profile-lane
@@ -17,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       bundle:
-        description: "A bundle in the private repo: bundles/<stamp>.jsonl.gz"
+        description: "A bundle in the private repo: bundles/ or nightly/<stamp>.jsonl.gz"
         required: true
 
 permissions:
@@ -52,10 +54,14 @@ jobs:
           BUNDLE: ${{ inputs.bundle }}
         run: python scripts/profile_lane.py claude --checkout private --bundle "$BUNDLE"
       - name: Push the results to the private repository
+        # also when no profile was written, so the waiting refresh reads the
+        # failures at once and hands those members to Gemini
+        if: always()
         run: |
           cd private
           git config user.name 'profile-lane-bot'
           git config user.email 'actions@users.noreply.github.com'
           git add results
           git commit -q -m "profile lane: Claude results"
+          git pull -q --rebase
           git push -q

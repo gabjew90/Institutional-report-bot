@@ -3,6 +3,7 @@
 import gzip
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -90,3 +91,90 @@ def test_the_workflow_keeps_member_data_out_of_this_repository():
     for s in steps.values():
         assert "${{" not in (s.get("run") or "")          # inputs only through the environment
     assert "cd private" in steps["Push the results to the private repository"]["run"]
+
+
+# ------------------------------------------------- the nightly refresh lane
+
+def test_nightly_bundles_are_accepted_and_results_land_in_results():
+    assert P._BUNDLE_RE.match("nightly/20261130T020100Z.jsonl.gz")
+    assert P._BUNDLE_RE.match("bundles/20261129T110318Z.jsonl.gz")
+    assert not P._BUNDLE_RE.match("nightly/../x.jsonl.gz")
+    assert P.results_path("nightly/20261130T020100Z.jsonl.gz") == "results/20261130T020100Z.claude.jsonl.gz"
+    assert P.results_path("bundles/20261129T110318Z.jsonl.gz") == "results/20261129T110318Z.claude.jsonl.gz"
+
+
+def _clock(step):
+    t = {"now": 0.0}
+
+    def clock():
+        t["now"] += step
+        return t["now"]
+    return clock
+
+
+def test_the_nightly_fetch_pushes_dispatches_and_reads_the_drafts(monkeypatch):
+    import urllib.error
+    pushed, dispatched, reads = {}, {}, {"n": 0}
+
+    def put(path, data, message, token):
+        pushed.update(path=path, rows=P._read_jsonl_gz(data))
+    monkeypatch.setattr(P, "put_file", put)
+
+    def get(path, token):
+        reads["n"] += 1
+        if reads["n"] < 3:
+            raise urllib.error.HTTPError(path, 404, "nf", {}, None)
+        assert path == P.results_path(pushed["path"])
+        return P._jsonl_gz([{"user_id": 1, "text": '{"profile_text": "p"}'}, {"user_id": 2, "err": "timeout"}])
+    monkeypatch.setattr(P, "get_file", get)
+
+    def dispatch(wf, inputs=None):
+        dispatched.update(wf=wf, inputs=inputs)
+        return 204
+    rows = [{"user_id": 1, "prompt": "a"}, {"user_id": 2, "prompt": "b"}]
+    out, note = P.fetch_nightly(rows, "tok", deadline_s=600, poll_s=60, dispatch=dispatch,
+                                sleep=lambda s: None, clock=_clock(60))
+    assert out == {1: '{"profile_text": "p"}'} and note == "1 of 2 drafts"
+    assert pushed["path"].startswith("nightly/") and pushed["rows"] == rows
+    assert dispatched == {"wf": "profile-lane.yml", "inputs": {"bundle": pushed["path"]}}
+
+
+def test_the_nightly_fetch_gives_up_cleanly(monkeypatch):
+    import urllib.error
+    monkeypatch.setattr(P, "put_file", lambda *a: None)
+
+    def never(path, token):
+        raise urllib.error.HTTPError(path, 404, "nf", {}, None)
+    monkeypatch.setattr(P, "get_file", never)
+    rows = [{"user_id": 1, "prompt": "a"}]
+    out, note = P.fetch_nightly(rows, "tok", deadline_s=300, dispatch=lambda wf, inputs=None: 204,
+                                sleep=lambda s: None, clock=_clock(60))
+    assert out == {} and "no results after 5 minutes" in note
+    out, note = P.fetch_nightly(rows, "tok", dispatch=lambda wf, inputs=None: 0,
+                                sleep=lambda s: None, clock=_clock(60))
+    assert out == {} and "dispatch answered 0" in note
+    assert P.fetch_nightly([], "tok") == ({}, "no prompts")
+    assert P.fetch_nightly(rows, "") == ({}, "GITHUB_TOKEN not set")
+
+
+_DRAFT_CODE = r'''
+import sys
+sys.path.insert(0, '.')
+from scripts import backfill_user_profiles as B
+ok = B._claude_draft('{"profile_text": "text", "chatter_base": 70, "trader_rationale": "r",'
+                     ' "racial_humor_score": 5, "racism_rationale": "x"}', "m")
+assert ok == ("text", 50, "r", 5, "x"), ok
+assert B._claude_draft("", "m") is None
+assert B._claude_draft('{"profile_text": ""}', "m") is None
+assert B._claude_draft("not json", "m") is None
+assert B._lint_retry_wanted(True, ["hard"], []) and not B._lint_retry_wanted(True, [], ["soft"])
+assert B._lint_retry_wanted(False, [], ["soft"]) and B._lint_retry_wanted(False, ["hard"], [])
+assert not B._lint_retry_wanted(False, [], [])
+print("OK")
+'''
+
+
+def test_a_claude_draft_is_used_only_when_it_carries_a_profile_and_retried_only_on_a_hard_failure():
+    # a subprocess: importing the profile script rebinds stdout (see test_profile_quote_drop)
+    p = subprocess.run([sys.executable, "-c", _DRAFT_CODE], capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0 and "OK" in p.stdout, p.stderr[-2000:]

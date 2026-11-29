@@ -358,6 +358,15 @@ class Settings(BaseSettings):
     # 2026-06-02; at ~45 rebuild calls a weekday the refresh was about a
     # quarter of the Gemini bill.
     profile_refresh_hours: str = "21"
+    # Who writes the nightly profiles (2026-11-29, owner: "member profile
+    # refresh should go onto Claude as well"). "gemini" is the old path.
+    # "claude_lane" sends every eligible member's prompt through the
+    # private repository to the profile-lane workflow (Claude Sonnet on a
+    # runner) and waits up to profile_lane_deadline_minutes for the drafts;
+    # a member with no usable draft is written by Gemini as before, and the
+    # nightly checks and storage are the same for both writers.
+    profile_backend: str = "gemini"
+    profile_lane_deadline_minutes: int = 40
     # Image OCR for user profiles. When True, the backfill downloads up
     # to profile_image_cap most-recent images per user and sends them
     # alongside the text to Gemini (multipart). Vision extracts specific
