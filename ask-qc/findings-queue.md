@@ -1096,3 +1096,13 @@ no findings
 - **judgment (CONCERN)** 17:47 Ry_spaceman, ICP: `lookup_price_history all_time_high` returned a window high as the ATH (`history_starts: 2026-11`, 25.5% below high) for a coin whose history is longer. Tool should flag short history or fall back to the longer series.
 - **judgment (CONCERN)** 03:36 BK, SOXL premarket options: eligibility for the Cboe morning session asserted without a source naming SOXL.
 - **judgment (CONCERN)** 03:40 Ceminiggabear: banter addressed "your side" to the asker for BK's team.
+
+## 2026-11-28
+
+- **00:08 2Pale, "what is ACCH 1 week return"** — bucket: regex-able (fabrication, FAIL). The `bare-probe:grounded+revoiced` retry replaced the tool-derived "+125% ($0.02 on Nov 20 to $0.045)" with "+122.3%" from search snippets. `validate_answer.py` returned no violation. Root cause for the session: `lookup_price_history` rounds sub-penny stock bars to 2 decimals (0.02 base), which makes any return on a sub-dollar stock unreliable (the asker later said about 230%). Also the history close (0.045) and quote (0.0429) disagree for the same day.
+  Candidate fixture:
+  - question: `what is ACCH 1 week return`; tools: `lookup_price_history` (bars 0.02 -> 0.045), `lookup_market_price`
+  - bad answer, verbatim: `→ Accendra Health (ACCH) printed a 1-week return of approximately +122.3% as of late November 2026.`
+  - assertion: fail when a posted "return" percentage differs by more than 2 points from last/first-1 of the `lookup_price_history` bars while no other tool carries that figure, or when the bars' closes are below $0.10 and the answer states a return to one decimal. Pass on the raw output.
+  - Also for the session: the price-history tool needs 4+ decimals below $1, and the voice retry should not swap in a search figure over a computed one.
+- **judgment (CONCERN)** 21:40 Monsoon, ACCH 230% reply: banter accepted the asker's 230% and added "booted off the NYSE" / "pink sheet" with no source in the turn.
