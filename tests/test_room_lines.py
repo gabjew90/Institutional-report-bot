@@ -61,11 +61,23 @@ def test_a_message_names_the_stock_by_symbol_or_name():
 def test_one_conversation_per_burst_and_the_window_after_it():
     pats = L.terms("ZZZQ", "", WORDS)
     s = L.seeds(CONVO, pats)
-    assert [r["id"] for r in s] == [2]           # 1 is a chart command
+    # newest first: 2 opens the conversation and the chart command is inside it
+    assert [r["id"] for r in s] == [2]
     lo, hi = L.window(s[0])
     assert lo.startswith("2026-11-25T21:59") and hi.startswith("2026-11-25T22:21")
     msgs = L.conversation([CONVO], pats)
     assert [m["id"] for m in msgs] == [2, 3, 4, 5, 6] and msgs[0]["names_it"]
+
+
+def test_a_chart_command_opens_a_conversation_it_is_not_quoted_in():
+    """The live run of 11-29 missed the views posted under "fc $ACCH 1h":
+    no later message of that conversation named the stock."""
+    pats = L.terms("ZZZQ", "", WORDS)
+    rows = [_row(1, 0, "Kyle", "fc $ZZZQ 1h"), _row(3, 5, "Wock", "What's the thesis?"),
+            _row(4, 8, "Abe", "Full port worthy"), _row(9, 45, "Sam", "ZZZQ again")]
+    assert [r["id"] for r in L.seeds(rows, pats)] == [9, 1]
+    msgs = L.conversation([rows[:3]], pats)
+    assert [m["id"] for m in msgs] == [3, 4]
 
 
 def test_the_block_marks_what_code_posts():

@@ -41,10 +41,10 @@ from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
 DAYS = 14
-SEEDS = 6               # conversations followed, newest first
+SEEDS = 10              # conversations followed, newest first
 WINDOW_MIN = 20         # minutes of conversation after a message that names the stock
 PER_WINDOW = 40
-TOTAL = 120
+TOTAL = 200
 MAX_QUOTES = 6
 
 _ROOM = (r"(?:chat|the\s+room|here|discord|the\s+group|y.?all|you\s+guys|everyone|everybody|"
@@ -104,7 +104,11 @@ def seeds(rows: list[dict], pats: list[re.Pattern], n: int = SEEDS) -> list[dict
     seed's conversation already."""
     out: list[dict] = []
     for r in sorted(rows, key=lambda r: str(r.get("posted_at") or ""), reverse=True):
-        if not names_it(r.get("content") or "", pats):
+        # a chart command opens a conversation ("fc ACCH 1h", then the talk about
+        # it) though it is never quoted (the live 11-29 run missed the views
+        # posted under one)
+        text = r.get("content") or ""
+        if not (names_it(text, pats) or (_CHART_RE.match(text) and any(p.search(text) for p in pats))):
             continue
         t = _when(r.get("posted_at"))
         if t is None:
