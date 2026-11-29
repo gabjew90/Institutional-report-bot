@@ -1446,52 +1446,110 @@ async def _download_image(
         return None
 
 
-async def _generate_profile(
-    gemini_client: genai.Client,
+def parse_profile_response(
+    text: str,
+    display_name: str = "",
+) -> tuple[
+    str | None,  # profile_text
+    int | None,  # chatter_base (clipped 0-50)
+    str | None,  # trader_rationale
+    int | None,  # racial_humor_score
+    str | None,  # racism_rationale
+]:
+    """Parse the JSON response. Returns the five fields or all-None
+    on parse failure. Logs first 300 chars of the response on
+    decode error so we can see what came back.
+
+    Caller responsibility: compute final trader_score as
+    scaled_chatter + receipt_points (no upper cap), where
+    scaled_chatter = clip(chatter_base, 50)
+        * min(1, msgs/TRADER_SCORE_ACTIVITY_FULL_CREDIT_MSGS)
+    and receipt_points is from db.compute_member_points(). The
+    activity multiplier discounts chatter for thin-history
+    users so they can't out-rank active ones on a 1-paragraph
+    Gemini read. Receipts are NOT scaled — they're objective
+    ledger signal that the activity floor doesn't apply to.
+    Honesty modifier was removed — chatter brackets bake in
+    self-awareness / gloat-loud-complain-vague-asymmetry /
+    tilt-pattern signals directly, no separate ±10 adjustment.
+    """
+    if not text:
+        print(
+            f"  parse-failure for {display_name}: EMPTY response body",
+            flush=True,
+        )
+        return None, None, None, None, None
+    try:
+        data = json.loads(text)
+        if not isinstance(data, dict):
+            print(
+                f"  parse non-dict for {display_name}: "
+                f"type={type(data).__name__} text={text!r}",
+                flush=True,
+            )
+            return None, None, None, None, None
+        pt = (data.get("profile_text") or "").strip() or None
+        cb = data.get("chatter_base")
+        tr = (data.get("trader_rationale") or "").strip() or None
+        rh = data.get("racial_humor_score")
+        rcr = (data.get("racism_rationale") or "").strip() or None
+        # Backwards-compat for prompt-cache rollout: if Gemini emits
+        # the legacy trader_score field or the legacy honesty_modifier
+        # field (cached prompt instructing the old format), absorb
+        # into chatter_base via simple clamping. trader_score legacy
+        # → clamp to 0-50; honesty_modifier legacy → add to chatter
+        # then clamp.
+        if cb is None and "trader_score" in data:
+            legacy = data.get("trader_score")
+            try:
+                cb = max(0, min(50, int(legacy))) if legacy is not None else None
+            except (TypeError, ValueError):
+                cb = None
+        legacy_hm = data.get("honesty_modifier")
+        if cb is not None and legacy_hm is not None:
+            try:
+                cb = max(0, min(50, int(cb) + int(legacy_hm)))
+            except (TypeError, ValueError):
+                pass
+        if cb is not None:
+            try:
+                cb = max(0, min(50, int(cb)))
+            except (TypeError, ValueError):
+                cb = None
+        if rh is not None:
+            try:
+                rh = max(0, min(100, int(rh)))
+            except (TypeError, ValueError):
+                rh = None
+        return pt, cb, tr, rh, rcr
+    except json.JSONDecodeError as e:
+        preview = text[:300].replace("\n", " ")
+        tail = text[-200:].replace("\n", " ") if len(text) > 500 else ""
+        print(
+            f"  parse-failure for {display_name} "
+            f"({len(text)} chars, JSONDecodeError {e}): "
+            f"HEAD={preview!r}" + (f" ...TAIL={tail!r}" if tail else ""),
+            flush=True,
+        )
+        return None, None, None, None, None
+
+
+def build_profile_prompt(
     display_name: str,
     messages: list[dict],
     username: str = "",
-    http_session: aiohttp.ClientSession | None = None,
-    images: list[dict] | None = None,
     user_id: int = 0,
     existing_profile: dict | None = None,
     lint_feedback: str = "",
-) -> tuple[
-    str | None, int | None, str | None, int | None, str | None
-]:
-    """Run Gemini to produce one user's profile + scores in ONE call.
-
-    Returns (profile_text, trader_score, trader_rationale,
-    racial_humor_score, trader_examples) or all-None on hard failure.
-
-    When `images` is non-empty and `http_session` is provided, attaches the
-    most-recent up-to-profile_image_cap images as multipart input. Every
-    image goes through PIL normalize (RGB JPEG, capped 1600px) BEFORE
-    being sent — catches CMYK / palette / RGBA / oversized / corrupt
-    bytes that Gemini Vision was rejecting at the 400-INVALID_ARGUMENT
-    rate previously.
-
-    Response format: STRICT JSON with profile_text + trader_score +
-    trader_rationale fields. response_mime_type=application/json forces
-    Gemini to escape the markdown prose inside the JSON string properly.
-
-    INCREMENTAL UPDATE MODE: when `existing_profile` is provided (a dict
-    with keys: profile_text, last_seen_message_at, trader_score,
-    trader_rationale, racial_humor_score), the function:
-      - Filters `messages` to ONLY those newer than the prior
-        last_seen_message_at (skipping messages the prior profile already saw)
-      - Inserts the prior profile + UPDATE-MODE instructions into the prompt
-      - Asks the model to modify rather than rewrite
-    This preserves long-term character (running jokes from months ago,
-    established voice) while letting recent events update what's drifted,
-    and drops token spend dramatically vs full-history regenerate.
-
-    COLD-START MODE: when `existing_profile` is None, full original
-    behavior — model authors from scratch using the messages provided.
-    """
+) -> str | None:
+    """The writer's prompt for one member, or None when there is nothing to
+    write from (too few messages, or no message newer than the prior
+    profile). Moved out of _generate_profile on 2026-11-29 so the Claude
+    path (scripts/profile_lane.py) sends the same prompt; see that
+    function's docstring for the incremental and cold-start modes."""
     min_msgs = getattr(settings, "profile_min_messages", None) or MIN_MESSAGES_FOR_PROFILE_FALLBACK
     if len(messages) < min_msgs:
-        return None, None, None, None, None
+        return None
     sample_size = (
         getattr(settings, "profile_sample_size", None)
         or MESSAGES_PER_PROFILE_SAMPLE_FALLBACK
@@ -1521,7 +1579,7 @@ async def _generate_profile(
         # If literally nothing new (shouldn't happen given delta-skip but
         # defensive), don't burn a Gemini call.
         if not new_messages:
-            return None, None, None, None, None
+            return None
         dynamic_cap = max(
             sample_size, min(_DYNAMIC_SAMPLE_HARD_CAP, len(new_messages))
         )
@@ -1590,6 +1648,57 @@ async def _generate_profile(
             "\n\n---\nLINT FEEDBACK — your previous attempt failed these "
             "checks. Fix each one:\n" + lint_feedback
         )
+    return prompt
+
+
+async def _generate_profile(
+    gemini_client: genai.Client,
+    display_name: str,
+    messages: list[dict],
+    username: str = "",
+    http_session: aiohttp.ClientSession | None = None,
+    images: list[dict] | None = None,
+    user_id: int = 0,
+    existing_profile: dict | None = None,
+    lint_feedback: str = "",
+) -> tuple[
+    str | None, int | None, str | None, int | None, str | None
+]:
+    """Run Gemini to produce one user's profile + scores in ONE call.
+
+    Returns (profile_text, trader_score, trader_rationale,
+    racial_humor_score, trader_examples) or all-None on hard failure.
+
+    When `images` is non-empty and `http_session` is provided, attaches the
+    most-recent up-to-profile_image_cap images as multipart input. Every
+    image goes through PIL normalize (RGB JPEG, capped 1600px) BEFORE
+    being sent — catches CMYK / palette / RGBA / oversized / corrupt
+    bytes that Gemini Vision was rejecting at the 400-INVALID_ARGUMENT
+    rate previously.
+
+    Response format: STRICT JSON with profile_text + trader_score +
+    trader_rationale fields. response_mime_type=application/json forces
+    Gemini to escape the markdown prose inside the JSON string properly.
+
+    INCREMENTAL UPDATE MODE: when `existing_profile` is provided (a dict
+    with keys: profile_text, last_seen_message_at, trader_score,
+    trader_rationale, racial_humor_score), the function:
+      - Filters `messages` to ONLY those newer than the prior
+        last_seen_message_at (skipping messages the prior profile already saw)
+      - Inserts the prior profile + UPDATE-MODE instructions into the prompt
+      - Asks the model to modify rather than rewrite
+    This preserves long-term character (running jokes from months ago,
+    established voice) while letting recent events update what's drifted,
+    and drops token spend dramatically vs full-history regenerate.
+
+    COLD-START MODE: when `existing_profile` is None, full original
+    behavior — model authors from scratch using the messages provided.
+    """
+    prompt = build_profile_prompt(
+        display_name, messages, username=username, user_id=user_id,
+        existing_profile=existing_profile, lint_feedback=lint_feedback)
+    if prompt is None:
+        return None, None, None, None, None
 
     vision_enabled = (
         getattr(settings, "profile_image_ocr_enabled", False)
@@ -1597,91 +1706,8 @@ async def _generate_profile(
         and images
     )
 
-    def _parse_response(
-        text: str,
-    ) -> tuple[
-        str | None,  # profile_text
-        int | None,  # chatter_base (clipped 0-50)
-        str | None,  # trader_rationale
-        int | None,  # racial_humor_score
-        str | None,  # racism_rationale
-    ]:
-        """Parse the JSON response. Returns the five fields or all-None
-        on parse failure. Logs first 300 chars of the response on
-        decode error so we can see what came back.
-
-        Caller responsibility: compute final trader_score as
-        scaled_chatter + receipt_points (no upper cap), where
-        scaled_chatter = clip(chatter_base, 50)
-            * min(1, msgs/TRADER_SCORE_ACTIVITY_FULL_CREDIT_MSGS)
-        and receipt_points is from db.compute_member_points(). The
-        activity multiplier discounts chatter for thin-history
-        users so they can't out-rank active ones on a 1-paragraph
-        Gemini read. Receipts are NOT scaled — they're objective
-        ledger signal that the activity floor doesn't apply to.
-        Honesty modifier was removed — chatter brackets bake in
-        self-awareness / gloat-loud-complain-vague-asymmetry /
-        tilt-pattern signals directly, no separate ±10 adjustment.
-        """
-        if not text:
-            print(
-                f"  parse-failure for {display_name}: EMPTY response body",
-                flush=True,
-            )
-            return None, None, None, None, None
-        try:
-            data = json.loads(text)
-            if not isinstance(data, dict):
-                print(
-                    f"  parse non-dict for {display_name}: "
-                    f"type={type(data).__name__} text={text!r}",
-                    flush=True,
-                )
-                return None, None, None, None, None
-            pt = (data.get("profile_text") or "").strip() or None
-            cb = data.get("chatter_base")
-            tr = (data.get("trader_rationale") or "").strip() or None
-            rh = data.get("racial_humor_score")
-            rcr = (data.get("racism_rationale") or "").strip() or None
-            # Backwards-compat for prompt-cache rollout: if Gemini emits
-            # the legacy trader_score field or the legacy honesty_modifier
-            # field (cached prompt instructing the old format), absorb
-            # into chatter_base via simple clamping. trader_score legacy
-            # → clamp to 0-50; honesty_modifier legacy → add to chatter
-            # then clamp.
-            if cb is None and "trader_score" in data:
-                legacy = data.get("trader_score")
-                try:
-                    cb = max(0, min(50, int(legacy))) if legacy is not None else None
-                except (TypeError, ValueError):
-                    cb = None
-            legacy_hm = data.get("honesty_modifier")
-            if cb is not None and legacy_hm is not None:
-                try:
-                    cb = max(0, min(50, int(cb) + int(legacy_hm)))
-                except (TypeError, ValueError):
-                    pass
-            if cb is not None:
-                try:
-                    cb = max(0, min(50, int(cb)))
-                except (TypeError, ValueError):
-                    cb = None
-            if rh is not None:
-                try:
-                    rh = max(0, min(100, int(rh)))
-                except (TypeError, ValueError):
-                    rh = None
-            return pt, cb, tr, rh, rcr
-        except json.JSONDecodeError as e:
-            preview = text[:300].replace("\n", " ")
-            tail = text[-200:].replace("\n", " ") if len(text) > 500 else ""
-            print(
-                f"  parse-failure for {display_name} "
-                f"({len(text)} chars, JSONDecodeError {e}): "
-                f"HEAD={preview!r}" + (f" ...TAIL={tail!r}" if tail else ""),
-                flush=True,
-            )
-            return None, None, None, None, None
+    def _parse_response(text: str):
+        return parse_profile_response(text, display_name)
 
     # 16000 tokens of output headroom. Thinking models burn most of the
     # budget on internal reasoning we can't directly observe. At 8000
