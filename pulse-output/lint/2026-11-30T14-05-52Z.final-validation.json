@@ -1,0 +1,16 @@
+{
+ "violations": [
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "4.1% is stated for Unemployment but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: none parsed). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "4.1",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": false,
+   "sentence": "- **Friday, Dec 4: November payrolls (8:30 AM ET).** The estimate is 92,000 jobs against 165,000 last month, with unemployment seen steady at 4.1%. A stronger number supports the case for a larger Dec"
+  }
+ ],
+ "hard_count": 0,
+ "soft_count": 1,
+ "exit_code": 4
+}
