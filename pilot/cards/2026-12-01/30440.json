@@ -436,7 +436,7 @@
    "bank": "Societe Generale",
    "document": "SocGen - Kabra - US Equity Outlook The Fed Reverses the Epic De-rating",
    "claim": "SocGen says halving EPS growth in 2027 and 2028 lowers the equity yield by 50bps.",
-   "anchor": "Halving EPS growth in \u201827, \u201928, lowers equity yield by 50bps",
+   "anchor": "Halving EPS growth in \u201927, \u201928, lowers equity yield by 50bps",
    "topic": "2027 Wall Street outlooks",
    "status": "forecast",
    "instruments": [],
@@ -449,7 +449,7 @@
    "bank": "Societe Generale",
    "document": "SocGen - Kabra - US Equity Outlook The Fed Reverses the Epic De-rating",
    "claim": "SocGen says the current equity risk premium is not showing the euphoria of 1999-2000.",
-   "anchor": "Equity Risk Premium is not showing \u201899-00\u2019 Euphoria",
+   "anchor": "Equity Risk Premium is not showing \u201999-00\u2019 Euphoria",
    "topic": "2027 Wall Street outlooks",
    "status": "level",
    "instruments": [],
@@ -553,7 +553,7 @@
    "bank": "Societe Generale",
    "document": "SocGen - Kabra - US Equity Outlook The Fed Reverses the Epic De-rating",
    "claim": "SocGen says the S&P 500 Equal Weight index has 2x the allocation to the physical economy of the S&P 500, 32% versus 16%.",
-   "anchor": "S&P Equal Weight has 2x allocation in the physical economy:\uff0832% vs 16% in S&P500)",
+   "anchor": "S&P Equal Weight has 2x allocation in the physical economy:(32% vs 16% in S&P500)",
    "topic": "2027 Wall Street outlooks",
    "status": "level",
    "instruments": [
@@ -984,7 +984,7 @@
    "bank": "Societe Generale",
    "document": "SocGen - Kabra - US Equity Outlook The Fed Reverses the Epic De-rating",
    "claim": "SocGen forecasts AI capex growth to slow through 2027 and 2028.",
-   "anchor": "AI Capex Growth rate to slowdown through \u201927 &\u201828",
+   "anchor": "AI Capex Growth rate to slowdown through \u201927 &\u201928",
    "topic": "AI capex and credit risk",
    "status": "forecast",
    "instruments": [],
@@ -1283,29 +1283,14 @@
    "bank": "Societe Generale",
    "document": "SocGen - Kabra - US Equity Outlook The Fed Reverses the Epic De-rating",
    "claim": "SocGen says hyperscalers' off-balance-sheet commitments are 4x their on-balance-sheet debt and leases.",
-   "anchor": "Off-balance sheet commitments are 4x the hyperscalers on balance sheet debt and leases",
+   "anchor": "Off balance sheet commitments are 4x the hyperscalers on balance sheet debt and leases",
    "topic": "AI capex and credit risk",
    "status": "level",
    "instruments": [],
    "macro_key": "CREDIT",
    "direction": "bearish",
    "conviction": "high",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
-  },
-  {
-   "bank": "Societe Generale",
-   "document": "SocGen - Kabra - US Equity Outlook The Fed Reverses the Epic De-rating",
-   "claim": "SocGen's FX positioning indicator (FXPI) shows the latest USD positioning reading at -1.7.",
-   "anchor": "Short USD: More than usual Long USD: More than usual Latest level: -1.7",
-   "topic": "Positioning flush and buybacks",
-   "status": "level",
-   "instruments": [],
-   "macro_key": "POSITIONING",
-   "direction": "neutral",
-   "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "rest",
@@ -1316,9 +1301,9 @@
   "prompt_sha": "a25f1754b1b8"
  },
  "verify": {
-  "total": 99,
-  "matched": 97,
-  "failed": 2,
+  "total": 98,
+  "matched": 98,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -1327,6 +1312,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
