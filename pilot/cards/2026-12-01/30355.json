@@ -1,0 +1,583 @@
+{
+ "brief": "Schilsky's tech sketch bundles several unrelated items. He annotates Situational Awareness's (Leopold Aschenbrenner's) Q326 investor letter: the fund suffered a severe AI-factor drawdown over the summer, responding by covering all short exposure and selling roughly half its public longs on July 29-30. The letter argues AI-driven R&D automation has accelerated algorithmic progress 2-3x, implying roughly three years of progress compressed into 2027, which Schilsky cites to justify an Application Software underweight (code shipped per researcher up >45x) and an own-the-compute stance (AMZN/MSFT/META/GOOGL), while warning most corporate assets will be obsolesced by superintelligence (~$500T created, ~$500T destroyed) and long-duration bonds will suffer as real rates rise. Separately: CRM, down about 25% from its September highs after a prior short squeeze, reports Wednesday with low investor expectations against heavy M&A obscuring organic cRPO growth (Street at +14% vs. a bogey of +14.5-15%); RBLX engagement is mixed, with weekday use up 12% W/W even as Y/Y comps fall 15%; and SpaceX-Tesla merger talks continue, needing majority Tesla shareholder approval around a premium investors peg at 20% or more.",
+ "cards": [
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's Q326 letter describes a large block trade on July 29-30 that delevered its portfolio, covering all short exposure and selling roughly half its public long exposure.",
+   "anchor": "a large block trade that delevered the book, covering all of our short exposure and selling roughly half of our public long exposure",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's Q326 letter states that algorithmic progress inside AI labs is currently 2-3x accelerated due to AI automation of R&D.",
+   "anchor": "algorithmic progress itself is 2\u2013 3x accelerated (labs are \ufb01nding 2\u20133x as many compute multipliers in a given period of time as they used to)",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter forecasts that 2027 will bring about three years of AI progress compressed into one year.",
+   "anchor": "We expect 2027 to bring about three years of progress in one: a jump as large as the one from GPT-4 to today\u2019s models",
+   "topic": "AI progress acceleration",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter states code shipped per researcher at AI labs has accelerated to more than 45 times the prior rate, which Schilsky cites as a reason Application Software remains an underweight sub-sector.",
+   "anchor": "This reached ~8x the amount of code shipped per researcher in early summer, and has accelerated further to >45x by now.",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter projects revenue per kWh of AI compute could keep rising, in an extreme case into the thousands of dollars per kWh.",
+   "anchor": "revenue per kWh could continue to go up\u2014in an extreme case, this could go to $1000s/kWh",
+   "topic": "AI progress acceleration",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter recommends owning stocks of companies that control large amounts of AI compute, naming AMZN, MSFT, META, GOOGL, SPCX and Neos.",
+   "anchor": "you want to own stocks in companies that own a LOT of compute (e.g. AMZN, MSFT, META, GOOGL, even SPCX and Neos)",
+   "topic": "AI progress acceleration",
+   "status": "forecast",
+   "instruments": [
+    "AMZN",
+    "MSFT",
+    "META",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter calls Fluidstack one of the most torqued expressions of Google's external TPU cloud growth, believing TPUs are the best chips.",
+   "anchor": "We\u2019ve long thought that TPUs are the best chips, and thought Fluidstack was one of the most torqued expressions of TPU growth.",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter argues the leading frontier AI lab is 6-9 months ahead of rivals, giving it an oligopolistic economic position similar to a jet-engine maker.",
+   "anchor": "the leading player (or oligopoly of players) is 6-9 months ahead (months in AI is the equivalent of years in semiconductors) with a much better model",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter claims robotics is fundamentally a software problem rather than a hardware problem, since existing robots could already be teleoperated to do most physical jobs.",
+   "anchor": "Robotics is a software problem, not a hardware problem. You or I could teleoperate existing robots out there and do most physical jobs",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter argues the market is currently the most bearish on AI since ChatGPT, pricing in only about a 0.3x-0.6x AI progress year.",
+   "anchor": "The market is the one making the radical forecast. It is pricing something like a 0.3x-0.6x AI progress year",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter concedes that Meta and Google aren't totally out of the AI frontier race.",
+   "anchor": "Meta and Google aren\u2019t totally out of the game.",
+   "topic": "AI progress acceleration",
+   "status": "level",
+   "instruments": [
+    "META",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter forecasts more than $500 trillion of wealth will be created and about $500 trillion destroyed as superintelligence obsolesces most existing corporate assets.",
+   "anchor": ">$500T of wealth will be created, and ~$500T of wealth will be destroyed.",
+   "topic": "ASI asset obsolescence and sequence of bets",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter says the assets worth owning are those that return their value in cash before ASI causes ubiquitous obsolescence.",
+   "anchor": "The assets to own are those that return their value in cash before ubiquitous obsolescence\u2014or the Mona Lisa",
+   "topic": "ASI asset obsolescence and sequence of bets",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter predicts long-duration bonds will crater as real rates rise, with borrowing costs continuing to rise significantly from AI- and robot-driven capital demand.",
+   "anchor": "Long duration bonds will crater as real rates rise. The issue is that borrowing costs will continue to rise significantly",
+   "topic": "ASI asset obsolescence and sequence of bets",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "UST",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Investors expect CRM's Q327 cRPO growth to modestly beat guidance of approximately +14% Y/Y FXN, with a bogey near +14.5% to +15.0% Y/Y.",
+   "anchor": "Investors expect a modest beat above guidance of \u2018approximately\u2019 +14% Y/Y FXN. Call the bogey +14.5% to +15.0% Y/Y",
+   "topic": "CRM Q327 earnings preview",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "Q327"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Investors expect CRM's Q327 Subscription Revenue to modestly beat Street estimates of +12.5% Y/Y FXN, with a bogey of +12.5% to +13.0% Y/Y.",
+   "anchor": "Investors expect a modest beat above Street estimates of +12.5% Y/Y FXN. Call the bogey +12.5% to +13.0% Y/Y.",
+   "topic": "CRM Q327 earnings preview",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "Q327"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "The Street has CRM's Q427 cRPO guide at +11% Y/Y FXN, with investors expecting CRM to beat that guide by 50 to 100 basis points.",
+   "anchor": "The Street is at +11% Y/Y FXN. Investor expectations are for an +11% Y/Y guide (excluding Contenful/Fin) \u2013 which then CRM will be expected to beat",
+   "topic": "CRM Q327 earnings preview",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Q427"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "CRM shares have declined about 25% from their early September highs as investors soured on Application Software.",
+   "anchor": "It has since declined about -25% from the early September highs as investors have continued to sour on Application Software",
+   "topic": "CRM Q327 earnings preview",
+   "status": "released",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Over the past six months CRM has announced acquisitions of Contentful, Fin, Listen Labs, Loops, BRZE, Rune Technologies, and Cresta.",
+   "anchor": "Over the past 6 months CRM has announced the acquisitions of Contentful, Fin, Listen Labs, Loops, BRZE, Rune Technologies, and Cresta.",
+   "topic": "CRM Q327 earnings preview",
+   "status": "released",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "CRM reports Q327 earnings this Wednesday, December 2nd, after market close.",
+   "anchor": "CRM reports Q327 earnings this Wednesday 12/2 after the close.",
+   "topic": "CRM Q327 earnings preview",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "Q327"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "JPM's Samik expects CRM to deliver modest upside in F3Q, with organic cRPO growth tracking closer to approximately 11% for the quarter.",
+   "anchor": "we expect the company to deliver modest upsides in relation to tracking closer to ~11% for organic cRPO growth in the quarter.",
+   "topic": "CRM Q327 earnings preview",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F3Q27"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "JPM's Samik expects CRM to guide F4Q27 organic cRPO growth of at least 12%, roughly matching the pace of F3Q27 organic growth.",
+   "anchor": "expectations for a cRPO guide for F4Q of \u201cat least 12%\u201d   which would represent roughly similar pace of organic cRPO growth as in F3Q",
+   "topic": "CRM Q327 earnings preview",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F4Q27"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "RBLX's Peak Platform CCUs reached 22.6 million in the most recent week, flat week-over-week versus 22.6 million the prior week.",
+   "anchor": "Peak Platform CCUs reached 22.6M, flat W/W (vs. 22.6M last week \u2014 Figure 1)",
+   "topic": "RBLX engagement tracker",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "RBLX's weekday engagement increased 12% week-over-week on average, versus a 1% decline the prior week.",
+   "anchor": "weekday engagement increased +12% W/W on average (vs. -1% last week).",
+   "topic": "RBLX engagement tracker",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "RBLX's average Peak CCUs have declined 15% year-over-year November-to-date, compared with a 12% year-over-year decline in October.",
+   "anchor": "Avg. Peak CCUs have declined -15% Y/Y November-to-date (vs. -12% in October \u2014 Figure 2)",
+   "topic": "RBLX engagement tracker",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "RBLX's 'Throw Food For Animals' experience appears to have peaked, with peak CCUs softening week-over-week to 1.8 million versus 2.4 million the prior week.",
+   "anchor": "Throw Food For Animals engagement appears to have peaked, with peak CCUs softening W/W to 1.8M (vs. 2.4M last week \u2014 Figure 5).",
+   "topic": "RBLX engagement tracker",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "RBLX's 'Steal An Egg' experience's peak CCUs moderated slightly week-over-week, declining to 6.5 million versus 6.9 million the prior week.",
+   "anchor": "Steal An Egg peak CCUs moderated slightly W/W, declining to 6.5M this past week (vs. 6.9M last week \u2014 Figure 4).",
+   "topic": "RBLX engagement tracker",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "A new RBLX game, Hyper Realistic Ragdoll, generated about 176,000 peak CCUs in its second weekend, down slightly from about 182,000 the prior week.",
+   "anchor": "Hyper Realistic Ragdoll \u2014 which has generated ~176k peak CCUs in its 2nd weekend (vs. ~182k last week).",
+   "topic": "RBLX engagement tracker",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "SpaceX and Tesla have been discussing an all-stock merger and could reach agreement before the end of the year or soon after.",
+   "anchor": "The two Musk-led companies have been discussing an all-stock merger and could come to an agreement before the end of the year or soon after",
+   "topic": "SpaceX Tesla merger talks",
+   "status": "forecast",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Investors and advisers believe a SpaceX-Tesla merger would need to offer Tesla shareholders a premium of around 20% or more to garner sufficient support.",
+   "anchor": "Investors and advisers believe the deal would likely need to offer Tesla shareholders   premium of around 20% or more to garner sufficient support.",
+   "topic": "SpaceX Tesla merger talks",
+   "status": "forecast",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "More than half of Tesla shares would have to be voted in favor for a SpaceX-Tesla merger to be approved, a high hurdle.",
+   "anchor": "More than half of Tesla shares would have to be voted in favor of a deal, a high hurdle.",
+   "topic": "SpaceX Tesla merger talks",
+   "status": "level",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Some people involved in SpaceX-Tesla merger talks had hoped the two sides would reach agreement by Thursday, when Tesla is holding its annual general meeting.",
+   "anchor": "the two sides might come to an agreement by Thursday, when Tesla is holding its annual general meeting.",
+   "topic": "SpaceX Tesla merger talks",
+   "status": "level",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Reuters reported that China's Z.AI has fallen behind schedule on its next flagship AI model.",
+   "anchor": "China's Z.AI has fallen behind schedule on its next flagship AI model",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Moonshot AI expects the interval between its major AI model releases could double from six months to a year or longer if it loses access to overseas computing power.",
+   "anchor": "the interval between major releases could double from six months to a year or longer if it loses access to overseas computing power",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Google's internal roadmap plans to transform Search into a proactive 'personal knowledge agent' that knows users' interests, context, favorite creators and subscriptions.",
+   "anchor": "is to transform Search into   more proactive \"personal knowledge agent\" that knows users' interests, context, favorite creators, and subscriptions",
+   "topic": "misc",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "AWS announced it is introducing Quick Docs, Quick Sheets, and Quick Slides as AI-native productivity tools built for people and agents to work together.",
+   "anchor": "AWS is introducing Quick Docs, Quick Sheets, and Quick Slides, AI-native documents, spreadsheets, and presentations built for people and agents to work together",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "OpenRouter's measured token-price elasticity was 5.4 in Q1 2026 and 5.5 in Q2 2026, which it calls classic Jevons-paradox territory of cheap tokens driving heavy net-new spend.",
+   "anchor": "Elasticity held at 5.4 in Q1 and 5.5 in Q2, classic Jevons territory where cheaper tokens drove heavy net-new spend.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "Q1-Q2 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "OpenRouter's token-price elasticity dropped to 1.6 in Q3 2026 and sits at 1.2 so far in Q4 2026, signaling spend is no longer rising much as prices fall.",
+   "anchor": "It dropped to 1.6 in Q3 and sits at 1.2 so far in Q4.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "Q4 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky on SALP's Investor Letter, CRM Q3 Preview \u2013 Headless SaaS Walks Into a Quarterly Bar, RBLX Engagement Tracker, SPCX-TSLA Merger Closer",
+   "claim": "Situational Awareness's letter argues datacenter developers could share profits with local communities through tax revenues or direct payments if political resistance to datacenter buildout grows.",
+   "anchor": "datacenter developers can work with local communities to share their pro\ufb01ts through local tax revenues, or even direct checks to the local communities",
+   "topic": "misc",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30355__jpm-tech-sketch-schilsky-on-salp-s-investor-letter-crm-q3-pr.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 39,
+  "matched": 39,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 8,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
