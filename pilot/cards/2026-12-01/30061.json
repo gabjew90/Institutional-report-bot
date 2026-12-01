@@ -1,0 +1,573 @@
+{
+ "brief": "ZeroHedge argues the GPU rental market's price surge, previously framed as a credit crunch (lenders cutting advance rates from 80% to 50%, pushing buyers into the spot market), is turning into an oversupply shock. Per a SemiAnalysis note (as translated), SpaceX cut spot pricing for small Blackwell clusters 20-35%, from $15-15.50 to $10-12 per GPU-hour, matching what it charges large customers, and Anthropic will not renew a roughly 50,000-GPU H200 cluster, which SpaceX is re-offering at about $5/hour for 2027 delivery, below Ornn's $6.53 transacted H200 level. SemiAnalysis still expects new Blackwell projects to pencil out and is not calling a top. Separately, Ramp's card data shows business token spend growth stalling for two months (Jevons paradox breaking) even as Anthropic's own token prices fell and its filing cited about $600MN of revenue growth lost to price cuts. Goldman flags oversupply, not power or permitting, as the key medium-term risk, and tightening credit (CoreWeave bond lows, HPE avoiding neocloud financing) as compounding it. Dell, CoreWeave and SemiAnalysis dispute a slowdown. NVDA, CRWV, NBIS and ANT shares fell on the reports.",
+ "cards": [
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "SpaceX cut its spot price for small Blackwell GPU clusters by 20% to 35%, from about $15-15.50 to $10-12 per GPU-hour.",
+   "anchor": "SpaceX cut its spot quote for small Blackwell clusters from about $15-15.50 per GPU-hour to $10-12, a 20% to 35% cut.",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "SpaceX's new small-cluster Blackwell pricing now matches the rate it charges its largest customers, Anthropic and Google, for large clusters.",
+   "anchor": "That puts small-cluster pricing in line with what SpaceX quotes its biggest customers, Anthropic and Google, for large clusters.",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Anthropic is declining to renew its contract for SpaceX's roughly 50,000-GPU H200 cluster.",
+   "anchor": "Anthropic is not renewing its contract for SpaceX's ~50,000 H200 cluster.",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "SpaceX is re-offering the freed-up 50,000-GPU H200 capacity for delivery in early 2027 at about $5 per GPU-hour.",
+   "anchor": "SpaceX is re-offering that capacity for early 2027 delivery at about $5 per GPU-hour.",
+   "topic": "AI capex pricing slowdown",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "early 2027"
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "New BIS rules on remote access to US chips are forcing overseas GPU capacity once rented to Chinese customers to find new tenants, which SemiAnalysis expects to pressure 2027 spot rental prices.",
+   "anchor": "overseas capacity that was rented to Chinese customers now has to find new tenants, which SemiAnalysis expects to pressure 2027 spot rental prices.",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Ornn's index had the H200 at $6.53, so SpaceX's $5 offer for 50,000 H200s is about 23% below where the spot market just cleared.",
+   "anchor": "Ornn's index of transacted neocloud rentals had the H200 at $6.53 on Monday, so SpaceX is offering a block of 50,000 of them roughly 23%",
+   "topic": "AI capex pricing slowdown",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "At $5 per GPU-hour for all 50,000 H200s for a full year, SpaceX's re-offered cluster would generate about $2.2 billion in annual rent if fully utilized.",
+   "anchor": "50,000 GPUs at $5 for every hour of the year is about $2.2BN in annual rent, if SpaceX can fill all of it.",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "SemiAnalysis is sticking with its GB300 cost assumption of about $50 million per IT megawatt per year, equivalent to about $12 per GPU-hour.",
+   "anchor": "It is sticking with its GB300 assumption of about $50MN per IT megawatt per year (aka $50BN per GW, or $12 per GPU-hour)",
+   "topic": "AI capex pricing slowdown",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "SemiAnalysis expects Nvidia's next-generation Vera Rubin chips to price well above Blackwell.",
+   "anchor": "says Vera Rubin will price well above Blackwell",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Anthropic",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Anthropic's S-1 disclosed it committed to pay a SpaceX subsidiary up to $120.5 billion for Nvidia GPU compute through 2029, about $3.1 billion a month once fully delivered.",
+   "anchor": "the filing showed Anthropic committed to pay a SpaceX subsidiary up to $120.5BN for Nvidia GPU compute into 2029, about $3.1BN a",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "into 2029"
+  },
+  {
+   "bank": "Anthropic",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Anthropic's SpaceX compute contract lets either side terminate on 90 days' notice after non-cancelable periods ending in January and March 2027.",
+   "anchor": "after non-cancelable periods ending in January and March 2027, either side could walk on 90 days' notice, which",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jukan",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Analyst Jukan relayed notes from an Anthropic meeting with sell-side analysts saying Anthropic would not extend its SpaceX compute deal beyond mid-2027.",
+   "anchor": "analyst Jukan relayed notes from an Anthropic meeting with sell-side analysts saying the company would not extend its SpaceX compute deal beyond mid-2027",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "mid-2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Nvidia shares fell nearly 6% on Tuesday, giving back part of Monday's 31.5% rally.",
+   "anchor": "Nvidia (NVDA) fell nearly 6%, giving back part of Monday's 31.5% Jensen-is-back moonshot",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "CoreWeave and Nebius shares each tumbled 11% on Tuesday.",
+   "anchor": "CoreWeave (CRWV) and Nebius (NBIS) each tumbled 11%",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "CRWV",
+    "NBIS"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Goldman's Sean Johnstone said Nvidia and Anthropic shares were indicated down another 7% this morning.",
+   "anchor": "both Nvidia and Anthropic (ANT) were indicated down another 7%",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "NVDA",
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Silicon Data",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Silicon Data's B200 rental index has stalled, hitting $7.10 on Nov 17, returning there on Nov 20, and holding at $6.94 for four straight days.",
+   "anchor": "has stalled: it hit $7.10 on Nov 17, was back there on Nov 20, and has sat at $6.94 for four straight days",
+   "topic": "AI capex pricing slowdown",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Ornn",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Ornn's B200 rental index is down 8.8% from its Nov 8 peak on a transacted basis.",
+   "anchor": "Ornn's B200 index is down 8.8% from its Nov 8 peak",
+   "topic": "AI capex pricing slowdown",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "The Blackwell B300 now trades at the same $10-12 per GPU-hour that SpaceX is quoting for small Blackwell clusters.",
+   "anchor": "the B300 now trades at the same $10-12 SpaceX is quoting for small Blackwell clusters",
+   "topic": "AI capex pricing slowdown",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Goldman's Tony Pasquariello guessed that Q2 will be viewed in hindsight as a mini bubble in semiconductors.",
+   "anchor": "my guess is we\u2019ll look back at Q2 as some form of a mini bubble",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Dell",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Dell raised its full-year EPS guidance by 16% after a big AI server beat and says it sees no slowdown.",
+   "anchor": "Dell, which raised its full-year EPS guidance by 16% on Tuesday night on a big AI server beat, says it sees no slowdown",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [
+    "DELL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Dell",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Dell COO Jeff Clarke said demand is further ahead of supply in calendar 2027 than it was in 2026.",
+   "anchor": "we think the demand is further ahead of supply in calendar \u201927 than it\u2019s been in \u201926",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [
+    "DELL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "calendar 2027"
+  },
+  {
+   "bank": "CoreWeave",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "CoreWeave CEO Michael Intrator maintains that demand for compute is still growing strongly.",
+   "anchor": "CoreWeave's Michael Intrator still insists demand for compute is growing",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BEA",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "The BEA revised Q3 GDP sharply higher to 4.3%, on the biggest AI capex-driven investment surge since Covid.",
+   "anchor": "the BEA revised Q3 GDP sharply higher to 4.3%, on the biggest AI capex-driven investment surge since Covid",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GDP",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "Q3"
+  },
+  {
+   "bank": "The Information",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "SpaceX's AI arm laid off roughly 60 people on its Grok Imagine team this month.",
+   "anchor": "Its AI arm laid off roughly 60 people on the Grok Imagine team this month, per The Information",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Lenders cut advance rates on GPU-backed loans from 80% to 50%, pushing buyers who couldn't finance term contracts into the spot market.",
+   "anchor": "lenders slashing advance rates from 80% to 50% pushed buyers who couldn't finance term contracts into the spot market",
+   "topic": "Credit stress spillover",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "CoreWeave's bonds have fallen to record lows.",
+   "anchor": "CoreWeave bonds hit record lows as HPE Financial Services explicitly avoids",
+   "topic": "Credit stress spillover",
+   "status": "released",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "HPE",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "HPE Financial Services explicitly avoids neocloud and other high-risk AI cloud financing.",
+   "anchor": "HPE Financial Services explicitly avoids neocloud/high-risk financing",
+   "topic": "Credit stress spillover",
+   "status": "released",
+   "instruments": [
+    "HPE"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Liquid Compute",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Liquid Compute's Stanley Lee warned it only takes one story about falling GPU residual values for private credit to re-examine its lending assumptions.",
+   "anchor": "it only takes one story about falling GPU residual values for private credit to re-examine its priors",
+   "topic": "Credit stress spillover",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Goldman's Delta-One head wrote that oversupply, not power or permitting, remains the key medium-term risk for AI infrastructure.",
+   "anchor": "Oversupply, not power or permitting remains the key MT risk.",
+   "topic": "Credit stress spillover",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Goldman's Sean Johnstone said a sustained semiconductor re-rating needs better rates, credit and financing conditions, the ability to deploy datacenter capacity, and Q4 evidence that AI revenue can justify capex.",
+   "anchor": "A sustained re-rating needs better rates, credit and financing conditions, the ability to deploy datacentre capacity, and Q4 evidence",
+   "topic": "Credit stress spillover",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "Q4"
+  },
+  {
+   "bank": "Ramp",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Ramp co-CEO Eric Glyman said AI's Jevons paradox broke over the past two months, with token prices falling but usage no longer rising fast enough to offset it.",
+   "anchor": "token prices keep falling, but usage is no longer rising fast enough to make up for it",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Ramp",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Business AI token spend on Ramp jumped 42% in July, then grew just 1.5% across August and September combined, and 1.65% in October.",
+   "anchor": "Token spend on Ramp jumped 42% in July, then grew just 1.5% across August and September combined, and 1.65% in October",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "July-October"
+  },
+  {
+   "bank": "Ramp",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "The top 1% of companies, which account for 80% of all business spending on OpenAI and Anthropic, stalled out first in token spend growth.",
+   "anchor": "the top 1% of companies (which account for 80% of all business spending on OpenAI and Anthropic) stalling out first",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Ramp",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Ramp's lead economist Ara Kharazian said a lot of the assumptions about the trajectory of AI spend are starting to break down.",
+   "anchor": "A lot of the assumptions that we had about the trajectory of AI spend are starting to break down",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Anthropic",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Anthropic said in a filing that its price cuts reduced revenue growth by about $600 million.",
+   "anchor": "Anthropic itself said in a filing that its price cuts reduced revenue growth by about $600MN",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Ornn",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Since late August, Ornn's B200 rental index is up 48% while Ornn's Anthropic token price index has roughly halved.",
+   "anchor": "the price of renting a B200 on Ornn's index is up 48%, while Ornn's Anthropic token price index has roughly halved",
+   "topic": "AI capex revenue justification",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "since late August"
+  },
+  {
+   "bank": "Ramp",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "In the week ending Nov 15, Ramp data showed token spend rose 12% from a month earlier as volume jumped 27.2% and the blended price fell.",
+   "anchor": "in the week ending Nov 15 token spend rose 12% from a month earlier as volume jumped 27.2% and the blended price fell",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "week ending Nov 15"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Goldman's Rich Privorotsky warned about token price cuts six months ago when DeepSeek and Xiaomi slashed prices.",
+   "anchor": "It's also the scenario Goldman's Rich Privorotsky warned about six months ago, when DeepSeek and Xiaomi slashed token prices",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "six months ago"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The GPU Landlord Blinks: SpaceX Reportedly Slashes Blackwell Rents As Anthropic Hands Back 50,000 H200s",
+   "claim": "Realized ROIC across Amazon, Alphabet, Meta, Microsoft and Oracle had fallen from 40% to 25%, the lowest in Goldman's data since 2016.",
+   "anchor": "realized ROIC across Amazon, Alphabet, Meta, Microsoft and Oracle had already fallen from 40% to 25%, the lowest in Goldman's data going back to 2016",
+   "topic": "AI capex revenue justification",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "GOOGL",
+    "META",
+    "MSFT",
+    "ORCL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "since 2016"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30061__the-gpu-landlord-blinks-spacex-reportedly-slashes-blackwell-.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 39,
+  "matched": 39,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 3,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
