@@ -155,3 +155,38 @@ def test_nasdaq_session_fills_a_blank_finnhub_hour_and_wins_a_conflict():
     assert [r.symbol for r in day.amc] == ["COST"]
     assert day.session_from_nasdaq == ["DRI", "ACN"]
 
+
+
+# 2026-12-01 (audit runs 14 and 15): BHP was on the 11-24 and 12-01 sheets
+# and their X posts from Nasdaq's calendar alone. Yahoo lists its next
+# report in February 2027. A name only Nasdaq lists needs Yahoo to agree.
+
+def test_a_nasdaq_only_name_yahoo_dates_elsewhere_is_not_added():
+    nasdaq = {"PLAY": {"hour": "", "cap": 0.0}, "KMTS": {"hour": "", "cap": 0.0},
+              "BHP": {"hour": "", "cap": 186154.0, "name": "BHP Group Ltd"},
+              "TCOM": {"hour": "amc", "cap": 25622.0, "name": "Trip.com Group Ltd"},
+              "GIS": {"hour": "bmo", "cap": 19556.0, "name": "General Mills, Inc."}}
+    seen = []
+
+    def dates(syms):
+        seen.extend(syms)
+        # BHP elsewhere, TCOM on the date, GIS: Yahoo silent
+        return {"BHP": {"2026-08-18", "2027-02-15"}, "TCOM": {"2026-09-15", "2026-12-01"}}
+
+    raw = [dict(r) for r in ROWS]
+    rec = cd.reconcile_earnings("2026-12-01", raw, nasdaq,
+                                lambda syms: {s: CAPS[s] for s in syms if s in CAPS},
+                                listed_elsewhere=lambda d, s: {}, report_dates=dates)
+    assert sorted(seen) == ["BHP", "GIS", "TCOM"]
+    assert rec["nasdaq_only_added"] == ["GIS", "TCOM"]
+    assert rec["nasdaq_only_refused"] == {"BHP": "2027-02-15"}
+    assert "BHP" not in rec["bmo"] + rec["amc"]
+
+
+def test_the_yahoo_check_is_skipped_offline_and_when_nothing_is_nasdaq_only():
+    assert cd.yahoo_report_dates(["BHP"]) == {}      # tests run offline
+    called = []
+    rec = cd.reconcile_earnings("2026-12-01", [dict(r) for r in ROWS], _rows({"CBRL", "PLAY", "KMTS"}),
+                                lambda syms: {}, listed_elsewhere=lambda d, s: {},
+                                report_dates=lambda syms: called.append(syms) or {})
+    assert called == [] and rec["nasdaq_only_refused"] == {}

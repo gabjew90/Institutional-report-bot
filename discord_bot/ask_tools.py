@@ -1775,7 +1775,9 @@ def _slate_day(date_iso: str, top_n: int = 25) -> dict:
     raw = _nd.fetch_earnings_calendar_all(date_iso)
     if raw is None:
         return {"date": date_iso, "status": "error", "error": "earnings feed unavailable right now"}
-    rec = _cd.reconcile_earnings(date_iso, raw, _cd._nasdaq_rows_for(date_iso), _cd.cached_caps)
+    # a short Yahoo budget: a week's slate reconciles five dates in a turn
+    rec = _cd.reconcile_earnings(date_iso, raw, _cd._nasdaq_rows_for(date_iso), _cd.cached_caps,
+                                 report_dates=lambda syms: _cd.yahoo_report_dates(syms, budget_s=2.0))
     caps, conf = rec["caps"], rec["confirmed"]
     unconfirmed_dates = set(rec.get("finnhub_only_kept") or [])
     if not rec["bmo"] and not rec["amc"]:

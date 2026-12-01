@@ -273,6 +273,8 @@ class CalendarDay:
     # had let QXO onto the sheet.
     finnhub_only_kept: list[str] = field(default_factory=list)
     listed_elsewhere: dict = field(default_factory=dict)
+    # Nasdaq-only names not added because Yahoo lists other report dates
+    nasdaq_only_refused: dict = field(default_factory=dict)
 
 
 def _weekday_label(date_iso: str) -> str:
@@ -757,8 +759,59 @@ def nasdaq_listed_elsewhere(date_iso: str, symbols: list[str]) -> dict[str, str]
     return found
 
 
+# Yahoo's report dates, read for a name only Nasdaq lists on a date.
+_YAHOO_DATES_TTL_S = 6 * 3600
+_YAHOO_DATES_BUDGET_S = 6.0
+_yahoo_dates_cache: dict = {}
+
+
+def _yahoo_dates_one(sym: str) -> set[str] | None:
+    import time
+    hit = _yahoo_dates_cache.get(sym)
+    if hit and time.time() - hit[0] < _YAHOO_DATES_TTL_S:
+        return hit[1]
+    try:
+        import yfinance as yf
+        df = yf.Ticker(sym).get_earnings_dates(limit=4)
+        dates = {str(i)[:10] for i in df.index} if df is not None else set()
+    except Exception as e:
+        log.info(f"calendar: Yahoo report dates unavailable for {sym} ({e})")
+        return None
+    if len(_yahoo_dates_cache) > 500:
+        _yahoo_dates_cache.clear()
+    _yahoo_dates_cache[sym] = (time.time(), dates)
+    return dates
+
+
+def yahoo_report_dates(symbols: list[str], budget_s: float = _YAHOO_DATES_BUDGET_S) -> dict[str, set[str]]:
+    """symbol -> the report dates Yahoo lists for it (recent and next, New
+    York dates), for the symbols Yahoo answered inside the time budget.
+
+    2026-12-01 (audit runs 14 and 15): BHP was added to the 11-24 and 12-01
+    sheets and their X posts as an after-the-close report from Nasdaq's
+    calendar alone. BHP reports half-yearly, next in February 2027, and
+    Yahoo lists that date."""
+    import os
+    from concurrent.futures import ThreadPoolExecutor, wait
+    want = sorted({(s or "").strip().upper() for s in symbols or [] if (s or "").strip()})
+    if not want or os.environ.get("CALENDAR_YAHOO_DATES_OFFLINE"):
+        return {}
+    pool = ThreadPoolExecutor(max_workers=4)
+    try:
+        futures = {s: pool.submit(_yahoo_dates_one, s) for s in want}
+        wait(list(futures.values()), timeout=budget_s)
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    out = {}
+    for s, f in futures.items():
+        res = f.result() if f.done() and not f.cancelled() else None
+        if res:
+            out[s] = res
+    return out
+
+
 def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
-                       resolve_caps, listed_elsewhere=None) -> dict:
+                       resolve_caps, listed_elsewhere=None, report_dates=None) -> dict:
     """Finnhub's earnings rows for one date, checked against Nasdaq's.
 
     The one place the date, session and cap of an earnings row are decided.
@@ -770,10 +823,12 @@ def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
     symbols Nasdaq has no dollar cap for. `listed_elsewhere(date_iso,
     symbols) -> {SYM: date}` says which of the large names Nasdaq lacks for
     this date it lists on a nearby one (default `nasdaq_listed_elsewhere`).
-    Returns bmo / amc symbol lists, `confirmed` sessions, `caps`, and the
-    QC lists."""
+    `report_dates(symbols) -> {SYM: {dates}}` is the third source for a name
+    only Nasdaq lists (default `yahoo_report_dates`): one Yahoo lists with
+    other dates and not this one is not added. Returns bmo / amc symbol
+    lists, `confirmed` sessions, `caps`, and the QC lists."""
     out = {"date_unconfirmed": [], "nasdaq_only_added": [], "session_from_nasdaq": [],
-           "finnhub_only_kept": [], "listed_elsewhere": {}}
+           "finnhub_only_kept": [], "listed_elsewhere": {}, "nasdaq_only_refused": {}}
     raw = list(raw or [])
     # Second source on the report DATE (2026-09-14, Cracker Barrel: Finnhub
     # kept a stale Monday date after the company announced 9/23). A row
@@ -839,8 +894,22 @@ def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
         # Nasdaq's cap and name stand in when the profile fetch fails.
         have = {(r.get("symbol") or "").strip().upper() for r in raw}
         added = []
+        candidates = [sym for sym, info in nasdaq_rows.items()
+                      if sym not in have and float(info.get("cap") or 0) >= MIN_CAP_ALWAYS_SHOW]
+        # A third source for a name only Nasdaq lists: Yahoo's report dates.
+        # Listed by Yahoo on other dates and not this one, it is not added.
+        # Yahoo silent or unreachable: added as before.
+        try:
+            ydates = (report_dates or yahoo_report_dates)(candidates) if candidates else {}
+        except Exception as e:
+            log.warning(f"calendar: Yahoo report-date check failed for {date_iso} ({e})")
+            ydates = {}
         for sym, info in nasdaq_rows.items():
-            if sym in have or float(info.get("cap") or 0) < MIN_CAP_ALWAYS_SHOW:
+            if sym not in candidates:
+                continue
+            ys = ydates.get(sym)
+            if ys and date_iso not in ys:
+                out["nasdaq_only_refused"][sym] = sorted(ys)[-1]
                 continue
             raw.append({"symbol": sym, "hour": info.get("hour") or ""})
             nasdaq_caps[sym] = {"cap": float(info.get("cap") or 0),
@@ -850,6 +919,9 @@ def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
             out["nasdaq_only_added"] = sorted(added)
             log.info(f"calendar: {len(added)} Nasdaq-only name(s) for {date_iso} "
                      f"added above the cap floor: {out['nasdaq_only_added']}")
+        if out["nasdaq_only_refused"]:
+            log.info(f"calendar: Nasdaq-only name(s) for {date_iso} not added, Yahoo "
+                     f"lists other report dates: {out['nasdaq_only_refused']}")
     else:
         log.warning(f"calendar: Nasdaq date check skipped for {date_iso}; Finnhub dates unverified")
 
@@ -1010,6 +1082,7 @@ def build_calendar_day(date_iso: str) -> CalendarDay:
     day.session_from_nasdaq = rec["session_from_nasdaq"]
     day.finnhub_only_kept = rec["finnhub_only_kept"]
     day.listed_elsewhere = rec["listed_elsewhere"]
+    day.nasdaq_only_refused = rec["nasdaq_only_refused"]
     bmo_syms, amc_syms = rec["bmo"], rec["amc"]
     confirmed, caps = rec["confirmed"], rec["caps"]
 
