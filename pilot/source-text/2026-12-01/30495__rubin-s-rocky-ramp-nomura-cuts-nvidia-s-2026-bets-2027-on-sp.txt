@@ -1,0 +1,285 @@
+ 
+Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, 
+Bets 2027 On SpaceX... And Sees A 2028 Air 
+Pocket 
+ 
+BY TYLER DURDEN 
+SUNDAY, NOV 29, 2026 - 03:45 PM 
+Nvidia's next-gen Rubin was supposed to be the chip that made Blackwell look quaint. Instead, 
+it is arriving late. 
+In a sweeping update of its AI server model published on Friday ("Asia AI Server: Solid 2027F 
+outlook, but risks may emerge in 2028F", available to pro subs), Nomura's Taipei-based tech 
+team led by Anne Lee cut its 2026 Rubin/Rubin Ultra supply forecast by 19%, to 1.63 million 
+chips from 2.02 million, after a string of component hiccups pushed some rack deliveries from 
+late 2026 into early 2027. The bank also trimmed its 2026 NVL72 rack forecast to 60K from 
+62K... then turned around and raised 2027 to 75K racks from 66K, with Elon Musk's SpaceX 
+doing most of the heavy lifting. 
+But the real story is buried in the revenue table: Nomura now sees global AI server revenue 
+soaring 143% to $886BN in 2027 while unit shipments rise just 54%. Put differently, the 2027 AI 
+boom will be measured more in dollars than in chips, because memory, foundry and component 
+prices are exploding. And in 2028, Nomura's unit growth forecast collapses to... 3%. 
+Let's walk through it. 
+Hiccups, Lids And Late Racks 
+Regular readers will recall that the first cracks in the Rubin timeline showed up back in June, 
+when a Korean report (Jun 23) that Rubin production forecasts were trending lower sent 
+memory stocks tumbling around the globe. This was about a month after we showed that the 
+typical Vera Rubin rack will cost almost $8 million, nearly double the  cost of a Blackwell setup... 
+ 
+
+ 
+ 
+Source: Nvidia's Vera Rubin Rack Will Cost $7.8MM 
+... largely due to the surge in memory prices. 
+ 
+Source: Nvidia's Vera Rubin Rack Will Cost $7.8MM 
+On July 6, two weeks after the Korean report, Nvidia brushed off reports of a Kyber rack delay, 
+insisting its roadmap was intact. Well, maybe the roadmap is fine; the 2026 shipment schedule 
+clearly is not. 
+Nomura's Asia tech team lists the hiccups that slowed the Rubin ramp in 2Q-3Q26: HBM4 
+issues (in 2Q and again in September), a heat spreader redesign that went from two pieces to 
+one and is now heading to temporary lids, plus problems with capacitors and PCBs. The good 
+news, according to the bank, is that all of this is now in the rearview mirror: 
+ 
+
+ 
+Although there were HBM4 issues (in 2Q26 and in September), heat spreader re-design 
+changes (changing to one-piece heat spreader [from two-pieces solution] in May, and then 
+planning to change to temporary lids by early next year, see our Jentech report), and various 
+hiccups in other components (e.g. capacitors, PCBs, etc) causing the slower-than-expected 
+ramp-up of Rubin in 2Q-3Q26, we believe those issues are largely behind us now, and expect 
+Rubin will ramp in full scale from November, and VR200 rack system will be out in a material 
+way by early-2027F. 
+The cost of those hiccups: Nomura now models 1.63 million Rubin/Rubin Ultra units in 2026, 
+down 19% from its July forecast, with the mix shifting back to Blackwell during the delay, and 
+2027 Rubin units are trimmed 5% to 8.6 million as more of Nvidia's CoWoS allocation goes to 
+Vera CPUs and switches. On the rack side, the bank expects 4Q26 NVL72 shipments to 
+actually decline quarter-over-quarter (to 14K from 16K) as customers wait for VR200, before a 
+sharp rebound to 18K in 1Q27 and 20K in 2Q27. 
+ 
+Here is Nomura's quarterly rack path, with four generations of its own forecasts layered on top 
+of each other (note the red 4Q26 bar sitting below the July estimate): 
+ 
+
+ 
+ 
+Which, incidentally, means Blackwell gets a longer life than anyone in Santa Clara planned, 
+something which may come as news to the White House, where two weeks ago the President 
+declared that Blackwell would be obsolete in two years. We had a question about that: 
+(Judging by SpaceX slashing Blackwell spot rents just days later, the rental market may have 
+gotten the memo.) 
+2027: Elon's Racks 
+If 2026 is the year Rubin slipped, 2027 is the year Nomura hands the keys to Elon. Here is how 
+Nomura justifies the 2027 hike: 
+For 2027, we substantially raise our rack assumption to 75k, from 66k previously, mainly driven 
+by the aggressive expansion plan from SpaceX (targeting to reach 13GW [with upside to 20GW] 
+by end-2027 (our base case is adding 7GW, from close to 3GW by end-26) [the incremental 
+10GW likely requiring c.30k racks of VR200] and various IPOs from LLMs and neoclouds in the 
+pipeline (Anthropic just completed its IPO on 19 November). We do see more aggressive 
+purchase behavior in pre-IPO and post-IPO periods. 
+The numbers are staggering. Nomura believes that SpaceX "has become nVidia's largest 
+customer since 2H26," and assumes it will grab 20%-40% of Nvidia's 2027 rack shipments, 
+equivalent to 5-10GW of new capacity, with a base case of about 7GW. Taken together, 
+neoclouds plus SpaceX are expected to account for 55%-60% of NVL72 rack purchases in 
+2027, up from 50%-55% in 2026 and just 30% in 2025, while direct purchases by the top five 
+CSPs and LLM labs shrink as a share of the total. 
+ 
+
+ 
+ 
+Musk is targeting 13GW+ of compute by end-2027 (with upside to 20GW), up from close to 
+3GW at the end of this year: Colossus 1 runs 0.3GW and Colossus 2 should reach 2.55GW at 
+full deployment in December. Getting to Nomura's base case of roughly 10GW requires two 
+brand new mega-sites:  
+●​ Starbase in Texas, a $24BN+ project with its own gas-fired power plant which, as we 
+noted earlier this week, got the first data-center permit in Texas after the freeze, and  
+●​ The Cochise County campus in Arizona, a ~$50BN, 747-acre, 6GW (power) site which 
+Nomura pegs for 4.2GW of compute. 
+ 
+Nomura is refreshingly candid about the catch: 
+The other enormous site will be Cochise County campus in Arizona. We see it as the key project 
+to watch for Elon Musk’s capacity expansion. SpaceX plans an initial investment of 
+approximately USD50bn in the 747-acre site, which could accommodate up to nine computing 
+buildings across four phases. The construction application projects a total of 6GW of power 
+capacity at full buildout. However, the timing of grid power and campus construction is the main 
+uncertainty. The county has scheduled a public hearing on 9 December for the special-use 
+application. Local utility and wholesale power suppliers have indicated a willingness to serve the 
+site, but the power agreement and the land usage permit need further regulatory approval. 
+ 
+
+ 
+In other words, almost half of Nomura's 2027 SpaceX buildout depends on a site that does not 
+yet have a permit, in a state where, as we reported recently, the incoming Democratic trifecta 
+has put a data center moratorium on its January agenda. 
+ 
+To be fair, Goldman's internet analyst Eric Sheridan came away from recent CEO and CFO 
+appearances saying SpaceX management is confident about scaling terrestrial compute to 
+1GW per month by the end of 2027. Then again, the same company just tapped Apollo for $40 
+billion in chip-collateralized SPV debt (Oct 7), and its own CEO warned barely a month ago of a 
+"guppy-level death" for neoclouds amid a funding crunch. Which is a problem when Nomura's 
+2027 forecast relies on the neoclouds (SpaceX included) to buy most of Nvidia's racks... and 
+when Gartner thinks over 80% of them will fold. 
+Same Servers, Fatter Invoices 
+And now for the part that matters most for anyone modeling AI capex in dollars. Nomura raised 
+its 2027 AI server revenue forecast by 32%, but its 2027 unit forecast by just 5%. The difference 
+is all price. In Nomura's own words: 
+We raise our global AI server revenue estimates by 7%/32% for 2026F/27F, and our new 
+forecasts represent 90%/143% revenue growth in 2026F/27F for AI servers (Fig. 4), led by a 
+moderate unit upside (we explained earlier) and much higher ASPs from component cost 
+ 
+
+ 
+inflation (especially memory and foundry). Earlier, we didn’t forecast such high price increase in 
+memory in 2027F, and didn’t expect TSMC to likely hike prices multiple times in 2027. 
+Some math on Nomura's own table: dividing AI server revenue by AI server units, the implied 
+average selling price jumps from about $132K per server in 2026 to roughly $208K in 2027, a 
+58% price increase in a single year, followed by another ~21% in 2028. Meanwhile, Nomura cut 
+its general/CPU server unit forecast by 8% for 2026 and 15% for 2027, yet revenue for that 
+segment falls just 2% and 5%, because prices are going up there too. Nomura notes that actual 
+server board units have barely grown since 2Q26 because of severe shortages in memory, 
+CPUs, PCBs, power ICs and passives. 
+ 
+Here is the full Nomura model for those who like their spreadsheets dense: 
+ 
+
+ 
+ 
+None of this will surprise regular readers: we have been tracking the memory price shock eating 
+into the Vera Rubin bill of materials since May, and in August Goldman confirmed it: 
+And it ties neatly into the debate over how much of the AI boom is real versus inflation: BofA 
+warned in October that hyperscaler capex was already a demand shock hitting the price basket, 
+and Goldman's economists recently explained why $1.4 trillion in AI spending is adding just 
+0.2% to GDP growth. When half the "growth" is price, it shouldn't shock anyone that the real 
+output gain is smaller than the headlines. 
+The memory part of the story got a timely update from Goldman this week. Here is how 
+Goldman's Asia memory team led by Giuni Lee put it in "Global Memory - Strong 2027, A More 
+Measured 2028" (also available to pro subs): 
+We remain constructive on 2027 industry fundamentals driven by strong AI memory demand, 
+but take a more measured view of 2028 given concerns over AI capex sustainability, muted 
+consumer demand, and higher China supply. Consequently, we revise 2028E conventional 
+DRAM and NAND pricing forecasts down to -19% and -21% YoY, respectively, while raising 
+2026E-2028E HBM TAM estimates to US
+237bn on significantly higher ASPs. 
+60𝑏𝑛−𝑈𝑆
+Translation: Goldman sees HBM TAM quadrupling from $60BN in 2026 to $237BN by 2028, 
+which is precisely the cost inflation flowing into Nomura's server ASPs. Note also the timing: 
+both banks see 2027 as the peak of the squeeze, and both get a lot more cautious on 2028. 
+ 
+
+ 
+Goldman even adds that Samsung and SK Hynix shares already discount a scenario of zero AI 
+capex growth in 2028. 
+ 
+CoWoS, TPUs... And An AMD Problem 
+Upstream, Nomura keeps its 2027 TSMC CoWoS capacity forecast at about 2 million wafers 
+(+~80% y/y) and introduces a 2028 estimate of about 2.6 million (+~30%). But it builds in a 
+~10% buffer for component shortages and regulatory risk, leaving actual output at about 1.81 
+million wafers in 2027 and 2.34 million in 2028. 
+Who gets those wafers? Nvidia stays dominant with 54%-56% in 2027 (down from 56%-58% in 
+2026), but the biggest share gainer is Google: its TPU allocation (via Broadcom and MediaTek) 
+jumps 119% to about 500K wafers, lifting its share to ~28% from ~20%. That translates into TPU 
+shipments of 8.8 million chips in 2027, up from roughly 3.8 million this year, with Broadcom 
+taking about 65% of the volume. Google's share then slips to 24% in 2028 because the TPU v9 
+(co-designed by MediaTek) is set to be packaged by Intel on EMIB-T rather than TSMC CoWoS, 
+a switch Nomura warns could run into serious substrate and packaging yield problems as early 
+as 1H27. 
+AMD (8%-9% share) has the opposite problem: too much demand. OpenAI and Meta have each 
+announced 6GW multi-year AMD deployments (roughly 167K CoWoS wafers each, by 
+Nomura's math), and Anthropic's 2GW of Helios MI450 alone works out to about 500K chips, or 
+ 
+
+ 
+55.6K wafers: 40% of Nomura's entire 135K-wafer AMD allocation for 2027. And Nomura thinks 
+AMD is about to get squeezed: 
+We are unsure how many years OpenAI’s and Meta’s plans will take to complete. However, if 
+the plans are split into only 2-3 years, our 135k CoWoS wafer assumption may not be enough to 
+serve OpenAI, Meta, and Anthropic in 2027. Our CoWoS allocation to AMD’s AI increases to 
+250k in 2028, more sufficient to digest the announced projects, in our view. 
+Somebody Has To Pay For This 
+Which brings us to the question that every AI capex model eventually runs into: who writes the 
+checks? Nomura's forecast implies AI server revenue rising by $522BN in 2027, versus a 
+$331BN increase in consensus capex for the five largest cloud providers (+42%). Nomura's 
+defense of the gap: 
+Our AI server revenue growth of 143% (incrementally adding USD522bn y-y) in 2027F is 
+significantly above top-5 CSP capex growth of 42% (adding USD331bn y-y, based on 
+consensus). We think our number is reasonable, as TSMC’s AI-related CoWoS wafer (units) will 
+increase 70%+ y-y in 2027F, with the prices of TSMC’s advanced nodes likely increasing 10%+ 
+and HBM prices likely doubling in 2027F, together with higher value-adds from most of the 
+peripheral components given the higher performance and complexity in newer generation ICs 
+and AI systems. 
+ 
+Nomura admits the two numbers cover different scopes, but its conclusion is that hyperscaler 
+capex will have to beat expectations and neoclouds will have to pick up the rest. On the first 
+point, Goldman is already there: the bank's US internet team sees capex at the leading US 
+ 
+
+ 
+cloud providers growing 84% in 2026 and 52% in 2027, before slowing sharply to 13% in 2028 
+to reach $1,397BN. On the second point... well, see the neocloud discussion above. 
+ 
+And the funding channels are already strained. As we put it back in October: 
+There is also a delicious irony in Nomura's note: the bank suggests that Jensen Huang's return 
+as CEO on Nov 23 could make it easier for neoclouds to get financing. This is the same Jensen 
+whose parting advice to neoclouds before his brief exit, as we reported when the interim CEO 
+moved to shut the "Bank of Nvidia" checkbook, was to get upfront cash from their customers. 
+Maybe he has changed his mind since he walked back into Nvidia; most likely not.  
+The 2028 Air Pocket 
+All of which sets up Nomura's real warning, the one in the title of its note: risks may emerge in 
+2028. The bank forecasts just 3% growth in AI server units that year and only 77K Nvidia racks, 
+a tiny increase from 75K (partly because Feynman packs more compute per chip, partly 
+because the bank expects push-outs). 
+The clearest way to see the problem is to translate everything into gigawatts, which Nomura 
+helpfully does. TSMC's CoWoS output implies roughly 69GW of AI compute in 2027 and 98GW 
+in 2028. On the other side, Nomura's AI data center tracker counts 79.7GW of projects for 2028, 
+but only 37GW of that is confirmed or on track (28.1GW confirmed). The rest, some 42.7GW, is 
+unconfirmed. 
+ 
+
+ 
+ 
+Nomura argues that the confirmed share naturally rises over time. Perhaps. But regular readers 
+know the gap between gigawatts and "bragawatts" (Nov 11), where only 199GW of a 586GW 
+US pipeline was deemed credible. And the list of things that can go wrong keeps growing. 
+Nomura flags: 
+●​ Overseas build ban: Trump's threat of a "tremendous tax" on companies building data 
+centers abroad could hit 4.5GW in 2027 and 9.5GW in 2028 (9.8% and 15.8% of new 
+capacity), on top of the new BIS rules. (US hyperscalers are already working around it: 
+Anthropic and Meta are now talking data centers in Japan.) 
+●​ The blue wave: with Democrats flipping governorships in Texas, Ohio and Georgia, 
+about 7% of global new capacity in 2028 is exposed to delays (11% in the bear case). 
+Goldman went further right after the election, seeing moratoria freezing 45% of capacity 
+(Nov 4). 
+●​ Financing: concerns about the size of the funding pool and rising funding costs, which 
+we have been pounding the table on since last October, when AI quietly became the 
+largest debt sector in the market. 
+And then there's the technology itself: 
+Technology advancement risks: We expect many new AI chip technologies and system 
+architectures will encounter various physical walls in 2028F (e.g., GPU-GPU SoIC, 
+micro-channel lid or other thermal solutions to resolve >3,000W TDP heat dissipation, CPO, 
+EMIB-T, fine-pitch substrate for MCM, massive NPO scale-up, orthogonal PCB backplane by 
+PTFE material, see our AI semi and server anchor report in June), and we may see early signs 
+of those technology challenges by mid-2027F. Without breakthroughs, certain new AI chips 
+ 
+
+ 
+and/or architectures will need to be redesigned, risking delays or cancellations, and possibly 
+scaled-back technology advancements for the revised products. 
+Feynman, for its part, aims to be the first GPU-on-GPU SoIC stack with a TDP above 3,000W, 
+using technologies (vertical power delivery, micro-channel lids, 6.4T CPO, new backplanes) 
+which Nomura says have yet to be proven in mass production. Early signs of trouble, if any, 
+would show up by mid-2027. 
+So what's the verdict? Nomura's base case is a boom in 2027 followed by a soft landing in 
+2028. We are less charitable. Strip out the price effect and 2027 unit growth is already 
+decelerating; most of the incremental racks depend on balance-sheet-light neoclouds and one 
+very ambitious Elon; and the confirmed data center pipeline actually shrinks from 42GW in 2027 
+to 37GW in 2028 even as TSMC's CoWoS output keeps growing. In other words, the chips are 
+being built faster than the buildings to put them in, and when that happens, the air pocket rarely 
+waits for the calendar to flip to 2028. Our guess: it shows up in 2H27, about the time Goldman's 
+memory team expects the HBM squeeze to start easing. 
+Then again, with Asia's orphaned GPUs already flooding the resale market as banks pull the 
+plug on neocloud loans, maybe the 2028 problem will arrive more than a year early. 
+Much more in the full Nomura "Asia AI Server" note and the Goldman "Global Memory - Strong 
+2027, A More Measured 2028" note, both available to pro subs. 
+ 
+ 
+ 
+ 
