@@ -861,6 +861,7 @@ _TOPIC_RES: list[tuple[str, "re.Pattern"]] = [
         r"|schedule\s+(?:strength|difficulty)|(?:hardest|toughest|easiest)\s+(?:road|path|remaining)"
         r"|points?\s+(?:for|against)|(?:most|fewest|least)\s+points"
         r"|(?:top|bottom)\s+\d{1,2}\s+(?:teams?|seeds?|spots?|managers?|at|after|through|thru|as\s+of|in\s+(?:the\s+)?(?:league|standings))"
+        r"|who(?:'s|s| is| are)\s+in\s+(?:the\s+)?(?:top|bottom)\s+\d{1,2}"
         r"|(?:toughest|hardest|easiest|softest)\s+(?:remaining\s+)?schedules?"
         r"|how(?:'s|s| is)\s+(?:the|our)\s+league(?:\s+looking)?)\b", re.I)),
 ]
@@ -1300,7 +1301,12 @@ _CROWD_RE = re.compile(
     r"|(?:everyone|everybody|most\s+(?:people|of\s+the\s+room|of\s+us)|the\s+(?:whole\s+)?room|we\s+all)\s+"
     r"(?:all\s+)?(?:in|holding|long|short|positioned\s+in|piled\s+in(?:to)?|loaded\s+(?:in|up\s+on))\b"
     r"|same\s+(?:trade|play|position|boat)|room(?:'s)?\s+(?:book|positioning|positions|exposure)"
-    r"|what(?:'s| is)\s+the\s+room\s+(?:in|holding|long|short)|who(?:'s| is|s)\s+(?:all\s+)?in\s+\$?[A-Za-z]{1,5}\b)", re.I)
+    r"|what(?:'s| is)\s+the\s+room\s+(?:in|holding|long|short)"
+    # "who's in NVDA", never "who is in the top 5" (2026-11-30, a fantasy
+    # standings question answered with the room's open positions)
+    r"|who(?:'s| is|s)\s+(?:all\s+)?in\s+"
+    r"(?!(?:the|a|an|my|our|your|his|her|their|this|that|these|those|it|first|last|top|1st)\b)"
+    r"\$?[A-Za-z]{1,5}\b)", re.I)
 # Why the ROOM holds a view (2026-10-02: "why they all bullish cbrs" and
 # "I'm asking why r people in. Chat bullish" were answered from web news,
 # with an invented "heavy retail flow" line; the answer was in the room's

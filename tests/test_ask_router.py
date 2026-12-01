@@ -1164,3 +1164,14 @@ def test_an_earnings_question_is_read_as_one_whatever_its_wording():
     assert R.classify("this morning earnings were decent").tickers == []
     assert R.classify("when does everyone report").tickers == []
     assert R.classify("when is morning earnings").tickers == []          # not Morningstar
+
+
+def test_who_is_in_the_top_5_is_a_league_question_not_room_positions():
+    # 2026-11-30, fantasy channel: "who is in the top 5" read "the" as a
+    # ticker and got the room's open positions; the asker re-asked.
+    ch = "🏈-fantasy-football-yapping-🏈"
+    r = R.classify("who is in the top 5", fantasy_enabled=True, channel_name=ch)
+    assert r.shape == R.FANTASY and r.prefetch == [("lookup_fantasy_league", {"topic": "table"})]
+    assert R.classify("who is in the top 5").shape != R.ROOM_CROWDING
+    assert R.classify("whos in nvda").shape == R.ROOM_CROWDING
+    assert R.classify("who is in NVDA rn").shape == R.ROOM_CROWDING

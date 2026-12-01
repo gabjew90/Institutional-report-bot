@@ -291,8 +291,9 @@ async def _extract_images_from_message(
     remaining_slots: int,
 ) -> list[tuple[bytes, str]]:
     """Pull (bytes, mime_type) tuples from a message's attachments and
-    embed images. Accepts image/* AND application/pdf (Gemini reads both
-    inline); caps images at 5MB, PDFs at 10MB; skips everything else.
+    embed images. Accepts image/* AND application/pdf (a PDF reaches the
+    model as its text, `_attachment_parts`); caps images at 5MB, PDFs at
+    10MB; skips everything else.
     Failures are logged and swallowed — media enrichment is best-effort,
     never blocks the reply.
     """
@@ -344,6 +345,56 @@ async def _extract_images_from_message(
                 except Exception as e:
                     log.info(f"/ask embed image fetch failed: {e}")
     return out
+
+
+# A PDF reaches the model as its text (audit run 15, 2026-12-01). Gemini
+# refuses a PDF part whenever code execution is among the tools ("The mime
+# type: application/pdf is not supported for code execution"), and /ask
+# declares it on most turns: three answers to a member's attached thesis
+# failed that way on 11-30. A PDF with no text layer is sent as images of
+# its first pages.
+_PDF_TEXT_MAX_CHARS = 40_000
+_PDF_IMAGE_PAGES = 4
+
+
+def _attachment_parts(data: bytes, mime: str) -> list:
+    """The model parts for one attachment: an image as itself, a PDF as its
+    text (or page images when it has none). [] when a PDF cannot be read."""
+    from google.genai import types
+    if not (mime or "").lower().startswith("application/pdf"):
+        return [types.Part.from_bytes(data=data, mime_type=mime)]
+    try:
+        import fitz  # PyMuPDF
+        doc = fitz.open(stream=data, filetype="pdf")
+    except Exception as e:
+        log.info(f"/ask PDF attachment unreadable: {e}")
+        return []
+    try:
+        pages = doc.page_count
+        text, used = [], 0
+        for i in range(pages):
+            t = (doc.load_page(i).get_text() or "").strip()
+            if not t:
+                continue
+            text.append(f"[page {i + 1}]\n{t}")
+            used += len(t)
+            if used >= _PDF_TEXT_MAX_CHARS:
+                break
+        body = "\n\n".join(text)[:_PDF_TEXT_MAX_CHARS]
+        if body.strip():
+            cut = " (cut at the length limit)" if used >= _PDF_TEXT_MAX_CHARS else ""
+            return [types.Part.from_text(
+                text=f"[ATTACHED PDF, {pages} pages, its text{cut}]\n{body}\n[END OF ATTACHED PDF]")]
+        parts = []
+        for i in range(min(pages, _PDF_IMAGE_PAGES)):
+            png = doc.load_page(i).get_pixmap(dpi=110).tobytes("png")
+            parts.append(types.Part.from_bytes(data=png, mime_type="image/png"))
+        return parts
+    except Exception as e:
+        log.info(f"/ask PDF attachment not converted: {e}")
+        return []
+    finally:
+        doc.close()
 
 
 def _extract_embed_text(embed: discord.Embed) -> str:
@@ -4841,9 +4892,7 @@ async def _ask_01_build_prompt(
     initial_parts: list = []
     if images:
         for img_bytes, mime in images:
-            initial_parts.append(
-                types.Part.from_bytes(data=img_bytes, mime_type=mime)
-            )
+            initial_parts.extend(_attachment_parts(img_bytes, mime))
     initial_parts.append(types.Part.from_text(text=user_content))
     contents: list = [types.Content(role="user", parts=initial_parts)]
 
