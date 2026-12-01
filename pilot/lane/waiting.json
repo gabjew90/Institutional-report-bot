@@ -1,545 +1,7 @@
 {
-"written_at": "2026-12-01T16:16:25Z",
+"written_at": "2026-12-01T16:21:25Z",
 "timeout_minutes": 120,
 "waiting": [
-{
-"id": 29666,
-"date": "2026-12-01",
-"priority": "high",
-"deadline": "2026-12-01T18:16:24Z"
-},
-{
-"id": 29833,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:31Z",
-"triage": true
-},
-{
-"id": 29890,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:35Z",
-"triage": true
-},
-{
-"id": 29814,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:41Z",
-"triage": true
-},
-{
-"id": 30058,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:44Z",
-"triage": true
-},
-{
-"id": 30164,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:50Z",
-"triage": true
-},
-{
-"id": 29918,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:55Z",
-"triage": true
-},
-{
-"id": 30103,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:46:59Z",
-"triage": true
-},
-{
-"id": 29940,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:03Z",
-"triage": true
-},
-{
-"id": 29993,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:06Z",
-"triage": true
-},
-{
-"id": 30035,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:08Z",
-"triage": true
-},
-{
-"id": 30025,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:14Z",
-"triage": true
-},
-{
-"id": 30101,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:18Z",
-"triage": true
-},
-{
-"id": 30015,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:29Z",
-"triage": true
-},
-{
-"id": 30036,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:32Z",
-"triage": true
-},
-{
-"id": 30005,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:41Z",
-"triage": true
-},
-{
-"id": 29959,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:45Z",
-"triage": true
-},
-{
-"id": 30056,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:50Z",
-"triage": true
-},
-{
-"id": 30158,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:47:56Z",
-"triage": true
-},
-{
-"id": 30150,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:00Z",
-"triage": true
-},
-{
-"id": 30108,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:05Z",
-"triage": true
-},
-{
-"id": 30129,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:11Z",
-"triage": true
-},
-{
-"id": 29982,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:16Z",
-"triage": true
-},
-{
-"id": 30126,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:19Z",
-"triage": true
-},
-{
-"id": 29822,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:23Z",
-"triage": true
-},
-{
-"id": 29926,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:24Z",
-"triage": true
-},
-{
-"id": 29997,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:28Z",
-"triage": true
-},
-{
-"id": 30018,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:31Z",
-"triage": true
-},
-{
-"id": 29965,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:36Z",
-"triage": true
-},
-{
-"id": 30033,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:39Z",
-"triage": true
-},
-{
-"id": 30009,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:42Z",
-"triage": true
-},
-{
-"id": 29847,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:46Z",
-"triage": true
-},
-{
-"id": 29895,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:51Z",
-"triage": true
-},
-{
-"id": 29952,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:53Z",
-"triage": true
-},
-{
-"id": 29932,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:48:56Z",
-"triage": true
-},
-{
-"id": 30049,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:08Z",
-"triage": true
-},
-{
-"id": 29979,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:12Z",
-"triage": true
-},
-{
-"id": 29823,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:30Z",
-"triage": true
-},
-{
-"id": 30105,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:36Z",
-"triage": true
-},
-{
-"id": 30053,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:40Z",
-"triage": true
-},
-{
-"id": 29683,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:44Z",
-"triage": true
-},
-{
-"id": 30076,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:48Z",
-"triage": true
-},
-{
-"id": 30080,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:55Z",
-"triage": true
-},
-{
-"id": 29670,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:49:58Z",
-"triage": true
-},
-{
-"id": 29889,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:50:04Z",
-"triage": true
-},
-{
-"id": 29701,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:50:09Z",
-"triage": true
-},
-{
-"id": 29955,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:50:11Z",
-"triage": true
-},
-{
-"id": 29819,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:51:27Z",
-"triage": true
-},
-{
-"id": 30137,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:51:35Z",
-"triage": true
-},
-{
-"id": 30061,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:51:38Z",
-"triage": true
-},
-{
-"id": 29780,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:51:41Z",
-"triage": true
-},
-{
-"id": 29963,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:51:45Z",
-"triage": true
-},
-{
-"id": 29635,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:51:53Z",
-"triage": true
-},
-{
-"id": 30048,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:01Z",
-"triage": true
-},
-{
-"id": 29806,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:04Z",
-"triage": true
-},
-{
-"id": 29854,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:12Z",
-"triage": true
-},
-{
-"id": 29909,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:21Z",
-"triage": true
-},
-{
-"id": 29640,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:25Z",
-"triage": true
-},
-{
-"id": 30011,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:29Z",
-"triage": true
-},
-{
-"id": 29586,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:33Z",
-"triage": true
-},
-{
-"id": 29980,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:37Z",
-"triage": true
-},
-{
-"id": 30085,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:43Z",
-"triage": true
-},
-{
-"id": 29630,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:52:56Z",
-"triage": true
-},
-{
-"id": 30084,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:03Z",
-"triage": true
-},
-{
-"id": 29612,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:06Z",
-"triage": true
-},
-{
-"id": 29649,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:14Z",
-"triage": true
-},
-{
-"id": 29741,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:16Z",
-"triage": true
-},
-{
-"id": 29961,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:18Z",
-"triage": true
-},
-{
-"id": 29652,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:26Z",
-"triage": true
-},
-{
-"id": 29948,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:31Z",
-"triage": true
-},
-{
-"id": 29644,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:39Z",
-"triage": true
-},
-{
-"id": 29642,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:47Z",
-"triage": true
-},
-{
-"id": 29619,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:50Z",
-"triage": true
-},
-{
-"id": 30145,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:53:53Z",
-"triage": true
-},
-{
-"id": 29655,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:54:02Z",
-"triage": true
-},
-{
-"id": 29960,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:54:04Z",
-"triage": true
-},
-{
-"id": 29656,
-"date": "2026-12-01",
-"priority": "untriaged",
-"deadline": "2026-12-01T17:54:11Z",
-"triage": true
-},
 {
 "id": 29970,
 "date": "2026-12-01",
@@ -1654,6 +1116,48 @@
 "triage": true
 },
 {
+"id": 30117,
+"date": "2026-12-01",
+"priority": "untriaged",
+"deadline": "2026-12-01T18:16:36Z",
+"triage": true
+},
+{
+"id": 29747,
+"date": "2026-12-01",
+"priority": "untriaged",
+"deadline": "2026-12-01T18:16:59Z",
+"triage": true
+},
+{
+"id": 30162,
+"date": "2026-12-01",
+"priority": "untriaged",
+"deadline": "2026-12-01T18:17:09Z",
+"triage": true
+},
+{
+"id": 29865,
+"date": "2026-12-01",
+"priority": "untriaged",
+"deadline": "2026-12-01T18:17:11Z",
+"triage": true
+},
+{
+"id": 30119,
+"date": "2026-12-01",
+"priority": "untriaged",
+"deadline": "2026-12-01T18:17:26Z",
+"triage": true
+},
+{
+"id": 29767,
+"date": "2026-12-01",
+"priority": "untriaged",
+"deadline": "2026-12-01T18:17:31Z",
+"triage": true
+},
+{
 "id": 29853,
 "date": "2026-12-01",
 "priority": "medium",
@@ -1766,6 +1270,108 @@
 "date": "2026-12-01",
 "priority": "medium",
 "deadline": "2026-12-01T17:46:27Z"
+},
+{
+"id": 30058,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:46:44Z"
+},
+{
+"id": 30101,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:47:18Z"
+},
+{
+"id": 30036,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:47:32Z"
+},
+{
+"id": 30150,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:00Z"
+},
+{
+"id": 30108,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:05Z"
+},
+{
+"id": 30129,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:11Z"
+},
+{
+"id": 30126,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:19Z"
+},
+{
+"id": 29997,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:28Z"
+},
+{
+"id": 29965,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:36Z"
+},
+{
+"id": 30033,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:39Z"
+},
+{
+"id": 29847,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:48:46Z"
+},
+{
+"id": 30049,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:49:08Z"
+},
+{
+"id": 30076,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:49:48Z"
+},
+{
+"id": 30137,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:51:35Z"
+},
+{
+"id": 30084,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:53:03Z"
+},
+{
+"id": 29619,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:53:50Z"
+},
+{
+"id": 30145,
+"date": "2026-12-01",
+"priority": "medium",
+"deadline": "2026-12-01T17:53:53Z"
 },
 {
 "id": 29570,
