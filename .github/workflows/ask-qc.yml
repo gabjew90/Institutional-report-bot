@@ -56,9 +56,19 @@ jobs:
       - name: Resolve date and check the log exists
         id: date
         run: |
+          # The day this run is for. GitHub fires scheduled runs late,
+          # sometimes past midnight UTC (the 11-30 slot ran at 05:20 UTC on
+          # 12-01 and looked for the 12-01 pulse, due nine hours later). A
+          # scheduled run before 15:00 UTC is the previous day's slot.
+          SLOT_DATE=$(date -u +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H)" -lt 15 ]; then
+            SLOT_DATE=$(date -u -d "yesterday" +%F)
+            echo "late scheduled run: grading the $SLOT_DATE slot"
+          fi
+          echo "SLOT_DATE=$SLOT_DATE" >> "$GITHUB_ENV"
           QC_DATE="${{ github.event.inputs.date }}"
           if [ -z "$QC_DATE" ]; then
-            QC_DATE=$(date -u -d "yesterday" +%F)
+            QC_DATE=$(date -u -d "$SLOT_DATE - 1 day" +%F)
           fi
           echo "QC_DATE=$QC_DATE" >> "$GITHUB_ENV"
           if [ "${{ github.event.inputs.phase }}" = "pulse" ]; then
@@ -121,8 +131,8 @@ jobs:
           # -- and if it NEVER lands, fail loudly: a missing pulse at
           # 8:20 AM is exactly the kind of thing this job should page
           # about. Weekends/holidays have no pulse; skip quietly.
-          TODAY=$(date -u +%F)
-          DOW=$(date -u +%u)
+          TODAY="$SLOT_DATE"
+          DOW=$(date -u -d "$SLOT_DATE" +%u)
           if [ "${{ github.event.inputs.phase }}" = "ask" ]; then
             echo "phase=ask — skipping the pulse grade"
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
