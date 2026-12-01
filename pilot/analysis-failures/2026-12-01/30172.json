@@ -1,9 +1,13 @@
 {
- "attempts": 1,
+ "attempts": 2,
  "history": [
   {
    "at": "2026-12-01T18:58:26+00:00",
    "reason": "{\"duration_api_ms\":2612,\"stop_reason\":\"end_turn\",\"session_id\":\"c16e6a0c-1f70-448a-b4dc-838527d88e62\",\"total_cost_usd\":0."
+  },
+  {
+   "at": "2026-12-01T19:09:29+00:00",
+   "reason": "{\"duration_api_ms\":1984,\"stop_reason\":\"end_turn\",\"session_id\":\"25ec6348-9c69-4137-a310-a4eb20d72551\",\"total_cost_usd\":0."
   }
  ]
 }
