@@ -91,6 +91,15 @@ def _quote_line(q: dict, session: str = "", with_symbol: bool = True) -> str:
             ah = f", {ext:+.1f}%" if ext is not None else ""
             lead = f"{who}closed" if who else "Closed"
             return f"→ {lead} at **{_d(float(close))}**{day}, **{_d(p)}** after hours{ah}."
+    if fresh == "last_trade" and q.get("last_trade_date"):
+        # no trade in the latest session: the day the price is from is named
+        # (2026-11-29 audit run 14 A6)
+        from datetime import date as _date
+        day = _date.fromisoformat(q["last_trade_date"])
+        old = q.get("change_on_last_trade_day_pct")
+        lead = f"{who}last traded" if who else "Last traded"
+        return (f"→ {lead} **{day:%a %b} {day.day}** at **{_d(p)}**"
+                + (f" ({old:+.1f}% that day)" if old is not None else "") + ", with no trade since.")
     if fresh in ("regular_session_close", "last_print"):
         lead = f"{who}last close" if who else "Last close"
         return f"→ {lead} **{_d(p)}**" + (f" ({chg:+.1f}% that session)" if chg is not None else "") + "."

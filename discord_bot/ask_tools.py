@@ -1179,7 +1179,7 @@ async def _execute_price_history(args: dict) -> dict:
     (2026-07-29)."""
     from report import market_data as _md
 
-    symbol = str(args.get("symbol") or "").strip().upper()
+    symbol = _index_alias(str(args.get("symbol") or "").strip().upper())
     if not symbol:
         return {"status": "error", "error": "symbol is required"}
     start = str(args.get("start") or "").strip()
@@ -2560,7 +2560,13 @@ def _build_market_price_tool():
                     "is the 4 PM close. Tell the asker the AH/PRE "
                     "print is not in your feed; quote the cash close "
                     "as a reference. Do NOT phrase as 'after-hours "
-                    "at $X' — it's the 4 PM close.\n\n"
+                    "at $X' — it's the 4 PM close.\n"
+                    "  - 'last_trade' — the stock has not traded since "
+                    "`last_trade_date`. `price` is that day's, and its move "
+                    "is `change_on_last_trade_day_pct`. Say it last traded "
+                    "on that date; never call it today's price or move.\n"
+                    "Index names (VIX, NDX, SPX, RUT) are priced as Yahoo's "
+                    "index (^VIX, ^NDX, ^GSPC, ^RUT).\n\n"
                     "`stock_quote_data_caveat` on the top-level "
                     "response will flag if any stock fell back to the "
                     "regular close. None when every stock has live "
@@ -2596,6 +2602,64 @@ def _build_market_price_tool():
     )
 
 
+def _index_alias(sym: str) -> str:
+    """An index under the room's name ("VIX", "NDX", "SPX") as Yahoo's
+    caret symbol, when no stock is listed under that name.
+
+    2026-11-29 audit run 14 A3/A4: the model asked its own price tool for
+    "VIX" and "NDX", which went to Finnhub and Binance, came back "no live
+    feed", and the answers took VIX levels from web pages ("last over 30 in
+    March" on a day it printed 40). "DOW" is Dow Inc. and stays a stock."""
+    from discord_bot import ask_router as _r
+    target = _r.INDEX_SYMBOLS.get(sym)
+    if not target:
+        return sym
+    try:
+        from discord_bot import listed_symbols as _ls
+        if _ls.is_listed(sym):
+            return sym
+    except Exception:
+        pass
+    return target
+
+
+def _et_date(ts):
+    """The New York date of a unix timestamp, or None (Finnhub sends 0 for
+    a symbol it has no trade for)."""
+    if not ts:
+        return None
+    try:
+        if int(ts) % 86400 == 0:
+            # Finnhub stamps a thin stock's quote at midnight UTC of the
+            # trading day (ACCH, 2026-12-01: Friday's trade read 00:00 UTC
+            # Nov 27), which in New York is the evening before
+            return datetime.fromtimestamp(int(ts), timezone.utc).date()
+        import pytz
+        return datetime.fromtimestamp(int(ts), pytz.UTC).astimezone(
+            pytz.timezone("America/New_York")).date()
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+
+
+def mark_last_trade(q: dict, traded_on, expected) -> dict:
+    """A stock quote whose last trade is from a session before the latest
+    one, labelled as that day's price.
+
+    2026-11-29 audit run 14 A6: Finnhub served an OTC stock's quote from
+    one and two sessions back, and the answers called it today's close and
+    today's move. Finnhub's `dp` is the move on the day of the last trade,
+    so `change_pct` (which every reader takes as the latest session's) is
+    moved to `change_on_last_trade_day_pct`."""
+    if traded_on is None or expected is None or traded_on >= expected:
+        return q
+    q["data_freshness"] = "last_trade"
+    q["last_trade_date"] = traded_on.isoformat()
+    q["change_on_last_trade_day_pct"] = q.pop("change_pct", None)
+    q["note"] = (f"no trade since {traded_on:%a %b} {traded_on.day}: this is that day's price, "
+                 f"not today's, and the move is that day's")
+    return q
+
+
 async def _execute_market_price(args: dict) -> dict:
     """Run the lookup_market_price tool call.
 
@@ -2614,6 +2678,8 @@ async def _execute_market_price(args: dict) -> dict:
     symbols = [str(s).strip().upper() for s in symbols_in if isinstance(s, str) and str(s).strip()]
     if not symbols:
         return {"status": "error", "error": "symbols list cannot be empty"}
+    # an index asked by its name is priced as Yahoo's index
+    symbols = list(dict.fromkeys(_index_alias(s) for s in symbols))
 
     truncated_to = None
     if len(symbols) > 10:
@@ -2676,6 +2742,12 @@ async def _execute_market_price(args: dict) -> dict:
             )
 
     timestamp = now_et.strftime("%Y-%m-%d %H:%M %Z")
+    # the session a current quote belongs to: a stock whose last trade is
+    # older is labelled with its own date (mark_last_trade)
+    try:
+        expected_day = _md.last_session_day(now_et)
+    except Exception:
+        expected_day = None
 
     crypto_first = bool(args.get("crypto"))
     quotes: list[dict] = []
@@ -2823,13 +2895,13 @@ async def _execute_market_price(args: dict) -> dict:
                 if yq and yq.get("last_price") is not None:
                     lp = float(yq["last_price"])
                     pc = yq.get("prev_close")
-                    quotes.append({
+                    quotes.append(mark_last_trade({
                         "symbol": sym, "price": lp,
                         "change_pct": ((lp - float(pc)) / float(pc) * 100.0) if pc else None,
                         "prev_close": pc, "source": "yahoo",
                         "data_freshness": ("live_regular_session" if yq.get("last_session") == "regular"
                                            else "last_print"),
-                    })
+                    }, _et_date(yq.get("last_timestamp")), expected_day))
                     continue
                 quotes.append({
                     "symbol": sym,
@@ -2837,7 +2909,28 @@ async def _execute_market_price(args: dict) -> dict:
                              f"US stock or Binance.US crypto pair",
                 })
                 continue
-            quotes.append({
+            traded_on = _et_date(data.get("as_of"))
+            if traded_on and expected_day and traded_on < expected_day:
+                # Finnhub's last trade is from an earlier session. Yahoo
+                # may carry a later one (thin and OTC names).
+                try:
+                    yq = yh or await asyncio.to_thread(_md._fetch_yahoo_extended_hours, sym)
+                except Exception as e:
+                    log.info(f"yahoo check of a stale quote for {sym} raised: {e}")
+                    yq = None
+                y_on = _et_date((yq or {}).get("last_timestamp"))
+                if yq and yq.get("last_price") is not None and y_on and y_on >= expected_day:
+                    lp, pc = float(yq["last_price"]), yq.get("prev_close")
+                    quotes.append({
+                        "symbol": sym, "price": lp,
+                        "change_pct": ((lp - float(pc)) / float(pc) * 100.0) if pc else None,
+                        "prev_close": pc, "source": "yahoo",
+                        "data_freshness": ("live_regular_session"
+                                           if session_code == "OPEN" and yq.get("last_session") == "regular"
+                                           else "last_print"),
+                    })
+                    continue
+            quotes.append(mark_last_trade({
                 "symbol": sym,
                 "price": data.get("price"),
                 "change_pct": data.get("change_pct"),
@@ -2852,7 +2945,7 @@ async def _execute_market_price(args: dict) -> dict:
                                         "WEEKEND-CLOSED")
                     else "live_regular_session"
                 ),
-            })
+            }, traded_on, expected_day))
 
     # On the day of a split the feeds' previous close is still the unsplit
     # price (report/market_data.py, 2026-11-26: SNDK "-88.4% from the last

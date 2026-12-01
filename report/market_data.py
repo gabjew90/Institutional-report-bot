@@ -703,7 +703,9 @@ def _fetch_finnhub_quote(symbol: str) -> dict | None:
     pct = data.get("dp")  # already in percent form
     if price is None or price == 0:
         return None
-    return {"price": price, "prev_close": prev_close, "change_pct": pct}
+    # t: unix seconds of the last trade. A stock that has not traded since an
+    # earlier session still returns that session's price and move.
+    return {"price": price, "prev_close": prev_close, "change_pct": pct, "as_of": data.get("t")}
 
 
 def _fetch_traditional_markets() -> dict:
