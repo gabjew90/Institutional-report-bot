@@ -1,0 +1,12 @@
+{
+ "attempts": 1,
+ "given_up": false,
+ "last_reason": "reader: Error: Reached max turns (30)",
+ "history": [
+  {
+   "at": "2026-12-01T21:38Z",
+   "run_id": "46743961651",
+   "reason": "reader: Error: Reached max turns (30)"
+  }
+ ]
+}
