@@ -1,18 +1,5 @@
 {
-"written_at": "2026-12-01T19:11:14Z",
+"written_at": "2026-12-01T19:16:14Z",
 "timeout_minutes": 120,
-"waiting": [
-{
-"id": 30172,
-"date": "2026-12-01",
-"priority": "medium",
-"deadline": "2026-12-01T20:06:45Z"
-},
-{
-"id": 30234,
-"date": "2026-12-01",
-"priority": "medium",
-"deadline": "2026-12-01T20:21:52Z"
-}
-]
+"waiting": []
 }
