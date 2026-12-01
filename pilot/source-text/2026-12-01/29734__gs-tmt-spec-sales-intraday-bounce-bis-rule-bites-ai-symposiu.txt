@@ -1,0 +1,125 @@
+GS Johnstone - GS TMT SPEC SALES: Intraday bounce; BIS rule
+bites; AI Symposium takeaways; SpaceX 26 Nov 2026
+Sean Johnstone  ·  Goldman Sachs  ·  TMT Spec Sales, Global Banking & Markets
+Thu 26 Nov 2026, 3:34am ET
+GS TMT SPEC SALES – Thursday 26th November
+US equities ended mixed overnight after a sharp AI-led sell-off gave way to a strong intraday recovery.
+The SOX fell as much as 8% before bouncing to close just 0.65% lower at 8,774.86. Concerns over tighter
+US chip export controls and China-linked data-centre financing weighed on sentiment, alongside broader
+questions around AI spending and monetisation (SemiAnalysis lowering pricing ests on chip leasing, M-
+Sci negative checks on GOOGL (ad spending slowing across Search + Youtube) and possible eComm
+concerns into Black Friday for AMZN given mkt pullback (ie will wealth effect be an issue?). Asia is up
+modestly this morning, with thin liquidity likely to exaggerate moves while US cash markets are closed
+for Thanksgiving.
+Credit markets saw wider CDS spreads and lower bond prices. CoreWeave five-year CDS is around
+1,314bp, implying roughly a 68% probability of default over five years, while its bonds yield close to
+18%. Oracle’s five-year CDS is around 356bp and SoftBank’s is 501bp, with record CDS levels at Oracle
+and Alphabet suggesting concerns are spreading to higher-quality names.
+GS Prime data showing: Systematic LS managers down 1% (-2.4 SD event) with 2/3 of funds printing
+negative alpha. Fundamental LS managers down only 0.3%, up from -1.0% at 10am. TMT funds down
+0.8% and -7.6% MTD!
+Lots of press on the impacts of the BIS interim final rule (effective ~19 Nov) biting - as its closed the main
+China remote-access loophole for advanced NVIDIA chips and added destination-based licensing for
+shipments to Indonesia, Malaysia, Singapore, Thailand and Brazil. Partners including Dell and Supermicro
+have told buyers in those countries that NVIDIA will not allow pending server orders to ship while
+compliance is sorted, and new customer checks are forcing re-examination of already-approved orders (so
+it a pause not a cancellation – let’s see how long it lasts…). According to reporting from CNBC,
+DigiTimes and related accounts, billions in data-centre deals have stalled since the 16 Nov rule, with
+lenders pulling financing tied to ByteDance, Alibaba and Tencent offtake (Southeast Asia has served as a
+primary conduit for indirect Chinese AI cluster expansion). The pause freezes incremental Blackwell
+supply into the primary third-country channel Chinese firms had been using for rental access, reinforcing
+the policy-driven constraint on China-linked compute.
+At the same time, an unusually high volume of already-deployed advanced GPUs (notably B300 systems
+with full HBM) has appeared on the secondary market since the rule, consistent with the
+CNBC/DigiTimes coverage of chips coming up for sale as SE Asia operators remarket capacity to reduce
+exposure. This creates a temporary chip glut as facilities originally allocated for Chinese remote offtake
+
+are pushed toward Western buyers, offering near-term incremental supply that hyperscalers and neoclouds
+can absorb. Combined with the shipment freeze and stalled deals, the net effect is a reallocation of high-
+end Blackwell systems away from China-remote use toward compliant demand, modest near-term supply
+relief for the West, and a higher risk premium on SE Asia’s China-linked data centre boom—without
+overturning the broader supply-constrained NVIDIA demand picture.
+GPU rental pricing is also under pressure. SpaceX has reportedly cut spot rates for smaller clusters of
+NVIDIA B200 and B300 GPUs to $10–12 per GPU-hour, from $15–15.50—roughly a 28% reduction at
+the midpoint. This points to weaker pricing for smaller spot bookings, but does not establish where large-
+contract pricing is heading. Read the report Would note that despite this Spot GPU rental prices look like
+they are trending higher also per SemiAnalysis. Separately, SemiAnalysis says SpaceX is offering other
+customers part of the cluster it currently rents to Anthropic with availability expected as early as 2027 at
+around $5 per GPU-hour (not sure if this is just Elon negotiating in public).
+Polymarket has also launched prediction markets on future GPU rental prices for NVIDIA H100, B200
+and B300 chips, with expiries extending into 2028. Traders bet on whether a monthly rental-price index
+will exceed specified per-GPU-hour levels. Together, those odds can indicate the future pricing path
+implied by the market. View the H100 market
+Do note however that our positioning data now flagging that aggregate short exposure in AI stocks as % of
+total global gross exposure is at multi-year highs...
+
+Happy Thanksgiving- Tony P “loved” this quote and chart - simple plot of semiconductors over the past
+year. if anything, this understates the magnitude of the intraday gaps. and, to say it again, my guess is
+we’ll look back at Q2 as some form of a mini bubble:
+
+source for all data: Bloomberg, GIR as of 24Nov26. past performance is not indicative of future results. all
+references to "we/us/our" refer to the views and observations of the desk.
+SYMPOSIUM –Key takeaway – the day started with UK Minister for AI Kanishka Narayan explained his
+strategy for addressing two weaknesses exposed by the previous technology wave: insufficient public trust
+in technology and data governance. Listening to the Enterprise AI Safety panel it was not the most
+reassuring message as it was expect more issues to come and that existing defenses are not good enough
+and corporates need to continual evaluate safeguards around agents. The message to Enterprises was take
+your time and understand what you have in terms of AI, constrain and evaluate agents actions, and
+increase autonomy only as you gain confidence in the controls. interesting that some panelist believed that
+organizations may have large numbers of agent-like prompts accessing tools, APIs, and code without clear
+awareness or oversight.
+The panel discussion on AI infrastructure growth, covering NeoClouds, data-center delivery constraints,
+storage needs, enterprise governance, power, and market demand. Saw pretty bullish panelists flagging
+continued strong AI demand—especially inference—as strong, while securing suitable sites and power and
+executing projects reliably are increasingly the limiting factors.
+Company wise I saw STM Siltronic, Nokia & Ericsson. STM remain bullish but equally saying that STM
+would not hesitate to close additional capacity if demand did not support the investment. Nokia &
+Ericsson gave a consistent message to the Q3 results calls – Ericsson pushing that custom silicon gives it a
+cost and efficiency advantage while Nokia far more focused on its AI-RAN progress, the Infinera
+integration and demand and capacity planning in optical and IP networking.
+IN THE NEWS & IN FOCUS
+SpaceX has received FCC approval to deploy 1 million satellites for data centres in space, Reuters
+reported on 25 November. The “Starmind” constellation is intended to meet growing demand for AI
+computing by processing data in orbit for use on Earth. SpaceX had applied earlier this year for
+permission to deploy up to 1 million orbital computing modules. Read the Reuters report
+TECH
+META rose 3.4% after reports that its Muse AI shopping agent had been integrated with Walmart’s
+platform to help shoppers find Black Friday deals. Separately, Amazon and Meta are reportedly in talks to
+let Muse connect directly to Amazon’s store, potentially ending a two-month blockade that has prevented
+users from completing purchases. According to Fortune the companies have held several rounds of talks,
+with the presentation of search results and the handling of advertising still under negotiation. Amazon is
+concerned about the impact on its advertising business and direct customer relationships, as well as the
+risk of incorrect orders frustrating shoppers and sellers. Any deal would reportedly need approval from
+both CEOs, and neither company had responded to TechCrunch’s request for comment. Read the report
+Smartphone demand: Counterpoint Research forecasts global smartphone shipments declining 14.3% YoY
+in 2026 and another 1.4% in 2027, with recovery potentially delayed until 2028, reflecting rising memory
+costs and weak consumer demand. (ED)
+
+OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work. Techcrunch
+MACRO AND TRADING
+US TRADING: Impressive ~3% reversal off the lows with S&P closing ‘only’ down small. Not a whole
+lot answers out there for the sharp move lower or the bounce (which felt like an abatement of supply).
+Similar to the last few sessions, top-down "net exposure mgmt" via ETFs, particularly within the tech
+universe was driving the bus. ETF % of tape eclipsed YTD high at 37% while Top of Book liquidity
+remains anemic, exacerbating movement in both directions. Elsewhere, PCE was benign (core +29bps
+unrounded vs cons +30bps).
+Few questions on Hyperscaler weakness (Bartlett): Felt like combination of 1) SemiAnalysis lowering
+pricing ests on chip leasing, 2) M-Sci negative checks on GOOGL (ad spending slowing across Search +
+Youtube), 3) General drag from index level pressure (acknowledging some chicken/egg issue here), and 4)
+possible eComm concerns into Black Friday for AMZN given mkt pullback (ie will wealth effect be an
+issue?).
+Our floor was a 2 on a 1-10 scale in terms of overall activity levels. Institutional activity was not
+commensurate with move magnitudes and remained muted ahead of the US holiday tomorrow. Most
+notable flow thematic remained some early supply across Semis & Hyperscalers on our desk vs buyers
+frozen outside of ANT which wound up out-performing vs. peer-group + first index add today on
+close...we bought > 2m shares for a variety of client types.
+Tariff Proposal - The Trump administration’s tariff proposal is largely as expected but provides some
+trading partners with a slightly lower rate than they had prior to the February 2026 Supreme Court ruling.
+China is the main exception, as the 20% rate is as expected, but several categories of electronics and
+pharma from China would face a 10% tariff again, which had been paused since February. We estimate
+that the US effective tariff rate would rise by 1.4pp because of the proposal, a slightly smaller increase
+than the 1.7pp we had been assuming. USTR will hold a January 25 hearing on the proposal, which
+suggests implementation in late February/March, slightly later than the January implementation we
+expected. We continue to expect that the tariff proposals will have a very small incremental impact on core
+PCE inflation in 2027.
+Source: Goldman Sachs FICC & Equities, Marquee, as of 26 Nov 2026.
