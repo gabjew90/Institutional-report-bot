@@ -1,0 +1,991 @@
+{
+ "brief": "A tech-led rally extended for a second day but stayed narrow: over 60% of S&P 500 stocks closed lower even as the index rose, led by Google (+7.1%) on light positioning, Gemini 4 Neon's OpenRouter share gains and reported DeepMind RSI progress. JPM's trading desk calls the move mostly technical after two months of selling, and flags a cybersecurity rally (PANW, CRWD, NET) on RSA-2048 crack fears and a SemiAnalysis essay tying encryption upgrades to AI-lab revenue. JPM Market Intelligence stays Tactically Cautious (since Nov 23): Huang's surprising news eased AI-financing concerns and drove a 5% squeeze, but the desk is not convinced the bounce becomes a sustainable rally given FY27/FY28 earnings uncertainty, so it recommends staying neutral into NVDA's congressional testimony. It would turn bullish only on a positioning reset, Cyclicals beating Defensives, lower volatility, more time through earnings season, or a December Fed pause. Separately, Sinha sees the technical bounce fading and recommends hedging beta and buying IWM puts before the FOMC, expecting no new leg higher until after it.",
+ "cards": [
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The S&P 500 rose 0.6%, the Nasdaq 100 rose 1.3% and the Russell 2000 was flat.",
+   "anchor": "SPX +0.6%, NDX +1.3%, RTY +0.0%.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "More than 60% of S&P 500 stocks closed lower even though the index finished higher on the day.",
+   "anchor": "over 60% of the SPX stocks actually finished lower on the day.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Alphabet (+7.1%), Tesla (+3.4%), Amazon (+1.8%) and Nvidia (+1.4%) led the Magnificent 7's 1.9% gain, with Meta up 0.7%.",
+   "anchor": "Mag 7 (+1.9%) did the heavy lifting, led by GOOG +7.1%, TSLA +3.4%, AMZN +1.8%, NVDA +1.4% and META +0.7%",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "GOOG",
+    "TSLA",
+    "AMZN",
+    "NVDA",
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Apple fell 1.3% and Microsoft fell 1.1%, the only Magnificent 7 decliners today.",
+   "anchor": "while AAPL -1.3% and MSFT -1.1% were the decliners.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "AAPL",
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The AI trade extended its rebound, with Semis up 2.8%, Hardware up 3.5% and AI Data Centers & Power up 2.3%, while Software lagged Semis by 2.8 points.",
+   "anchor": "The AI trade extended its rebound, with Semis +2.8%, Hardware +3.5% and AI Data Centers & Power +2.3%, while Software lagged Semis by 2.8%.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Nvidia CEO Jensen Huang has closed-door House sessions on Tuesday and public Senate Banking testimony on Thursday this week.",
+   "anchor": "All eyes on Huang's congressional appearances this week: closed-door House sessions Tuesday and public Senate Banking testimony Thursday.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Nvidia rolled out new compliance measures today.",
+   "anchor": "NVDA rolled out new compliance measures today.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Cyclical stocks outperformed Defensive stocks by 3.6 points today while the Value long/short factor basket fell 3.8%.",
+   "anchor": "Thematically, Cyclicals vs. Defensives +3.6%, Value L/S -3.8.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Treasury yields rose across the curve led by the front end: the 2-year up 5.2bp, the 5-year up 3.6bp, the 10-year up 2.0bp to 4.95%, and the 30-year up 0.8bp.",
+   "anchor": "Yields were higher today led by the front-end (2y +5.2bp, 5y +3.6bp, 10y +2.0bp to 4.95%, 30y +0.8bp)",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "UST",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The Fed has entered its quiet period ahead of the next decision.",
+   "anchor": "as the Fed has entered its quiet period.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "WTI crude fell 0.5% to $82.67.",
+   "anchor": "WTI fell 0.5% to $82.67.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OIL",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Gold fell 72bps to $3,627 and silver fell 162bps to $43.05.",
+   "anchor": "UK NatGas +273bps to \u00a32.1268, Gold -72bps to $3,627, Silver -162bps to $43.05,",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GOLD",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The VIX closed at 21.96 and the 10-year Treasury yield closed at 4.950%.",
+   "anchor": "10Y @ 4.950%, and VIX @ 21.96.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "European and UK equity markets closed mostly flat with Germany lagging, as Tech extended its AI recovery and Utilities outperformed while Defensives and Retail lagged.",
+   "anchor": "Major markets closed mostly flat, with Germany lagging. Tech extended the AI recovery and Utilities also outperformed, while Defensives and Retail lagged.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "ECB President Lagarde said Eurozone growth will likely beat the September projections on AI-related investment, though higher borrowing costs, energy and tariffs will weigh.",
+   "anchor": "ECB's Lagarde said Eurozone growth will likely beat the September projections on AI-related investment, though higher borrowing costs, energy and tariffs will weigh.",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "ECB",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Futures imply about a 95% chance the ECB raises rates 25bp on December 17.",
+   "anchor": "Futures imply a ~95% chance of a 25bp ECB hike on December 17.",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "ECB",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "December 17"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Spain's Conservatives won the most seats in the snap election and look set to govern with the far right.",
+   "anchor": "Spain's Conservatives won the most seats in the snap election and look set to govern with the far right.",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM economist Feroli expects the ISM manufacturing index to slip to 55.0 from 55.5 and the final manufacturing PMI to hold at 54.5.",
+   "anchor": "Feroli (here) expects the ISM manufacturing index to slip to 55.0 from 55.5 and the final manufacturing PMI to hold at 54.5.",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "ISM",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "tomorrow"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Feroli expects the ISM services composite to rise to 55.0 from 54.5.",
+   "anchor": "He sees the ISM services composite to rise to 55.0 from 54.5.",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "ISM",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "tomorrow"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Long-only flows are turning slightly more bullish, with long-onlys actively adding to semiconductor and networking names.",
+   "anchor": "Flows turning slightly more bullish w/ LOs actively adding in semis and networking names.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "SOXX has outperformed since hitting technical lows last Wednesday, with sentiment bolstered by the Leopold SALP letter.",
+   "anchor": "SOXX outperformance early after hitting technical lows last Wed and sentiment being bolstered by Leopold SALP letter",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "SOXX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "A third-party upgrade of Seagate is cited as a positive data point helping memory and disk-drive names.",
+   "anchor": "some positive data points (3P upgrade of STX helping memory/disk drives).",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "STX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Overall trading desk volumes are tracking down more than 50%, though Tech is busier in spots.",
+   "anchor": "overall desk volumes tracking down north of 50% (Tech is busier in spots).",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Enterprise application software names HubSpot, Adobe, ServiceNow and Salesforce are getting sold off today.",
+   "anchor": "the enterprise app software names are getting hit: HUBS, ADBE, NOW and CRM",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "HUBS",
+    "ADBE",
+    "NOW",
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The software selloff is a throwback to the 'Software will become obsolete' trade written in the SALP letter.",
+   "anchor": "a throwback to the \u201cSoftware will become obsolete\u201d trade written in the SALP letter.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Salesforce reports earnings this week.",
+   "anchor": "we get earnings this week from CRM.",
+   "topic": "US equity market flow",
+   "status": "forecast",
+   "instruments": [
+    "CRM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Shopify is getting sold off after third-party data showed Black Friday sales below expectations.",
+   "anchor": "Lot of Qs on SHOP where 3P data showed BF sales below expectations",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "SHOP"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The performance gap between JPM's Momentum factor and QQQ, which was 7% last week, has narrowed to just 50bps.",
+   "anchor": "the gap between Momentum (JPMPURE) and QQQ widened to 7% last week, compared with just 50 bps now.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "QQQ"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Sinha believes the technical bounce in the market may be over.",
+   "anchor": "It feels as though the technical bounce may be over,",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Sinha expects one more bout of volatility before the FOMC meeting and recommends hedging Beta.",
+   "anchor": "I think we could see one more bout of volatility leading to the FOMC; recommend hedging Beta (JPBPURE).",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "leading to the FOMC"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Sinha does not expect a new leg higher in the market until after the FOMC meeting.",
+   "anchor": "I don\u2019t expect a new leg higher until after the FOMC.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "until after the FOMC"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Sinha recommends buying puts on IWM because small caps will be under pressure even as tech shows recovery.",
+   "anchor": "Time to buy puts on IWM; tech may show recovery, but small caps will be under pressure.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "IWM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "GOOGL, up 6%, was Schilsky's top inbound topic from investors today.",
+   "anchor": "GOOGL +6% has been my top inbound today.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Investors cited light positioning as a main reason for GOOGL's outperformance.",
+   "anchor": "The main reasons cited for the outperformance by investors were: 1) light positioning",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Schilsky had previously written that GOOGL was still the relative short because alt data showed Search growth ticking into the single-digit range.",
+   "anchor": "GOOGL: Still the relative short. Alt data on Search ticking into the single digit growth range will do that\u2026",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Investors cited Gemini 4 Neon taking significant market share on OpenRouter as a reason for GOOGL's rally.",
+   "anchor": "Gemini 4 Neon taking significant market share on OpenRouter,",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Investors cited a report that Google DeepMind's RSI advancements led to faster and better AI model releases as a reason for GOOGL's rally.",
+   "anchor": "a report that GOOGL DeepMind has made RSI advancements so meaningful that they have led to faster and better AI model releases.",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The cybersecurity sector rallied sharply today, with Palo Alto Networks up 11%, CrowdStrike up 8% and Cloudflare up 10%.",
+   "anchor": "The entire cybersecurity complex is on fire today (PANW +11%, CRWD +8%, NET +10%).",
+   "topic": "Cyber vs AI infrastructure trade",
+   "status": "released",
+   "instruments": [
+    "PANW",
+    "CRWD",
+    "NET"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Investors attributed the cybersecurity rally to reports that RSA-2048 encryption could potentially be cracked.",
+   "anchor": "The two most proximate reasons mentioned by investors I asked were reports about RSA-2048 encryption potentially being cracked,",
+   "topic": "Cyber vs AI infrastructure trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "SemiAnalysis published an essay titled 'Cybersecurity Monday: The Covid Moment is Here' that investors cited for the cyber rally.",
+   "anchor": "as well as SemiAnalysis\u2019 essay titled \u201cCybersecurity Monday: The Covid Moment is Here.\u201d",
+   "topic": "Cyber vs AI infrastructure trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The SemiAnalysis essay argued a rush to upgrade encryption could increase outage risk and drive incremental cybersecurity revenue for frontier AI labs.",
+   "anchor": "The essay argued that a rush to upgrade encryption could increase outage risk and drive incremental cybersecurity revenue for frontier AI labs.",
+   "topic": "Cyber vs AI infrastructure trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Schilsky notes commentary from Dario and Leopold added to the cybersecurity discourse, and his call is to buy cyber.",
+   "anchor": "Plus, you had commentary from Dario and Leopold adding to the discourse. \u201cScary Headline\u201d?\u2026 Buy Cyber.",
+   "topic": "Cyber vs AI infrastructure trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Healthcare trading was busier this morning, leaning about 3x better to buy across the floor.",
+   "anchor": "Busier start to the morning coming off the holiday week, with HC leaning ~3x better to buy across the floor.",
+   "topic": "Healthcare desk flow positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "SMMT has seen two-way flow after its data, with hedge funds covering shorts and short supply in the name.",
+   "anchor": "We\u2019ve been two ways in SMMT off the back of their data, seeing a mix of HF covering and short supply.",
+   "topic": "Healthcare desk flow positioning",
+   "status": "released",
+   "instruments": [
+    "SMMT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "CBIO has seen two-way flow on a positive read, with long-only demand and hedge funds trimming.",
+   "anchor": "we\u2019ve been two ways in CBIO given the positive read, seeing LO demand and HFs trimming.",
+   "topic": "Healthcare desk flow positioning",
+   "status": "released",
+   "instruments": [
+    "CBIO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The desk is still seeing demand in VOR, CCCC and CYTK in biotech.",
+   "anchor": "Elsewhere in biotech, we are still seeing demand in VOR and CCCC, along with CYTK.",
+   "topic": "Healthcare desk flow positioning",
+   "status": "released",
+   "instruments": [
+    "VOR",
+    "CCCC",
+    "CYTK"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Medtech is better for sale, with some passive long-only trimming in Abbott.",
+   "anchor": "Medtech is better for sale, with some passive LO trimming in ABT.",
+   "topic": "Healthcare desk flow positioning",
+   "status": "released",
+   "instruments": [
+    "ABT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Medtronic's earnings were disappointing last week.",
+   "anchor": "MDT earnings were disappointing last week",
+   "topic": "Healthcare desk flow positioning",
+   "status": "released",
+   "instruments": [
+    "MDT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "last week"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "If Dexcom's CMS T2 NI announcement does not come within the next couple of weeks, the desk thinks hedge funds will press into year-end.",
+   "anchor": "and if the DXCM CMS T2 NI announcement doesn\u2019t come within the next couple of weeks, we think HFs will press into year-end.",
+   "topic": "Healthcare desk flow positioning",
+   "status": "forecast",
+   "instruments": [
+    "DXCM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "next couple of weeks"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM Market Intelligence remains Tactically Cautious, a view it moved to on November 23rd.",
+   "anchor": "We remain Tactically Cautious. We moved to this Tactically Cautious view on November 23rd",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM moved Tactically Cautious because uncertainty around NVDA and peers and opacity over 2028 and beyond makes Tech longs highly uncertain near-term.",
+   "anchor": "the uncertainty surrounding NVDA and peers and opacity over 2028 and beyond makes Tech longs highly uncertain in the very near-term.\u201d",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Huang's news last Monday was surprising and partly eased concerns around AI ecosystem financing.",
+   "anchor": "Huang's news last Monday was surprising and partly eased the concerns around AI ecosystem financing.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "last Monday"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM thinks a bounce is coming but is not yet convinced it can turn into a sustainable rally.",
+   "anchor": "we do think a bounce is coming but we are not yet convinced that any bounce can turn into a sustainable rally",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM cites AI/Tech headwinds, uncertainty over nascent hiking cycles, and the impact on the FY27 and FY28 earnings outlook as reasons the bounce may not sustain.",
+   "anchor": "given headwinds from AI / Tech, uncertainty over the nascent hiking cycles, and the subsequent impact on the earnings outlook for FY27 and FY28.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "The AI-financing headline led to a 5% squeeze in the market last week.",
+   "anchor": "the headline itself led to a 5% squeeze last week",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "last week"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM recommends staying neutral into this week's NVDA testimony and the earnings catalysts over the next few weeks.",
+   "anchor": "we think it may be prudent to stay neutral, into this week's NVDA testimony and the earnings catalysts over the next few weeks.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "next few weeks"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM would not over-index on NVDA as a single catalyst for the broader Tech trade.",
+   "anchor": "we would not over-index on NVDA as a single catalyst for the broader Tech trade.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "With NVDA headlines stabilizing, JPM sees positioning and earnings as the likely near-term market drivers, with visibility into 2028 the main issue.",
+   "anchor": "With NVDA headlines stabilizing, positioning and earnings are likely to drive the market near term with visibility into 2028 remaining the main issue.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's first condition to flip back to bullish is a positioning reset or reversion.",
+   "anchor": "it seems that (i) positioning reset / reversion would be the start",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's second condition to flip bullish is seeing Cyclicals outperform Defensives or a selloff in its Recession/Stagflation baskets.",
+   "anchor": "see support for the US economic growth story proxied by Cyclicals outperforming Defensives or a selloff in our Recession / Stagflation baskets.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's third condition to flip bullish is a reduction in volatility.",
+   "anchor": "Plus, (iii) a reduction in vol.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's fourth condition to flip bullish is investors having time to digest the news through another earnings season, which starts mid-January.",
+   "anchor": "investors / market needs to travel through time to digest the news and going through another earnings season, which kicks off in mid-Jan.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": "mid-January"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's fifth, positive tail-risk condition to flip bullish is the Fed pausing in December to go again in January or March.",
+   "anchor": "A positive tail-risk would be (v) if the Fed pauses in December to go in Jan / Mar.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "December"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's November 23rd Monetization Menu says a market-neutral approach is prudent.",
+   "anchor": "We think a market-neutral approach is prudent.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "Within Tech, JPM sees Mag7 names and Security Software as the safest areas, with squeeze risk now present in Memory and Semis.",
+   "anchor": "Within Tech, Mag7 names and Security Software appear to be the safest areas though there is now squeeze risk for Memory / Semis",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM suggests using options for those looking to play a Memory/Semis rebound given the squeeze risk.",
+   "anchor": "would suggest using options for those looking to play a rebound.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "If there is an aggressive near-term bounce, JPM thinks longer term being long the S&P 500 equal-weight vs. short the S&P 500, or vs. short the Nasdaq 100 for more gearing, makes sense.",
+   "anchor": "Assuming we see an aggressive near-term bounce, longer-temr we think +SPW vs. -SPX makes sense or +SPW vs. -NDX for those looking for more gearing.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "longer term"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's Monetization Menu expects UK and EU equities to outperform, especially if the Dollar sees profit-taking.",
+   "anchor": "Regionally, UK / EU are likely to outperform especially if we see the Dollar see profit-taking.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "DXY",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM US Market Intelligence - Afternoon Briefing",
+   "claim": "JPM's Monetization Menu expects the Value factor to continue outperforming both Beta and Momentum.",
+   "anchor": "From a factor perspective, Value will continue to outperform both Beta and Momentum.",
+   "topic": "JPM tactical cautious equity view",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30356__jpm-us-market-intelligence-afternoon-briefing.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 69,
+  "matched": 69,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 10,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
