@@ -1,0 +1,240 @@
+{
+ "brief": "Vanda tracks retail single-stock order flow. In 2026 retail stopped being FOMO buyers of almost everything: the share of the 500 most-traded stocks they net buy has fallen from ~70% in Q3 2025 to 42% this quarter, staying below 50% for 37 straight sessions and hitting a post-Covid low of 31% on Monday Nov 23. That buying has concentrated into NVDA and Anthropic (ANT): stripped of those two names, retail net-sold single stocks in 13 of November's first 17 sessions, for -$1.4bn against +$4.4bn into NVDA/ANT, making November the worst month for retail single-stock flows since Covid. Monday's -$346mn ex-NVDA/ANT sale was the largest one-day net sale since March 2020, on a day the Nasdaq rallied almost 7%. On Wed Nov 25, retail sold the open (-$32mn of the day's -$51mn ex-NVDA/ANT flow in the first ten minutes, the 2nd-largest opening sale of the last eight sessions) and kept selling into weakness through the morning. Vanda reads this as retail capitulating rather than acting as buyer of last resort.",
+ "cards": [
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Retail buying has narrowed into two names, NVDA and Anthropic (ANT).",
+   "anchor": "Retail buying has narrowed into two names: NVDA & ANT.",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Excluding NVDA and Anthropic, retail investors net-sold single stocks in 13 of the last 17 sessions this month.",
+   "anchor": "retail investors net-sold single stocks in 13 of the last 17 sessions this month.",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Excluding NVDA and Anthropic, November is set to be the worst month for retail flows into single stocks since Covid.",
+   "anchor": "excluding NVDA & ANT, November is set to be the worst month for retail flows into single stocks since Covid",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Retail investors are net buying only 36% of the 500 most traded stocks today.",
+   "anchor": "RETAIL ARE ONLY NET BUYING 36% OF THE 500 MOST TRADED STOCKS TODAY",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "The share of stocks retail investors net buy has fallen from around 70% in Q3 2025 to 42% this quarter.",
+   "anchor": "the share of stocks they net buy has fallen steadily all year, from around 70% in Q3 2025 to 42% this quarter",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "The share of stocks retail net buy has been below 50% for 37 sessions in a row.",
+   "anchor": "It has now been below 50% for 37 sessions in a row.",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "On Monday, retail hit a post-Covid low, net buying only 31% of stocks and net selling the rest.",
+   "anchor": "it hit a post-Covid low: retail were net buyers of only 31% of stocks and net sellers of the rest",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "After bouncing to 48% of stocks net bought yesterday, the retail buy share was back to 36% as of 11:30 ET today.",
+   "anchor": "After bouncing to 48% yesterday, we're back to 36% as of 11:30 ET.",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "In November, retail have sold -$1.4bn from the rest of the market while NVDA and Anthropic took +$4.4bn in the same period.",
+   "anchor": "retail have sold the rest of the market: -$1.4bn, while NVDA and Anthropic took +$4.4bn in the same period",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Monday's -$346mn ex-NVDA/ANT net sale was the largest one-day net sale since March 2020, on the day the Nasdaq rallied almost 7%.",
+   "anchor": "At -$346mn it was the largest one-day net sale since March 2020, on the day the Nasdaq rallied almost 7%",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Today, ex-NVDA/ANT single-stock flows are negative again at -$51mn so far, against +$120mn into NVDA and Anthropic.",
+   "anchor": "Today is negative again at -$51mn so far, against +$120mn into NVDA and Anthropic.",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Of today's -$51mn ex-NVDA/ANT single name flows, -$32mn came in the first ten minutes as the market gapped lower.",
+   "anchor": "Of today's -$51mn single name flows (ex-NVDA & ANT), -$32mn came in the first ten minutes",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Retail have been net sellers in the opening ten minutes in each of the last eight sessions.",
+   "anchor": "retail have been net sellers in the opening ten minutes in each of the last eight sessions",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Today's opening ten-minute net selling is the second largest of the last eight sessions, after Monday's -$37mn.",
+   "anchor": "today's is the 2nd largest of those after Monday's -$37mn.",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Retail selling has continued today into a weaker tape, albeit in a somewhat orderly way.",
+   "anchor": "This has continued today, with retail selling into a weaker tape (albeit in a somewhat orderly way)",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Vanda Research",
+   "document": "Vanda - Patel - Retail's Worst Month Since Covid When Stripping Out NVDA & ANT - 25 Nov 2026",
+   "claim": "Since today's open, the 10-minute bars where the S&P fell saw -$23mn of net retail selling, while bars where it rose saw +$4mn.",
+   "anchor": "bars where the S&P fell saw -$23mn of net selling, and the bars where it rose saw +$4mn",
+   "topic": "Retail investor selling flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30159__vanda-patel-retail-s-worst-month-since-covid-when-stripping-.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 16,
+  "matched": 16,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
