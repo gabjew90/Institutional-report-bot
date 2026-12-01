@@ -2140,6 +2140,30 @@ def _trace_has_source(tool_trace) -> bool:
     return False
 
 
+def _data_tool_answered(tool_trace) -> bool:
+    """True when a market or league data tool returned data this turn. A
+    chat search is the room's words, not data, and does not count."""
+    return _trace_has_source([t for t in (tool_trace or [])
+                              if isinstance(t, dict) and t.get("tool") != "search_chat_messages"])
+
+
+def _keep_tool_draft(answer: str, evidence: str):
+    """(answer with its unsourced lines cut, lines cut) when a draft built
+    on the turn's own data should stand instead of a search-only retry,
+    else None. It stands when more of its figures are in `evidence` than
+    not, and cutting the lines whose figures are not leaves enough of it
+    (guard_floor.gutted)."""
+    from discord_bot import figure_provenance as _fp
+    from discord_bot import guard_floor as _gf
+    figs, missing = _fp.unsourced_figures(answer or "", evidence or "")
+    if not figs or len(missing) * 2 >= len(figs):
+        return None
+    rep = _fp.check(answer, evidence or "", "")
+    if rep.action not in ("none", "stripped") or _gf.gutted(answer, rep.answer):
+        return None
+    return rep.answer, len(rep.stripped_lines)
+
+
 def _draft_on_own_data(answer: str, evidence: str) -> bool:
     """True when the draft carries figures and every one is in `evidence`
     (the caller passes what code supplied: tool payloads, code-built
@@ -6905,6 +6929,32 @@ async def _ask_07_validation_ladder(
                      _ask_evidence_text(contents, response, question, user_content))))):
         _ground_trigger_web = _ground_trigger_shape = _ground_trigger_calendar = False
         _ask_meta["guards"].append("grounding:tool-sourced")
+    # A turn whose data tools answered keeps its draft (2026-12-01, audit run
+    # 14 A5, A12, A20). The search-only retry replaced drafts built on the
+    # turn's own data with web pages: an ACCH one-week return from the price
+    # tool with a web page's, a fetched ICP price with a web range, an
+    # earnings slate rebuilt from Google in 80 seconds. 23 of the 42 logged
+    # replacements since 09-01 had a data tool answer first. Now such a draft
+    # stays when it is built on that data (more of its figures are in the
+    # turn's own data than not) and the lines carrying a figure nothing supplied can
+    # be cut here without gutting it. Own data is what `_draft_on_own_data`
+    # reads: tool payloads, code-built blocks and the bot's own message
+    # being replied to, never chat or the asker's figures. The retry still
+    # runs for a cause or a denial with nothing behind it, and when the cut
+    # would leave too little.
+    if ((_ground_trigger_web or _ground_trigger_shape or _ground_trigger_calendar)
+            and not _cause_unsourced and not _denial_unsourced and answer
+            and _data_tool_answered(_ask_tool_trace)):
+        try:
+            _kept = _keep_tool_draft(answer, _ask_evidence_text(
+                contents, response, _bot_parent(question), user_content, chat=False))
+            if _kept is not None:
+                _ask_meta["pre_retry_draft"] = answer
+                answer, _cut = _kept
+                _ground_trigger_web = _ground_trigger_shape = _ground_trigger_calendar = False
+                _ask_meta["guards"].append(f"grounding:kept-tool-draft:{_cut}")
+        except Exception as _kpe:
+            log.warning(f"/ask: tool-draft keep check failed (non-fatal): {_kpe}")
     # Only when the clock is the whole question: "is KRX open and why is
     # Samsung down" still needs the search for its second half (code review
     # 2026-10-26).
@@ -6925,6 +6975,8 @@ async def _ask_07_validation_ladder(
             else "calendar"
         )
         _ask_meta["guards"].append("grounding:" + _ground_trigger_name)
+        # the draft the retry may replace, for the ledger (worker only)
+        _ask_meta["pre_retry_draft"] = answer
         log.warning(
             f"/ask: ungrounded answer (q={question[:80]!r}, "
             f"trigger={_ground_trigger_name})"
@@ -8789,6 +8841,7 @@ async def _ask_10_log_and_render(
         await asyncio.to_thread(_at.write_ledger, _at_base, {
             "id": _at_id, "asker_username": asker_username, "channel": channel_name,
             "question": question, "answer": answer, "posted": full, "prompt": user_content,
+            "pre_retry_draft": _ask_meta.get("pre_retry_draft"),
             "route": {k: _ask_meta.get(k) for k in ("route", "kind", "route_shape",
                                                       "route_reason", "guards")},
             "tool_trace": _ask_tool_trace, "tools": _at_tools, "blocks": _at_blocks,
