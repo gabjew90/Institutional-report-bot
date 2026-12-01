@@ -215,11 +215,10 @@ for a in authors:
         print(f"  ERR uid={a['author_id']}: {e}")
 
 scored.sort(key=lambda t: -t[2]["points"])
-print(f"\n{'author':<20s} {'pts':>4s}  W   L   G   PW  PL  ENT  CLS  detail")
+print(f"\n{'author':<20s} {'pts':>4s}  W   L   X   SU  OPEN")
 for name, uid, L in scored[:10]:
     print(
         f"  {(name or '?')[:18]:<18s}  {L['points']:>4d}  "
-        f"{L['entries_won']:>2d}  {L['entries_lost']:>2d}  {L['entries_ghosted']:>2d}  "
-        f"{L['screenshot_wins']:>2d}  {L['screenshot_losses']:>2d}  "
-        f"{L['entries_pending']:>3d}  {L.get('entries_closed_count','?'):>3}"
+        f"{L['wins']:>2d}  {L['losses']:>2d}  {L['expired_no_exit']:>2d}  "
+        f"{L['shown_up_no_exit']:>2d}  {L['open']:>3d}"
     )

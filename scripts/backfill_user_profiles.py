@@ -1262,22 +1262,13 @@ def _load_user_data_from_store(
 
 
 def _format_points_block(user_id: int) -> str:
-    """Render the user's 21-day rolling points ledger.
+    """Render the user's 21-day receipt points for the writer.
 
-    Policy (wins-only, recency-banded — same rule for everyone,
-    including official callers):
-      +2  documented WIN (entry→winning close/trim, or winning
-          screenshot) documented within the last 7 days
-      +1  documented WIN documented 8-21 days ago (half credit)
-       0  everything else: losses, ghosts, pending entries, losing
-          screenshots. They're listed for the qualitative read but
-          never score.
-
-    2026-07-01: this block previously displayed the RETIRED 5/3/2/1
-    point math in the bucket lines while the total used wins-only ×2 —
-    the arithmetic Gemini read didn't add up to the total it was told
-    to use. The lines below now show the real policy, so the math is
-    self-consistent.
+    The points are the record's wins (db.compute_member_points, since
+    2026-12-01): +2 for a winning exit posted in the last 7 days, +1 for
+    one posted 8-21 days ago. Losses, expiries with no exit, positions last
+    shown at a gain with no exit, and open positions score 0 and are listed
+    for the qualitative read.
 
     Final = clip(chatter_base, 50) * activity_factor + receipt_points
     (no upper cap)
@@ -1288,40 +1279,22 @@ def _format_points_block(user_id: int) -> str:
     wr = ledger.get("wins_recent", 0)
     wo = ledger.get("wins_older", 0)
     lines = [
-        f"21-DAY ROLLING POINTS LEDGER{caller_tag} (wins-only,"
-        f" recency-banded — this week's wins score double, older wins"
-        f" half; losses/ghosts/pending never score but are listed for"
-        f" the honest read):",
-        f"  - Documented WINS in the last 7 days   ({wr} × 2 pts)  =  "
-        f"{wr * 2} pts",
-        f"  - Documented WINS 8-21 days ago        ({wo} × 1 pt)   =  "
-        f"{wo} pts",
-        f"  - Entry closed for a LOSS              "
-        f"({ledger['entries_lost']} × 0)  =  0 pts",
-        f"  - Entry GHOSTED (no close; past expiry OR ≥14d open)  "
-        f"({ledger['entries_ghosted']} × 0)  =  0 pts",
-        f"  - Entry PENDING (no close yet; before expiry, <14d)   "
-        f"({ledger['entries_pending']} × 0)  =  0 pts",
-        f"  - LOSING screenshot (close-only)       "
-        f"({ledger['screenshot_losses']} × 0)  =  0 pts",
+        f"21-DAY POINTS LEDGER{caller_tag} (from the trade record: only posted"
+        f" exits at a gain score, this week's double):",
+        f"  - Winning exits in the last 7 days     ({wr} x 2 pts)  =  {wr * 2} pts",
+        f"  - Winning exits 8-21 days ago          ({wo} x 1 pt)   =  {wo} pts",
+        f"  - Losing exits                         ({ledger.get('losses', 0)} x 0)",
+        f"  - Expired with no exit posted          ({ledger.get('expired_no_exit', 0)} x 0)",
+        f"  - Shown at a gain on a screenshot, then expired with no exit posted"
+        f"  ({ledger.get('shown_up_no_exit', 0)} x 0)",
+        f"  - Still open                           ({ledger.get('open', 0)} x 0)",
         f"",
         f"TOTAL RECEIPT POINTS: {ledger['points']}",
         f"",
-        f"(Spec: only documented WINS score — an entry whose position"
-        f" shows a winning close or winning trim, or a standalone"
-        f" winning P&L screenshot. A win documented in the last 7 days"
-        f" = 2 pts; a win 8-21 days old = 1 pt (decays to 0 past 21"
-        f" days). Losses, ghosted entries, pending entries, and losing"
-        f" screenshots all = 0, for members and official callers alike."
-        f" The bucket counts above still describe the trader's full"
-        f" documentation pattern — use them for the qualitative read,"
-        f" not for arithmetic.)",
-        f"",
         f"(Receipt points add ON TOP of the scaled chatter base. Final ="
         f" clip(chatter_base, 50) x activity_factor + receipt_points"
-        f" (no upper cap). Chatter caps at 50 — receipts are the only"
-        f" path past 50, and receipt points have no internal cap of"
-        f" their own. A heavy poster CAN exceed 50 from receipts alone.)",
+        f" (no upper cap). Chatter caps at 50, so receipts are the only"
+        f" path past 50.)",
     ]
     return "\n".join(lines)
 

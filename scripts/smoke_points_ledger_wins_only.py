@@ -1,4 +1,10 @@
-"""Smoke test for the new wins-only +2 points ledger."""
+"""Smoke test for the trader rank's receipt points.
+
+Since 2026-12-01 the points are the trade record's wins (db.trade_tally):
+a close with a gain above 0, +2 when posted in the last 7 days and +1 when
+older. A winning trim, a close with no gain logged, a screenshot of a
+position still held (a mark), a loss and an open position score nothing.
+"""
 
 import sqlite3
 import sys
@@ -7,23 +13,15 @@ from unittest.mock import patch
 
 import db
 
-# Anchor test trades to "now" so they stay inside the lookback window as
-# real-world today advances. The prior hardcoded 2026-06-01/02 dates
-# rotted out of the 14-day window on 2026-06-16, decomposing the
-# entry+close pair into a close-only screenshot win and failing the
-# suite — a pure test-staleness bug, unrelated to scoring logic.
 _NOW = datetime.utcnow()
-_T0 = (_NOW - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%S")  # "open"
-_T1 = (_NOW - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S")  # "close"
+
+
+def _ago(days: float) -> str:
+    return (_NOW - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def _ok(msg):
     print(f"PASS {msg}")
-
-
-def _fail(msg):
-    print(f"FAIL {msg}")
-    sys.exit(1)
 
 
 def _conn_with_trade_history(events: list[tuple]):
@@ -43,156 +41,74 @@ def _conn_with_trade_history(events: list[tuple]):
         c.execute(
             "INSERT INTO analyst_trades (discord_message_id, "
             "discord_attachment_id, author, author_id, posted_at, "
-            "ticker, action, gain_pct, is_trade, tracking_mode, "
-            "extraction_source) "
-            "VALUES (?, ?, 'u', 100, ?, ?, ?, ?, 1, 'member', 'image')",
-            (1000 + i, i, posted_at, ticker, action, gain_pct),
+            "ticker, contract_type, strike, expiry, action, gain_pct, is_trade, "
+            "tracking_mode, extraction_source) "
+            "VALUES (?, ?, 'u', 100, ?, ?, 'call', 100, ?, ?, ?, 1, 'member', 'image')",
+            (1000 + i, i, posted_at, ticker, (_NOW + timedelta(days=30)).date().isoformat(),
+             action, gain_pct),
         )
+    c.commit()
     return c
 
 
-def test_default_window_is_21_days():
-    # 2026-07-01: window widened 14 -> 21 with recency banding, so a
-    # documented edge no longer evaporates at the two-week cliff.
-    c = _conn_with_trade_history([])
+def _points(events, days=21):
+    c = _conn_with_trade_history(events)
     with patch("db.get_connection", return_value=c):
+        return db.compute_member_points(100, days=days)
+
+
+CH = "member-alerts"
+
+
+def test_default_window_is_21_days():
+    with patch("db.get_connection", return_value=_conn_with_trade_history([])):
         result = db.compute_member_points(100)
-    assert result["window_days"] == 21, (
-        f"expected default window_days=21, got {result['window_days']}"
-    )
+    assert result["window_days"] == 21, result
     _ok("default window is 21 days")
 
 
-def test_recency_banding_older_win_half_credit():
-    """A win documented 10 days ago scores 1 pt (half credit), not 2 —
-    and not 0 (the old 14d-cliff killed it entirely at day 15)."""
-    old_open = (_NOW - timedelta(days=12)).strftime("%Y-%m-%dT%H:%M:%S")
-    old_close = (_NOW - timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%S")
-    c = _conn_with_trade_history([
-        (old_open, "open", "MRVL", None, "🕰️-member-alerts-🕰️"),
-        (old_close, "trim", "MRVL", 58.0, "🕰️-member-alerts-🕰️"),
-    ])
+def test_recency_banding():
+    r = _points([(_ago(12), "open", "MRVL", None, CH), (_ago(10), "close", "MRVL", 58.0, CH)])
+    assert r["wins_older"] == 1 and r["wins_recent"] == 0 and r["points"] == 1, r
+    r = _points([(_ago(3), "open", "NVDA", None, CH), (_ago(2), "close", "NVDA", 25.0, CH),
+                 (_ago(16), "open", "CSCO", None, CH), (_ago(15), "close", "CSCO", 60.0, CH)])
+    assert r["wins_recent"] == 1 and r["wins_older"] == 1 and r["points"] == 3, r
+    _ok("a winning exit scores 2 in the last 7 days, 1 when older")
+
+
+def test_only_winning_exits_score():
+    cases = {
+        "winning trim": [(_ago(3), "open", "A", None, CH), (_ago(2), "trim", "A", 40.0, CH)],
+        "close with no gain": [(_ago(2), "close", "B", None, "gain-loss-porn")],
+        "screenshot of a position held": [(_ago(3), "open", "C", None, CH), (_ago(2), "mark", "C", 300.0, CH)],
+        "losing close": [(_ago(3), "open", "D", None, CH), (_ago(2), "close", "D", -30.0, CH)],
+        "open position": [(_ago(2), "open", "E", None, CH)],
+    }
+    for name, events in cases.items():
+        r = _points(events)
+        assert r["points"] == 0, (name, r)
+    r = _points(cases["losing close"])
+    assert r["losses"] == 1, r
+    r = _points(cases["open position"])
+    assert r["open"] == 1, r
+    _ok("trims, gainless closes, marks, losses and open positions score 0")
+
+
+def test_points_match_the_record():
+    events = [(_ago(3), "open", "N", None, CH), (_ago(2), "close", "N", 25.0, CH),
+              (_ago(3), "open", "M", None, CH), (_ago(2), "mark", "M", 120.0, CH)]
+    c = _conn_with_trade_history(events)
     with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100)
-    assert result["entries_won"] == 1, result
-    assert result["wins_older"] == 1 and result["wins_recent"] == 0, result
-    assert result["points"] == 1, (
-        f"a 10-day-old documented win must score 1 (half credit), "
-        f"got {result['points']}"
-    )
-    _ok("banding: 10-day-old winning trim = +1 (half credit, not 0)")
-
-
-def test_recency_banding_mixed_total():
-    """Recent win (2) + older win (1) = 3 total."""
-    old_close = (_NOW - timedelta(days=15)).strftime("%Y-%m-%dT%H:%M:%S")
-    c = _conn_with_trade_history([
-        (_T0, "close", "NVDA", 25.0, "💲-gain-loss-porn-💲"),
-        (old_close, "close", "CSCO", 60.0, "💲-gain-loss-porn-💲"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100)
-    assert result["wins_recent"] == 1 and result["wins_older"] == 1, result
-    assert result["points"] == 3, (
-        f"recent(2) + older(1) must total 3, got {result['points']}"
-    )
-    _ok("banding: recent win 2 + 15-day-old win 1 = 3 pts")
-
-
-def test_ghost_age_decoupled_from_window():
-    """An entry 16 days old with no close must GHOST (fixed 14d rule),
-    not sit pending just because the scoring window widened to 21d."""
-    stale_open = (_NOW - timedelta(days=16)).strftime("%Y-%m-%dT%H:%M:%S")
-    c = _conn_with_trade_history([
-        (stale_open, "open", "GEO", None, "🕰️-member-alerts-🕰️"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100)
-    assert result["entries_ghosted"] == 1, result
-    assert result["entries_pending"] == 0, (
-        "a 16-day-old closeless entry must ghost at the fixed 14d mark"
-    )
-    assert result["points"] == 0, result
-    _ok("ghost age fixed at 14d — decoupled from the 21d scoring window")
-
-
-def test_entry_plus_winning_close_scores_2():
-    today = _T0
-    later = _T1
-    c = _conn_with_trade_history([
-        (today, "open", "AAPL", None, "💲-gain-loss-porn-💲"),
-        (later, "close", "AAPL", 50.0, "💲-gain-loss-porn-💲"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100, days=14)  # wide window
-    assert result["entries_won"] == 1, result
-    assert result["points"] == 2, f"expected 2 pts for 1 win, got {result['points']}"
-    _ok("entry+winning_close = +2 (not +5)")
-
-
-def test_entry_plus_losing_close_scores_0():
-    today = _T0
-    later = _T1
-    c = _conn_with_trade_history([
-        (today, "open", "TSLA", None, "🕰️-member-alerts-🕰️"),
-        (later, "close", "TSLA", -30.0, "🕰️-member-alerts-🕰️"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100, days=14)
-    assert result["entries_lost"] == 1, result
-    assert result["points"] == 0, (
-        f"expected 0 pts for 1 documented loss, got {result['points']}"
-    )
-    _ok("entry+losing_close = 0 (loss earns no points)")
-
-
-def test_screenshot_win_scores_2():
-    today = _T0
-    c = _conn_with_trade_history([
-        (today, "close", "NVDA", 25.0, "💲-gain-loss-porn-💲"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100, days=14)
-    assert result["screenshot_wins"] == 1, result
-    assert result["points"] == 2, result
-    _ok("standalone screenshot win = +2")
-
-
-def test_screenshot_loss_scores_0():
-    today = _T0
-    c = _conn_with_trade_history([
-        (today, "close", "META", -10.0, "💲-gain-loss-porn-💲"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100, days=14)
-    assert result["screenshot_losses"] == 1, result
-    assert result["points"] == 0, result
-    _ok("standalone screenshot loss = 0")
-
-
-def test_ghost_scores_0():
-    """Old policy: ghost = +2 for members. New policy: 0."""
-    # Old open (well past the 14d window so it ghosts).
-    old = "2026-04-01T12:00:00"
-    c = _conn_with_trade_history([
-        (old, "open", "LMT", None, "🕰️-member-alerts-🕰️"),
-    ])
-    with patch("db.get_connection", return_value=c):
-        result = db.compute_member_points(100, days=60)  # widen to capture row
-    # Ghost should be counted but contribute 0 points
-    assert result["points"] == 0, result
-    _ok("aged-out entry (ghost) = 0 pts under new policy")
+        r = db.compute_member_points(100)
+        t = db.trade_tally(author_ids=[100], days=21)
+    assert r["wins"] == t["wins"] == 1 and r["points"] == 2, (r, t)
+    _ok("the rank's wins are the record's wins")
 
 
 if __name__ == "__main__":
-    print("=== wins-only banded ledger smoke ===")
+    print("=== receipt points smoke ===")
     test_default_window_is_21_days()
-    test_recency_banding_older_win_half_credit()
-    test_recency_banding_mixed_total()
-    test_ghost_age_decoupled_from_window()
-    test_entry_plus_winning_close_scores_2()
-    test_entry_plus_losing_close_scores_0()
-    test_screenshot_win_scores_2()
-    test_screenshot_loss_scores_0()
-    test_ghost_scores_0()
+    test_recency_banding()
+    test_only_winning_exits_score()
+    test_points_match_the_record()
     print("\nALL POINTS-LEDGER SMOKE TESTS PASS")

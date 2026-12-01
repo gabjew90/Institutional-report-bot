@@ -1264,315 +1264,53 @@ def format_member_ledger_line(summary: dict) -> str:
 
 
 def compute_member_points(author_id: int, days: int = 21) -> dict:
-    """Rolling points ledger over the last N days (default 21) for one user.
+    """Receipt points for one member's trader rank, over the last `days`.
 
-    Reads BOTH caller-mode rows (official-caller-channel posts) AND
-    member-mode rows (shared-alert posts by non-callers) for this user.
-    Both count toward the trader's points; the only distinction in the
-    ledger is the source label.
+    The rank's points are the record's wins (2026-12-01, owner: "scores
+    nothing", ranks and records agree). Until this date the points paired
+    entries and closes by their own rule: a winning trim scored, a close
+    with no gain logged in gain-loss-porn scored, and a broker screen of a
+    position still held, stored as a close, scored. That last rule gave BK
+    rank #1 on 67 points while his record held 12 winning exits. Now the
+    wins are `trade_tally`'s, the same count the record line, the profile's
+    trade line and /ask's record answers read: a close with a gain above 0.
+    A screenshot of a position still held (a mark) scores nothing, and a
+    position last shown at a gain that expired with no exit posted is
+    counted apart (`shown_up_no_exit`) and scores nothing either.
 
-    Policy (2026-06-02 wins-only, 2026-07-01 recency-banded): ONLY
-    documented WINS score, for everyone — members and official callers
-    alike. Losses, ghosts, pending entries, and losing screenshots all
-    contribute 0 points (they still show in the bucket counts so the
-    qualitative read stays honest).
+    Win value is banded by the day the winning exit was posted, the policy
+    since 2026-07-01:
 
-    Win value is banded by the age of the DOCUMENTING event (the
-    winning close/trim or the winning screenshot):
+        +2  a win posted in the last 7 days
+        +1  a win posted 8..`days` days ago
 
-        +2 — win documented within the last 7 days
-        +1 — win documented 8..N days ago
-
-    This replaces the old hard cliff (win worth full value on day 13,
-    worth nothing on day 15). Recency still dominates — this week's
-    tape is worth double — but a documented edge no longer evaporates
-    because someone took a vacation. Rows older than the window STAY
-    in the DB (never deleted by scoring); they just stop scoring.
-
-    A win event is either:
-      - "entry win": an entry (open/add) in the window whose position
-        shows a winning close — action='close' with gain_pct > 0, or a
-        trim with gain_pct > 0 (a documented profit realization), or
-      - "screenshot win": a close-only row with gain_pct > 0 (or
-        gain_pct=None posted in gain-loss-porn — order tickets carry
-        no gain pill and that channel is structurally a wins channel).
-
-    Ghosting is decoupled from the window: an entry with no close
-    ghosts when past its expiry OR open ≥14 days (fixed), regardless
-    of the ledger window length. Ghosts score 0 either way; the split
-    only matters for the qualitative pending-vs-ghost read.
-
-    Grouping is by (UPPER(ticker), contract_type, strike, expiry). An
-    "entry" is action IN ('open', 'add'). Winning trims group with
-    closes (see above); trims without gain_pct stay neutral.
-
-    Returns:
-        {
-            "points": int,                # wins_recent*2 + wins_older*1
-            "window_days": int,
-            "wins_recent": int,           # wins documented ≤7d ago (+2 each)
-            "wins_older": int,            # wins documented 8..Nd ago (+1 each)
-            "entries_won": int,           # entry + winning close/trim (0..N d)
-            "entries_lost": int,          # entry + losing close (0 pts)
-            "entries_ghosted": int,       # entry, no close, expired/≥14d (0 pts)
-            "screenshot_wins": int,       # close-only, gain > 0
-            "screenshot_losses": int,     # close-only, gain ≤ 0 (0 pts)
-            "breakdown": list[dict],
-        }
+    Losses, expiries with no exit, shown-up positions and open positions
+    score 0 and are returned as counts for the writer's read.
     """
-    if not author_id:
-        return {
-            "points": 0,
-            "window_days": days,
-            "is_official_caller": False,
-            "wins_recent": 0,
-            "wins_older": 0,
-            "entries_won": 0,
-            "entries_lost": 0,
-            "entries_ghosted": 0,
-            "entries_pending": 0,
-            "screenshot_wins": 0,
-            "screenshot_losses": 0,
-            "breakdown": [],
-        }
-    now = datetime.utcnow()
-    today_iso = now.date().isoformat()
-    # SELECT window is slightly larger than the scoring window so the
-    # exact-N-day ghost rule has room to fire. Entries posted at exactly
-    # N days ago need to be visible in the SELECT so the aged-out branch
-    # can ghost them; otherwise they'd fall out of SELECT first and
-    # never get scored. Anything ≥(N+1) days old still falls outside.
-    cutoff = (now - timedelta(days=days + 1)).isoformat()
-    # Ghosting is a judgment about the POSITION (entry with no close,
-    # past expiry or stale), not about the ledger window — fixed at 14d
-    # so widening the scoring window doesn't loosen the ghost read.
-    ghost_age_cutoff = (now - timedelta(days=_db._GHOST_AGE_DAYS)).isoformat()
-    # Recency band: wins documented within the last 7d score 2 pts,
-    # older wins (8..N d) score 1 pt.
-    recent_win_cutoff = (now - timedelta(days=_db._RECENT_WIN_DAYS)).isoformat()
-    # Join chat_messages to recover the source channel for each row.
-    # The channel name is the disambiguator for close-only screenshots
-    # where the order ticket doesn't carry a gain pill: gain-loss-porn
-    # is structurally a wins channel (members post P&L flexes there),
-    # so a close-only with gain_pct=None in that channel is presumed
-    # a win, not a loss. Without the join we have to assume loss for
-    # every gain-less close — which mis-scored DeeP FRieD as 11 losses
-    # on what were actually his win-of-the-month series posts.
-    rows = _db.get_connection().execute(
-        """SELECT at.posted_at, at.action, at.ticker, at.contract_type,
-                  at.strike, at.expiry, at.gain_pct, at.tracking_mode,
-                  cm.channel_name
-             FROM analyst_trades AS at
-        LEFT JOIN chat_messages AS cm
-               ON cm.discord_message_id = at.discord_message_id
-            WHERE at.author_id = ?
-              AND at.is_trade = 1
-              AND at.posted_at > ?
-            ORDER BY at.posted_at ASC""",
-        (int(author_id), cutoff),
-    ).fetchall()
-
-    # Group by contract key — one entry+close pair = one event
-    groups: dict[tuple, list[dict]] = {}
-    for r in rows:
-        key = (
-            (r["ticker"] or "").upper(),
-            (r["contract_type"] or "").lower(),
-            r["strike"],
-            r["expiry"] or "",
-        )
-        groups.setdefault(key, []).append(dict(r))
-
-    entries_won = 0
-    entries_lost = 0
-    entries_ghosted = 0
-    entries_pending = 0  # within window, before expiry, < 14d — not scored yet
-    screenshot_wins = 0
-    screenshot_losses = 0
-    wins_recent = 0   # win documented ≤7d ago → 2 pts
-    wins_older = 0    # win documented 8..Nd ago → 1 pt
-    breakdown: list[dict] = []
-
-    def _band_win(documented_at: str) -> int:
-        """2 pts for a win documented in the last 7d, 1 pt for older."""
-        nonlocal wins_recent, wins_older
-        if (documented_at or "") > recent_win_cutoff:
-            wins_recent += 1
-            return 2
-        wins_older += 1
-        return 1
-
-    for key, events in groups.items():
-        opens = [
-            e for e in events
-            if (e["action"] or "").lower() in ("open", "add")
-        ]
-        # Trims with a gain_pct are profit-realization events on the
-        # position — semantically equivalent to a close for points
-        # purposes ("Trimmed 30%, +3k realized" IS a documented
-        # realization). Group them with closes so an entry+trim+win
-        # counts the same as an entry+close+win, and a standalone
-        # winning trim screenshot scores like a winning close
-        # screenshot. Trims without a gain_pct (size-management only,
-        # no realized P&L visible) stay neutral.
-        closes = [
-            e for e in events
-            if (e["action"] or "").lower() == "close"
-            or (
-                (e["action"] or "").lower() == "trim"
-                and e.get("gain_pct") is not None
-            )
-        ]
-
-        if opens:
-            # User's spec:
-            #   entry + winning close → +5
-            #   entry + losing close  → +3
-            #   entry + no close      → +2 (ghost penalty: 3 - 1)
-            winning_close = None
-            losing_close = None
-            for c in closes:
-                g = c.get("gain_pct")
-                try:
-                    gv = float(g) if g is not None else None
-                except (TypeError, ValueError):
-                    gv = None
-                if gv is not None and gv > 0 and winning_close is None:
-                    winning_close = c
-                elif gv is not None and gv <= 0 and losing_close is None:
-                    losing_close = c
-            if winning_close is not None:
-                entries_won += 1
-                pts = _band_win(winning_close.get("posted_at") or "")
-                breakdown.append({
-                    "kind": (
-                        f"entry → documented win "
-                        f"(+{pts}: {'last 7d' if pts == 2 else 'older, half credit'})"
-                    ),
-                    "points": pts,
-                    "ticker": key[0],
-                    "gain_pct": winning_close.get("gain_pct"),
-                })
-            elif losing_close is not None:
-                entries_lost += 1
-                breakdown.append({
-                    "kind": "entry → close loss (wins-only: 0 pts)",
-                    "points": 0,
-                    "ticker": key[0],
-                    "gain_pct": losing_close.get("gain_pct"),
-                })
-            else:
-                # No close in window. Ghost if EITHER:
-                #   (a) position past its expiration date
-                #   (b) entry posted ≥14d ago (window-edge ghost)
-                # Else: pending — held in suspense, 0 points until
-                # either condition trips or the position closes.
-                earliest_open_at = sorted(
-                    opens, key=lambda x: x["posted_at"]
-                )[0]["posted_at"]
-                expiry_str = key[3]  # 'YYYY-MM-DD' or ''
-                past_expiry = bool(
-                    expiry_str and expiry_str < today_iso
-                )
-                aged_out = earliest_open_at <= ghost_age_cutoff
-                if past_expiry or aged_out:
-                    entries_ghosted += 1
-                    reason = []
-                    if past_expiry:
-                        reason.append(f"past expiry {expiry_str}")
-                    if aged_out:
-                        reason.append(f"open ≥{_db._GHOST_AGE_DAYS}d")
-                    breakdown.append({
-                        "kind": (
-                            f"entry posted, no close (ghost: "
-                            f"{', '.join(reason)}; wins-only: 0 pts)"
-                        ),
-                        "points": 0,
-                        "ticker": key[0],
-                    })
-                else:
-                    entries_pending += 1
-                    breakdown.append({
-                        "kind": (
-                            "entry posted, no close yet (pending — "
-                            f"before expiry, open <{_db._GHOST_AGE_DAYS}d)"
-                        ),
-                        "points": 0,
-                        "ticker": key[0],
-                    })
-        elif closes and not opens:
-            # Close-only / standalone P&L screenshot (no entry in window)
-            # Split on outcome: winning screenshot = +2, losing = +1.
-            # Use the LATEST close in the window for the outcome read.
-            latest_close = sorted(closes, key=lambda x: x["posted_at"])[-1]
-            g = latest_close.get("gain_pct")
-            try:
-                gv = float(g) if g is not None else None
-            except (TypeError, ValueError):
-                gv = None
-            # Channel-based disambiguation for gain-less closes. Order
-            # tickets (Robinhood "Sell to close — Filled at $X.XX") don't
-            # carry a gain pill, so Gemini correctly extracts gain_pct=
-            # None. Members posting these in gain-loss-porn are flexing
-            # wins (the channel is structurally for that); members posting
-            # them elsewhere stay as the conservative loss default.
-            channel = (latest_close.get("channel_name") or "")
-            channel_lower = channel.lower()
-            in_winning_channel = "gain-loss-porn" in channel_lower
-            if gv is not None and gv > 0:
-                screenshot_wins += 1
-                pts = _band_win(latest_close.get("posted_at") or "")
-                breakdown.append({
-                    "kind": (
-                        f"screenshot win (close-only, "
-                        f"+{pts}: {'last 7d' if pts == 2 else 'older, half credit'})"
-                    ),
-                    "points": pts,
-                    "ticker": key[0],
-                    "gain_pct": gv,
-                })
-            elif gv is None and in_winning_channel:
-                # No gain pill visible, but channel signals win.
-                screenshot_wins += 1
-                pts = _band_win(latest_close.get("posted_at") or "")
-                breakdown.append({
-                    "kind": (
-                        f"screenshot win — channel signal "
-                        f"(gain-loss-porn, no gain pill on ticket, +{pts})"
-                    ),
-                    "points": pts,
-                    "ticker": key[0],
-                    "gain_pct": None,
-                })
-            else:
-                screenshot_losses += 1
-                breakdown.append({
-                    "kind": "screenshot loss (close-only, wins-only: 0 pts)",
-                    "points": 0,
-                    "ticker": key[0],
-                    "gain_pct": gv,
-                })
-        # Else: only trims / viewings — no points
-
-    # Wins-only (2026-06-02), recency-banded (2026-07-01): the same rule
-    # for everyone including official callers. Loss/ghost/pending → 0;
-    # a win documented ≤7d ago → 2 pts; a win 8..Nd ago → 1 pt.
-    caller_mode = _db.is_official_caller(int(author_id))
-    total_points = wins_recent * 2 + wins_older * 1
-    return {
-        "points": total_points,
-        "window_days": days,
-        "is_official_caller": caller_mode,
-        "wins_recent": wins_recent,
-        "wins_older": wins_older,
-        "entries_won": entries_won,
-        "entries_lost": entries_lost,
-        "entries_ghosted": entries_ghosted,
-        "entries_pending": entries_pending,
-        "screenshot_wins": screenshot_wins,
-        "screenshot_losses": screenshot_losses,
-        "breakdown": breakdown,
+    out = {
+        "points": 0, "window_days": days, "is_official_caller": False,
+        "wins_recent": 0, "wins_older": 0, "wins": 0, "losses": 0,
+        "expired_no_exit": 0, "shown_up_no_exit": 0, "open": 0, "breakdown": [],
     }
+    if not author_id:
+        return out
+    t = trade_tally(author_ids=[int(author_id)], days=int(days))
+    recent_cutoff = (datetime.utcnow() - timedelta(days=_db._RECENT_WIN_DAYS)).isoformat()
+    from analyst_log.tally import _ts
+    for w in t.get("win_trades") or ():
+        recent = _ts(w.get("posted_at")) > _ts(recent_cutoff)
+        out["wins_recent" if recent else "wins_older"] += 1
+        out["breakdown"].append({
+            "kind": f"winning exit ({'+2, last 7d' if recent else '+1, older'})",
+            "points": 2 if recent else 1,
+            "ticker": w.get("ticker"),
+            "gain_pct": w.get("gain_pct"),
+        })
+    for k in ("wins", "losses", "expired_no_exit", "shown_up_no_exit", "open"):
+        out[k] = int(t.get(k) or 0)
+    out["points"] = out["wins_recent"] * 2 + out["wins_older"]
+    out["is_official_caller"] = _db.is_official_caller(int(author_id))
+    return out
 
 
 def get_member_trade_events(

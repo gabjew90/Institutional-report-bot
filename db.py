@@ -1694,10 +1694,10 @@ _PROFILE_SECTION_SPLIT_RE = __import__("re").compile(
 
 
 # Ledger constants (2026-07-01): scoring window widened to 21d with a
-# recency band — wins ≤7d old score 2 pts, 8..21d score 1 pt. Ghosting
-# stays a fixed 14d judgment about the position, independent of window.
+# recency band: wins 7 days old or newer score 2 pts, 8..21d score 1 pt.
+# Since 2026-12-01 the wins are trade_tally's and a position's state is
+# positions.build's, so the 14-day ghost rule is gone.
 _RECENT_WIN_DAYS = 7
-_GHOST_AGE_DAYS = 14
 
 
 # ---------------------------------------------------------------------

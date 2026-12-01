@@ -45,9 +45,8 @@ for i, r in enumerate(rows):
     try:
         L = _db.compute_member_points(uid, days=21)
     except Exception:
-        L = {"points": 0, "entries_won": 0, "entries_lost": 0,
-             "entries_ghosted": 0, "screenshot_wins": 0,
-             "screenshot_losses": 0}
+        L = {"points": 0, "wins": 0, "losses": 0, "expired_no_exit": 0,
+             "shown_up_no_exit": 0, "open": 0}
     receipts = int(L.get("points") or 0)
     msgs = r["msgs"] or 0
     prev = r["trader_score"]
@@ -58,9 +57,9 @@ for i, r in enumerate(rows):
     new = project(inferred_chatter, msgs, receipts)
     mult = min(1.0, msgs / ACTIVITY_FULL_CREDIT_MSGS)
     wlg = (
-        f"{L['entries_won']}/{L['entries_lost']}/{L['entries_ghosted']}"
+        f"{L['wins']}/{L['losses']}/{L['expired_no_exit']}"
     )
-    pwpl = f"{L['screenshot_wins']}/{L['screenshot_losses']}"
+    pwpl = f"{L['shown_up_no_exit']}/{L['open']}"
     projected.append({
         "name": r["display_name"] or r["username"] or "?",
         "prev": prev, "new": new, "msgs": msgs, "receipts": receipts,
