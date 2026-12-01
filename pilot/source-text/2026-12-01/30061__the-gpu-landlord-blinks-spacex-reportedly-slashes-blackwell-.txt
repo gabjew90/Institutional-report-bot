@@ -1,0 +1,244 @@
+ 
+The GPU Landlord Blinks? SpaceX Reportedly 
+Slashes Blackwell Rents As Anthropic Hands Back 
+50,000 H200s 
+ 
+BY TYLER DURDEN 
+THURSDAY, NOV 26, 2026 - 12:15 PM 
+Last weekend we argued that the one chart AI bulls had left, the relentless rise in GPU rental 
+prices, was a credit crunch in disguise: rents were going up because lenders were leaving the 
+room, not because end demand was exploding. Put differently, GPUs looked scarce mostly 
+because nobody could finance the next cluster. 
+Well, in the past 24 hours we got two more pieces of evidence that compute is becoming far 
+less of a gating factor, and neither one is about credit. 
+First, on Tuesday night, Ramp co-CEO Eric Glyman, who sees what tens of thousands of US 
+businesses actually pay OpenAI and Anthropic, said flatly that AI's Jevons paradox broke over 
+the past two months: token prices keep falling, but usage is no longer rising fast enough to 
+make up for it. 
+Then, a few hours later, SemiAnalysis told its institutional clients that SpaceX has cut the price it 
+charges to rent Nvidia's Blackwell GPUs by as much as a third, and that Anthropic will not 
+renew its contract for a SpaceX cluster of roughly 50,000 H200s, which SpaceX is already 
+shopping to other customers at about $5 an hour. The note itself is behind SemiAnalysis's 
+institutional paywall, but its key points were translated and posted here (and picked up by The 
+Informationunder the headline "AI Stocks' Big Worry: a Chip Glut"): 
+The market didn't wait for the translation. On Tuesday Nvidia (NVDA) fell nearly 6%, giving back 
+part of Monday's 31.5% Jensen-is-back moonshot, while CoreWeave (CRWV) and Nebius 
+(NBIS) each tumbled 11%. This morning, per Goldman's TMT specialist Sean Johnstone, both 
+Nvidia and Anthropic (ANT) were indicated down another 7%. 
+Let's take a closer look at what SpaceX did, why Anthropic walked, and what it means for the 
+most bullish chart in AI. 
+ 
+
+ 
+From $15 To $10 In A Few Weeks 
+Here are the numbers, per the SemiAnalysis note (as translated): 
+●​ SpaceX cut its spot quote for small Blackwell clusters from about $15-15.50 per 
+GPU-hour to $10-12, a 20% to 35% cut. That puts small-cluster pricing in line with what 
+SpaceX quotes its biggest customers, Anthropic and Google, for large clusters. 
+●​ The cut comes just weeks after SemiAnalysis's previous AI cloud TCO update, when 
+rental prices were still rising. 
+●​ Anthropic is not renewing its contract for SpaceX's ~50,000 H200 cluster. SpaceX is 
+re-offering that capacity for early 2027 delivery at about $5 per GPU-hour. 
+●​ Last week's BIS rules on remote access to US chips add more supply: overseas 
+capacity that was rented to Chinese customers now has to find new tenants, which 
+SemiAnalysis expects to pressure 2027 spot rental prices. 
+ 
+The single most important detail is the second bullet. When the price a small buyer pays for a 
+few racks collapses to the price a frontier lab pays for a campus, the scarcity premium is gone. 
+That premium was the whole reason the spot market existed: you paid up because you couldn't 
+get anything else. Now SpaceX, of all landlords, is matching its wholesale price at retail. 
+And the $5 H200 quote is worth a second look. Ornn's index of transacted neocloud rentals had 
+the H200 at $6.53 on Monday, so SpaceX is offering a block of 50,000 of them roughly 23% 
+below where the spot market just cleared (for delivery in 2027, admittedly, which is its own tell 
+about where the landlord thinks prices are going). Napkin math: 50,000 GPUs at $5 for every 
+hour of the year is about $2.2BN in annual rent, if SpaceX can fill all of it. 
+ 
+
+ 
+To be fair, SemiAnalysis is not calling a top. It is sticking with its GB300 assumption of about 
+$50MN per IT megawatt per year (aka $50BN per GW, or $12 per GPU-hour), notes that the 
+new SpaceX quotes fall inside that range, says Vera Rubin will price well above Blackwell, and 
+still sees attractive returns on new Blackwell projects, so it doesn't expect the cut to slow 
+SpaceX's 2027 buildout. Translation: new projects still pencil out, while the rent on everything 
+already built starts to slide. Which, for anyone who lent against that rent, is the whole problem. 
+Elon's Most Flexible Lease 
+None of this should come as a surprise to regular readers. When Anthropic's S-1 came out a 
+month ago, we pointed out that Elon was the landlord: the filing showed Anthropic committed to 
+pay a SpaceX subsidiary up to $120.5BN for Nvidia GPU compute into 2029, about $3.1BN a 
+month once all the capacity was delivered. We also flagged the fine print: after non-cancelable 
+periods ending in January and March 2027, either side could walk on 90 days' notice, which 
+made it the most flexible contract on Anthropic's list, and the one most likely to be repriced. Two 
+weeks later, analyst Jukan relayed notes from an Anthropic meeting with sell-side analysts 
+saying the company would not extend its SpaceX compute deal beyond mid-2027 (neither side 
+confirmed). Now the first block is going back to market. 
+Why H200s? Recall that Colossus 1, the Memphis cluster SpaceX rented to Anthropic in May, is 
+a mishmash of roughly 150,000 H100s, 50,000 H200s and 20,000 GB200s, per Tom's 
+Hardware. The 50,000 figure matches the H200 slice almost exactly (our inference; the reports 
+don't name the site). And Anthropic, now a public company with a stock that is trading below its 
+IPO price, has every reason to stop paying for two-generation-old Hopper capacity it can 
+replace with something cheaper per token. 
+Meanwhile, SpaceX has spent the year turning itself from a would-be frontier lab into one of the 
+AI industry's biggest GPU landlords. Its AI arm laid off roughly 60 people on the Grok Imagine 
+team this month, per The Information, and its model favors spot rentals over long-term 
+commitments, with Vera Rubin as its main new platform next year. A landlord with a lot of new 
+floor space coming and short leases on the old stuff is exactly the kind of landlord that cuts rents 
+first. 
+Which brings us to who gets hurt. In the commentary under the translation, FY30Turbo put it 
+best: 
+But don't rush to declare that AI infrastructure has peaked: $10-12 Blackwell actually lands right 
+in the baseline TCO model of $50 million per MW, new-project IRRs still pencil out, and in the 
+ 
+
+ 
+short term this still won't slow next year's Vera Rubin expansion pace. What really needs to be 
+repriced are the second- and third-tier compute Neoclouds that lack a moat of long-term 
+contracts with big customers and rely on earning spot premiums and harvesting Hopper 
+depreciation dividends — when H200 falls to $5 and small Blackwell clusters lose their 
+premium, the era of GPU rentals when just having the cards meant you could print money is 
+basically over, and from here it's purely a contest of power prices, financing costs, and betting 
+on the Vera Rubin upgrade cycle. 
+In other words, the hyperscalers and the big labs will be fine paying $10 for Blackwell. The 
+neoclouds that borrowed against $15 will not. 
+The Most Bullish Chart, Rolled Over 
+So what does the price data say? The index everyone (including us) has been staring at, Silicon 
+Data's B200 rental index, has stalled: it hit $7.10 on Nov 17, was back there on Nov 20, and has 
+sat at $6.94 for four straight days. But Silicon Data mostly tracks quoted prices. Ornn's indices 
+track transacted neocloud rentals, and there the turn is already visible: 
+ 
+On a daily basis, Ornn's B200 index is down 8.8% from its Nov 8 peak (to $9.07 from 
+6.53 vs 
+9. 94), 𝑖𝑡𝑠𝐻200𝑖𝑛𝑑𝑒𝑥𝑖𝑠𝑑𝑜𝑤𝑛16%𝑓𝑟𝑜𝑚𝑖𝑡𝑠𝑁𝑜𝑣11ℎ𝑖𝑔ℎ(
+10.87 vs $14.23). 
+7. 75), 𝑎𝑛𝑑𝑡ℎ𝑒𝐵𝑙𝑎𝑐𝑘𝑤𝑒𝑙𝑙𝑈𝑙𝑡𝑟𝑎𝐵300𝑖𝑠𝑑𝑜𝑤𝑛24%𝑓𝑟𝑜𝑚𝑖𝑡𝑠𝑚𝑖𝑑−𝑂𝑐𝑡𝑜𝑏𝑒𝑟𝑝𝑒𝑎𝑘(
+Note also that the B300 now trades at the same $10-12 SpaceX is quoting for small Blackwell 
+clusters... a coincidence, maybe. 
+ 
+
+ 
+We'll admit we've been early on this one. Back in September, when Goldman's AI ROIC note 
+said the math works if rental and token prices hold anywhere near current levels, we pointed out 
+that neither was holding: 
+The rental tape then promptly went the other way for two months, for the reasons we laid out on 
+Sunday (lenders slashing advance rates from 80% to 50% pushed buyers who couldn't finance 
+term contracts into the spot market). What has changed since is the supply side: freed-up 
+Anthropic capacity, China-bound capacity forced back onto the market by Washington, and a 
+landlord racing to Vera Rubin. Credit pushed the chart up; supply is now pulling it down. Neither 
+has much to do with how many tokens the end customer actually wants to buy. 
+Jevons, Un-Paradoxed 
+Which brings us to the end customer. The bull case for AI capex has rested on one idea since 
+DeepSeek knocked 17% off Nvidia in January 2025: every cut in the price of intelligence 
+unleashes so much new usage that total spending rises anyway (we were skeptical of "Jevons 
+cope" from day one). Here is how Glyman described what Ramp is now seeing in its card data: 
+What I would say really directly that no one has talked about this, but it's very clear in the data, 
+which is over the last two months, Jevons paradox broke 
+The numbers back him up, at least through October. Token spend on Ramp jumped 42% in July, 
+then grew just 1.5% across August and September combined, and 1.65% in October, with the 
+top 1% of companies (which account for 80% of all business spending on OpenAI and 
+Anthropic) stalling out first. Ramp's lead economist Ara Kharazian put it this way: "A lot of the 
+assumptions that we had about the trajectory of AI spend are starting to break down". Anthropic 
+itself said in a filing that its price cuts reduced revenue growth by about $600MN. In other 
+words, volume kept rising, just not by enough to offset the price cuts. 
+Now put that next to the rental market, and you get the chart that should keep every GPU lender 
+up at night: 
+ 
+
+ 
+ 
+Since late August, the price of renting a B200 on Ornn's index is up 48%, while Ornn's Anthropic 
+token price index has roughly halved, from $1.46 to $0.75 per million tokens. Put simply, the 
+machine got about 50% more expensive to rent, and what it makes got about 50% cheaper to 
+sell. That can work if throughput per GPU rises even faster, or if Jevons delivers the volume. It 
+doesn't work if both the rent and the volume growth go the wrong way at once, which is what the 
+past 24 hours suggest is starting to happen. 
+To be fair (again), the most recent Ramp weekly read looks better: in the week ending Nov 15 
+token spend rose 12% from a month earlier as volume jumped 27.2% and the blended price fell 
+11.2% to $0.45 per million tokens, which is what Jevons looks like when it works. And for a brief 
+moment in August, after token prices crashed 40% and enterprise spend rose 50%, even we 
+wrote that Jevons had just kicked in. One good week doesn't make a trend either way. But 
+Glyman's explanation of the slowdown is the one that should worry the capex crowd most: a lot 
+of the work businesses buy AI for doesn't need a smarter model, so cheaper intelligence beyond 
+"good enough" doesn't create much new demand. 
+It's also the scenario Goldman's Rich Privorotsky warned about six months ago, when 
+DeepSeek and Xiaomi slashed token prices: 
+We wrote back then that the AI narrative had gone "from singularity to tokenomics". And as we 
+noted in October, Goldman's own condition for the capex boom to keep going was that token 
+demand growth outpace the decline in token prices, at a time when realized ROIC across 
+Amazon, Alphabet, Meta, Microsoft and Oracle had already fallen from 40% to 25%, the lowest 
+in Goldman's data going back to 2016. For two months in Ramp's data, it didn't. 
+ 
+
+ 
+Goldman: Oversupply Was Always The Medium-Term Risk 
+The Goldman desks have been circling the same conclusion. Earlier this month, in his "GS 
+Basics" note (available to pro subs), Goldman's Delta-One head wrote: 
+Oversupply, not power or permitting remains the key MT risk. While headline GPU spot rental 
+rates remain supported by physical scarcity, optimization and smaller specialized models are 
+rapidly compressing per token inference costs. The bear argument is no longer that compute 
+cannot be built, but that efficiency breakthroughs could outpace demand growth. 
+Translation: even the desk that once called rental prices the single most important metric in the 
+AI trade now says the headline spot rate was being held up by physical scarcity while the 
+economics underneath deteriorated. Today, that scarcity is starting to disappear too. 
+This morning Goldman's TMT specialist Sean Johnstone, in his TMT Spec Sales note  
+(available to pro subs), told clients that Jensen's return is not a clearing event for semis, listing 
+among the sector's unresolved problems "the risk that oversupply and inference efficiency gains 
+reduce compute demand," before adding what it would take to change that: 
+A sustained re-rating needs better rates, credit and financing conditions, the ability to deploy 
+datacentre capacity, and Q4 evidence—particularly from foundation-model companies—that AI 
+revenue can grow enough to justify capex. 
+And as if on cue, Johnstone flags the credit side: 
+Credit: CoreWeave bonds hit record lows as HPE Financial Services explicitly avoids 
+neocloud/high-risk financing. On the call saying that while its financing arm supports broader AI 
+adoption, it steers clear of extending credit to specialized, capital-intensive AI cloud startups. 
+Again highlights tightening credit availability for pure-play GPU landlords that rely on leverage. 
+Think about what that combination means for a mid-market neocloud. On Sunday the problem 
+was that lenders were cutting advance rates. Now the collateral is losing value too: a GPU that 
+rented for $15 an hour last month and $10-12 today supports a lot less debt, and the same 
+lenders who were already nervous now have a SemiAnalysis note telling them spot rates are 
+heading lower into 2027. As Liquid Compute's Stanley Lee warned on Odd Lots last week, it 
+only takes one story about falling GPU residual values for private credit to re-examine its priors. 
+That story landed overnight. 
+The bulls have a reply, and it deserves a hearing. Dell, which raised its full-year EPS guidance 
+by 16% on Tuesday night on a big AI server beat, says it sees no slowdown, and Dell COO Jeff 
+Clarke told analysts that "In fact, we think the demand is further ahead of supply in calendar ’27 
+than it’s been in ’26". CoreWeave's Michael Intrator still insists demand for compute is growing 
+ 
+
+ 
+faster than the industry can build, and SemiAnalysis itself thinks new Blackwell projects pencil 
+out at $10-12. All fair, and note that Dell sells the servers, CoreWeave rents them, and 
+SemiAnalysis sells the TCO model. Nobody selling picks has ever called the end of a gold rush. 
+The negative data center news also means it's time to update our casualty list. SpaceX's rent 
+cut is the first entry that is about the price of compute itself rather than the financing, power or 
+permits around it: 
+ 
+
+ 
+ 
+ 
+
+ 
+The Shortage Ends With A Discount 
+Here is the irony. This morning the BEA revised Q3 GDP sharply higher to 4.3%, on the biggest 
+AI capex-driven investment surge since Covid. The money to build the next wave of capacity is 
+still flowing (for now), just as the rent on the last wave starts to roll over. That is the textbook 
+sequence of an overbuild: capacity ordered at peak scarcity prices arrives just as the scarcity 
+disappears. 
+Goldman's Tony Pasquariello, in his pre-Thanksgiving "markets / macro" note this morning (also 
+available to pro subs), put up a one-year chart of semis that he warned is only for strong 
+stomachs, and offered this: 
+ii. not for the faint of heart: a simple plot of semiconductors over the past year. if anything, this 
+understates the magnitude of the intraday gaps. and, to say it again, my guess is we’ll look back 
+at Q2 as some form of a mini bubble: 
+The optimists will say one landlord cutting prices is one data point, and that a $10 Blackwell is 
+still a very profitable Blackwell. Maybe. But we now have one of the biggest GPU landlords 
+matching wholesale at retail, the biggest AI lab handing back 50,000 GPUs, Washington 
+pushing China-bound capacity back onto the market, transacted rental indices rolling over, and 
+the corporate card data showing that cheaper tokens no longer buy proportionally more 
+demand. Our bet is that this is the beginning of the glut, not a blip, and that the neoclouds who 
+levered up against $15 rents (and the private credit funds that lent to them) find out first. 
+Because if the most bullish chart in AI was a credit crunch on the way up, it's going to be a 
+supply glut on the way down. 
+Much more in the full Goldman TMT Spec Sales note, and Pasquariello's "markets / macro" 
+note all available to pro subs. 
+ 
+ 
