@@ -71,8 +71,15 @@
    "failed": 0,
    "in_pulse_window": true,
    "quiet": true
+  },
+  {
+   "run_id": "46697917498",
+   "finished_utc": "18:08",
+   "total": 25,
+   "failed": 0,
+   "in_pulse_window": false
   }
  ],
- "reader_failure_rate": null,
+ "reader_failure_rate": 0.0,
  "collided_with_pulse_window": false
 }
