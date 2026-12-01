@@ -1,0 +1,587 @@
+{
+ "brief": "ZeroHedge relays Canaccord analyst George Gianarikas, who argues Huang's resignation, board refusal, White House pressure and reinstatement (NVDA +31.5%, +$952bn market cap) fixed nothing, because the real problem is AI's order book, not its org chart. Nvidia's $530bn of circular financing commitments made one CEO's exit systemic, evidenced by record-wide CDS and S&P's AA CreditWatch negative; a late rally and Beijing's 'national team' buying papered over the week. Gianarikas frames this as a bullwhip effect: a small demand wobble amplifies up the supply chain. His evidence predates the Huang saga: SoftBank over-reserved gas turbines and is now defaulting; Altman told Samsung executives AI memory demand has been double-counted because every chipmaker assumes it wins most of OpenAI/Anthropic's budget, while 1% of enterprises drive 80% of that spending and it has stalled; Musk predicts chips will sit unpowered by year-end. Separately, Canaccord sees Waymo's highway ban as bullish for Aurora, Uber and Lyft (Hold, turning constructive), and flags Ameresco (sum-of-parts ~5x 2027 EV/EBITDA, $61 target vs $21.23) and rare-earth insider buying (MP, USAR) as contrarian value.",
+ "cards": [
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Nvidia (NVDA) closed up 31.5% on the day Huang was reinstated as CEO, adding $952 billion in market cap, the biggest one-day gain for any company on record.",
+   "anchor": "Nvidia (NVDA) closed up 31.5%, adding $952 billion in market cap, the biggest one-day gain for any company on record.",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "By the Wednesday after Nvidia's reinstatement rally, the Nasdaq 100 was down 20% from its peak and red for 2026.",
+   "anchor": "the Nasdaq 100 was down 20% from its peak and red for 2026",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Nvidia's credit default swaps were at a record wide by the Wednesday after Huang's reinstatement.",
+   "anchor": "Nvidia's CDS was at a record wide",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "S&P put Nvidia's AA credit rating on CreditWatch negative, citing governance and key-man risk.",
+   "anchor": "S&P had put the company's AA rating on CreditWatch negative, citing governance and key-man risk",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "A late-session ramp and buying by Beijing's 'national team' rescued US stocks that week.",
+   "anchor": "A late ramp and Beijing's \"national team\" then rescued the week",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Nvidia's circular AI financing deals (equity stakes, buy-backs, lease guarantees) total $530 billion of commitments and guarantees.",
+   "anchor": "The total: $530 billion of commitments and guarantees.",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's Gianarikas illustrates the AI supply-chain bullwhip effect: a 10% bump in consumer demand becomes 20% at the retailer, 40% at the distributor and 80% at the factory.",
+   "anchor": "a 10% bump in consumer demand becomes 20% at the retailer, 40% at the distributor and 80% at the factory",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "SoftBank's Masayoshi Son over-reserved a large chunk of the US gas turbine market in 2025.",
+   "anchor": "Masayoshi Son got so carried away in 2025 that he reserved a large chunk of the US market for gas turbines",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2025"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Elon Musk said SoftBank is defaulting on its turbine orders.",
+   "anchor": "SoftBank is defaulting on their turbine orders",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "OpenAI CEO Sam Altman told Samsung executives there has been double-counting of AI memory demand, with only OpenAI and Anthropic actually driving the growth.",
+   "anchor": "there has been double-counting of demand,\" and that only two companies, OpenAI and Anthropic, are actually driving the growth.",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Elon Musk predicted large AI compute clusters would have chips that cannot be turned on due to power constraints by the end of 2026.",
+   "anchor": "we start hitting where people can't turn the chips on for large clusters towards the end of this year",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "end of 2026"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "ZeroHedge had previously described unlit AI chip components as a $1 trillion inventory paperweight.",
+   "anchor": "unlit components were \"a $1 TN inventory paperweight.\"",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "1% of companies account for 80% of OpenAI and Anthropic's spending, and that spending has stalled.",
+   "anchor": "1% of companies account for 80% of OpenAI and Anthropic spending, and that spending has stalled",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Ramp's CEO said this week that AI's Jevons paradox broke.",
+   "anchor": "a point Ramp's CEO hammered home this week when he said AI's Jevons paradox broke",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Huang's reinstatement fixed Nvidia's org chart but did nothing to fix the AI industry's double-counted order book.",
+   "anchor": "One phone call fixed the org chart. Nobody has fixed the order book.",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "ZeroHedge says its money is on the bullwhip effect, not Huang's reinstatement, determining what breaks next in AI markets.",
+   "anchor": "Our money is on the bullwhip.",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Yann LeCun said current AI has superintelligence but still lacks level-5 autonomous driving, a skill most 17-year-olds learn in 20 hours.",
+   "anchor": "We have superintelligence, yet we still don't have level-5 autonomous driving.",
+   "topic": "Robotaxi highway safety setback",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Waymo pulled its driverless cars off freeways nationwide after California's DMV called them an imminent hazard for wandering into active construction zones.",
+   "anchor": "Waymo, which pulled its driverless cars off freeways nationwide after California's DMV called them an \"imminent hazard\" for repeatedly wandering into active construction zones",
+   "topic": "Robotaxi highway safety setback",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Tesla keeps its no-safety-rider robotaxis off highways altogether and confined to geofenced, low-speed zones.",
+   "anchor": "Tesla, meanwhile, keeps its no-safety-rider robotaxis off highways altogether and inside geofenced, low-speed zones",
+   "topic": "Robotaxi highway safety setback",
+   "status": "released",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord rates Tesla (TSLA) a Buy.",
+   "anchor": "it rates TSLA a Buy, Singularity or not",
+   "topic": "Robotaxi highway safety setback",
+   "status": "forecast",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's Gianarikas sees the robotaxi highway limitation as a win for autonomous trucking company Aurora (AUR).",
+   "anchor": "Gianarikas sees the highway wall as a win for autonomous trucker Aurora (AUR)",
+   "topic": "Robotaxi highway safety setback",
+   "status": "forecast",
+   "instruments": [
+    "AUR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's Gianarikas sees the robotaxi highway limitation as good news for Uber (UBER) and Lyft (LYFT) since robotaxis can only take so much share from incumbents until freeway driving is cracked.",
+   "anchor": "good news for Uber (UBER) and Lyft (LYFT): until somebody cracks freeway driving, robotaxis can only take so much share from the incumbents",
+   "topic": "Robotaxi highway safety setback",
+   "status": "forecast",
+   "instruments": [
+    "UBER",
+    "LYFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord has Hold ratings on Uber (UBER) and Lyft (LYFT) but is getting more constructive on them at current prices.",
+   "anchor": "Canaccord has Hold ratings on both, but says that at current prices it is getting more constructive on them.",
+   "topic": "Robotaxi highway safety setback",
+   "status": "forecast",
+   "instruments": [
+    "UBER",
+    "LYFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's price target implies a 355% gap to Aurora's (AUR) current share price.",
+   "anchor": "the gaps between price and target show by how much: 355% for Aurora, 187% for Ameresco, 95% for MP.",
+   "topic": "Robotaxi highway safety setback",
+   "status": "target",
+   "instruments": [
+    "AUR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's price target implies a 187% gap to Ameresco's (AMRC) current share price.",
+   "anchor": "the gaps between price and target show by how much: 355% for Aurora, 187% for Ameresco, 95% for MP.",
+   "topic": "Ameresco rare earth picks",
+   "status": "target",
+   "instruments": [
+    "AMRC"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's price target implies a 95% gap to MP Materials' (MP) current share price.",
+   "anchor": "the gaps between price and target show by how much: 355% for Aurora, 187% for Ameresco, 95% for MP.",
+   "topic": "Ameresco rare earth picks",
+   "status": "target",
+   "instruments": [
+    "MP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord cut its price target on USA Rare Earth (USAR) from $32 in April to $10.",
+   "anchor": "Canaccord's target was $32 in April and is $10 today",
+   "topic": "Ameresco rare earth picks",
+   "status": "target",
+   "instruments": [
+    "USAR"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Ameresco (AMRC) put its biofuels and renewable natural gas business into a joint venture with HASI called Neogenyx Fuels, keeping a 70% stake.",
+   "anchor": "Ameresco put its biofuels and renewable natural gas business into a joint venture with HASI called Neogenyx Fuels, keeping 70%",
+   "topic": "Ameresco rare earth picks",
+   "status": "released",
+   "instruments": [
+    "AMRC",
+    "HASI"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "May 2026"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "The Ameresco-HASI joint venture, Neogenyx Fuels, was valued at a post-money enterprise value of $1.8 billion.",
+   "anchor": "at a post-money enterprise value of $1.8 billion",
+   "topic": "Ameresco rare earth picks",
+   "status": "released",
+   "instruments": [
+    "AMRC",
+    "HASI"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "By Canaccord's estimate, the biofuels/RNG joint venture business is only about 27% of Ameresco's (AMRC) EBITDA.",
+   "anchor": "By Canaccord's estimate that business is only about 27% of Ameresco's EBITDA",
+   "topic": "Ameresco rare earth picks",
+   "status": "released",
+   "instruments": [
+    "AMRC"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "After backing out its retained joint-venture stake, the rest of Ameresco (AMRC) trades at about 5x 2027 EV/EBITDA, by Canaccord's estimate.",
+   "anchor": "the other three-quarters of the company trades at about 5x 2027 EV/EBITDA",
+   "topic": "Ameresco rare earth picks",
+   "status": "forecast",
+   "instruments": [
+    "AMRC"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Ameresco (AMRC) closed at $21.23 on the Tuesday referenced in Canaccord's note.",
+   "anchor": "The stock closed Tuesday at $21.23. The target is $61.",
+   "topic": "Ameresco rare earth picks",
+   "status": "level",
+   "instruments": [
+    "AMRC"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord's price target on Ameresco (AMRC) is $61.",
+   "anchor": "The stock closed Tuesday at $21.23. The target is $61.",
+   "topic": "Ameresco rare earth picks",
+   "status": "target",
+   "instruments": [
+    "AMRC"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Canaccord thinks Ameresco (AMRC) could lead work on prototype military installations able to run independently of civilian utilities for 30 days on microgrids and nuclear power.",
+   "anchor": "the goal is a prototype installation that can run independently of civilian utilities for 30 days on microgrids and nuclear power",
+   "topic": "Ameresco rare earth picks",
+   "status": "forecast",
+   "instruments": [
+    "AMRC"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "Three MP Materials (MP) insiders (the CFO, COO and a director) bought about $3.57 million of stock in eight transactions in mid-November.",
+   "anchor": "three MP Materials (MP) insiders, the CFO, the COO and a director, bought about $3.57 million of stock in eight transactions",
+   "topic": "Ameresco rare earth picks",
+   "status": "released",
+   "instruments": [
+    "MP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "Nov 10-17"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "USA Rare Earth's (USAR) chairman bought 450,000 shares for about $3.0 million on Nov 17 and 18.",
+   "anchor": "USA Rare Earth's chairman bought 450,000 shares for about $3.0 million on Nov 17 and 18.",
+   "topic": "Ameresco rare earth picks",
+   "status": "released",
+   "instruments": [
+    "USAR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "Nov 17-18"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "ZeroHedge flagged MP Materials (MP) as the best-positioned rare earth name in July 2025, hours before a Pentagon deal sent the stock up 43%.",
+   "anchor": "flagged MP as the best-positioned name, hours before the Pentagon deal sent it up 43%",
+   "topic": "Ameresco rare earth picks",
+   "status": "released",
+   "instruments": [
+    "MP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "July 2025"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "MP Materials (MP) previously traded at $40.17 against Canaccord's $82 price target.",
+   "anchor": "when MP traded at $40.17 against an $82 target",
+   "topic": "Ameresco rare earth picks",
+   "status": "target",
+   "instruments": [
+    "MP"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Patched With Duct Tape : Canaccord Says Jensen's Return Fixed Nothing As AI's Bullwhip Finally Cracks",
+   "claim": "MP Materials (MP) now trades at $35.91 against Canaccord's $70 price target.",
+   "anchor": "It is now $35.91 against a $70 target",
+   "topic": "Ameresco rare earth picks",
+   "status": "target",
+   "instruments": [
+    "MP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30500__patched-with-duct-tape-canaccord-says-jensen-s-return-fixed-.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 39,
+  "matched": 39,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
