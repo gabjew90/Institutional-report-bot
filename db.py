@@ -1750,6 +1750,7 @@ from db_parts.analyst import (  # noqa: E402,F401
     insert_text_extracted_trade_if_not_dup,
     known_trade_caller_names,
     mark_expired_analyst_positions,
+    recheck_exits,
     expired_rows_missing_close,
     set_expiry_closes,
     prune_bot_book_posts,

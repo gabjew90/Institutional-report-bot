@@ -88,7 +88,8 @@ def test_each_trader_is_built_alone_and_counted_once():
     # trader 8's NVDA close is his own result, not a second exit of trader 7's alert
     assert (t["wins"], t["losses"]) == (2, 2)
     assert t["by_trader"][8] == {"wins": 0, "losses": 1, "expired_no_exit": 0, "expired_worthless": 0,
-                                 "expired_in_money": 0, "open": 0, "opened": 0, "win_rate_pct": 0.0,
+                                 "expired_in_money": 0, "shown_up_no_exit": 0, "open": 0, "opened": 0,
+                                 "win_rate_pct": 0.0,
                                  "win_rate_worthless_pct": None}
     # a trader with nothing inside the window is not one of the traders
     old = [("2026-09-01T15:00", "IBM", "call", 300, "2026-09-05", "close", None, 10.0, MAIN)]

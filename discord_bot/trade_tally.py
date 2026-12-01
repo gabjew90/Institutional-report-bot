@@ -356,9 +356,11 @@ def run(spec: dict, asker_id: int | None, channel_id: int | None,
         t = db.trade_tally(channel_id=chan, **filt)
         label = f"**#{_cc.short_channel(chans.get(int(chan), '') or str(chan))}**" if chan else "**The room**"
         active = sorted(t["by_trader"].items(),
-                        key=lambda kv: -(kv[1]["wins"] + kv[1]["losses"] + kv[1]["expired_no_exit"]))
+                        key=lambda kv: -(kv[1]["wins"] + kv[1]["losses"] + kv[1]["expired_no_exit"]
+                                         + kv[1].get("shown_up_no_exit", 0)))
         top_ids = [a for a, c in active[:TOP_TRADERS]
-                   if isinstance(a, int) and c["wins"] + c["losses"] + c["expired_no_exit"]]
+                   if isinstance(a, int) and c["wins"] + c["losses"] + c["expired_no_exit"]
+                   + c.get("shown_up_no_exit", 0)]
         names, _ = db.chat_names(author_ids=top_ids)
         subjects.append({
             "label": label, "tally": t, "members": len(t["by_trader"]),
@@ -396,6 +398,16 @@ def _at_expiry(c: dict) -> str:
             + (f", {rest:,} not priced" if rest > 0 else "") + ")")
 
 
+def _shown_up(t: dict) -> str:
+    """The positions last seen on a screenshot at a gain that expired with
+    no exit posted: their own figure, in no win rate (owner, 2026-12-01)."""
+    n = t.get("shown_up_no_exit", 0)
+    if not n:
+        return ""
+    return (f". {_n(n, 'more position')} expired with no exit posted after a screenshot "
+            "showed " + ("it" if n == 1 else "them") + " at a gain, counted in neither rate")
+
+
 def _lead(label: str, where: str, t: dict) -> str:
     closes = t["wins"] + t["losses"]
     exp = t["expired_no_exit"]
@@ -403,7 +415,7 @@ def _lead(label: str, where: str, t: dict) -> str:
         tail = "no close with a result logged"
         if exp:
             tail += f", and {_n(exp, 'position')} expired with no exit posted{_at_expiry(t)}"
-        return f"→ {label}{where}: {tail}"
+        return f"→ {label}{where}: {tail}{_shown_up(t)}"
     out = (f"→ {label}{where}: win rate **{_rate_of_closes(t)}%** of the {_n(closes, 'close')} with a "
            f"result (**{t['wins']:,}** {'win' if t['wins'] == 1 else 'wins'}, "
            f"**{t['losses']:,}** {'loss' if t['losses'] == 1 else 'losses'})")
@@ -423,7 +435,7 @@ def _lead(label: str, where: str, t: dict) -> str:
         out += (f", or **{round(t['win_rate_pct'])}%** when the {_n(exp, 'position')} that expired "
                 "with no exit posted " + ("is" if exp == 1 else "are") + " counted as "
                 + ("a loss" if exp == 1 else "losses") + _at_expiry(t))
-    return out
+    return out + _shown_up(t)
 
 
 def _detail(t: dict, split: bool) -> list[str]:
@@ -467,7 +479,8 @@ def _detail(t: dict, split: bool) -> list[str]:
 
 def _short(c: dict) -> str:
     s = f"{c['wins']}W {c['losses']}L"
-    return s + (f" {c['expired_no_exit']} expired" if c["expired_no_exit"] else "")
+    s += f" {c['expired_no_exit']} expired" if c["expired_no_exit"] else ""
+    return s + (f" {c['shown_up_no_exit']} shown up, no exit" if c.get("shown_up_no_exit") else "")
 
 
 def lines(res: dict) -> list[str]:

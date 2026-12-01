@@ -31,6 +31,12 @@ exit is matched to its open wherever each was posted. What is counted:
             `expired_in_money` (expiry_outcome.py), and
             `win_rate_worthless_pct` counts only the worthless ones as
             losses, once every such expiry is priced.
+  shown up  a position that expired with no exit posted, whose newest
+            event is a screenshot of it held at a gain (`shown_up_no_exit`,
+            2026-12-01). Until then those screenshots were stored as
+            winning closes: 150 of the room's 227 "wins" over 30 days. The
+            outcome is unknown either way, so the owner's rule is its own
+            figure, in no win rate.
   open      a position opened in the window, not expired, not closed
 
 A close is counted by the day it was posted, an expiry and an open by the
@@ -72,7 +78,7 @@ def _kind(p: dict) -> str:
 
 def _zero() -> dict:
     return {"wins": 0, "losses": 0, "expired_no_exit": 0, "expired_worthless": 0,
-            "expired_in_money": 0, "open": 0, "opened": 0}
+            "expired_in_money": 0, "shown_up_no_exit": 0, "open": 0, "opened": 0}
 
 
 def _trade(p: dict, e: dict | None, gain: float | None, trader) -> dict:
@@ -133,7 +139,7 @@ def build(rows: list[dict], *, since: str, until: str | None = None, today: date
     total = _zero()
     kinds = {k: _zero() for k in KINDS}
     traders: dict = {}
-    wins, losses, silent = [], [], []
+    wins, losses, silent, shown_up = [], [], [], []
     flat = discarded = no_entry = 0
 
     for trader, trows in by_trader.items():
@@ -167,7 +173,13 @@ def build(rows: list[dict], *, since: str, until: str | None = None, today: date
                 (wins if g > 0 else losses).append(_trade(p, e, g, trader))
                 if p["entry"] is None:
                     no_entry += 1
-            if entered and p["status"] == "expired_no_exit":
+            shown = P.last_mark_gain(p) if entered and p["status"] == "expired_no_exit" else None
+            if shown is not None and shown > 0:
+                # last seen on a screenshot at a gain, no exit ever posted
+                # (owner, 2026-12-01): its own count, in no win rate
+                add("shown_up_no_exit")
+                shown_up.append({**_trade(p, None, None, trader), "last_shown_gain_pct": shown})
+            elif entered and p["status"] == "expired_no_exit":
                 add("expired_no_exit")
                 # what the contract was worth at expiry, when the sweep
                 # stored the underlying's close (expiry_outcome.py)
@@ -205,4 +217,5 @@ def build(rows: list[dict], *, since: str, until: str | None = None, today: date
         "win_trades": sorted(wins, key=lambda t: _ts(t["posted_at"]), reverse=True),
         "loss_trades": sorted(losses, key=lambda t: _ts(t["posted_at"]), reverse=True),
         "silent_expiry_trades": sorted(silent, key=lambda t: t["expiry"] or "", reverse=True),
+        "shown_up_trades": sorted(shown_up, key=lambda t: t["expiry"] or "", reverse=True),
     }

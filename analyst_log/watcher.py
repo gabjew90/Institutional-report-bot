@@ -826,7 +826,7 @@ async def watch_message(
             )
 
         try:
-            db.record_analyst_trade(
+            stored = db.record_analyst_trade(
                 discord_message_id=message.id,
                 discord_attachment_id=att.id,
                 author=author_name,
@@ -850,8 +850,10 @@ async def watch_message(
             log.error(f"Analyst log: DB insert failed: {e}", exc_info=True)
             continue
 
-        # Announce only for official-caller posts (see caption-path note above).
-        if is_trade and norm_tracking_mode == "caller":
+        # Announce only for official-caller posts (see caption-path note
+        # above), and not a screenshot of a position still held: the log
+        # stored it as a mark, not the exit it was read as.
+        if is_trade and norm_tracking_mode == "caller" and stored != "mark":
             await _announce_to_channel(bot, message, extracted, author_name, caller=caller)
 
 

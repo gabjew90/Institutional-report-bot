@@ -958,6 +958,14 @@ def set_chat_image_ocr(
         (ocr_text, status, int(discord_message_id)),
     )
     conn.commit()
+    if status == "success" and cur.rowcount > 0:
+        # a screenshot already stored as an exit is checked against the
+        # screen's text now that it exists (analyst_log/exit_evidence.py)
+        try:
+            _db.recheck_exits(discord_message_id=int(discord_message_id))
+        except Exception as e:
+            import logging
+            logging.getLogger(__name__).warning(f"exit re-check after OCR failed: {e}")
     return cur.rowcount > 0
 
 

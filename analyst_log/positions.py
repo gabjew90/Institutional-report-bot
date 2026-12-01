@@ -26,6 +26,11 @@ from datetime import date, datetime, timezone
 
 OPENS = ("open", "add")
 EXITS = ("trim", "close")
+# A screenshot of a position still held (analyst_log/exit_evidence.py,
+# 2026-12-01). It is never an exit. It starts a position when none is open
+# for that contract, because it shows the position was opened, and is
+# otherwise part of the position it shows.
+MARK = "mark"
 
 
 def contract_key(r: dict) -> tuple:
@@ -111,6 +116,7 @@ def build(rows: list[dict], today: date | None = None) -> list[dict]:
       opens      every open and add row of the position
       exits      every trim and close row, in order
       rows       every row of the position, repeats of one post included
+      marks      the screenshots of it held (action 'mark'), oldest first
       closed     True when one of the exits is a close
       expired    the expiry has passed
       status     "closed" | "open" | "expired_no_exit" | "expired_after_trim"
@@ -119,7 +125,7 @@ def build(rows: list[dict], today: date | None = None) -> list[dict]:
     by_key: dict[tuple, list[dict]] = {}
     for r in sorted(rows, key=lambda x: x.get("posted_at") or ""):
         act = (r.get("action") or "").lower()
-        if act not in OPENS and act not in EXITS:
+        if act not in OPENS and act not in EXITS and act != MARK:
             continue
         by_key.setdefault(contract_key(r), []).append(r)
 
@@ -136,11 +142,12 @@ def build(rows: list[dict], today: date | None = None) -> list[dict]:
             status = "expired_after_trim" if exits else "expired_no_exit"
         else:
             status = "open"
+        marks = [r for r in rows_ if (r.get("action") or "").lower() == MARK]
         out.append({
             "key": key, "ticker": key[0], "strike": key[1],
             "contract_type": (ref.get("contract_type") or "").lower() or None,
             "expiry": expiry, "entry": entry, "opens": opens, "exits": exits,
-            "rows": rows_,
+            "rows": rows_, "marks": marks,
             "closed": closed, "expired": expired, "status": status,
         })
 
@@ -148,6 +155,14 @@ def build(rows: list[dict], today: date | None = None) -> list[dict]:
         entry, opens, exits, rows_, seen = None, [], [], [], set()
         for e in events:
             act = (e.get("action") or "").lower()
+            if act == MARK:
+                closed_now = any((x.get("action") or "").lower() == "close" for x in exits)
+                if not closed_now and (entry is not None or exits):
+                    # the position it shows is already in the log
+                    rows_.append(e)
+                    continue
+                # no position open for this contract: the screen shows one
+                act = "open"
             if act in OPENS and exits:
                 # an open after an exit is the next position, even when it
                 # carries the same day and price as the first entry
@@ -214,14 +229,28 @@ def dollars_per_contract(p: dict, exit_row: dict, gain: float | None) -> float |
     return round(ep * gain, 2)
 
 
+def last_mark_gain(p: dict) -> float | None:
+    """The gain on the newest screenshot of the position held, when it is
+    the newest event of the position (no trim or close after it)."""
+    marks = p.get("marks") or []
+    if not marks:
+        return None
+    last = marks[-1]
+    after = [e for e in p.get("exits") or [] if (e.get("posted_at") or "") > (last.get("posted_at") or "")]
+    if after:
+        return None
+    return plausible_gain(last.get("gain_pct"), p.get("contract_type"))
+
+
 def should_be_marked_expired(rows: list[dict], today: date | None = None) -> set[int]:
     """The ids of open and add rows whose position expired with no exit
-    posted. These, and only these, carry `inferred_status =
-    'expired_unknown'`."""
+    posted, and of a mark that started such a position. These, and only
+    these, carry `inferred_status = 'expired_unknown'`."""
     ids: set[int] = set()
     for p in build(rows, today):
         if p["status"] != "expired_no_exit":
             continue
+        ids.update(int(r["id"]) for r in p["opens"] if r.get("id") is not None)
         ids.update(int(r["id"]) for r in p["rows"]
                    if r.get("id") is not None and (r.get("action") or "").lower() in OPENS)
     return ids

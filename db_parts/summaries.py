@@ -204,6 +204,12 @@ def format_analyst_trades_for_context(
                     f"- Of the silent expiries, {wl['silent_expiry_worthless']} contracts finished "
                     f"worthless at expiry and {wl['silent_expiry_in_money']} finished in the money "
                     f"(from the underlying's close on expiry day). Whether he held them is not logged.")
+            if wl.get("shown_up_no_exit"):
+                # a screenshot of the position held at a gain is not an
+                # exit (exit_evidence.py, owner 2026-12-01)
+                out_lines.append(
+                    f"- {wl['shown_up_no_exit']} more positions were shown on a screenshot at a gain "
+                    f"and expired with no exit posted: neither wins nor losses, in no rate.")
             if wl["avg_win_pct"] is not None:
                 out_lines.append(f"- Avg win: {wl['avg_win_pct']:+.1f}%")
             if wl["avg_loss_pct"] is not None:

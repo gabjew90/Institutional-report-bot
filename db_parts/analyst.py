@@ -151,8 +151,9 @@ def record_analyst_trade(
     author_id: int | None = None,
     tracking_mode: str = "caller",
     replace: bool = False,
-) -> None:
-    """Insert an analyst-trade row.
+) -> str | None:
+    """Insert an analyst-trade row. Returns the action stored ('mark' for a
+    screenshot exit with no exit shown), None for a non-trade.
 
     Default: INSERT OR IGNORE on the (message_id, attachment_id) unique
     constraint — used by the live watcher and standard backfill, so
@@ -180,6 +181,21 @@ def record_analyst_trade(
             is_trade = False
             gemini_json = {**(gemini_json or {}), "rejected_by_gate": why}
 
+    # A close or trim read from a screenshot stands only when the message
+    # or the screen shows an exit; otherwise the screenshot is a mark of a
+    # position still held (analyst_log/exit_evidence.py, 2026-12-01). When
+    # the room's OCR of the image has not landed yet the row is stored as
+    # read, and recheck_exits decides once it does.
+    if is_trade and (image_url or (discord_attachment_id or 0) > 0):
+        from analyst_log import exit_evidence
+        checked = exit_evidence.checked_action(
+            action, from_image=True, caption=caption,
+            ocr_text=_message_ocr_text(discord_message_id))
+        if checked == exit_evidence.MARK and (action or "").lower() != exit_evidence.MARK:
+            gemini_json = {**(gemini_json or {}), "action_read": action,
+                           "exit_check": exit_evidence.MARK_NOTE}
+            action = exit_evidence.MARK
+
     # Expiry-fill from prior open: when a close screenshot doesn't show
     # the expiry (Robinhood close-confirmation cards sometimes show only
     # ticker + gain%, with Gemini noting "expiry not visible"), look for
@@ -205,7 +221,10 @@ def record_analyst_trade(
         scope_clause += " AND author_id = ?"
         scope_params = scope_params + (int(author_id),)
 
-    if is_trade and action == "close" and expiry is None and ticker:
+    # A mark (a screenshot of the position held) takes the open's contract
+    # fields the same way a close does: P&L cards often show neither strike
+    # nor expiry, and a mark with no expiry would read as open forever.
+    if is_trade and action in ("close", "mark") and expiry is None and ticker:
         inferred_expiry = conn.execute(
             f"""SELECT expiry FROM analyst_trades
                WHERE is_trade = 1
@@ -235,7 +254,7 @@ def record_analyst_trade(
     # the same ticker (45d) whose position has no close yet. Extracted
     # values are never overwritten; a close that names a contract_type
     # only matches entries of that type.
-    if is_trade and action == "close" and ticker and strike is None:
+    if is_trade and action in ("close", "mark") and ticker and strike is None:
         _cand = _db._find_inheritable_entry(
             conn,
             ticker=ticker,
@@ -323,6 +342,66 @@ def record_analyst_trade(
         ),
     )
     conn.commit()
+    return action if is_trade else None
+
+
+def _message_ocr_text(discord_message_id: int) -> str | None:
+    """The room's OCR of a message's images, or None when it has not
+    succeeded (not run yet, failed, no images)."""
+    try:
+        row = _db.get_connection().execute(
+            "SELECT image_ocr_text, image_ocr_status FROM chat_messages "
+            "WHERE discord_message_id = ?", (int(discord_message_id),)).fetchone()
+    except Exception:
+        return None
+    if not row or row[1] != "success" or not row[0]:
+        return None
+    return row[0]
+
+
+def recheck_exits(discord_message_id: int | None = None, days: int | None = None) -> int:
+    """Store as marks the screenshot closes and trims whose message and
+    screen show no exit (analyst_log/exit_evidence.py). Runs when a
+    message's OCR lands (one message) and at the start of the daily expiry
+    sweep (the last `days`, default the sweep's lookback), so rows written
+    before their OCR, and rows written before this rule, are decided too.
+    Returns the number of rows changed."""
+    import json as _json
+    from analyst_log import exit_evidence
+    conn = _db.get_connection()
+    where = ["a.is_trade = 1", "a.action IN ('close', 'trim')",
+             "(a.image_url IS NOT NULL OR a.discord_attachment_id > 0)",
+             "m.image_ocr_status = 'success'"]
+    params: list = []
+    if discord_message_id is not None:
+        where.append("a.discord_message_id = ?")
+        params.append(int(discord_message_id))
+    else:
+        where.append(f"a.posted_at > datetime('now', '-{int(days or SWEEP_LOOKBACK_DAYS)} days')")
+    rows = conn.execute(
+        f"""SELECT a.id, a.action, a.caption, a.gemini_json, m.image_ocr_text
+            FROM analyst_trades a
+            JOIN chat_messages m ON m.discord_message_id = a.discord_message_id
+            WHERE {' AND '.join(where)}""", tuple(params)).fetchall()
+    changes = []
+    for rid, action, caption, gj, ocr in rows:
+        if exit_evidence.checked_action(action, from_image=True, caption=caption,
+                                        ocr_text=ocr) != exit_evidence.MARK:
+            continue
+        try:
+            g = _json.loads(gj) if gj else {}
+        except Exception:
+            g = {}
+        g = {**(g if isinstance(g, dict) else {}), "action_read": action,
+             "exit_check": exit_evidence.MARK_NOTE}
+        changes.append((_json.dumps(g), int(rid)))
+    if changes:
+        conn.executemany(
+            "UPDATE analyst_trades SET action = 'mark', inferred_status = NULL, "
+            "gemini_json = ? WHERE id = ?", changes)
+        conn.commit()
+        log.info(f"analyst_trades: {len(changes)} screenshot exits with no exit shown stored as marks")
+    return len(changes)
 
 
 def insert_text_extracted_trade_if_not_dup(
@@ -634,7 +713,7 @@ def get_current_analyst_positions(
                    ) AS rn
             FROM analyst_trades
             WHERE is_trade = 1
-              AND action IN ('open', 'add', 'close', 'trim')
+              AND action IN ('open', 'add', 'close', 'trim', 'mark')
               AND (inferred_status IS NULL OR inferred_status != 'expired_unknown')
               AND ticker IS NOT NULL
               AND expiry IS NOT NULL
@@ -679,7 +758,7 @@ def get_current_analyst_positions(
          AND e.expiry = r.expiry
          AND e.rn = 1
         WHERE r.rn = 1
-          AND r.latest_action IN ('open', 'add', 'trim')
+          AND r.latest_action IN ('open', 'add', 'trim', 'mark')
         ORDER BY date(r.expiry) ASC, r.last_activity DESC""",
         params,
     ).fetchall()
@@ -750,7 +829,7 @@ def trade_tally(
     if channel_id is not None:
         cols += ", cm.channel_id"
         join = " LEFT JOIN chat_messages cm ON cm.discord_message_id = at.discord_message_id"
-    where = ["at.is_trade = 1", "at.action IN ('open', 'add', 'trim', 'close')", "at.posted_at > ?"]
+    where = ["at.is_trade = 1", "at.action IN ('open', 'add', 'trim', 'close', 'mark')", "at.posted_at > ?"]
     params: list = [build_from]
     if ids or name:
         who = []
@@ -833,13 +912,16 @@ def compute_caller_win_loss_summary(
         if ids:
             e = trade_tally(author_ids=ids, days=days)
             everywhere = {k: e[k] for k in ("wins", "losses", "expired_no_exit", "expired_worthless",
-                                            "expired_in_money", "flat", "open")}
+                                            "expired_in_money", "shown_up_no_exit", "flat", "open")}
     return {
         "everywhere": everywhere,
         "days": days,
         "wins": t["wins"],
         "losses_documented": t["losses"],
         "losses_silent_expiry": t["expired_no_exit"],
+        # last seen on a screenshot at a gain, no exit posted: neither a
+        # win nor a loss (exit_evidence.py, owner 2026-12-01)
+        "shown_up_no_exit": t["shown_up_no_exit"],
         "silent_expiry_worthless": t["expired_worthless"],
         "silent_expiry_in_money": t["expired_in_money"],
         "total_losses": total_losses,
@@ -941,7 +1023,7 @@ def find_matching_open_expiry(
         FROM analyst_trades
         WHERE is_trade = 1
           AND UPPER(ticker) = ?
-          AND action IN ('open', 'add', 'close', 'trim')
+          AND action IN ('open', 'add', 'close', 'trim', 'mark')
           AND expiry IS NOT NULL
           AND (inferred_status IS NULL OR inferred_status != 'expired_unknown')
     """
@@ -966,7 +1048,7 @@ def find_matching_open_expiry(
     sql += """)
         SELECT expiry FROM ranked
         WHERE rn = 1
-          AND action IN ('open', 'add', 'trim')
+          AND action IN ('open', 'add', 'trim', 'mark')
         ORDER BY posted_at DESC
         LIMIT 1
     """
@@ -1133,6 +1215,7 @@ def member_ledger_summary(author_id: int, days: int = 21,
         "wins": t["wins"],
         "losses": t["losses"],
         "expired_no_exit": t["expired_no_exit"],
+        "shown_up_no_exit": t["shown_up_no_exit"],
         "tickers": member_recent_tickers(int(author_id), days=days),
         "avg_gain_pct": t["avg_close_pct"],
         # The window travels with the numbers. A separate `days` argument
@@ -1167,6 +1250,9 @@ def format_member_ledger_line(summary: dict) -> str:
         return ""
     bits = [f"documented {int(summary.get('days') or 21)}d: "
             f"{wins}W/{losses}L"]
+    shown = int(summary.get("shown_up_no_exit") or 0)
+    if shown:
+        bits.append(f"{shown} shown at a gain then expired with no exit posted")
     avg = summary.get("avg_gain_pct")
     if avg is not None:
         bits.append(f"avg {avg:+.0f}% on closes")
@@ -1534,6 +1620,12 @@ def mark_expired_analyst_positions() -> list[dict]:
     rule are repaired the first time it runs.
     """
     from analyst_log import positions as P
+    # screenshots read as exits whose screen text arrived after the row
+    # was written are checked first (exit_evidence, 2026-12-01)
+    try:
+        _db.recheck_exits()
+    except Exception as e:
+        log.warning(f"expire sweep: exit re-check failed: {e}")
     conn = _db.get_connection()
     rows = [dict(r) for r in conn.execute(
         f"""SELECT id, ticker, contract_type, strike, expiry, action,
@@ -1541,7 +1633,7 @@ def mark_expired_analyst_positions() -> list[dict]:
                   tracking_mode, caller, author_id
            FROM analyst_trades
            WHERE is_trade = 1
-             AND action IN ('open', 'add', 'trim', 'close')
+             AND action IN ('open', 'add', 'trim', 'close', 'mark')
              AND posted_at > datetime('now', '-{SWEEP_LOOKBACK_DAYS} days')"""
     ).fetchall()]
     # one trader's rows at a time: a caller by name, a member by author_id
@@ -1659,7 +1751,8 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
     held: dict = defaultdict(dict)
     for ticker, author_id, action, ctype, author, strike, expiry in rows:
         names[author_id] = author
-        if action in ("open", "add"):
+        # a mark is a screenshot of the position held (exit_evidence.py)
+        if action in ("open", "add", "mark"):
             k = f"{strike:g}" if isinstance(strike, (int, float)) else str(strike or "")
             leg = f"{k}{(ctype or ' ')[0].upper()}".strip() if k else (ctype or "shares")
             held[ticker][author_id] = f"{leg} {expiry[5:]}" if expiry else leg
@@ -1677,9 +1770,9 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
     side: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
     for ticker, author_id, action, ctype in rows:
         active.add(author_id)
-        if action in ("open", "add"):
+        if action in ("open", "add", "mark"):
             entered[ticker].add(author_id)
-            entries[ticker] += 1
+            entries[ticker] += action != "mark"
             side[ticker][ctype if ctype in ("call", "put") else "other"].add(author_id)
         elif action == "close":
             exited[ticker].add(author_id)
@@ -1838,6 +1931,9 @@ def member_close_stats(author_id: int, days: int = 30,
         "closes_with_no_result_logged": t["flat"],
         "wins": t["wins"], "losses": t["losses"],
         "opened": t["opened"], "expired_with_no_exit_posted": t["expired_no_exit"],
+        # a screenshot showed it at a gain, then it expired with no exit
+        # posted: counted in no win rate (owner, 2026-12-01)
+        "expired_after_a_screenshot_at_a_gain_no_exit_posted": t["shown_up_no_exit"],
         # of those, what the contract was worth at expiry where the sweep
         # has priced it: a fact about the contract, not a result he posted
         "of_those_contract_expired_worthless": t["expired_worthless"],
