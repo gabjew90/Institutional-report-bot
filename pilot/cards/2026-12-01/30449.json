@@ -1,0 +1,334 @@
+{
+ "brief": "The Market Ear argues that tech's recent selloff and vol spike create a put-selling opportunity rather than a reason to chase the bounce or buy expensive hedges. Per BofA, single-stock implied volatility sits in the 94th percentile since 2008, and realized volatility rose from 25% in 2024 to 35% this year, while the median VIX stayed roughly flat, meaning the stress is idiosyncratic, not index-level. Because Nasdaq earnings have outpaced prices through much of the AI boom and multiples never reached dotcom-era extremes, the selloff makes valuations more attractive, though not everything AI is now cheap. Given deteriorating hyperscaler free cash flow and widening AI-related credit spreads, the piece screens for moats, real cash flow and manageable debt rather than buying any AI ticker, landing on five names: Microsoft, TSM, Nvidia, ASML and Broadcom, each given current financials and an illustrative lower-price valuation scenario. Conclusion: elevated premiums let investors get paid to wait for a cheaper entry, but the same premiums reflect real risk, not just opportunity.",
+ "cards": [
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Single-stock implied volatility is in the 94th percentile since 2008, according to BofA.",
+   "anchor": "Single-stock implied volatility is now in the 94th percentile since 2008, according to BofA.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Single-stock realized volatility rose from 25% in 2024 to 35% this year while the median VIX stayed about unchanged.",
+   "anchor": "Single-stock realized volatility has gone from 25% in 2024 to 35% this year.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Nasdaq volatility has moved decisively higher, indicating more market stress than the VIX alone would suggest.",
+   "anchor": "Nasdaq volatility, on the other hand, has been moving decisively higher.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Nasdaq earnings have outpaced prices during much of the AI boom, unlike the dotcom bubble.",
+   "anchor": "Nasdaq earnings have been outpacing prices during much of the AI boom.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Tech multiples never reached anything close to the extremes of the late 1990s dotcom bubble.",
+   "anchor": "Tech multiples never reached anything close to the extremes of the late 1990s",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "The latest tech selloff has made the AI valuation argument considerably more interesting.",
+   "anchor": "the latest selloff has made the valuation argument considerably more interesting.",
+   "topic": "AI put-selling income trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Not everything in the AI trade is expensive anymore after the selloff.",
+   "anchor": "Not everything AI is expensive anymore.",
+   "topic": "AI put-selling income trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Free cash flow is deteriorating across parts of the hyperscaler space while AI-related credit spreads are blowing out.",
+   "anchor": "With free cash flow deteriorating across parts of the hyperscaler space and AI-related credit spreads blowing out",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "The strategy screens for strong moats, real cash flows, manageable debt and valuations that make sense at lower spot levels, rather than any AI-related ticker.",
+   "anchor": "We want strong moats, real cash flows, manageable debt and valuations that make sense at lower spot levels.",
+   "topic": "AI put-selling income trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Microsoft has almost $60 billion in trailing free cash flow, a 47% operating margin and the lowest beta of the five screened names.",
+   "anchor": "Almost $60 billion in trailing free cash flow, a 47% operating margin and the lowest beta of our five names.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "At $420-440, Microsoft would trade at approximately 22-23x trailing earnings.",
+   "anchor": "MSFT around $420\u2013440 would put the stock at approximately 22\u201323x trailing earnings.",
+   "topic": "AI put-selling income trade",
+   "status": "level",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "TSM trades at 14.2x EV/EBITDA with a 58% operating margin and very little leverage relative to equity.",
+   "anchor": "trading at 14.2x EV/EBITDA, sporting a 58% operating margin and carrying very little leverage relative to equity.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "At $300-320, TSM would trade at approximately 19-20x trailing earnings.",
+   "anchor": "At $300\u2013320, you would be looking at approximately 19\u201320x trailing earnings.",
+   "topic": "AI put-selling income trade",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "NVDA is down almost 40% from its highs and trades at 16x trailing earnings.",
+   "anchor": "NVDA is down almost 40% from its highs, trades at 16x trailing earnings",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "NVDA has generated almost $149 billion in free cash flow over the past 12 months.",
+   "anchor": "has generated almost $149 billion in free cash flow over the past 12 months.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "At $125-135, NVDA's trailing earnings multiple would drop to around 13-14x.",
+   "anchor": "At $125\u2013135, the trailing earnings multiple drops to around 13\u201314x.",
+   "topic": "AI put-selling income trade",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "ASML has an effective monopoly in EUV lithography, debt/equity of just 0.09 and ROIC of 59%.",
+   "anchor": "An effective monopoly in EUV lithography, debt/equity of just 0.09 and ROIC of 59%.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "ASML"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "AVGO is down almost 37% from its highs but remains the most expensive name on the list on a trailing P/E basis.",
+   "anchor": "AVGO is down almost 37% from its highs, but remains the most expensive name on our list on a trailing P/E basis.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "AVGO's beta of 2.28 combined with the recent repricing in credit makes the case for a substantial risk premium on the stock.",
+   "anchor": "Throw in a beta of 2.28 and the recent repricing in credit, and the case for a substantial risk premium becomes obvious.",
+   "topic": "AI put-selling income trade",
+   "status": "released",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "The economics of cash-secured put selling on quality tech exposure have become increasingly interesting.",
+   "anchor": "the economics of cash-secured put selling have become increasingly interesting.",
+   "topic": "AI put-selling income trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Elevated option premiums exist for a reason, and even great companies can get considerably cheaper, so there is a difference between monetizing fear and underestimating risk.",
+   "anchor": "Elevated premiums exist for a reason, however, and even great companies can get considerably cheaper.",
+   "topic": "AI put-selling income trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "forget chasing the ai bounce get paid to buy the next dip",
+   "claim": "Even at $1,100-1,200, ASML would still not be optically cheap.",
+   "anchor": "ASML at $1,100\u2013\n1,200 would still not be optically cheap",
+   "topic": "AI put-selling income trade",
+   "status": "level",
+   "instruments": [
+    "ASML"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30449__forget-chasing-the-ai-bounce-get-paid-to-buy-the-next-dip.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 22,
+  "matched": 22,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
