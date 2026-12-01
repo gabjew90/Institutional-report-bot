@@ -1,0 +1,147 @@
+GS Johnstone - GS TMT SPEC SALES: AI rally; SAP
+restructuring; Stroeer bid talks; Prosus cutting estimate 27 Nov
+2026
+Sean Johnstone  ·  Goldman Sachs  ·  Vice President, TMT Specialist Sales, Global Banking & Markets
+Fri 27 Nov 2026, 3:23am ET
+GS TMT SPEC SALES – Friday 27th November
+Relatively quiet with the US out for Thanksgiving and the AI relief rally continues this morning in Asia
+after the bounce here in Europe yesterday - Asian bounce led by memory (Samsung and Hynix both about
++4.5%, Kioxia +6.5%) and Japan semicap.
+US export controls in focus with more press on the BIS ruling biting and that NVDA is reported
+requesting brands partners to cooperate not to ship servers to Malaysia, Singapore, Thailand and
+Indonesia. This has led to incoming on the risk around the US Match Act (tighter China export controls on
+chip tools) having picked up (esp. as it seems the US wants to extend this to DUV immersion machines)
+and yesterday Bloomberg reporting that ASML / Netherlands pushback. The Dutch government is reported
+to want to resist US plans to restrict ASML sales to China, calling the proposed rules a threat to Europe's
+most valuable company and the Netherlands is reported to have called for a coordinated EU response
+during a discussions with EU ambassadors on Wednesday. The Dutch Trade minister said they will not
+simply comply and may ask Washington not to enforce it if passed—geopolitical risk for ASML China
+revenue (~20%). Reuters
+SAP: Unconfirmed reports suggest SAP could cut close to 10% of staff and deliver €3bn in savings,
+potentially more than expected following hints at Sapphire in May/June, although it is unclear how much
+is already reflected in consensus estimates. Severance costs could weigh on first-year free cash flow, with
+the commentary suggesting a possible €3bn hit against 2026 consensus FCF of €10bn, before a net benefit
+from year two. The key question is whether the €3bn includes or adds to the €2bn of medium-term
+efficiency savings SAP had already discussed; further acquisitions could also dilute margins. More
+broadly, the potential cuts point to AI-driven changes in costs and skills, with any benefits balanced
+against delivery capacity, customer execution risk and whether AI adoption can offset pressure on seats
+and pricing. Watch for a formal announcement and labour pushback.
+Separately, SAP is dealing with an active IT security incident involving GitHub, Bloomberg reported,
+citing Der Spiegel. According to the newspaper, which cited an internal employee notice and unnamed
+company sources, attackers may have used agentic AI to target SAP’s GitHub presence and are believed to
+have stolen employee authentication tokens, allowing them to copy and manipulate source code. SAP said
+it had immediately taken measures to protect customers and secure its services, and that there was
+currently no indication of unauthorised access to customers’ business data.
+
+Stroeer: Reuters reporting that I Squared Capital is in advanced talks to buy the German outdoor
+advertising group, reviving discussions that stalled earlier this year. The fund would arrange financing if
+talks progress, but a deal remains uncertain after previous efforts failed, including an agreement in
+principle reported in July involving I Squared, Infravia and key shareholders. Stroeer was valued at
+€2.08bn at Thursday’s close; co-founder Udo Mueller holds 24%, Dirk Stroeer 20% and activist investor
+ValueAct 2.9%. Outdoor advertising assets are attracting buyout interest as relatively insulated from AI
+disruption. Stroeer and I Squared declined to comment.
+Prosus: Adam cutting his FY28 adj. EBITDA forecast by -12% to $1.22bn, -7% below consensus post
+1H27 reporting. The cuts centre on iFood and JET, as investment in growth and defending market share
+weighs on near-term profitability. At iFood, the lower-priced Hits offering is now gross-margin positive,
+with orders up 70% year on year to 18% of total orders, reducing subsidy needs, but competition means
+defending market position remains the priority. Adam’s FY28 iFood EBITDA forecast falls to $148mn,
+32% below consensus, while his JET forecast is now $110mn, 23% below consensus, despite European
+orders returning to 2% growth. OLX remains a brighter spot with 51% margins and management expects
+continued strong double-digit growth in core categories. In the quarter FCF missed. Adam retains Neutral
+on Prosus and Naspers, cutting the 12-month price targets to €34 from €35 and ZAR 779 from ZAR 781
+respectively, with unchanged 35% target NAV discounts.
+AWAY FROM GS: INWIT downgraded to underperform from neutral at BNP
+TECH
+• AMADEUS - Amadeus has signed a multi-year distribution agreement with Pegasus Airlines, giving
+Amadeus-connected travel sellers worldwide access to the airline’s NDC content.
+• PHYSICAL AI – China robotics: We forecast China’s humanoid robot shipments to reach 524k units in
+2030 and 3.3mn in 2035, accounting for 51% of a projected 6.5mn-unit global market worth $138bn.
+Demand is expected to shift from research, education and data factories towards industrial, commercial
+and household uses. Industrial robots need high reliability and precision, supporting near-term
+opportunities in factory tasks and warehouse logistics, while commercial and household robots need
+stronger spatial awareness and adaptability. Fast local processing is critical for movement control, and
+funding remains a differentiator, with six global players having raised more than $1bn each. Our 20-
+company framework identifies Tesla as the most balanced platform across AI, motion control, data,
+hardware, commercialisation and manufacturing; Boston Dynamics, Figure AI and AgiBot are leading
+contenders, while Unitree, Toyota Robotics, Agile Robots, UBTech and Galbot have distinctive strengths.
+Our preferred listed exposures are XPeng and Toyota Motor (both Buy); we are Neutral on Tesla, Hyundai
+Motor and Mobileye, and Sell on Unitree. GIR Note
+• Tariffs: The US has proposed new tariffs on 14 major trading partners over alleged overcapacity,
+although South Korea’s rate is expected to remain at the agreed 15%. Major semiconductor and AI-server
+companies are expected to be largely exempt, with servers, smartphones, PCs, storage, chips and most
+semiconductor manufacturing equipment reportedly on the Section 301 exemption list (ED). AirPods,
+printers and base stations are exceptions, while some testing equipment, components and Vietnam-made
+
+products remain exposed. European equities rose on better-than-feared tariff news and easing technology-
+sector concerns, with Frankfurt and Paris both up 2% and London up 1.6%. TrendForce
+• LEO: Orbital AI infrastructure creates new potential TAM: Following the reported FCC conditional
+approval of SpaceX's 1mn-satellite Starmind constellation, space-optimized NvidiaVera Rubin NVL72
+systems could be deployed as early as 4Q27, with larger-scale deployment targeted for 2028. STMT the
+beneficiary in Europe (ED/CT)
+• Something to watch Colibri (Released in July 2026 by Italian engineer Vincenzo Fornaro (JustVugg),
+Colibrì is an open-source inference engine designed to execute massive Mixture-of-Experts (MoE) models
+on consumer-grade laptops and desktops without requiring datacenter GPUs. By treating fast NVMe SSD
+storage as an active memory tier, Colibrì leverages MoE architectural sparsity—streaming only the
+specific active expert weights required per token instead of maintaining hundreds of billions of parameters
+in expensive GPU VRAM. While this enables fully private, zero-cloud-cost local deployments for
+sensitive data, it introduces significant throughput tradeoffs: high latency (roughly one word every couple
+of seconds) and sustained drive wear make it practical for overnight background workloads rather than
+real-time conversational chat. Ultimately, Colibrì exemplifies an industry shift toward software-driven
+hardware efficiency, demonstrating that intelligent systems engineering can run frontier-class models on
+everyday devices without exponential GPU scaling.
+TELCOS
+• German telecoms resilience: BNetzA published an updated network-resilience strategy on 26 November
+following infrastructure attacks in Berlin in 2025/26 that caused major power outages. The guidance calls
+for backup power or emergency generators at key base stations in a defined core network, alongside
+greater use of satellite services during crises. It is non-binding under existing rules, with operators
+retaining responsibility and continuing discussions on implementation. For Deutsche Telekom, Vodafone
+Germany, Telefónica Germany and 1&1, this could mean modest additional operating and capital spending
+on backup power and redundancy. No immediate earnings impact is expected, but follow-on obligations
+and cost discussions are worth watching as European attention to critical-infrastructure security grows.
+Bundesnetzagentur press release
+• MTN: is seeking banking and financial services licences across Africa, with CEO Ralph Mupita telling
+Semafor that it expects to secure a regional banking licence in Nigeria and financial services licences in
+Ghana and Rwanda within a couple of years. MTN plans to expand its fintech network mainly through
+organic growth rather than conventional acquisitions. Given the success of Vodafone’s M-Pesa and Airtel
+Money, pretty surprised the move has taken this long. Semafor
+MEDIA & INTERNET
+• BBC iPlayer could become shared platform for British broadcasters link The Government is advancing
+proposals to transform BBC iPlayer into a shared streaming platform carrying programmes from Channel
+4 and other British broadcasters, with new advertising technology allowing commercial content to be
+monetised
+
+Corporate Access
+• Zeta Global [ZETA] | 30 Nov (Stockholm), 1 Dec (Edinburgh), 2 Dec (London) | CEO, CFO
+• BE Semmiconductors [BESI AS] | 7 Dec | CEO, IR
+Sean
+All references to "we/us/our" refer to the views and observations of the desk. All GS Global TMT research
+in one place – Click here
+TMT RESEARCH TEAMS
+TELECOMS
+Andrew Lee
+020 7774 1383
+Halima Elyas
+020 7774-6503
+Sofija Rakicevic
+020 7774-6556
+Mollie Witcombe
+020 7051 6252
+MEDIA
+Adam Berlin
+020 7051 1586
+James Tate
+020 7774-3705
+SEMIS & HARDWARE
+Alexander Duval
+020 7552 2995
+Anant Jakhar
++13322457829
+Ayo Odunaiya
+020 7051 5995
+
+SOFTWARE, IT SERVICES & PAYMENTS
+Mohammed Moawalla
+020 7774 1726
+Deepshikha Agarwal
++1212 934 6961
+Source: Goldman Sachs FICC & Equities, Marquee, as of 27 Nov 2026.
