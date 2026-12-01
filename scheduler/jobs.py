@@ -380,6 +380,19 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
         max_instances=1,
         misfire_grace_time=3600,
     )
+    # Stored profiles take the current checks and the code-written
+    # Personality and style section once after each deploy, not only after
+    # the next nightly refresh (2026-12-01, scripts/profile_facts.py).
+    from datetime import datetime as _dt2, timedelta as _td2
+    scheduler.add_job(
+        _profile_sweep_startup_job,
+        trigger="date",
+        run_date=_dt2.now(tz) + _td2(minutes=3),
+        id="profile_sweep_startup",
+        name="User profiles: startup sweep of stored profiles",
+        max_instances=1,
+        misfire_grace_time=600,
+    )
     log.info(
         f"User-profile system active — ALL ingested channels, "
         f"refresh at hour(s) {settings.profile_refresh_hours} {settings.timezone} "
@@ -1272,6 +1285,25 @@ async def _user_profile_refresh_job(bot=None, force: bool = False):
         if lock:
             lock.close()
     return True
+
+
+async def _profile_sweep_startup_job():
+    """One run of profile_guards.sweep_stored after boot, under the refresh
+    lock so it never overlaps a refresh."""
+    lock = _try_file_lock("profile-refresh.lock")
+    if lock is False:
+        log.info("User-profile startup sweep: a refresh is running, skipped")
+        return
+    try:
+        import asyncio
+        from scripts import profile_guards
+        swept = await asyncio.to_thread(profile_guards.sweep_stored)
+        log.info(f"User-profile startup sweep: {swept}")
+    except Exception as e:
+        log.warning(f"User-profile startup sweep failed: {e}")
+    finally:
+        if lock:
+            lock.close()
 
 
 def _try_file_lock(name: str):

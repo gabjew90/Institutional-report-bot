@@ -839,6 +839,10 @@ def sweep_stored() -> dict:
         try:
             sources: dict = {}
             new_text, dropped = apply(with_citations(text or "", sources_json), uid, sources_out=sources)
+            # the Personality and style section is facts from the logs,
+            # written by code (scripts/profile_facts.py, owner 2026-12-01)
+            from scripts import profile_facts
+            new_text = profile_facts.rewrite(new_text, uid)
             # the trades section is written from the log, never by these checks
             new_trader, d1 = check_rationale(trader, uid, _ledger_text(uid))
             new_racism, d2 = check_rationale(racism, uid)

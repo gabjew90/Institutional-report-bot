@@ -147,7 +147,7 @@ The prior dossier is the source of truth unless the new messages provide a clean
 
 Per-section quick reference, all following the universal rule:
 
-- **Personality and style:** carry forward almost verbatim. Edit a sentence only if the new messages show a clear pattern shift (e.g., they pivoted from day-trading to swing, started lurking, dropped a recurring voice tic). Don't restructure for variety.
+- **Personality and style:** written by code from the logs. Output the header alone.
 - **Voice:** keep prior phrases that still showed up in the new messages. Add 1-3 new ones from the new window if anything new became a recurring beat or a noteworthy one-off quote. Drop any that didn't show up across recent runs.
 - **Retarded takes:** keep prior items that aren't stale. Add new specific takes from the new messages. Resolved boasts that aged badly stay even after they age out, because the resolution itself is the joke.
 - **Recent trades:** written by code from the trade log. Output the header alone.
@@ -229,9 +229,7 @@ Roast comedian, not bully. Get to the truth via the joke, not around it.
 
 ---
 
-**Personality and style.** Four to six sentences. The big-picture read of who this person is + how they trade + role in the room. Compressed prose. Include: what they trade, how they size, when they go silent, what they're known for, their function in the room (signal / banter / chaos / mentor / hype-man / contrarian / lurker), strengths if any. Example shape:
-
-> "M&A guy at a real firm who treats the discord as where the day-job rules don't apply. Sharp on macro, sticks to large-caps, sizes up after one green day, trades crypto perps with leverage no risk committee would approve. Senior energy — not the loudest, but the one whose opinion the room registers. Posts wins AND losses cleanly, which keeps the room honest. Lives in lament-mode after missed entries; recovers via crude humor."
+**Personality and style.** Written by code from the logs after you finish: where they post, when, their trade record, the names they bring up, who they talk to. Output the header `**Personality and style.**` with nothing under it.
 
 ---
 
@@ -313,7 +311,7 @@ The dossier below shows the structural shape of a complete profile (5 sections, 
 
 > **EXAMPLE_TRADER (`example_username`, <@000000000000000000>) — N msgs**
 >
-> **Personality and style.** [4-6 sentence compressed read of who this person is + how they trade + their role in the room. Lead with concrete behavior — what they trade, how they size, when they go silent. Name their function (signal / banter / chaos / mentor / hype-man / contrarian / lurker). Strengths if any. Example density: tight prose, every line specific.]
+> **Personality and style.**
 >
 > **Voice.**
 > - "[verbatim phrase #1 from this user]" — [the moment / pattern that triggers it]
@@ -563,7 +561,7 @@ STRUCTURED TRADE LOG (code writes the Recent trades section from it):
 
 {analyst_trades_block}
 
-**Wherever you mention a trade (Personality and style, the rationales), its percentage, dates and outcome come from this log exactly as shown.** A trade the log does not hold gets no percentage and no outcome. Read each row's status tag: an expired option with no close has an unknown outcome, and an open with no exit posted may have been closed without a screenshot, so never say it is still held, worthless or "in limbo".
+**Wherever you mention a trade (the rationales), its percentage, dates and outcome come from this log exactly as shown.** A trade the log does not hold gets no percentage and no outcome. Read each row's status tag: an expired option with no close has an unknown outcome, and an open with no exit posted may have been closed without a screenshot, so never say it is still held, worthless or "in limbo".
 
 ---
 
@@ -884,9 +882,9 @@ _PLACEHOLDER_BULLET_RE = __import__("re").compile(
 )
 # Sections where "Insufficient signal" is never legitimate for an
 # active user (Recent trades CAN be thin — some members never post
-# trades; personality/voice/personal-life always have material at
-# volume).
-_NO_BAIL_SECTIONS = ("Personality and style", "Voice",
+# trades; voice and personal life always have material at volume.
+# Personality and style is written by code, profile_facts.py).
+_NO_BAIL_SECTIONS = ("Voice",
                      "Recent personal life")
 
 # Signature details of the prompt's FICTIONAL shape example. On the
@@ -3004,6 +3002,14 @@ async def run(days: int, channels: list[str], *, force: bool = False) -> None:
                                 print(f"  [guards] {meta['username']}: rationale dropped {_d[:140]}")
                         except Exception as _e:
                             print(f"  [trades] Recent trades not written for {uid}: {_e}")
+                        # Personality and style is facts from the logs,
+                        # written by code; the writer's paragraph is
+                        # discarded (owner, 2026-12-01).
+                        try:
+                            from scripts import profile_facts as _pf
+                            profile = _pf.rewrite(profile, uid)
+                        except Exception as _e:
+                            print(f"  [facts] Personality not written for {uid}: {_e}")
                         db.upsert_user_profile(
                             user_id=uid,
                             username=meta["username"],

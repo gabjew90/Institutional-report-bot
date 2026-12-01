@@ -49,6 +49,7 @@ BATCH_JOB_IDS = frozenset({
     "bridge_watchdog_timeout",
     "bridge_fallback_sweeper",
     "user_profile_refresh",
+    "profile_sweep_startup",
     "report_consensus_capture",
 })
 # Per-process housekeeping both processes run.
