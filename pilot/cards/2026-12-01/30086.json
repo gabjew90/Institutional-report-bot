@@ -1,0 +1,143 @@
+{
+ "brief": "Goldman's weekly prime brokerage snapshot of US hedge fund positioning. As of COB Nov 25, US Fundamental long/short gross leverage fell 1.6 points to 205.1% (12th percentile one-year), while net leverage rose 1.8 points to 46.7% (11th percentile one-year). Over Nov 20-26, hedge funds net bought US equities for the first time in four weeks (+0.7 SDs one-year), driven by long buys outpacing short sales mainly in Macro Products and, to a lesser extent, Single Stocks. Macro Products (index and ETF combined) were net bought for a fifth straight week (+0.7 SDs), driven mainly by long buys, even as US-listed ETF shorts rose 3.1%, led by shorting in Large Cap Equity, Financials, Tech, and Industrials ETFs. Single Stocks were slightly net bought (+0.2 SDs), long buys outpacing short sales 1.3 to 1: Health Care, Consumer Discretionary, Utilities, and Info Tech were the most dollar net bought sectors, while Industrials, Consumer Staples, Communication Services, and Financials were the most net sold. The note reports data only and states no directional view of its own.",
+ "cards": [
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "US Fundamental long/short gross leverage fell 1.6 points to 205.1%, the 12th percentile over the past year, as of COB Nov 25.",
+   "anchor": "US Fundamental L/S Gross leverage fell -1.6 pts to 205.1% (12th\npercentile one-year)",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "US Fundamental long/short net leverage rose 1.8 points to 46.7%, the 11th percentile over the past year, as of COB Nov 25.",
+   "anchor": "US Fundamental L/S Net leverage rose +1.8pts to 46.7% (11th percentile one-\nyear)",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "Hedge funds modestly net bought US equities in the week of Nov 20-26, the first net buying in four weeks, at +0.7 SDs one-year.",
+   "anchor": "HFs modestly net bought US equities for the first time\nin four weeks (+0.7 SDs 1-year)",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "The week's net buying in US equities was driven by long buys outpacing short sales mainly in Macro Products and to a lesser extent Single Stocks.",
+   "anchor": "driven by long buys outpacing short sales in Macro Products and to a\nlesser extent Single Stocks",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "Macro Products, combining index and ETF products, were net bought for a fifth straight week at +0.7 SDs one-year, driven mainly by long buys.",
+   "anchor": "Macro Products (Index and ETF combined) were net bought for a fifth straight week (+0.7 SDs 1-year),\ndriven mainly by long buys",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "US-listed ETF shorts increased 3.1% this week, led by shorting in Large Cap Equity, Financials, Tech, and Industrials ETFs.",
+   "anchor": "US-listed ETF shorts increased +3.1% this week, led by shorting in Large\nCap Equity, Financials, Tech, and Industrials ETFs",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "Single Stocks were slightly net bought at +0.2 SDs one-year, with long buys outpacing short sales by a ratio of 1.3 to 1.",
+   "anchor": "Single Stocks collectively were slightly net bought (+0.2 SDs 1-year), driven by long buys outpacing short\nsales (1.3 to 1)",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "Health Care, Consumer Discretionary, Utilities, and Info Tech were the most dollar net bought US sectors this week.",
+   "anchor": "Health Care, Consumer Discretionary, Utilities, and Info Tech were the most $ net bought\nUS sectors",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Lin - US Equities Weekly Rundown Prime Data Update - 28 Nov 2026",
+   "claim": "Industrials, Consumer Staples, Communication Services, and Financials were the most net sold US sectors this week.",
+   "anchor": "Industrials, Consumer Staples, Comm Svcs, and Financials were the most net sold",
+   "topic": "US equity market flow",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30086__gs-lin-us-equities-weekly-rundown-prime-data-update-28-nov-2.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 9,
+  "matched": 9,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
