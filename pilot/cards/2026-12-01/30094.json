@@ -1,0 +1,566 @@
+{
+ "brief": "NVIDIA beat OctQ revenue/EPS ($116B/$2.68 vs $109B/$2.47 consensus) and guided JanQ to $130B, above consensus, on unlocked supply and Vera Rubin ramping; Mizuho raised F28E revenue 75% y/y to ~$742B and F29E to ~$981B, both above consensus. JanQ gross margin is guided down ~340bps to ~71.5%, which NVIDIA calls the trough before recovering to 72-73% in F28E as Rubin scales. Cloud backlog rose 25% q/q to $2.5T. Neocloud financing/backstopping is largely unchanged at $118B of guarantees (up 9% q/q, including $105B for an OpenAI datacenter), though NVIDIA signaled a more disciplined approach going forward as the space matures. China Hopper shipments remain fully halted and excluded from guidance, with total China/Singapore exposure near low double digits of revenue; export-restriction escalation is flagged as a key risk. NVIDIA's board has not reinstated ex-CEO Jensen Huang, with the search ongoing, though no senior talent loss is reported. Buybacks are set to roughly double to ~$45B/qtr. Mizuho reiterates Outperform, $220 PT, seeing ~40% upside even under combined China/share-loss/margin-contraction downside scenarios.",
+ "cards": [
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA reported OctQ revenue of $116B and EPS of $2.68, beating consensus of $109B and $2.47.",
+   "anchor": "NVDA reported good OctQ rev/EPS of $116B/$2.68 (cons. $109B/$2.47)",
+   "topic": "NVDA earnings beat raise",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "OctQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA guided JanQ revenue to $130B, slightly above consensus of $125B.",
+   "anchor": "guided JanQ to $130B (slightly above cons. $125B)",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "JanQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho raised its NVIDIA F28E estimate from $708B revenue/$16.07 EPS to $742B/$17.03, above consensus of $700B/$15.84.",
+   "anchor": "Raise F28E from $708B/$16.07 to $742B/$17.03 (cons. $700B/$15.84)",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F28E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho raised its NVIDIA F29E estimate from $948B revenue/$21.83 EPS to $981B/$23.00, above consensus of $916B/$21.06.",
+   "anchor": "Raise F29E from $948B/$21.83 to $981B/$23.00 (cons. $916B/$21.06)",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F29E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's F28E gross margin target is holding at 72.5%, in line with consensus, despite pricing pressure concerns.",
+   "anchor": "F28E GM target holding at 72.5% (in line w/cons.), despite pricing pressure concerns",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F28E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA guided JanQ gross margin down about 340bps q/q to roughly 71.5%, below consensus of 71.9%, as Vera Rubin initially ramps.",
+   "anchor": "JanQ GMs guided down ~340bps q/q to ~71.5% (vs cons. 71.9%), with initial VR ramps",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "JanQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's cloud industry backlog rose 25% q/q to $2.5 trillion.",
+   "anchor": "Cloud backlog up 25% q/q to $2.5T",
+   "topic": "NVDA earnings beat raise",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's OctQ Data Center revenue was about $108B, roughly 93% of total revenue, up 21% q/q and 110% y/y, above consensus of $102B.",
+   "anchor": "OctQ Data Center revenue, approximately ~93% of total revenue at $108B, was up 21% q/q (vs cons. $102B) and 110% y/y",
+   "topic": "NVDA earnings beat raise",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "OctQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Vera Rubin contributed nearly $20B of incremental q/q Data Center revenue in OctQ, plus more than $21B of networking revenue.",
+   "anchor": "Vera Rubin contributing nearly $20B of incremental q/q revenue and >$21B Networking revenue",
+   "topic": "NVDA earnings beat raise",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "OctQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho estimates NVIDIA's JanQ Data Center revenue at $122B, up 14% q/q, above consensus of $118B.",
+   "anchor": "We estimate JanQ Data Center revenue at $122B, up 14% q/q, vs consensus of $118B",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "JanQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA repurchased $22B of stock in OctQ, up from $20B in JulyQ, with about $227B of buyback authorization remaining through F28E.",
+   "anchor": "NVDA repurchased $22B in OctQ (JulyQ: $20B), with ~$227B authorization (prior: $99B) to be used through F28E",
+   "topic": "NVDA earnings beat raise",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F28E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's buyback pace implies roughly doubling its repurchase rate to about $45B per quarter.",
+   "anchor": "implying doubling its buyback rate to ~$45B/qtr",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho maintains NVIDIA at Outperform with a $220 price target, at about 13x F28E P/E.",
+   "anchor": "Maintain NVDA at Outperform with $220PT, ~13x F28E P/E",
+   "topic": "NVDA earnings beat raise",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F28E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Even assuming China restrictions, share loss, and significant gross margin contraction, Mizuho sees nearly 40% upside for NVIDIA.",
+   "anchor": "Even assuming China restrictions (Exhibit 3), share loss, and significant GM contraction, we see nearly 40% upside",
+   "topic": "NVDA earnings beat raise",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho's combined downside scenario shows as much as a $122B hit to NVIDIA's F29E revenue and a $3.79 hit to EPS, with a base-case implied price target of $220.",
+   "anchor": "$122B impact to NVDA's F29E top line, leading to a $3.79 impact to EPS and a base case implied PT of $220",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "F29E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho's bull case for NVIDIA is a $325 price target, about 16x its upside F28E EPS estimate of $20.43.",
+   "anchor": "we see a bull case PT of $325, ~16x our upside F28E EPS of $20.43",
+   "topic": "NVDA earnings beat raise",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "F28E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho's bear case for NVIDIA is a $120 price target, about 8x its downside F28E EPS estimate of $14.80.",
+   "anchor": "we see a bear case PT of $120, at ~8x our downside F28E EPS of $14.80",
+   "topic": "NVDA earnings beat raise",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "F28E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho's broader bull/bear investment-case price targets of $330 and $130 for NVIDIA assume a bigger macro AI cycle upturn or a macro AI breakdown, beyond the narrower scenario analysis.",
+   "anchor": "our Bull/Bear investment cases of $330-130 assume we have a bigger macro cycle up or a macro AI breakdown",
+   "topic": "NVDA earnings beat raise",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA faces potential for lower price premium, leading to lower margins and impacting its bottom line, under Mizuho's headwind scenario analysis.",
+   "anchor": "potential for lower price premium, leading to lower margins and impacting NVDA's bottom line",
+   "topic": "NVDA earnings beat raise",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's neocloud financing and backstopping remains mostly unchanged and continues sustaining the AI cycle, though the approach may become more disciplined as the space matures.",
+   "anchor": "backstopping mostly unchanged, sustaining the AI cycle, but with future potentially more disciplined as the space is maturing",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's total guarantees rose 9% q/q to $118B, including $105B tied to a 4.25GW datacenter.",
+   "anchor": "$118B total guarantees (up 9% q/q), with $105B for 4.25GW",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA has $32B of neocloud commitments made with close NVIDIA cooperation in selecting partners.",
+   "anchor": "$32B of neocloud commitments, with close NVDA cooperation and",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Frontier AI labs account for about 15% of NVIDIA's F27E Data Center revenue.",
+   "anchor": "frontier labs ~15% of F27E DC revenue",
+   "topic": "NVDA neocloud financing",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "F27E"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "SpaceX's VR racks, covered by Mizuho analyst Brett Linzey, are coming online soon as a neocloud partner.",
+   "anchor": "SPCX (covered by Brett Linzey) VR racks coming online soon",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA noted that a key neocloud partner is ramping co-packaged optics into production.",
+   "anchor": "NVDA noted a key partner neocloud is ramping CPO in production",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Co-packaged optics switches are deploying at a neocloud partner connecting more than 10,000 GPUs, delivering 5x better power efficiency, 15x better reliability, and 10% lower latency.",
+   "anchor": "CPO switches deploying at neocloud partner connecting >10,000 GPUs, delivering 5x better power efficiency, 15x better reliability, and 10% lower latency",
+   "topic": "NVDA neocloud financing",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's JanQ guide of about $108B includes no China Data Center revenue, having stopped shipping Hopper chips to China.",
+   "anchor": "no China DC revenues in the JanQ ~$108B guide as NVDA has stopped shipping Hopper to China",
+   "topic": "NVDA China shipment halt",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "JanQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's total China and Singapore shipments are estimated at about 10% and low-to-mid single digit percent of revenue, respectively.",
+   "anchor": "total China and Singapore shipments estimated at ~10% and LSD-MSD% of revs, respectively",
+   "topic": "NVDA China shipment halt",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's outlook now excludes China Data Center compute entirely, after OctQ included 2% of revenue mix, or $2.4B, from H200 shipments to China before shipments stopped.",
+   "anchor": "the outlook excludes DC compute from China while in OctQ H200 shipments were 2% of rev mix at $2.4B and NVDA noting shipments stopped",
+   "topic": "NVDA China shipment halt",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "OctQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Escalation of export restrictions to China, geopolitical tensions over Taiwan, or a significant pullback in AI server spending could be major headwinds for NVIDIA.",
+   "anchor": "Escalations of export restrictions to China and other geopolitical tensions (Taiwan) or a significant pullback in AI Server spending could be major headwinds",
+   "topic": "NVDA China shipment halt",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's China shipments have yet to resume despite a re-approval of shipments from the US government.",
+   "anchor": "and in China, where shipments have yet to resume following re-approval of shipments from the US govt",
+   "topic": "NVDA China shipment halt",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA faces potential further restrictions on shipments that would limit the amount of GPUs being re-routed to China.",
+   "anchor": "further restrictions on shipments, limiting the amount of GPUs that are being re-routed to China",
+   "topic": "NVDA China shipment halt",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA's board chairman said the company is not reinstating ex-CEO Jensen Huang, with the search ongoing and both internal and external candidates under consideration.",
+   "anchor": "BoD Chairman noted not reinstating ex-CEO Jensen Huang, with search ongoing, considering internal/external candidates as it also focuses on retaining top talent",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "NVIDIA has seen no senior talent loss during the CEO search, with JanQ operating expenses up 21% q/q.",
+   "anchor": "no senior talent loss with JanQ opex up 21% q/q",
+   "topic": "NVDA CEO search",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "JanQ"
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho sees near-term risks to NVIDIA from US government investigations, leadership challenges, and roadmap execution.",
+   "anchor": "see NT risks from the US govt investigations, leadership challenges, and roadmap execution",
+   "topic": "NVDA CEO search",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mizuho",
+   "document": "C27(F28E) Outlook Raised, Neocloud Financing As-Is, Attractive Entry; Raise Ests",
+   "claim": "Mizuho flags potential for share loss at NVIDIA given the leadership shakeup, as one of three headwind scenarios.",
+   "anchor": "potential for share loss given the leadership shakeup",
+   "topic": "NVDA CEO search",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30094__c27-f28e-outlook-raised-neocloud-financing-as-is-attractive-.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 36,
+  "matched": 36,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
