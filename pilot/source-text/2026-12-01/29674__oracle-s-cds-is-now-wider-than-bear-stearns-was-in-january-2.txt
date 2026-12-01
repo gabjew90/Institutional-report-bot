@@ -1,0 +1,410 @@
+ 
+Oracle's CDS Is Now Wider Than Bear Stearns' Was 
+In January 2008: How The Swap Market Is Marking 
+The AI Boom To Junk 
+ 
+BY TYLER DURDEN 
+TUESDAY, NOV 24, 2026 - 09:55 PM 
+In 2007, John Paulson didn't need homeowners to default. He only needed the market to notice 
+what the rating agencies refused to: a "fundamental mispricing of credit risk", as he told 
+Congress the following year. 
+Nineteen years later, the AI build-out has its own version of that trade, and it's already in the 
+money. 
+Regular readers know why we have spent much of the past year obsessing over the credit 
+plumbing behind the AI supercycle: from our October 2025 warning that "AI Is Now A Debt 
+Bubble Too, Quietly Surpassing All Banks To Become The Largest Sector In The Market", to the 
+$1.8 trillion off-balance sheet time bomb sitting at the heart of it, to Nvidia's record $500 billion 
+SPV deal to fund the world's biggest circle jerk. Now the appropriately-named Groundbreaker, 
+whose August notes "Forget CDOs, Meet CCOs" and "The Teaser Period" laid out the 
+2008-with-silicon mechanics better than anyone on the sell side, has published what may be his 
+most important piece yet: "Mark to Swap: How the Market is Mispricing the AI Boom" (free to 
+read, and well worth the subscription). 
+The thesis in one line: the credit default swaps on the companies that lease and guarantee AI 
+data centers have blown out, the rating agencies haven't budged, and because those campuses 
+are worth exactly the credit behind their leases, the swap market is already marking them down. 
+Run the math across 25 campuses and about 40% of the owners' equity is gone. Behind 
+CoreWeave it's 91%. 
+In other words, no one has to miss a payment for the equity to get wiped out. 
+ 
+
+ 
+The ABX Was Never About Sentiment 
+Groundbreaker starts in 2006 with the ABX index, which for the first time put a daily public price 
+on subprime mortgage bonds that almost never traded. The first crack came on February 7, 
+2007, when HSBC warned on its US subprime book and the riskier ABX slices collapsed from 
+roughly 97 to 62. The agencies didn't start mass downgrades until July, and the stock market 
+kept rising until October. 
+Most of the market read the ABX as a mood ring for subprime nervousness. Groundbreaker's 
+point is that it was something far more dangerous: the first public measure of how badly the 
+ratings had understated risk, and therefore what the bonds (and all the leverage stacked on 
+them) were actually worth. Once repo lenders could see their collateral deteriorating, they pulled 
+funding, margin calls followed, and the rest is history. Paulson's first credit fund returned about 
+590% in 2007, long before most borrowers defaulted. 
+ 
+His claim: the AI build already has its ABX. It's the five-year CDS on the names standing behind 
+the campuses. 
+ 
+
+ 
+"Rent-A-Rating": The Swaps Have Blown Out, The Agencies 
+Have Moved Once 
+Much of the AI build sits off-balance sheet, in leased campuses that rarely trade and have no 
+public price. What does trade, every day, is the credit of whoever stands behind them. And since 
+OpenAI, Anthropic and the neoclouds couldn't finance campuses on their own credit, the debt 
+was made bankable by borrowing a stronger name: 
+●​ Oracle as lessee of record on the Stargate campuses 
+●​ Nvidia guaranteeing OpenAI's lease in Ohio 
+●​ Google backstopping Fluidstack's leases for Anthropic 
+●​ Broadcom standing behind Anthropic's chip vehicles (the Apollo/Blackstone SPV we 
+profiled in June) 
+●​ Meta writing residual value guarantees on its own off-balance sheet campuses 
+Groundbreaker compares them to the bond insurers of 2007, MBIA and Ambac, which rented 
+out their triple-A to paper that could never have earned it alone. Whatever the motive (selling 
+chips, buying into the boom, or keeping debt off the balance sheet), the effect is the same: 
+speculative frontier-lab demand got laundered into investment-grade debt. 
+And the swaps on those renters have exploded. Since the end of June, Broadcom's five-year 
+CDS is up about 155%, Nvidia's 130%, Oracle's 80% and Meta's 60%, while CoreWeave's has 
+roughly doubled. Measured from January 1 the moves are even uglier: Broadcom +315%, 
+Nvidia +214%, Oracle +114% and Meta +104%, against roughly 22% for the investment-grade 
+index. This is a repricing of AI credit, and of very little else. 
+ 
+
+ 
+ 
+Groundbreaker then translates spreads into two numbers that actually matter: 
+●​ Default probability. Assuming the standard 40% recovery, Oracle's 76bp a year ago 
+implied about a 6% chance of default over five years. Today's 316bp implies about 23%. 
+CoreWeave's 1,145bp implies about 61%. 
+●​ A market-implied rating. Using Moody's own two-decade-old method for CDS-implied 
+ratings (median swap per notch, boundaries at the geometric mean), investment grade 
+ends at about 135bp. 
+Run every lessee and guarantor through that grid, and every rated payer with a traded swap 
+trades four to seven notches below its agency rating, 5.3 notches on average. Microsoft, rated 
+AAA, trades like an A+. Meta (AA-) trades like a BBB-. Nvidia, which S&P upgraded to AA in 
+June, trades like a BBB-, about 6bp from junk. Broadcom, SpaceX and Oracle, all investment 
+grade on paper, trade as high yield. And CoreWeave, rated B+, trades as CCC-. 
+ 
+
+ 
+ 
+Meanwhile the CDX IG index, whose 125 names are mostly triple-B, reads as single-A on the 
+same grid. Translation: the broad market trades at or above its agency ratings; the AI names 
+alone trade far below theirs. 
+The agencies' response to all this? One move. S&P cut Oracle from BBB to BBB- on July 9. 
+Every other agency rating in the chain is unchanged or higher. Over fourteen months, Oracle's 
+swap-implied rating has fallen eight notches, from A to B+, while S&P has moved one. 
+ 
+
+ 
+ 
+We'll allow ourselves a modest victory lap here. A year ago this month we warned that Oracle 
+was the first AI domino to drop, and by October it was obvious: 
+It was indeed just the start: last week Oracle's swap was back at record wides. 
+To be fair, Groundbreaker concedes that some of the widening is hedging: banks with 
+construction-loan exposure buying protection to free up capital, and bondholders hedging paper 
+they can't sell without moving the price. That flow pushes spreads wider than a pure default 
+estimate would (and CDS-implied default odds always carry a risk premium). But he argues it 
+also makes the swap the price at which the risk actually clears, since someone holding the risk 
+has decided to pay to get rid of it. And as he notes, the New York Fed's markets chief said much 
+the same about the ABX in March 2007, when he called its widening probably exaggerated. 
+Probably. 
+One more eerie parallel: most of these swaps barely existed until lenders to the build needed a 
+hedge. CoreWeave's started trading in late September 2025, Meta's around its $30 billion bond 
+at the end of October, Nvidia's in November. The ABX first broke thirteen months after launch. 
+Thirteen months after these swaps began trading, every one of them is near its record. Which is 
+why we said, back in August, that the hottest trade on Wall Street would soon be the hottest job 
+too: 
+ 
+
+ 
+A Double-B Credit Financed As Single-A... Right Where Wall 
+Street Stood In Spring 2007 
+Judging each name alone actually understates the problem, Groundbreaker argues, because 
+the obligations are concentrated in exactly the names whose swaps have moved the most. So 
+he builds a rating for the build-out as a whole, weighting each name by its debt, signed leases 
+and guarantees. 
+At agency ratings, the roughly $2.2 trillion of rated obligations average out to a single-A credit, 
+with about 5% of the weight in high yield and a weighted default probability near 5%. At the 
+swaps, that probability jumps to about 13%, which converts to BB+, with 30% of the weight in 
+junk. Add the labs at structural-model spreads (Anthropic at BB, OpenAI at BB-, treating their 
+non-cancellable compute commitments as debt) and the pile grows to about $3.5 trillion, rated 
+BB, with more than half in high yield. 
+ 
+Put differently, the AI build borrows at its agency rating while its risk trades at the swap, and that 
+spread is the subsidy the whole thing has been running on. It is Paulson's mispricing, almost to 
+the letter. 
+Where have we seen a 5.3-notch gap before? At the end of February 2007, Moody's 
+market-implied ratings had Goldman, Morgan Stanley and Merrill five notches below their 
+agency ratings, and Lehman and Bear four, an average of 4.6. By late July, Bear, Lehman, 
+Goldman and Merrill all traded as high yield, six to seven notches below unchanged agency 
+ratings, an average of 6.5. The AI build sits right between the two, roughly where Wall Street 
+stood in the spring of 2007. 
+ 
+
+ 
+ 
+Oracle and friends aren't funded overnight at thirty times leverage like the broker-dealers were, 
+but at 316bp, Oracle's swap is already wider than Bear Stearns' was on January 1, 2008. The 
+clock is the uncomfortable part: Bear was rescued about eight months after its market-implied 
+rating first fell to high yield; Merrill was sold and Lehman failed about fourteen months after 
+theirs did, each still rated investment grade at the time. Oracle's swap first crossed into high 
+yield in early December 2025, eleven months ago. 
+ 
+ 
+
+ 
+A Closed Loop With No Outside Reference Point 
+Why trust the swap over the agencies? Because, Groundbreaker argues, everything else in the 
+AI credit stack is self-referential, the same way the banks' marks, the agencies' ratings and the 
+insurers' wraps were in 2007. 
+The labs' valuations were set in private rounds, many led by the very hyperscalers and 
+chipmakers that sell them compute. Those valuations let the labs sign commitments they can't 
+yet pay from revenue, which then show up as the backlogs of Oracle, the hyperscalers and the 
+neoclouds: about 40% of the combined backlog of Microsoft, Oracle, Amazon and Google is 
+owed by OpenAI and Anthropic. The hyperscalers then point to those backlogs to support their 
+own valuations and credit... and lend that credit back to guarantee the labs' leases. 
+Each side's credit is collateral for the other's, so the loop runs both ways: wider guarantor swaps 
+make lab compute costlier to finance, which pressures lab valuations, which weakens the 
+backlogs, which widens the guarantor swaps. Which is why Anthropic's share price matters to 
+the entire chain. It priced at about $1.5 trillion and closed its first day up 17%, near $1.76 trillion; 
+if that holds, so do the backstops tied to it. The cautionary tale is SpaceX, whose shares are 
+down more than a third from their post-IPO high while its swap has widened by about 
+three-quarters since June. 
+The swap, by contrast, is set by traders who get paid if the circle breaks. That's why the stress 
+shows up there first, and why Groundbreaker calls it this cycle's ABX. Or, as we put it more 
+crudely in August, the world's biggest circle jerk. 
+Mark To Swap: A Data Center Is A Bond With A Building Attached 
+Here is where the piece goes from clever to genuinely important. Most of the market reads the 
+CDS widening as nervousness about AI spending. Groundbreaker reads it as a statement about 
+collateral. 
+A leased data center is worth the present value of its rent, and the rent is only as good as the 
+credit behind it. These campuses were financed as credit-tenant leases, with the loan sized to 
+the rent and rated on the tenant, and the building serving mostly as downside protection. 
+Groundbreaker cites Carlyle's Jason Thomas telling Bloomberg in September that the 
+campuses are financed against the guarantor's credit rather than their own economics, a July 
+Clifford Chance briefing literally titled "The Data Center Lease Is the Bond", and Moody's own 
+ 
+
+ 
+February admission that lenders are effectively taking hyperscaler risk, not bricks-and-mortar 
+risk. 
+So when the market reprices the tenant's credit, the campus loses value whether or not a single 
+payment is missed, just as every bond MBIA and Ambac had wrapped got marked down when 
+their swaps widened in 2007-08. And because debt is fixed while value floats, the equity goes 
+first: at 70% leverage, a 10% drop in value wipes out a third of the equity. 
+His formula is standard credit-tenant-lease math, with the one tweak that gives the piece its 
+name: plug in the tenant's swap instead of its rating. 
+Market-implied cap rate = 10-year Treasury + credit premium + building premium − expected 
+rent growth​
+Credit premium = CDS spread ÷ (1 − unsecured recovery) × (1 − building recovery) 
+He uses 40% unsecured recovery, 50% building recovery (the upper half of S&P's 35%-55% 
+range for data centers, versus 60%-80% for other commercial real estate), and a building 
+premium calibrated to Digital Realty's June purchase of Blackstone's stake in three fully leased 
+Northern Virginia data centers at a cap rate above 6.5%. 
+Does it work? Embarrassingly well. When KBW valued Core Scientific's leases, it used a 6.7% 
+cap rate for the single-A AMD leases and 9.2% for the single-B CoreWeave leases; the model 
+gives 6.63% and 9.23%. Blackstone's BXDC just bought two AWS-leased powered shells at a 
+7.0% cap rate, exactly what the formula gives at Amazon's AA rating with a 5% ten-year. The 
+market's math is fine; it's just plugged into the wrong credit. At CoreWeave's actual swap, the 
+same arithmetic spits out a cap rate of about 16%. 
+ 
+Value each lease at its tenant's actual swap rather than its agency rating, and the same campus 
+is worth about 4% less behind Microsoft, 19% less behind Oracle and 45% less behind 
+CoreWeave. 
+ 
+
+ 
+ 
+No Oracle-backed campus has traded yet to test that price; owners and lenders are waiting for 
+comparable sales, just as subprime holders did in 2007. Those sales never came. 
+Twenty-Five Campuses, Marked: 40% Of The Equity Is Already 
+Gone 
+Groundbreaker then does what nobody on the sell side has bothered to do: he takes the 25 AI 
+campuses that disclose enough about their leases, guarantees, financing and costs (about $207 
+billion of all-in cost) and marks each one from its tenant's swap at signing to its swap today. 
+The result: about 16% of the collateral value has disappeared on the swaps alone, and about 
+24% once the rise in the ten-year to 5% is included. Four of the CoreWeave campuses are 
+down about 45%, and the Oracle campuses roughly a quarter to a third once the ten-year is 
+included. 
+ 
+
+ 
+ 
+Since debt doesn't shrink, the hit lands on equity: 40% of the owners' equity across the 25 
+campuses has been wiped out, 72% behind Oracle and 91% behind CoreWeave. At today's 
+swaps, four of the six CoreWeave campuses are already worth less than their debt; add the 
+ten-year's rise and so are three of the six behind Oracle. 
+ 
+ 
+
+ 
+The marks haven't moved in a straight line. Polaris Forge 1, Applied Digital's North Dakota 
+campus for CoreWeave, lost about a quarter of its value by New Year's, recovered most of it by 
+midsummer as CoreWeave's swap tightened, and is now down 42% and worth less than its 
+loan. The Oracle campuses, by contrast, have just bled steadily lower: Abilene and Frontier are 
+down about 26% and 24%, respectively, on swaps alone. 
+ 
+A mark only becomes a realized loss if the tenant defaults, the owner is forced to sell or 
+refinance, or a sponsor with no equity left simply hands back the keys. But the trouble starts well 
+before that, because the build needs fresh money every quarter and new money prices off the 
+last mark. Banks that can't sell their loans at par stop making new ones: Jupiter's lenders have 
+struggled to offload theirs, and this month HSBC sold a piece at about 85 cents on the dollar. 
+Groundbreaker's analogy is the 2008 homeowner who never missed a payment but woke up 
+underwater and unable to refinance when the teaser rate reset (the subject of his August note). 
+Levered On Certainty: 95% Loan-To-Cost On Buildings That 
+Aren't Finished 
+Why do modest value declines destroy so much equity? Because the campuses were levered 
+as if their leases were certain, and leverage went up as tenant credit went down. Morgan 
+Stanley's data on data center bond deals shows median loan-to-cost rising from about 72% in 
+ 
+
+ 
+Q4 2025 to about 88% in Q3 2026, while the average swap of the build's main lessees rose 
+from about 156bp to 237bp, the equivalent of falling from BB+ to BB-. Nothing says prudent 
+underwriting like piling on more leverage as the credit gets weaker. 
+ 
+Every lender priced its deal off agency ratings that hadn't moved, and the rating also decided 
+who could buy the paper: in February, banks marketed more than $56 billion of construction 
+loans tied to Oracle leases with investment-grade ratings(rare for construction debt) so insurers 
+and private credit funds could take them. Twelve of the 25 campuses borrowed 85% or more of 
+their cost, and River Bend, Stingray and Sandersville borrowed 92% to 95%. At 95% of cost, a 
+sponsor is levered twenty times. 
+ 
+ 
+
+ 
+At The Barn, Related Digital's Michigan campus for Oracle, the swap alone has taken 24% of 
+the value and nearly 90% of the development profit; with a 5% ten-year, it's worth less than it 
+cost. Helios II, behind CoreWeave, has lost 42% and sits below its loan. 
+ 
+
+ 
+ 
+The industry's best defense has always been "it's contracted." Groundbreaker's rebuttal is 
+elegant: signing before construction removes vacancy risk but keeps all of the credit risk. A 
+ 
+
+ 
+signed but uncommenced lease is economically a forward-starting swap on the tenant's credit, 
+with a mark-to-market from the day it's signed. A backlog of such leases is a portfolio of 
+forward-starting credit swaps, and the landlords and their lenders have been long that portfolio 
+since day one... with most of them signing into a widening market. 
+And the CDS math is, if anything, generous. It ignores the escape hatches developers handed 
+over with every lease (force majeure, delay termination, acceptance testing, fee-and-walk rights, 
+springing guarantees), each of which is worth a lot more to Oracle at 316bp than it was at 76bp. 
+It also ignores intermediaries like Fluidstack and the construction and power risk on every 
+campus not yet paying rent. Litigation firm Quinn Emanuel warned earlier this year that 
+take-or-pay disputes would be among the sector's earliest and costliest fights, and 
+Groundbreaker agrees: a clause dispute or a renegotiation, more than an outright default, is the 
+likeliest place the mispricing hits first. 
+The AI Build Has A Credit Limit, And The Swaps Price It Daily 
+So far that's a story about marks on existing campuses. The bigger story is what doesn't get 
+built next. 
+At the agency rating, a campus is worth what it cost, a lender advancing 80% leaves the 
+sponsor to fund 20%, and $10 billion of equity finances about 3.6 gigawatts behind any payer. 
+Advance against the swap-implied value instead, and the same check builds 41% fewer 
+gigawatts behind Oracle and 63% fewer behind CoreWeave. 
+ 
+ 
+
+ 
+Which leads to Groundbreaker's key conclusion: the binding constraint on the AI build is debt 
+capacity, ahead of demand, chips or power, and debt capacity is a function of the tenant's swap. 
+The build can slow without a single customer cancelling. 
+The natural response is for new capacity to migrate to the balance sheets still trading tight. But 
+every campus a hyperscaler absorbs widens its own swap: Meta's has gone from about 45bp at 
+its first trades to 120bp in the year it wrote residual value guarantees on $39.8 billion of campus 
+debt at Hyperion and El Paso, and Nvidia's from about 35bp to 128bp in the year it agreed to 
+stand behind OpenAI's Ohio campus. As the build moves onto the strongest balance sheets, it 
+uses up the very credit that drew it there, and lowers the value of every guarantee they've 
+already written. It's the same "risk is migrating" dynamic we flagged two weeks ago, citing 
+Goldman's credit desk, when a basket of chip CDS blew out wider than hyperscaler CDS for the 
+first time. 
+And this is where a credit problem becomes a macro problem. Economists at Apollo and the 
+Economic Policy Institute estimate AI capex and related wealth effects have driven 40% to 65% 
+of US GDP growth, versus 28% for IT at the peak of the dot-com boom. Growth depends on the 
+change in investment, so a build that merely stops accelerating takes growth with it (the "second 
+derivative" problem Groundbreaker first laid out in July). 
+Then there's the irony in the labor market. For three years the fear has been that AI would take 
+jobs; Goldman estimated in May that AI was costing a net 11,000 US jobs a month in exposed 
+industries, largely offset by data center construction, which has added about 212,000 jobs since 
+2022. A capex stall removes the offset, hitting electricians, transformer and switchgear plants, 
+utilities and the wealth-effect spending propped up by AI stocks. In the near term, the AI build is 
+likely to cost more jobs through slowing capex than AI itself will by replacing labor. Good news 
+for the robots, we suppose. 
+Where It Breaks: The Bank Of Nvidia, Fallen Angels And The 
+Sacrifice Layer 
+Groundbreaker identifies three fault lines. 
+1. The Bank of Nvidia. Over the past year, Nvidia became the AI build's lender of last resort, 
+standing in whenever a neocloud couldn't borrow or OpenAI couldn't find a landlord. Its 
+guarantees did for AI what the monoline wraps did for subprime. But every guarantee adds to its 
+contingent liabilities and widens its swap, which lowers the value of every guarantee already 
+ 
+
+ 
+written. At 129bp, Nvidia's CDS prices "the bank" as BBB-, on the edge of junk, and it touched 
+145bp when Jensen Huang's resignation was announced. 
+ 
+Readers will recall we asked the same question the night Huang quit, in "The Bank Of Nvidia 
+Just Lost Its Chairman", before the WSJ confirmed it was "Last Call At The Bank Of Nvidia." Of 
+course, as of this afternoon Huang is back in the building, courtesy of a Trump intervention that 
+vaporized a 3x short Nvidia ETP in seconds. Nvidia's swap has probably tightened today (the 
+129bp above is from last week's close). But Groundbreaker's point holds regardless of who is in 
+charge: a lender of last resort is only as good as its own credit, and a neocloud that can't 
+finance its data center doesn't buy Nvidia chips. That demand is what has propped up gross 
+margins, GPU rental prices and the value of GPUs as collateral. 
+2. Fallen angels. If the agencies ever closed the gap, four investment-grade names that already 
+trade as junk (AMD, Broadcom, SpaceX and Oracle) would be forced out of IG-only indices and 
+portfolios. Oracle is one notch from high yield and SpaceX two, while both their swaps trade as 
+B+. Then there's the capital charge: a life insurer holds about $2.17 of capital per $100 of 
+Oracle bonds at BBB-, versus about $7.39 at the B+ its swap implies, or 3.4x as much. Across 
+the build, the increase runs from 3.4x to 7.5x. Translation: insurers who bought AI debt on the 
+ 
+
+ 
+letter rating hold a third or less of the capital the swap calls for. (Think of the private credit scare 
+in Q1, only spread across the entire investment-grade AI complex.) 
+3. The sacrifice layer. In subprime, the first legal casualties weren't the borrowers but the 
+intermediaries: New Century filed on April 2, 2007, long before most of its borrowers defaulted. 
+In the AI build, the economic defaulter would be a lab that can't fund its commitments; the legal 
+defaulter would be the neocloud that can't pay its landlord, or the landlord that can't pay its 
+lenders. They are owed short contracts, have borrowed against them as if they'll hold full value, 
+and owe long leases. When the lab delays, their revenue stops and their coupons don't. Owning 
+no stake in the lab, they're also the easiest counterparties to cut. They were built to stand in the 
+middle, and in a downturn that makes them the layer that absorbs the loss. 
+"Contained" 
+On March 28, 2007, Ben Bernanke told Congress that subprime's impact on the broader 
+economy "seems likely to be contained." On defaults alone he had a point, since subprime was 
+a small share of household debt. What he missed was the repricing, which the ABX had been 
+running for months against assets levered as if the ratings were right. 
+Groundbreaker hears the same reasoning today: Oracle is just one overextended balance 
+sheet, CoreWeave is just a story about neocloud leverage, the hyperscalers are among the 
+strongest credits on earth. Meanwhile, Kansas City Fed President Jeff Schmid was wondering 
+aloud in September about a "too-big-to-fail AI ecosystem." And virtually everyone involved, from 
+sponsors and banks to the issuer-paid agencies and the cheerleaders holding lab stakes, has 
+every incentive to keep the music playing until they can sell. 
+To his credit, he spells out what would prove him wrong: the payers' swaps retrace and stay 
+tight while lab valuations hold. It has happened before (CoreWeave's swap fell about 40% 
+between December and May before blowing out again). If hyperscaler swaps tighten even as 
+they absorb what the weaker payers can't finance, the build has more capacity than the swaps 
+imply, and the thesis is early or wrong. If they keep widening, the credit limit is arriving. 
+Paulson's case had three parts: weak underwriting, excessive leverage and a fundamental 
+mispricing of credit risk. The AI build checks all three boxes: underwriting that took the agency 
+rating as gospel and the guarantor's name as the guarantee, leverage of 85% to 95% of cost on 
+unfinished buildings, and a build financed as single-A that trades as double-B. Or as 
+Groundbreaker sums it up: 
+"In a highly levered system, you don't need a default to wipe out equity." 
+ 
+
+ 
+We'll take the other side of "early or wrong." With Oracle's swap back at record wides, 
+CoreWeave trading on recovery value, HSBC dumping Jupiter paper at 85 cents and the only 
+thing between Nvidia's credit and junk being a Trump phone call, the swaps look a lot more like 
+the ABX in the summer of 2007 than a false alarm. The agencies and the equity market have 
+only started to follow, and much like 2007, they'll probably be the last to get the memo. 
+Much more in Groundbreaker's full "Mark to Swap" note, including the appendix valuing all 25 
+campuses, which is free to read (subscribe here). 
+ 
+ 
+ 
+ 
