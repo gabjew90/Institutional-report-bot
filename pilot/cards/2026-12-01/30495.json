@@ -1,0 +1,1128 @@
+{
+ "brief": "Nomura cuts its 2026 Rubin/Rubin Ultra chip forecast 19% to 1.63 million units and its 2026 NVL72 rack forecast to 60K, after component hiccups (HBM4, heat spreaders, capacitors, PCBs) pushed deliveries into early 2027; it expects the ramp to resume from November. It raises 2027 racks to 75K, mainly because SpaceX, which it calls Nvidia's largest customer since 2H26, is expected to take 20-40% of 2027 rack shipments as it builds toward 13GW of compute, though almost half that buildout rests on an unpermitted Arizona site and SpaceX's own financing looks strained (a $40BN Apollo debt deal, a CEO warning of a \"guppy-level death\" for neoclouds, Gartner's forecast that over 80% fold). Nomura's 2027 AI server revenue forecast rises 143% to $886BN while units rise only 54%, because ASPs jump 58% on memory and foundry price inflation (Goldman sees HBM TAM quadrupling by 2028). For 2028 Nomura expects just 3% unit growth and flags tariff, moratorium and unproven-packaging-technology risks. ZeroHedge is more bearish than Nomura's \"soft landing\" base case, arguing 2027 unit growth is already decelerating once price is stripped out and the confirmed data-center pipeline is shrinking, so the air pocket could arrive by 2H27 or sooner.",
+ "cards": [
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura cut its 2026 Rubin/Rubin Ultra supply forecast by 19%, to 1.63 million chips from 2.02 million.",
+   "anchor": "cut its 2026 Rubin/Rubin Ultra supply forecast by 19%, to 1.63 million chips from 2.02 million",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "A string of component hiccups pushed some Rubin rack deliveries from late 2026 into early 2027.",
+   "anchor": "a string of component hiccups pushed some rack deliveries from late 2026 into early 2027",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura trimmed its 2026 NVL72 rack forecast to 60K from 62K.",
+   "anchor": "trimmed its 2026 NVL72 rack forecast to 60K from 62K",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura trimmed its 2027 Rubin unit forecast 5% to 8.6 million as more of Nvidia's CoWoS allocation goes to Vera CPUs and switches.",
+   "anchor": "2027 Rubin units are trimmed 5% to 8.6 million as more of Nvidia's CoWoS allocation goes to Vera CPUs and switches",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura expects 4Q26 NVL72 rack shipments to decline quarter-over-quarter to 14K from 16K as customers wait for VR200.",
+   "anchor": "4Q26 NVL72 shipments to actually decline quarter-over-quarter (to 14K from 16K) as customers wait for VR200",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "4Q26"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura expects NVL72 rack shipments to rebound sharply to 18K in 1Q27 and 20K in 2Q27 after the 4Q26 dip.",
+   "anchor": "a sharp rebound to 18K in 1Q27 and 20K in 2Q27",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "1Q27-2Q27"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura expects Rubin to ramp in full scale from November, with the VR200 rack system out in a material way by early 2027.",
+   "anchor": "expect Rubin will ramp in full scale from November, and VR200 rack system will be out in a material way by early-2027F",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "early-2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "A Korean report on June 23 that Rubin production forecasts were trending lower sent memory stocks tumbling around the globe.",
+   "anchor": "a Korean report (Jun 23) that Rubin production forecasts were trending lower sent memory stocks tumbling around the globe",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "Jun 23"
+  },
+  {
+   "bank": "Nvidia",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nvidia brushed off reports of a Kyber rack delay, insisting its roadmap was intact.",
+   "anchor": "Nvidia brushed off reports of a Kyber rack delay, insisting its roadmap was intact",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "July 6"
+  },
+  {
+   "bank": "The White House",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "The President declared that Blackwell would be obsolete in two years.",
+   "anchor": "the President declared that Blackwell would be obsolete in two years",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura's AI server unit growth forecast for 2028 collapses to 3%.",
+   "anchor": "Nomura's unit growth forecast collapses to... 3%",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura forecasts just 3% growth in AI server units in 2028 and only 77K Nvidia racks, a tiny increase from 75K.",
+   "anchor": "The bank forecasts just 3% growth in AI server units that year and only 77K Nvidia racks, a tiny increase from 75K",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "TSMC's CoWoS output implies roughly 69GW of AI compute in 2027 and 98GW in 2028.",
+   "anchor": "TSMC's CoWoS output implies roughly 69GW of AI compute in 2027 and 98GW in 2028",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura's AI data center tracker counts 79.7GW of projects for 2028, but only 37GW is confirmed or on track (28.1GW confirmed).",
+   "anchor": "Nomura's AI data center tracker counts 79.7GW of projects for 2028, but only 37GW of that is confirmed or on track (28.1GW confirmed)",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Only 199GW of a 586GW US AI data-center pipeline was deemed credible.",
+   "anchor": "only 199GW of a 586GW US pipeline was deemed credible",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Trump's threatened \"tremendous tax\" on companies building AI data centers abroad could hit 4.5GW of new capacity in 2027 and 9.5GW in 2028.",
+   "anchor": "Trump's threat of a \"tremendous tax\" on companies building data centers abroad could hit 4.5GW in 2027 and 9.5GW in 2028",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Democrats flipping governorships in Texas, Ohio and Georgia expose about 7% of global new AI data-center capacity in 2028 to delays.",
+   "anchor": "with Democrats flipping governorships in Texas, Ohio and Georgia, about 7% of global new capacity in 2028 is exposed to delays",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FISCAL",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman sees potential data-center moratoria freezing 45% of AI capacity following the election.",
+   "anchor": "Goldman went further right after the election, seeing moratoria freezing 45% of capacity (Nov 4)",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FISCAL",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Nov 4"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura expects many new AI chip technologies and system architectures to encounter physical walls in 2028.",
+   "anchor": "We expect many new AI chip technologies and system architectures will encounter various physical walls in 2028F",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura says some new AI chip architectures will need to be redesigned, risking delays or cancellations, if technology walls aren't resolved.",
+   "anchor": "architectures will need to be redesigned, risking delays or cancellations, and possibly",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nvidia's Feynman chip aims to be the first GPU-on-GPU SoIC stack with a TDP above 3,000W, using technologies Nomura says are unproven in mass production.",
+   "anchor": "aims to be the first GPU-on-GPU SoIC stack with a TDP above 3,000W",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Stripping out the price effect, 2027 AI server unit growth is already decelerating.",
+   "anchor": "Strip out the price effect and 2027 unit growth is already decelerating",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "The confirmed AI data-center pipeline actually shrinks from 42GW in 2027 to 37GW in 2028, even as TSMC's CoWoS output keeps growing.",
+   "anchor": "the confirmed data center pipeline actually shrinks from 42GW in 2027 to 37GW in 2028 even as TSMC's CoWoS output keeps growing",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "ZeroHedge's guess is that the 2028 AI capacity air pocket shows up in 2H27, around when Goldman's memory team expects the HBM squeeze to start easing.",
+   "anchor": "Our guess: it shows up in 2H27, about the time Goldman's memory team expects the HBM squeeze to start easing",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2H27"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Jensen Huang returned as Nvidia's CEO on November 23.",
+   "anchor": "Jensen Huang's return as CEO on Nov 23",
+   "topic": "Nvidia Rubin production and 2028 outlook",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "Nov 23"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura substantially raised its 2027 NVL72 rack assumption to 75k from 66k, mainly driven by SpaceX's aggressive capacity expansion plan.",
+   "anchor": "we substantially raise our rack assumption to 75k, from 66k previously, mainly driven by the aggressive expansion plan from SpaceX",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX is targeting 13GW of compute, with upside to 20GW, by end-2027.",
+   "anchor": "targeting to reach 13GW [with upside to 20GW] by end-2027",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "end-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura's base case assumes SpaceX adds 7GW of compute capacity by end-2027, up from close to 3GW by end-2026.",
+   "anchor": "our base case is adding 7GW, from close to 3GW by end-26",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura says SpaceX has become Nvidia's largest customer since the second half of 2026.",
+   "anchor": "has become nVidia's largest customer since 2H26",
+   "topic": "SpaceX AI compute buildout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "since 2H26"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura assumes SpaceX will grab 20%-40% of Nvidia's 2027 rack shipments, equivalent to 5-10GW of new capacity, with a base case of about 7GW.",
+   "anchor": "it will grab 20%-40% of Nvidia's 2027 rack shipments, equivalent to 5-10GW of new capacity, with a base case of about 7GW",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Neoclouds plus SpaceX are expected to account for 55%-60% of NVL72 rack purchases in 2027, up from 50%-55% in 2026 and just 30% in 2025.",
+   "anchor": "neoclouds plus SpaceX are expected to account for 55%-60% of NVL72 rack purchases in 2027, up from 50%-55% in 2026 and just 30% in 2025",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2025-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX's Colossus 1 currently runs 0.3GW of compute capacity.",
+   "anchor": "Colossus 1 runs 0.3GW",
+   "topic": "SpaceX AI compute buildout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX's Colossus 2 is expected to reach 2.55GW of compute at full deployment in December.",
+   "anchor": "Colossus 2 should reach 2.55GW at full deployment in December",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "December 2026"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Starbase in Texas is a SpaceX project worth over $24BN with its own gas-fired power plant.",
+   "anchor": "Starbase in Texas, a $24BN+ project with its own gas-fired power plant",
+   "topic": "SpaceX AI compute buildout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX's Starbase got the first data-center permit issued in Texas after the building freeze.",
+   "anchor": "got the first data-center permit in Texas after the freeze",
+   "topic": "SpaceX AI compute buildout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX's Cochise County campus in Arizona is a roughly $50BN, 747-acre, 6GW power site that Nomura pegs for 4.2GW of compute.",
+   "anchor": "Cochise County campus in Arizona, a ~$50BN, 747-acre, 6GW (power) site which Nomura pegs for 4.2GW of compute",
+   "topic": "SpaceX AI compute buildout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX's Cochise County site has a public hearing scheduled for 9 December on its special-use application.",
+   "anchor": "The county has scheduled a public hearing on 9 December for the special-use application",
+   "topic": "SpaceX AI compute buildout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "9 December"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman's Eric Sheridan says SpaceX management is confident about scaling terrestrial compute to 1GW per month by the end of 2027.",
+   "anchor": "SpaceX management is confident about scaling terrestrial compute to 1GW per month by the end of 2027",
+   "topic": "SpaceX AI compute buildout",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "end of 2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX slashed Blackwell spot rental rates just days after the President's comment that Blackwell would be obsolete in two years.",
+   "anchor": "SpaceX slashing Blackwell spot rents just days later, the rental market may have gotten the memo",
+   "topic": "SpaceX AI compute buildout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX tapped Apollo for $40 billion in chip-collateralized SPV debt.",
+   "anchor": "tapped Apollo for $40 billion in chip-collateralized SPV debt",
+   "topic": "AI capex and credit risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Oct 7"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "SpaceX's own CEO warned of a \"guppy-level death\" for neoclouds amid a funding crunch.",
+   "anchor": "its own CEO warned barely a month ago of a \"guppy-level death\" for neoclouds amid a funding crunch",
+   "topic": "AI capex and credit risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "late Oct 2026"
+  },
+  {
+   "bank": "Gartner",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Gartner thinks over 80% of neoclouds will fold.",
+   "anchor": "when Gartner thinks over 80% of them will fold",
+   "topic": "AI capex and credit risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura's note suggests Jensen Huang's return as CEO could make it easier for neoclouds to get Nvidia-linked financing.",
+   "anchor": "the bank suggests that Jensen Huang's return as CEO on Nov 23 could make it easier for neoclouds to get financing",
+   "topic": "AI capex and credit risk",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nvidia's interim CEO had moved to shut the \"Bank of Nvidia\" checkbook before Jensen Huang's return.",
+   "anchor": "the interim CEO moved to shut the \"Bank of Nvidia\" checkbook",
+   "topic": "AI capex and credit risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura flags financing risk from the size of the AI capex funding pool and rising funding costs.",
+   "anchor": "Financing: concerns about the size of the funding pool and rising funding costs",
+   "topic": "AI capex and credit risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "AI quietly became the largest debt sector in the market last October.",
+   "anchor": "AI quietly became the largest debt sector in the market",
+   "topic": "AI capex and credit risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "October 2026"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Asia's orphaned GPUs are already flooding the resale market as banks pull the plug on neocloud loans.",
+   "anchor": "Asia's orphaned GPUs already flooding the resale market as banks pull the plug on neocloud loans",
+   "topic": "AI capex and credit risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura now sees global AI server revenue soaring 143% to $886BN in 2027 while unit shipments rise just 54%.",
+   "anchor": "global AI server revenue soaring 143% to $886BN in 2027 while unit shipments rise just 54%",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura raised its 2027 AI server revenue forecast by 32%, but its 2027 unit forecast by just 5%.",
+   "anchor": "Nomura raised its 2027 AI server revenue forecast by 32%, but its 2027 unit forecast by just 5%",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura's new forecasts represent 90% and 143% AI server revenue growth in 2026 and 2027, after raising estimates by 7% and 32%.",
+   "anchor": "We raise our global AI server revenue estimates by 7%/32% for 2026F/27F, and our new forecasts represent 90%/143% revenue growth in 2026F/27F for AI servers",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "The implied average selling price for an AI server rises from about $132K in 2026 to roughly $208K in 2027.",
+   "anchor": "the implied average selling price jumps from about $132K per server in 2026 to roughly $208K in 2027",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "That implied AI server ASP increase amounts to a 58% rise in 2027, followed by another roughly 21% increase in 2028.",
+   "anchor": "a 58% price increase in a single year, followed by another ~21% in 2028",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura cut its general/CPU server unit forecast by 8% for 2026 and 15% for 2027, yet revenue for that segment falls just 2% and 5%.",
+   "anchor": "cut its general/CPU server unit forecast by 8% for 2026 and 15% for 2027, yet revenue for that segment falls just 2% and 5%",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Actual server board units have barely grown since 2Q26 because of severe shortages in memory, CPUs, PCBs, power ICs and passives.",
+   "anchor": "actual server board units have barely grown since 2Q26 because of severe shortages in memory, CPUs, PCBs, power ICs and passives",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "since 2Q26"
+  },
+  {
+   "bank": "BofA",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "BofA warned in October that hyperscaler capex was already a demand shock hitting the price basket.",
+   "anchor": "BofA warned in October that hyperscaler capex was already a demand shock hitting the price basket",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CPI",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "October 2026"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman's economists explained why $1.4 trillion in AI spending is adding just 0.2% to GDP growth.",
+   "anchor": "Goldman's economists recently explained why $1.4 trillion in AI spending is adding just 0.2% to GDP growth",
+   "topic": "AI capex pricing slowdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GDP",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman's memory team remains constructive on 2027 industry fundamentals, driven by strong AI memory demand.",
+   "anchor": "We remain constructive on 2027 industry fundamentals driven by strong AI memory demand",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman takes a more measured view of 2028 memory given concerns over AI capex sustainability, muted consumer demand, and higher China supply.",
+   "anchor": "take a more measured view of 2028 given concerns over AI capex sustainability, muted consumer demand, and higher China supply",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman revises its 2028 conventional DRAM pricing forecast down 19% year-over-year and NAND down 21%.",
+   "anchor": "revise 2028E conventional DRAM and NAND pricing forecasts down to -19% and -21% YoY, respectively",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman sees the HBM memory TAM quadrupling from $60BN in 2026 to $237BN by 2028.",
+   "anchor": "Goldman sees HBM TAM quadrupling from $60BN in 2026 to $237BN by 2028",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026-2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Both Nomura and Goldman see 2027 as the peak of the memory and component cost squeeze and both turn more cautious on 2028.",
+   "anchor": "both banks see 2027 as the peak of the squeeze, and both get a lot more cautious on 2028",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Samsung and SK Hynix shares already discount a scenario of zero AI capex growth in 2028.",
+   "anchor": "Samsung and SK Hynix shares already discount a scenario of zero AI capex growth in 2028",
+   "topic": "AI capex pricing slowdown",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura's forecast implies AI server revenue rising by $522BN in 2027, versus a $331BN increase in consensus capex for the five largest cloud providers.",
+   "anchor": "Nomura's forecast implies AI server revenue rising by $522BN in 2027, versus a $331BN increase in consensus capex for the five largest cloud providers (+42%)",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura defends its revenue-capex gap by noting TSMC's AI-related CoWoS wafer units will increase over 70% year-over-year in 2027, with advanced node prices rising over 10%.",
+   "anchor": "TSMC\u2019s AI-related CoWoS wafer (units) will increase 70%+ y-y in 2027F, with the prices of TSMC\u2019s advanced nodes likely increasing 10%+",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura expects HBM prices to likely double in 2027.",
+   "anchor": "HBM prices likely doubling in 2027F",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Goldman sees capex at the leading US cloud providers growing 84% in 2026 and 52% in 2027, before slowing sharply to 13% in 2028 to reach $1,397BN.",
+   "anchor": "cloud providers growing 84% in 2026 and 52% in 2027, before slowing sharply to 13% in 2028 to reach $1,397BN",
+   "topic": "AI capex pricing slowdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026-2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura keeps its 2027 TSMC CoWoS capacity forecast at about 2 million wafers, up about 80% year-over-year, and introduces a 2028 estimate of about 2.6 million, up about 30%.",
+   "anchor": "keeps its 2027 TSMC CoWoS capacity forecast at about 2 million wafers (+~80% y/y) and introduces a 2028 estimate of about 2.6 million (+~30%)",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "After building in a buffer for shortages and regulatory risk, Nomura's actual CoWoS output estimate is about 1.81 million wafers in 2027 and 2.34 million in 2028.",
+   "anchor": "leaving actual output at about 1.81 million wafers in 2027 and 2.34 million in 2028",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nvidia's share of TSMC CoWoS wafers stays dominant at 54%-56% in 2027, down from 56%-58% in 2026.",
+   "anchor": "Nvidia stays dominant with 54%-56% in 2027 (down from 56%-58% in 2026)",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "NVDA",
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Google's TPU allocation via Broadcom and MediaTek is expected to jump 119% to about 500K wafers, lifting its CoWoS share to about 28% from about 20%.",
+   "anchor": "its TPU allocation (via Broadcom and MediaTek) jumps 119% to about 500K wafers, lifting its share to ~28% from ~20%",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL",
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Google's TPU shipments are forecast to reach 8.8 million chips in 2027, up from roughly 3.8 million in 2026, with Broadcom taking about 65% of the volume.",
+   "anchor": "translates into TPU shipments of 8.8 million chips in 2027, up from roughly 3.8 million this year, with Broadcom taking about 65% of the volume",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL",
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Google's TSMC CoWoS wafer share is expected to slip to 24% in 2028 as its TPU v9 shifts to Intel's EMIB-T packaging instead of TSMC CoWoS.",
+   "anchor": "Google's share then slips to 24% in 2028 because the TPU v9 (co-designed by MediaTek) is set to be packaged by Intel on EMIB-T",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL",
+    "INTC"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura warns the shift of Google's TPU v9 to Intel's EMIB-T packaging could run into serious substrate and packaging yield problems as early as 1H27.",
+   "anchor": "a switch Nomura warns could run into serious substrate and packaging yield problems as early as 1H27",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL",
+    "INTC"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "1H27"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "AMD holds an 8%-9% share of CoWoS wafer allocation but faces the opposite problem from Nvidia and Google: too much demand.",
+   "anchor": "AMD (8%-9% share) has the opposite problem: too much demand",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "level",
+   "instruments": [
+    "AMD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "OpenAI and Meta have each announced 6GW multi-year AMD GPU deployments, equivalent to roughly 167K CoWoS wafers each by Nomura's math.",
+   "anchor": "OpenAI and Meta have each announced 6GW multi-year AMD deployments (roughly 167K CoWoS wafers each, by Nomura's math)",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "AMD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "multi-year"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Anthropic's 2GW Helios MI450 AMD deployment alone works out to about 500K chips.",
+   "anchor": "Anthropic's 2GW of Helios MI450 alone works out to about 500K chips",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "AMD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Anthropic's AMD Helios MI450 deployment equals 55.6K CoWoS wafers, 40% of Nomura's entire 135K-wafer AMD allocation for 2027.",
+   "anchor": "55.6K wafers: 40% of Nomura's entire 135K-wafer AMD allocation for 2027",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "AMD"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura warns its 135K CoWoS wafer assumption for AMD in 2027 may not be enough to serve OpenAI, Meta and Anthropic if their plans complete within 2-3 years.",
+   "anchor": "if the plans are split into only 2-3 years, our 135k CoWoS wafer assumption may not be enough to serve OpenAI, Meta, and Anthropic in 2027",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "AMD"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Nomura",
+   "document": "Rubin's Rocky Ramp: Nomura Cuts Nvidia's 2026, Bets 2027 On SpaceX... And Sees A 2028 Air Pocket",
+   "claim": "Nomura raises AMD's CoWoS allocation to 250K wafers in 2028, which it views as more sufficient to digest the announced AI projects.",
+   "anchor": "Our CoWoS allocation to AMD\u2019s AI increases to 250k in 2028, more sufficient to digest the announced projects",
+   "topic": "TSMC CoWoS wafer allocation",
+   "status": "forecast",
+   "instruments": [
+    "AMD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30495__rubin-s-rocky-ramp-nomura-cuts-nvidia-s-2026-bets-2027-on-sp.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 79,
+  "matched": 79,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
