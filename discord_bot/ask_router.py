@@ -1176,6 +1176,37 @@ def market_prefetch() -> list:
             (T_NEWS, {"symbol": MARKET_SYMBOLS[0], "market": True})]
 
 
+# Words in the asker's own message that put a news question in a market:
+# a coin, the market, a fund, a rate. "how does this affect fartcoin" under
+# a post about strikes on Iran (2026-11-30) named a coin no feed lists.
+_MARKETISH_RE = re.compile(
+    # not "market cap": a company's size is no question about the market
+    r"coin\b|\b(?:crypto|tokens?|bitcoin|btc|eth|ether|solana|sol|alts?|memecoins?|markets?(?!\s*caps?\b)|stocks?"
+    r"|equities|risk|futures|spy|qqq|spx|ndx|nasdaq|s&p|dow|indices|indexes|vix|portfolio|calls?|puts?|bonds?"
+    r"|yields?|treasur\w*|oil|crude|gold|dollar|dxy)\b", re.I)
+# the quotes that already say where the broad market is
+_BROAD_PRICED = {"^GSPC", "^NDX", "SPY", "QQQ", "^IXIC", "SPX", "NDX"}
+
+
+def with_market_quotes(r: Route, question: str) -> Route:
+    """A news question about a coin, a fund, an index or the market, with no
+    stock in it, also fetches the S&P 500, Nasdaq-100 and VIX quotes, so a
+    sentence on which way the market is moving has the market's own quote
+    to be checked against (discord_bot/market_direction.py, 2026-12-01).
+    A question about a stock has the stock's news, and one about something
+    outside markets (an election) gets nothing."""
+    if r.shape != NEWS_EVENT or r.reason in ("a fund's holdings",) or any(is_stock(t) for t in r.tickers):
+        return r
+    priced = {str(s).upper() for t, a in r.prefetch if t == T_PRICE for s in (a or {}).get("symbols") or []}
+    if priced & _BROAD_PRICED:
+        return r
+    if not r.tickers and not _MARKETISH_RE.search(asker_text(question)):
+        return r
+    # `market_context`: bot.py posts these quotes as one line above the answer
+    r.prefetch.append((T_PRICE, {"symbols": [price_symbol(s) for s in MARKET_SYMBOLS], "market_context": True}))
+    return r
+
+
 # Read only once the turn is already a news question with a quote fetched
 # (bot.py asks this after the route is set): any "why ..." and any plain
 # request for the news is then a cause question, whatever its move word.
@@ -1671,7 +1702,7 @@ def classify(question: str, *, fantasy_enabled: bool = False,
     _rl_sym = next((t for t in r.tickers if is_stock(t)), "")
     if _rl_sym and _rl.asks(asker_text(question)) and not any(t == T_ROOM_SAID for t, _ in r.prefetch):
         r.prefetch.append((T_ROOM_SAID, {"symbol": _rl_sym, "asked": asker_text(question)[:300]}))
-    return r
+    return with_market_quotes(r, question)
 
 
 # ----------------------------------------------- a model's reading, checked
@@ -1854,7 +1885,7 @@ def apply_reading(r: Route, question: str, reading: dict | None, *, names_member
     if out is None:
         return r
     out.reason = "reader: " + out.reason
-    return out
+    return with_market_quotes(out, question)
 
 
 # "earn" and three to six letters that is not a word of its own

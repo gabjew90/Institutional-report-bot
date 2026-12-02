@@ -53,12 +53,15 @@ def _fetch_binance_24h(symbol: str) -> dict | None:
     if not data or not isinstance(data, dict):
         return None
     try:
-        return {
-            "price": float(data.get("lastPrice")),
-            "change_24h_rolling": float(data.get("priceChangePercent")),
-        }
+        price = float(data.get("lastPrice"))
+        change = float(data.get("priceChangePercent"))
     except (ValueError, TypeError):
         return None
+    # a pair Binance.US no longer trades answers with a zero price: no quote
+    # (2026-11-30, FARTCOIN was posted to the model as $0.00 with status ok)
+    if price <= 0:
+        return None
+    return {"price": price, "change_24h_rolling": change}
 
 
 def _fetch_coingecko_by_symbol(symbol: str) -> dict | None:
@@ -80,6 +83,8 @@ def _fetch_coingecko_by_symbol(symbol: str) -> dict | None:
     try:
         price = float(row["usd"])
     except (KeyError, TypeError, ValueError):
+        return None
+    if price <= 0:
         return None
     return {"price": price, "change_24h": row.get("usd_24h_change"),
             "market_cap": row.get("usd_market_cap"), "name": top.get("name"),

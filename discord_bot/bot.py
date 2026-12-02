@@ -5448,6 +5448,19 @@ async def _ask_02_call_model_with_tools(
     for (_pf_tool, _pf_args), _pf_res in zip(_pf_plan, _pf_results):
         if _pf_res is None:
             continue
+        if _pf_tool == _ask_router.T_PRICE:
+            # read by the market-direction check in phase 9
+            from discord_bot import market_direction as _mdir
+            _mdir.record(_ask_meta.setdefault("index_moves", {}), _pf_res)
+            if (_pf_args or {}).get("market_context"):
+                # a news turn about a coin, fund or index: code posts where the
+                # market stands, the model judges the news (2026-12-01 run 15 A4)
+                _md_line = _mdir.market_line(_pf_res)
+                if _md_line:
+                    _ask_meta["market_line"] = _md_line
+                    contents.append(types.Content(role="user", parts=[
+                        types.Part.from_text(text=_mdir.outline(_md_line))]))
+                    _ask_meta.setdefault("data_blocks", []).append(_mdir.outline(_md_line))
         if _fresh and _pf_tool == _ask_router.T_RESEARCH and _pf_res.get("status") == "ok":
             _pf_res = {**_pf_res, "fresh_print": _fresh}
         if _pf_tool == _ask_router.T_CHAIN and _pf_res.get("status") == "ok":
@@ -5512,7 +5525,12 @@ async def _ask_02_call_model_with_tools(
     try:
         from discord_bot import stock_body as _sb
         from discord_bot import stock_outline as _so
-        _pf_by_tool = {t: r for (t, _), r in zip(_pf_plan, _pf_results) if isinstance(r, dict)}
+        # the first result per tool: a news turn's index quotes come after the
+        # subject's own (ask_router.with_market_quotes)
+        _pf_by_tool = {}
+        for (_t, _), _r in zip(_pf_plan, _pf_results):
+            if isinstance(_r, dict):
+                _pf_by_tool.setdefault(_t, _r)
         if any(_t == _ask_router.T_FACT for _t, _ in _pf_plan):
             # asked, and timed out: the body says the search did not come back
             _pf_by_tool.setdefault(_ask_router.T_FACT, {"status": "timeout"})
@@ -5876,6 +5894,10 @@ async def _ask_02_call_model_with_tools(
             # What a desk may be credited with (phase 9, desk_claims).
             if fc.name == "lookup_research" and isinstance(result, dict):
                 _ask_meta.setdefault("research_notes", []).extend(result.get("notes") or [])
+            # Which way the market moved (phase 9, market_direction).
+            if fc.name == "lookup_market_price":
+                from discord_bot import market_direction as _mdir
+                _mdir.record(_ask_meta.setdefault("index_moves", {}), result)
             # The only win chances a fantasy answer may give (phase 9,
             # _fantasy_percent_guard).
             if fc.name == "lookup_fantasy_league":
@@ -8412,6 +8434,22 @@ async def _ask_09_rank_and_regen_guards(
                 _ask_meta["guards"].append("revenue-yoy:corrected")
     except Exception as e:
         log.warning(f"/ask: desk or revenue check failed (non-fatal): {e}")
+    # A sentence saying the market is moving the way the S&P 500 and the
+    # Nasdaq-100 are not (discord_bot/market_direction.py, 2026-12-01 audit
+    # run 15 A4: "risk assets are bleeding" with both indices up).
+    if answer and _ask_meta.get("index_moves"):
+        try:
+            from discord_bot import market_direction as _mdir
+            from discord_bot.guard_floor import gutted as _md_gutted
+            _md_out, _md_cut = _mdir.strip(answer, _ask_meta["index_moves"])
+            if _md_cut and not _md_gutted(answer, _md_out):
+                answer = _md_out
+                _ask_meta["guards"].append(f"market-direction:stripped:{len(_md_cut)}")
+        except Exception as e:
+            log.warning(f"/ask: market-direction check failed (non-fatal): {e}")
+    if answer and _ask_meta.get("market_line") and _ask_meta["market_line"] not in answer:
+        answer = _ask_meta["market_line"] + "\n\n" + answer
+        _ask_meta["guards"].append("market-line")
     # The stock's lines are posted as code rendered them, above the model's
     # arrows (discord_bot/stock_body.py, 2026-11-13). After the checks
     # above: they read the model's words, and these lines are not its.

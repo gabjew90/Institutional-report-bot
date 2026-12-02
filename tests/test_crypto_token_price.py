@@ -29,6 +29,14 @@ def test_crypto_flag_prices_the_coin_not_the_stock(monkeypatch):
     assert out["quotes"][0]["price"] == 61.0
 
 
+def test_a_dead_binance_pair_is_no_quote(monkeypatch):
+    """2026-11-30 audit run 15: FARTCOIN came back as price 0.0, status ok."""
+    monkeypatch.setattr(md, "_fetch_json", lambda url: {"lastPrice": "0.00000000", "priceChangePercent": "0.000"})
+    assert md._fetch_binance_24h("FARTCOINUSDT") is None
+    monkeypatch.setattr(md, "_fetch_json", lambda url: {"lastPrice": "1.25", "priceChangePercent": "-2.5"})
+    assert md._fetch_binance_24h("XUSDT") == {"price": 1.25, "change_24h_rolling": -2.5}
+
+
 def test_after_hours_change_is_the_session_move(monkeypatch):
     """2026-10-26 audit A26: POWL "up 1.4% today" after hours had closed -0.5%."""
     monkeypatch.setattr(md, "_session_label", lambda now: ("AFTER-HOURS", ""))
