@@ -1,12 +1,17 @@
 {
- "attempts": 1,
+ "attempts": 2,
  "given_up": false,
- "last_reason": "reader: {\"bank\":\"Goldman Sachs\",\"document\":\"S&P De-Rated 25%, Earnings Up 30%, And Still No Bottom: Goldman Says Traders Are Now",
+ "last_reason": "reader: \"s at the big three hyperscalers are close to $1.8 trillion as of Q3.\",\"anchor\":\"in Q3, with backlogs close to $1.8tn\",\"",
  "history": [
   {
    "at": "2026-12-01T21:18Z",
    "run_id": "46743961651",
    "reason": "reader: {\"bank\":\"Goldman Sachs\",\"document\":\"S&P De-Rated 25%, Earnings Up 30%, And Still No Bottom: Goldman Says Traders Are Now"
+  },
+  {
+   "at": "2026-12-02T01:10Z",
+   "run_id": "46783596905",
+   "reason": "reader: \"s at the big three hyperscalers are close to $1.8 trillion as of Q3.\",\"anchor\":\"in Q3, with backlogs close to $1.8tn\",\""
   }
  ]
 }
