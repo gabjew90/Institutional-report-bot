@@ -1,0 +1,164 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-02T14-47-54Z",
+   "at": "2026-12-02T14:47:55.653871Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-02T14:48:00.250937Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=378; anchors 3176/3224 matched, 0 empty, 28 too_short (rate=0.985)",
+   "at": "2026-12-02T14:48:03.333091Z"
+  },
+  "omnipulse": {
+   "decision": "OMNIPULSE",
+   "detail": "omnipulse: 2026-12-02 ok, 6 themes -> omnipulse pulse",
+   "at": "2026-12-02T14:48:04.088403Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "soft violations only (advisory)",
+   "at": "2026-12-02T14:49:30.429412Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "5 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-02T14:51:19.707877Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-02T14:51:22.306329Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-02T14:51:27.438562Z"
+  },
+  "adversarial": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-02T14:54:05.036729Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-02T14:54:07.735159Z",
+   "final_sha256": "96fc19e6f569d8a5268a5419ea63c0d7a17b30d92e135a3a42f550143bf0db45"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 622322e405d695d3, target test-channel",
+   "at": "2026-12-02T14:54:09.714190Z",
+   "file_sha256": "05613e1aa3dbb2fe9cbeec862a2746ec0095c1166d32dbfab9069526018c5e1d"
+  }
+ },
+ "budgets": {
+  "omnipulse_body_cuts": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-02T14:47:55.651668Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:47:55.653871Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-02T14:48:00.208955Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:48:00.250937Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-02T14:48:03.278982Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:48:03.333091Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "OMNIPULSE",
+   "at": "2026-12-02T14:48:04.088403Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-02T14:48:08.616670Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:49:30.429412Z"
+  },
+  {
+   "record": "omnipulse_body_voice",
+   "detail": "'UBS says' -> 'In UBS's view,'; 'Goldman sees' -> 'in Goldman's view,'",
+   "at": "2026-12-02T14:51:19.610334Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-02T14:51:19.707877Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-02T14:51:19.815064Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:51:22.306329Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:51:27.438562Z"
+  },
+  {
+   "record": "omnipulse_body_cut",
+   "detail": "During the telecom bust defaults rose while the Nasdaq-100 rallied another 18 months before giving most of that back over the following 18, so BofA buys equity-volatility hedges instead, including lookback puts that reset the strike higher as stocks rise.",
+   "at": "2026-12-02T14:54:05.035617Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:54:05.036729Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-02T14:54:07.735159Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-02T14:54:09.714190Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-02T14:54:12.725847Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
