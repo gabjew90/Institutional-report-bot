@@ -1,12 +1,17 @@
 {
- "attempts": 1,
+ "attempts": 2,
  "given_up": false,
- "last_reason": "reader: Goldman revised its 2028 conventional DRAM and NAND pricing forecasts down to -19% and -21% year over year.\",\"anchor\":\"r",
+ "last_reason": "reader: \"released\", \"instruments\": [\"NVDA\"], \"macro_key\": \"\", \"direction\": \"neutral\", \"conviction\": \"medium\", \"timeframe\": \"\"}, ",
  "history": [
   {
    "at": "2026-12-01T21:11Z",
    "run_id": "46743961651",
    "reason": "reader: Goldman revised its 2028 conventional DRAM and NAND pricing forecasts down to -19% and -21% year over year.\",\"anchor\":\"r"
+  },
+  {
+   "at": "2026-12-02T01:11Z",
+   "run_id": "46783596905",
+   "reason": "reader: \"released\", \"instruments\": [\"NVDA\"], \"macro_key\": \"\", \"direction\": \"neutral\", \"conviction\": \"medium\", \"timeframe\": \"\"}, "
   }
  ]
 }
