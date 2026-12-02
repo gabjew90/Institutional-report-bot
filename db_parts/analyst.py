@@ -1442,6 +1442,53 @@ def set_expiry_closes(closes: dict[int, float]) -> int:
     return len(closes)
 
 
+_HOLDING_COLS = ("id, author_id, author, caller, tracking_mode, ticker, contract_type, strike, "
+                 "expiry, action, gain_pct, price, posted_at")
+
+
+def room_holdings(*, ticker: str | None = None, days: int = 30) -> dict:
+    """Who holds what, from the trade log read as positions
+    (analyst_log/holdings.py has the rule and the incident).
+
+    `ticker` narrows it to one symbol. `days` bounds what is reported (a
+    held position needs an event inside it, a close or an expiry must fall
+    inside it), clamped to 1..90. Rows from before the window are read too,
+    so an exit finds its open. Returns holdings.build's dict plus
+    `window_days` and `ticker`.
+    """
+    from analyst_log import holdings as H
+    days = max(1, min(int(30 if days is None else days), 90))
+    now = datetime.utcnow()
+    since = (now - timedelta(days=days)).isoformat()
+    where = ["is_trade = 1", "action IN ('open', 'add', 'trim', 'close', 'mark')",
+             "ticker IS NOT NULL", "ticker NOT IN ('', 'UNKNOWN')"]
+    params: list = []
+    sym = (ticker or "").strip().upper().lstrip("$")
+    if sym:
+        where.append("UPPER(ticker) = ?")
+        params.append(sym)
+    else:
+        # every ticker: far enough back that a close in the window has its open
+        where.append("posted_at > ?")
+        params.append((now - timedelta(days=days + PURGE_MIN_AGE_DAYS)).isoformat())
+    rows = [dict(r) for r in _db.get_connection().execute(
+        f"SELECT {_HOLDING_COLS} FROM analyst_trades WHERE {' AND '.join(where)} "
+        "ORDER BY posted_at ASC", params).fetchall()]
+    out = H.build(rows, since=since)
+    out.update(window_days=days, ticker=sym or None)
+    return out
+
+
+def logged_tickers(days: int = 90) -> set[str]:
+    """Every symbol with a trade row in the last `days`: what a question
+    about the room's positions can be about, listed on an exchange or not."""
+    rows = _db.get_connection().execute(
+        "SELECT DISTINCT UPPER(ticker) FROM analyst_trades WHERE is_trade = 1 "
+        "AND ticker IS NOT NULL AND ticker NOT IN ('', 'UNKNOWN') AND posted_at >= datetime('now', ?)",
+        (f"-{max(1, int(days))} day",)).fetchall()
+    return {r[0] for r in rows if r[0]}
+
+
 def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) -> dict:
     """Which names the room is piled into, from the member trade ledger.
 
@@ -1482,20 +1529,15 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
         """,
         (f"-{days} day",),
     ).fetchall()
-    # Listing mode (min_members 1, "what open positions does the chat
-    # have"): who holds each name and in what contract, entries with no
-    # logged exit, named by each author_id's latest name (2026-10-26 A23).
-    names: dict = {}
-    held: dict = defaultdict(dict)
-    for ticker, author_id, action, ctype, author, strike, expiry in rows:
-        names[author_id] = author
-        # a mark is a screenshot of the position held (exit_evidence.py)
-        if action in ("open", "add", "mark"):
-            k = f"{strike:g}" if isinstance(strike, (int, float)) else str(strike or "")
-            leg = f"{k}{(ctype or ' ')[0].upper()}".strip() if k else (ctype or "shares")
-            held[ticker][author_id] = f"{leg} {expiry[5:]}" if expiry else leg
-        elif action == "close":
-            held[ticker].pop(author_id, None)
+    # Who still holds each name is read from positions, the way the tally
+    # reads the log (analyst_log/holdings.py, 2026-12-02). The rule that
+    # stood here kept one contract per member and ticker: an option that
+    # had expired was still "held", and one close emptied every contract a
+    # member had in the name.
+    held: dict = defaultdict(list)
+    for it in room_holdings(days=days)["held"]:
+        if it["has_entry"]:
+            held[it["ticker"]].append(it)
     rows = [r[:4] for r in rows]
     entered: dict[str, set] = defaultdict(set)
     exited: dict[str, set] = defaultdict(set)
@@ -1521,14 +1563,16 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
         n_in = len(entered[ticker])
         if n_in < int(min_members):
             continue
-        both = len(entered[ticker] & exited[ticker])
+        holders = {it["trader"] for it in held[ticker]}
         out.append({
             "ticker": ticker,
             "members_entered": n_in,
             "members_exited": len(exited[ticker]),
             "entries": entries[ticker],
             "exits": exits[ticker],
-            "members_entered_not_exited": n_in - both,
+            # entered in the window and still has a position with no close
+            # posted and a contract that has not expired
+            "members_entered_not_exited": len(entered[ticker] & holders),
             "members_in_calls": len(side[ticker]["call"]),
             "members_in_puts": len(side[ticker]["put"]),
             "members_in_shares_or_other": len(side[ticker]["other"]),
@@ -1536,7 +1580,7 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
         })
         if int(min_members) <= 1 and held[ticker]:
             out[-1]["holders_no_exit_logged"] = [
-                {"who": names.get(a), "contract": c} for a, c in list(held[ticker].items())[:6]]
+                {"who": it["name"], "contract": it["label"]} for it in held[ticker][:6]]
     out.sort(key=lambda r: (-r["members_entered"], -r["entries"], r["ticker"]))
     return {
         "window_days": days,

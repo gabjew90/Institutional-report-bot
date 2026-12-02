@@ -100,6 +100,19 @@ def _names(entry: dict) -> list[str]:
             return ["room chat tags"]
         if metric != "trader":
             return ["room trade ledger and chat tags"]
+    if tool == "query_data":
+        # SQL is cited by the tables it read: a trade-log query was footed
+        # "research database" under an answer about who held a stock
+        # (2026-11-30, audit run 15 A2)
+        args = entry.get("args") or {}
+        sql = str(args.get("sql") or "").lower() if isinstance(args, dict) else ""
+        named = []
+        if re.search(r"\b(?:analyst_trades|trade_scoreboard)\b", sql):
+            named.append("room trade ledger")
+        if re.search(r"\b(?:latest_pdf_analyses|pdf_analyses|pdf_entities|pdf_files|daily_reports)\b", sql):
+            named.append("research database")
+        if named:
+            return named
     if tool in _SRC_TOOLS:
         served = [SRC[x] for x in entry.get("src") or [] if x in SRC]
         if served:

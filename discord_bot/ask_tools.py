@@ -3052,6 +3052,14 @@ def _build_room_positions_tool():
                             description="Only tickers with at least this many distinct "
                                         "members (default 2).",
                         ),
+                        "ticker": types.Schema(
+                            type=types.Type.STRING,
+                            description="One symbol: who holds it. Returns {status, ticker, "
+                                        "window_days, lines}, where lines are the answer as "
+                                        "computed from the log (each holder, exits posted, "
+                                        "expiries). Use it instead of SQL for any question "
+                                        "about who is in one name.",
+                        ),
                     },
                 ),
             )
@@ -3069,6 +3077,24 @@ async def _execute_room_positions(args: dict) -> dict:
         min_members = int(args.get("min_members") or 2)
     except (TypeError, ValueError):
         min_members = 2
+    sym = str(args.get("ticker") or "").strip().upper().lstrip("$")
+    if sym:
+        # one symbol: the log read as positions (analyst_log/holdings.py),
+        # rendered by the same code that answers "who holds X" directly
+        from discord_bot import holdings_question as _hq
+        try:
+            res = await asyncio.to_thread(
+                db.room_holdings, ticker=sym, days=max(days, _hq.WINDOW_DAYS))
+        except Exception as e:
+            log.warning(f"lookup_room_positions ticker={sym} failed: {e}")
+            return {"status": "error",
+                    "error": f"ledger query failed ({str(e)[:120]}); say the lookup failed, "
+                             "do not guess who is in what."}
+        return {"status": "ok" if (res["held"] or res["closed"] or res["expired"]) else "empty",
+                "ticker": sym, "window_days": res["window_days"], "lines": _hq.lines(res),
+                "note": "These lines are computed from the trade log. State them as they are: "
+                        "who holds it, the exits posted, the expiries. Do not add a holder, "
+                        "an exit or a size the lines do not carry."}
     try:
         res = await asyncio.to_thread(db.get_room_positions, days, min_members)
     except Exception as e:

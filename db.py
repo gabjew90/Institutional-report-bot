@@ -1747,6 +1747,8 @@ from db_parts.analyst import (  # noqa: E402,F401
     get_member_trade_events,
     get_recent_analyst_trades,
     get_room_positions,
+    room_holdings,
+    logged_tickers,
     insert_text_extracted_trade_if_not_dup,
     known_trade_caller_names,
     mark_expired_analyst_positions,

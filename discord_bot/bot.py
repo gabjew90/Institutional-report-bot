@@ -3419,6 +3419,40 @@ async def _answer_trade_tally_directly(
     return discord.Embed(description=desc, color=0x1ABC9C)
 
 
+async def _answer_holdings_directly(
+    question: str,
+    spec: dict,
+    user_id: int,
+    asker_display_name: str = "",
+    asker_username: str = "",
+    channel_name: str = "",
+):
+    """The who-holds-it embed, or None to hand the question to the model."""
+    from discord_bot import holdings_question as _hq
+    try:
+        desc = await asyncio.to_thread(_hq.answer, spec)
+    except Exception as e:
+        log.warning(f"/ask: holdings answer failed, handing to the model: {e}")
+        return None
+    if not desc:
+        return None
+    desc += "\n\nData: room trade ledger"
+    try:
+        await asyncio.to_thread(db.record_ask_query, user_id)
+        await asyncio.to_thread(
+            db.append_ask_interaction,
+            asker_display_name=asker_display_name,
+            asker_username=asker_username,
+            channel_name=channel_name,
+            question=question,
+            answer=desc,
+            interaction_type="short_circuit_holdings",
+        )
+    except Exception as e:
+        log.warning(f"holdings logging non-fatal failure: {e}")
+    return discord.Embed(description=desc, color=0x1ABC9C)
+
+
 # =====================================================================
 # Intent router — structural grounding (2026-06-19)
 # =====================================================================
@@ -9068,6 +9102,28 @@ async def _answer_with_gemini(
         if embed is not None:
             return embed
         # nobody and nothing it can place: the model takes it
+
+    # Who in the room holds one symbol is read from the trade log as
+    # positions and posted with no model call (discord_bot/holdings_question.py,
+    # 2026-12-02 audit run 15 A2). The symbol must be in the asker's own words.
+    from discord_bot import holdings_question as _holdings
+    _hq_spec = None
+    try:
+        _hq_text = _cc_asker(question)
+        # not in the football channel: "who owns X" there is a roster question
+        if _holdings.shape(_hq_text) and not _trade_tally._fantasy_channel(channel_id):
+            _hq_spec = _holdings.parse(_hq_text, await asyncio.to_thread(db.logged_tickers))
+    except Exception as e:
+        log.warning(f"/ask: holdings parse failed, handing to the model: {e}")
+    if _hq_spec:
+        embed = await _answer_holdings_directly(
+            question, _hq_spec, user_id,
+            asker_display_name=asker_display_name,
+            asker_username=asker_username,
+            channel_name=channel_name,
+        )
+        if embed is not None:
+            return embed
 
     # Playoff odds for a stated league format are arithmetic
     # (discord_bot/fantasy_odds.py, 2026-10-27 audit F1-F3).

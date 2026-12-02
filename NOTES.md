@@ -4566,3 +4566,11 @@ Built (owner: yes to the structural version): scripts/pulse_push.py (git plumbin
 Not done: sub-agent prompt assembly is still the model's (next candidate), and the runner option (code calls Claude for the four judgment steps) is undecided. Four pilot-analysis runs also failed on 12-01 on "dailyspark" notes whose reply had no analysis JSON. Gemini took those notes after the timeout. Not looked at yet.
 
 Known limit: a light day still writes _LEANS from research that can be a week old (the 11-30 QC review flagged it). The wider look-back makes older notes possible on such a morning. Owner's call whether a light day should carry desk calls at all.
+
+## 2026-12-02 later: who holds a stock, read from positions
+
+Audit run 15 A2, next in the owner's order. "what ACCH positions do people have" had been answered "zero unclosed positions" on 11-30 while three members held it. The screenshot fix of 12-01 made the data right. This makes the reading right: analyst_log/holdings.py reads the log as positions per trader (the tally's reading), db.get_room_positions takes its holders from it, and a question about who holds one symbol is posted by code with no model call (discord_bot/holdings_question.py). On the live log the answer lists the three holders with their entry dates and prices and the last gain each showed, and no exits.
+
+Measured: 1 of 1,028 logged questions is this exact question, so the direct answer is narrow. The wider effect is the room tool: over 14 days it called 97 member-and-ticker pairs held, and 27 of those were options that had expired or contracts that were closed. 78 under the position reading.
+
+Not built: a price beside each holder, and the whole-room listing as code-posted lines.
