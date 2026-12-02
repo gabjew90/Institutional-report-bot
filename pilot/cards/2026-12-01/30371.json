@@ -1,0 +1,677 @@
+{
+ "brief": "Last week Morgan Stanley called the correction that began in June complete, citing technical support at 7100-7300, a sentiment indicator at -1.6, VIX at 36 (matching December 2018), hedge fund net exposure near historic lows at 39%, equities pricing negative 2027 EPS growth versus MS's own +14% forecast, and an S&P multiple about 3 turns below fair value. NVDA's CEO reinstatement briefly disrupted the bottoming process by short-circuiting deleveraging and creating short-lived demand; the market re-tested the lows over the following two days on lower volume, raising MS's conviction. The Fed remains the primary risk: the market has already tightened financial conditions enough to give the Fed leeway to ease, even as some officials sound hawkish, which MS attributes to lagging data; MS expects a more balanced December FOMC message. As a result, MS rotates its Fresh Money Buy List more aggressively toward cyclicals and the AI capex/semiconductor names it turned cautious on in June, now judging that correction complete too, adding AVGO, TSM, ASML, STX, LRCX, GOOGL, LOW, BE, HUT, GEV and removing ABBV, AMT, CNP, DAL, EQT, KNX, NOC, TEAM, TGT, WMT.",
+ "cards": [
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "The S&P 500 reached and briefly undercut Morgan Stanley's long-standing 7100-7300 technical support range, where trendline, retracement and valuation support converged.",
+   "anchor": "The S&P reached and briefly undercut our long-standing 7100\u20137300 technical support range, where trendline, retracement and valuation support converged.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley's sentiment indicator hit -1.6, below March's lows and matching the level reached in December 2018.",
+   "anchor": "Our sentiment indicator hit \u22121.6, below March\u2019s lows and matching December 2018.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "The VIX hit 36, in line with its December 2018 level.",
+   "anchor": "The VIX hit 36, in line with December 2018, and hedge fund net exposure reached 39%, near historic lows.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Hedge fund net exposure reached 39%, near historic lows.",
+   "anchor": "The VIX hit 36, in line with December 2018, and hedge fund net exposure reached 39%, near historic lows.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Equities priced negative 2027 EPS growth versus Morgan Stanley's own +14% forecast.",
+   "anchor": "Equities priced negative 2027 EPS growth versus our +14% forecast.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "The S&P 500's multiple was about 3 turns below fair value as implied by Morgan Stanley's equity risk premium model.",
+   "anchor": "The S&P\u2019s multiple was ~3 turns below fair value as implied by our equity risk premium model.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "EPS revisions breadth remains positive at +10%.",
+   "anchor": "EPS revisions breadth remains positive at +10%, while jobless claims remain historically low.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Jobless claims remain historically low.",
+   "anchor": "EPS revisions breadth remains positive at +10%, while jobless claims remain historically low.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "JOBS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley expects decelerating but still strong EPS growth in 2027, supported by broadening industrial activity, resilient high-end consumers, AI adoption and lower energy prices.",
+   "anchor": "We expect decelerating but still strong EPS growth in 2027, supported by broadening industrial activity, resilient high-end consumers, AI adoption, lower energy prices",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Financial conditions across rates, the dollar and energy have neared 2022 levels of tightness, delivering considerable restraint on the Fed's behalf.",
+   "anchor": "Financial conditions across rates, dollar and energy have neared 2022 tightness, delivering considerable restraint on the Fed\u2019s behalf",
+   "topic": "Fed December rate decision",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Fed Chair Warsh's prior commentary suggests moderating the Fed's hawkishness was his aim.",
+   "anchor": "Indeed, Chair Warsh's prior commentary suggests this was his aim.",
+   "topic": "Fed December rate decision",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley attributes incrementally hawkish commentary from other Fed officials to old habits and a focus on lagging inflation data.",
+   "anchor": "Chalk it up to old habits  and a focus on lagging inflation data.",
+   "topic": "Fed December rate decision",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Mixed Fed messaging has created confusion among investors and left markets worried about a policy mistake.",
+   "anchor": "this messaging has created confusion among investors, and left markets worried about a policy mistake.",
+   "topic": "Fed December rate decision",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley ultimately expects the December FOMC meeting to consist of more balanced communication than many are fearing.",
+   "anchor": "we ultimately expect the December FOMC meeting to consist of more balanced communication than many are fearing.",
+   "topic": "Fed December rate decision",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "December"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley believes the correction that began in June is complete and the next leg of the bull market is beginning, with its fundamental, sentiment, positioning and technical criteria all met.",
+   "anchor": "the correction that began in June is complete. With our fundamental, sentiment, positioning and technical criteria met, we believe the next leg of the bull",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "The Fed remains the main risk to the bullish call, but Morgan Stanley says waiting for all uncertainty to clear risks missing the best prices.",
+   "anchor": "The Fed remains the main risk, but waiting for all uncertainty to clear risks missing the best prices.",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley is adding quality cyclicals and select AI capex beneficiaries to its Fresh Money Buy List.",
+   "anchor": "We are adding quality cyclicals and select AI capex beneficiaries to our Fresh Money Buy List (FMBL).",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley now believes the Semiconductor correction is complete, supporting a sharp rebound at a minimum.",
+   "anchor": "we now believe the Semiconductor correction is complete, supporting a sharp rebound at a minimum.",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Quality semiconductor names could make new highs into next year as washed-out sentiment creates an attractive entry point.",
+   "anchor": "Quality names in the space could make new highs into next year as washed-out sentiment creates an attractive entry point.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "next year"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley viewed June as marking the peak rate of change in EPS revisions breadth for AI capex beneficiaries, and a good time to sell those winners.",
+   "anchor": "We viewed that period as marking the peak rate of change in EPS revisions breadth for the group, and a good time to sell these winners.",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "June"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley likened the AI capex beneficiaries' rally and fall to the parabolic rise and subsequent fall in silver stocks earlier in the year, expecting the group to follow a similar price path.",
+   "anchor": "We likened it to the parabolic rise and subsequent fall in silver stocks earlier in the year and indicated the group would likely follow",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Earnings revisions breadth for AI capex beneficiaries now looks to be stabilizing in the 35-40% range, making Morgan Stanley bullish on the group for the first time since June.",
+   "anchor": "that pattern now looks complete as revisions breadth also looks to be stabilizing in the 35-40% range, making us bullish on the group for the",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley expects a sharp rebound at minimum in AI capex beneficiaries, especially with many who were most bullish in June now bearish and worried about negative earnings revisions.",
+   "anchor": "We should expect  a sharp rebound at  minimum, especially with many who were most bullish in June now bearish and worried about negative earnings revisions.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "AVGO has the second largest AI exposure in absolute dollars in Morgan Stanley's coverage and is poised to grow as hyperscale capex increases, with the company maintaining its premium multiple as networking and ASIC businesses grow.",
+   "anchor": "AVGO has the second largest AI exposure (in absolute dollars) in our coverage and is poised to grow as hyperscale capex increases.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley expects AVGO's non-AI semis business to have a cyclical rebound late next year after a period of high excess inventory in the networking and storage markets.",
+   "anchor": "We expect non-AI semis to have a cyclical rebound late next year after a period of high excess inventory in the networking and storage markets.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "late next year"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley expects AVGO to successfully integrate VMware into the portfolio, cut costs and drive stable cash flows.",
+   "anchor": "We expect VMware to successfully integrate into the portfolio and focus operations, cut costs, and drive stable cash flows.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley is Overweight TSM, reflecting robust AI capex guidance from global CSPs.",
+   "anchor": "Reflecting robust AI capex guidance from global CSPs, we are OW on TSMC.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley's estimates reflect TSM's strong profitability and another year of more than 40% Y/Y revenue growth for 2026.",
+   "anchor": "Our estimates reflect TSMC\u2019s strong profitability and another year of >40% Y/Y revenue growth seen for 2026.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley expects TSM's stock to re-rate to its implied 2027e target P/E of 20x.",
+   "anchor": "we expect the stock to re-rate to our implied 2027e target P/E of 20x.",
+   "topic": "Equity correction bottom call",
+   "status": "target",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "ASML is a dominant supplier of critical toolsets for the semiconductor manufacturing process.",
+   "anchor": "ASML is a dominant supplier of critical toolsets for the semi manufacturing process.",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [
+    "ASML"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley expects WFE growth for ASML, though lithography intensity as a share of WFE flattening over 2024-26 may cap earnings in the meantime.",
+   "anchor": "We expect WFE growth, although we see lithography intensity (share of WFE) flattening over 2024-26, which may cap earnings in the meantime.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "ASML"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2024-26"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley anticipates consensus earnings revisions for ASML as debate shifts to 2026-27 on improving DRAM and logic demand for EUV.",
+   "anchor": "We anticipate consensus earnings revisions as debate shifts to 2026-27 on improving DRAM and logic demand for EUV.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "ASML"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026-27"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "STX benefits from accelerating data growth, which drives storage demand in the cloud and on-prem.",
+   "anchor": "STX benefits from accelerating data growth, which drives storage demand in the cloud and on-prem.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "STX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley believes HDD industry supply discipline has made the industry more profitable, and that HAMR and STX's cost/pricing actions will provide a gross margin tailwind.",
+   "anchor": "We believe the HDD industry supply discipline has made the industry more profitable, and that HAMR and STX's cost/pricing actions will provide a tailwind to",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "STX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley models LRCX's system shipments to outperform WFE in 2026 and 2027, the third and fourth consecutive year of outperformance, driven by NAND and non-China foundry logic.",
+   "anchor": "We model LAM's system shipments to outperform WFE in 2026 & 2027 for the 3rd and 4th consecutive year as NAND and non-China foundry",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "LRCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2026-2027"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "LRCX is seeing gross margin expansion from shifting manufacturing to Malaysia and is positioned to gain share with the 4F2 transition in DRAM and in advanced packaging.",
+   "anchor": "LAM has unique drivers supporting the long-term growth story as the company is seeing gross margin expansion from shifting manufacturing to Malaysia",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "LRCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Continued AI-driven platform-level innovation across Search, YouTube and Cloud improves confidence in the durability of GOOGL's long-term growth, with expense discipline driving operating leverage and upward EPS and FCF revisions.",
+   "anchor": "Continued AI-driven platform-level innovation on Search, YouTube, Cloud, and with other offerings improve confidence in the durability of long term growth.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley views LOW favorably given its longer-term transformation opportunity and exposure to a potential rebound in Home Improvement industry demand.",
+   "anchor": "We view LOW favorably given its longer-term transformation opportunity and its exposure to the potential structural tailwind of a rebound in Home Improvement industry demand.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "LOW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "LOW trades at a valuation discount to peers with a similar operating margin profile.",
+   "anchor": "it trades at a valuation discount to peer(s) with a similar operating margin profile.",
+   "topic": "Equity correction bottom call",
+   "status": "level",
+   "instruments": [
+    "LOW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley sees BE as a key beneficiary of several themes, including time-to-power for large load customers, the economic wedge value proposition of distributed energy, rising grid instability, and the 30% fuel cell tax credit through the 2030s.",
+   "anchor": "We see BE as a key beneficiary of several key themes including:",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "BE"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "through the 2030s"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley sees a strong near-term growth outlook for BE's core fuel cell business, particularly for AI power demand, with longer-term tailwinds from the OBBB and its hydrogen electrolyzer business.",
+   "anchor": "near-term we see a strong growth outlook for its core fuel cell business, particularly for AI power demand, with longer-term tailwinds arising from the",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "BE"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "near-term"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley's conviction is that HUT's powered-shell HPC lease deals will come in at a \"20/19/18\" framework: 20 years, 19% yield on capex, and $18 of equity value creation.",
+   "anchor": "Our conviction is that these deals for powered shells will come in at a \"20/19/18\" framework: 20 years, 19% yield on capex, and $18 of",
+   "topic": "Equity correction bottom call",
+   "status": "target",
+   "instruments": [
+    "HUT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley sees upside to GEV's margin expectations in addition to its ongoing $6bn capital return plan.",
+   "anchor": "We see upside to margin expectations in addition to an ongoing $6bn capital return plan.",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "GEV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "GE Vernova's Power, Wind and Electrification portfolio is positioned to benefit from secular growth trends including growing power demand globally, higher gas turbine usage with shorter service intervals, and growing focus on energy reliability.",
+   "anchor": "GE Vernova's portfolio of Power, Wind, and Electrification solutions are in prime position to benefit from various secular growth trends in the energy transition, including",
+   "topic": "Equity correction bottom call",
+   "status": "forecast",
+   "instruments": [
+    "GEV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "As it rotates the Fresh Money Buy List more pro-cyclically, Morgan Stanley removes ABBV, AMT, CNP, DAL, EQT, KNX, NOC, TEAM, TGT and WMT.",
+   "anchor": "we remove the following from our FMBL: ABBV, AMT, CNP, DAL, EQT, KNX, NOC, TEAM, TGT, WMT.",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [
+    "ABBV",
+    "AMT",
+    "CNP",
+    "DAL",
+    "EQT",
+    "KNX",
+    "NOC",
+    "TEAM",
+    "TGT",
+    "WMT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Equity Strategy Weekly Warm-up: Don't Hesitate, It's Go Time",
+   "claim": "Morgan Stanley rates Financials, Industrials, Consumer Discretionary, Tech, Communication Services, Health Care, Materials, Utilities and Consumer Services Overweight, and rates Staples, Real Estate and Energy Underweight.",
+   "anchor": "Overweight\nFinancials \nIndustrials\nConsumer Discretionary\nTech\nComm. Services\nHealth Care\nMaterials\nUtilities\nConsumer Services\nUnderweight\nStaples\nReal Estate\nEnergy",
+   "topic": "Equity correction bottom call",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-01/30371__ms-michael-j-wilson-us-equity-strategy-weekly-warm-up-don-t-.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 46,
+  "matched": 46,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 2,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
