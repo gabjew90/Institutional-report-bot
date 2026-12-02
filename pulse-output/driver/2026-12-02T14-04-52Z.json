@@ -1,0 +1,129 @@
+{
+ "gates": {
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-02T14:04:53.821296Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=479; anchors 3281/3335 matched, 0 empty, 29 too_short (rate=0.984)",
+   "at": "2026-12-02T14:05:00.693449Z"
+  },
+  "omnipulse": {
+   "decision": "OMNIPULSE",
+   "detail": "omnipulse: 2026-12-02 ok, 6 themes -> omnipulse pulse",
+   "at": "2026-12-02T14:05:01.657794Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "soft violations only (advisory)",
+   "at": "2026-12-02T14:07:32.229306Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "7 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-02T14:08:53.361264Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-02T14:08:59.369292Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-02T14:08:59.438435Z"
+  },
+  "adversarial": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-02T14:12:20.033079Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-02T14:12:24.359820Z",
+   "final_sha256": "43af9f937908468778085fc56853cb9c4417b0adfc2317e41af006b9402e3b04"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 467760746120ae10, target all configured channels",
+   "at": "2026-12-02T14:12:24.434781Z"
+  }
+ },
+ "budgets": {
+  "draft_rerolls": 1,
+  "omnipulse_body_cuts": 1
+ },
+ "history": [
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:04:53.821296Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:05:00.693449Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "OMNIPULSE",
+   "at": "2026-12-02T14:05:01.657794Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "REROLL_DRAFT",
+   "at": "2026-12-02T14:07:07.906853Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:07:32.229306Z"
+  },
+  {
+   "record": "omnipulse_body_voice",
+   "detail": "'UBS says' -> 'In UBS's view,'; 'Goldman sees' -> 'in Goldman's view,'",
+   "at": "2026-12-02T14:08:53.242826Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-02T14:08:53.361264Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:08:59.369292Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:08:59.438435Z"
+  },
+  {
+   "record": "omnipulse_body_cut",
+   "detail": "During the telecom bust defaults rose while the Nasdaq-100 rallied another 18 months before giving most of that back over the following 18, so BofA buys equity-volatility hedges instead, including lookback puts that reset the strike higher as stocks rise.",
+   "at": "2026-12-02T14:12:20.031990Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "CONTINUE",
+   "at": "2026-12-02T14:12:20.033079Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-02T14:12:24.359820Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-02T14:12:24.434781Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}

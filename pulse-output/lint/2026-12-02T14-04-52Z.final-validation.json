@@ -1,0 +1,79 @@
+{
+ "violations": [
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "0.84% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [45.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "0.84",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, US stocks come off a second straight gain. $SPY closed Tuesday up 0.84% and $QQQ led at +1.80%, while $VIXY dropped 7.51% as protection against a stock drop got cheaper. The"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "1.80% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [45.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "1.80",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, US stocks come off a second straight gain. $SPY closed Tuesday up 0.84% and $QQQ led at +1.80%, while $VIXY dropped 7.51% as protection against a stock drop got cheaper. The"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "7.51% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [45.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "7.51",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, US stocks come off a second straight gain. $SPY closed Tuesday up 0.84% and $QQQ led at +1.80%, while $VIXY dropped 7.51% as protection against a stock drop got cheaper. The"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "2.00% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [45.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "2.00",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, US stocks come off a second straight gain. $SPY closed Tuesday up 0.84% and $QQQ led at +1.80%, while $VIXY dropped 7.51% as protection against a stock drop got cheaper. The"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "5.06% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [45.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "5.06",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, US stocks come off a second straight gain. $SPY closed Tuesday up 0.84% and $QQQ led at +1.80%, while $VIXY dropped 7.51% as protection against a stock drop got cheaper. The"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "96% is stated for Cpi but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-0.7, 0.3, 0.33, 0.4, 0.47, 0.55, 0.91, 1.5, 2.09, 2.1, 2.5, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 3.6, 3.68, 3.7, 3.75, 3.78, 3.8, 3.96, 4.0, 4.1, 4.7, 4.9, 4.92, 6.09, 6.94, 26.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "96",
+   "event": "CPI",
+   "matches_estimate": false,
+   "sentence": "A 25 basis point hike on December 9 is 96% priced. Goldman's financial conditions index is about 95bp tighter than its early-September low, driven by equities rather than rates, and its chief US econo"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "5% is stated for Cpi but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-0.7, 0.3, 0.33, 0.4, 0.47, 0.55, 0.91, 1.5, 2.09, 2.1, 2.5, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 3.6, 3.68, 3.7, 3.75, 3.78, 3.8, 3.96, 4.0, 4.1, 4.7, 4.9, 4.92, 6.09, 6.94, 26.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "5",
+   "event": "CPI",
+   "matches_estimate": false,
+   "sentence": "A 25 basis point hike on December 9 is 96% priced. Goldman's financial conditions index is about 95bp tighter than its early-September low, driven by equities rather than rates, and its chief US econo"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "28% is stated for Unemployment but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [4.1, 4.14, 45.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "28",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": false,
+   "sentence": "- **Friday, Dec 4: November payrolls (8:30 AM ET).** The estimate is 92,000 jobs against 165,000 last month, with unemployment seen steady at 4.1%. Goldman expects 80,000 and Barclays 100,000. It is t"
+  }
+ ],
+ "hard_count": 0,
+ "soft_count": 8,
+ "exit_code": 4
+}
