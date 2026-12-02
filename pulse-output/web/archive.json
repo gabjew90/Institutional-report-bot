@@ -1,7 +1,26 @@
 {
-  "updated_at": "2026-11-30T14:11:12.159368Z",
+  "updated_at": "2026-12-02T14:14:18.185127Z",
   "count": 60,
   "pulses": [
+    {
+      "ts": "2026-12-02T14-04-52Z",
+      "filename": "2026-12-02T14-04-52Z.md",
+      "title": "Credit Won't Confirm The Bounce",
+      "date_utc": "2026-12-02",
+      "pdf_count": 479,
+      "themes": [
+        "Stocks bounced, credit did not",
+        "Hedge funds bought. Everyone else is the question.",
+        "Retail stopped being the buyer of last resort",
+        "The Fed decides before it sees the inflation print",
+        "GPU rents have turned",
+        "Cheap tokens stopped buying more spend"
+      ],
+      "archive_sha": "34303bfffdf25c35f97c51fcc2939489bae89ad4",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-02T14-04-52Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-02T14-04-52Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-11-30T14-05-52Z",
       "filename": "2026-11-30T14-05-52Z.md",
@@ -596,14 +615,6 @@
       "target_channels": "",
       "archive_sha": "97442f39972fc7009912d9222e36bcc286642337",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-02T14-08-29Z.html"
-    },
-    {
-      "ts": "2026-09-01T14-09-32Z",
-      "filename": "2026-09-01T14-09-32Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-01T14-09-32Z.md",
-      "target_channels": "",
-      "archive_sha": "620e2e7e0fc5c4fea53c57a930b94aaf8b819920",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-01T14-09-32Z.html"
     }
   ]
 }
