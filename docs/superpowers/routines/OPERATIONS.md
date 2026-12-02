@@ -19,7 +19,7 @@ The routine config on Claude.ai is a **10-line bootstrap**: it curls [`synthesis
 
 | Trigger ID | Name | State | Purpose |
 |---|---|---|---|
-| `trig_01PyVG6upw8ddZoSZrQaKfP6` | Daily Market Pulse (Opus, GitHub bridge) | Enabled, cron `0 13 * * 1-5` (9 AM ET weekdays) | The production routine. Also used for one-off test fires via the 3-API-call dance below. |
+| `trig_01PyVG6upw8ddZoSZrQaKfP6` | Daily Market Pulse (Opus, GitHub bridge) | Enabled, cron `0 14 * * 1-5` (10 AM ET in summer, 9 AM in winter) | The production routine. Also used for one-off test fires via the 3-API-call dance below. |
 | `trig_0143UjLciqrMGNEvJCFdSYm5` | (HTTP-bridge corpse) | Disabled | Old HTTP-bridge attempt, kept for historical reference. The Anthropic egress proxy blocks `*.up.railway.app`, which is why we shifted to the GitHub-as-bridge pattern. |
 | `trig_01BgFLZwCarXGeKFkcLgLoPf` | (Egress probe) | Disabled, `run_once_at` already fired | One-shot probe of which domains the routine sandbox can reach. Kept as a record of the egress allowlist. |
 
@@ -29,64 +29,21 @@ The API doesn't expose a delete endpoint. To clean dead triggers, use the web UI
 
 ## The 3-API-call test fire (most common operation)
 
-To fire a one-off pulse to `#test-channel` only without disturbing tomorrow's prod cron:
+To fire a one-off pulse to `#test-channel` only, without disturbing the next scheduled fire. The live prompt is the body of `routine-bootstrap.md` (everything after its `---` divider). Its first command writes the channel filter to `/tmp/target_channels.txt`, and `pulse_driver.py compose` stamps that into the pulse's frontmatter, where the bridge reads it.
 
-### Step 1 — Update routine body to set `TARGET_CHANNELS='test-channel'`
+### Step 1 — Point the prompt at the test channel
 
-```python
-from RemoteTrigger import update  # or whatever wrapper you have
-import uuid
-
-update(
-    trigger_id="trig_01PyVG6upw8ddZoSZrQaKfP6",
-    body={
-        "job_config": {
-            "ccr": {
-                "environment_id": "env_01Rx3c1fmFswESDae915SEqh",
-                "session_context": {
-                    "model": "claude-opus-4-7",
-                    "allowed_tools": ["Bash", "Read", "Glob", "Grep", "Agent"],
-                    "sources": [{"git_repository": {"url": "https://github.com/gabjew90/Institutional-report-bot"}}],
-                    "outcomes": [{"git_repository": {"git_info": {"branches": ["claude/amazing-ride"], "repo": "gabjew90/Institutional-report-bot"}}}],
-                    "autofix_on_pr_create": False,
-                },
-                "events": [{"data": {
-                    "uuid": str(uuid.uuid4()),
-                    "session_id": "",
-                    "type": "user",
-                    "parent_tool_use_id": None,
-                    "message": {"role": "user", "content": ROUTINE_BODY_WITH_TEST_CHANNEL},
-                }}],
-            },
-        }
-    },
-)
-```
-
-`ROUTINE_BODY_WITH_TEST_CHANNEL` is the bootstrap with `export TARGET_CHANNELS='test-channel'` added between `export GH_TOKEN=...` and the curl. The routine markdown's STEP 6 reads `os.environ.get('TARGET_CHANNELS')` and only injects the `target_channels` frontmatter line when set; unset means "all configured channels."
+`RemoteTrigger update` on `trig_01PyVG6upw8ddZoSZrQaKfP6` with body `{"prompt": <the bootstrap body, with the first command changed to: printf '%s' 'test-channel' > /tmp/target_channels.txt>}`.
 
 ### Step 2 — Fire it
 
-```python
-run(trigger_id="trig_01PyVG6upw8ddZoSZrQaKfP6")
-```
+`RemoteTrigger run` on the same trigger.
 
-### Step 3 — IMMEDIATELY revert the body to prod-safe
+### Step 3 — IMMEDIATELY restore the production prompt
 
-The routine session captured the env var at fire time, so reverting now doesn't disrupt the in-flight test. But it must happen before the next cron at 13:08 UTC, otherwise that prod fire would also go to test-channel only.
+`RemoteTrigger update` with `{"prompt": <the bootstrap body, unchanged>}`. The session read its prompt at fire time, so restoring now does not disturb the test in flight. It must happen before the next scheduled fire (14:00 UTC on weekdays), or that fire goes to the test channel too. Confirm with `RemoteTrigger get`.
 
-```python
-update(
-    trigger_id="trig_01PyVG6upw8ddZoSZrQaKfP6",
-    body={
-        # Same shape as Step 1, but events[].data.message.content is the
-        # bootstrap WITHOUT export TARGET_CHANNELS=...
-        ...
-    },
-)
-```
-
-**Why this works without touching anything else:** the toggle lives entirely in the routine sandbox's environment. Every other piece (synthesis-routine.md, voice_rules.py, the bridge worker) has zero awareness of test vs prod. The routine emits a `target_channels: test-channel` frontmatter line; the bridge worker on Railway reads that line and filters Discord delivery accordingly. No git push, no MD edit, no risk of the toggle being left ON across day boundaries because the body is reverted in the same minute the run was issued.
+**What a test fire does not isolate:** it reads the same context and writes to the same `pulse-data` branch as production. Only the Discord channels differ. The archived file carries `target_channels:` in its frontmatter, which is how later steps tell a test fire from a scheduled pulse.
 
 ---
 
@@ -95,19 +52,21 @@ update(
 ```
 RemoteTrigger run
   ↓ Anthropic spins up a sandbox session, clones the repo
-  ↓ session executes the bootstrap (curl synthesis-routine.md)
+  ↓ session runs the bootstrap (copies synthesis-routine.md from its checkout)
   ↓ session reads /tmp/routine.md and walks each STEP
 
-  STEP 1   — read prompts.py for ADJUDICATION/DRAFT/AUDIT system + user
-  STEP 2   — curl pulse-context/latest.json from this branch
-  STEP 3   — inspect theme_coverage block
+  STEP 1   — scripts/dump_prompts.py writes the composed prompts
+  STEP 2   — pulse_driver.py start: timestamp, fresh trail, context fetch
+  STEP 2.x — holiday, volume, Omnipulse and press-time gates
   STEP 3.5 — adjudicate (parallel sub-agents per theme, with lint)
   STEP 4   — DRAFT (orchestrator's own reasoning, with adjudication block injected)
   STEP 5a  — STITCH (scripts/pulse_stitch.py — mechanical fixes)
   STEP 5b  — EDIT (sub-agent dispatch, fresh context)
-  STEP 5.5 — LINT (scripts/pulse_lint.py against final.md)
-  STEP 6   — commit pulse + adjudication + draft + stitched + lint to bridge
-  STEP 7   — report
+  STEP 5.5 — LINT (scripts/pulse_lint.py against final.md), then SCRUB,
+             final validation, strip and the adversarial check
+  STEP 6   — pulse_driver.py preflight, compose, publish (git push in code)
+  STEP 7   — QC review, pulse_driver.py commit qc
+  STEP 8   — report
 
   ↓ bridge worker on Railway polls every 60s
   ↓ matches pulse markdown to its sibling adjudication

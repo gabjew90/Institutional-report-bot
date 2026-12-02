@@ -37,6 +37,16 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+def _routine_text():
+    """The routine's instructions and the step files it runs. The steps were
+    heredocs inside the markdown until 2026-12-02 (scripts/pulse_steps)."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from scripts.pulse_steps import routine_text
+    return routine_text()
+
+
 def _ok(msg):
     print(f"PASS {msg}")
 
@@ -50,7 +60,7 @@ def _load_routine_text():
     """Read the synthesis-routine.md text where the whitelist lives."""
     repo_root = Path(__file__).resolve().parent.parent
     path = repo_root / "docs" / "superpowers" / "routines" / "synthesis-routine.md"
-    return path.read_text(encoding="utf-8")
+    return _routine_text()
 
 
 def test_routine_has_widened_whitelist_section():

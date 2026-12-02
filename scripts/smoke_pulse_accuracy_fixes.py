@@ -14,6 +14,16 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+def _routine_text():
+    """The routine's instructions and the step files it runs. The steps were
+    heredocs inside the markdown until 2026-12-02 (scripts/pulse_steps)."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from scripts.pulse_steps import routine_text
+    return routine_text()
+
+
 def _ok(msg):
     print(f"PASS {msg}")
 
@@ -228,9 +238,7 @@ def test_no_propagating_in_reader_phrasing():
                encoding="utf-8").read()
     assert "number propagating" not in src, \
         "calendar PRINTED marker must not suggest 'propagating' phrasing"
-    routine = open(os.path.join(
-        _ROOT, "docs", "superpowers", "routines", "synthesis-routine.md"),
-        encoding="utf-8").read()
+    routine = _routine_text()
     assert "number still propagating at press time" not in routine, \
         "routine press-time template must not suggest 'propagating'"
     _ok("press-time phrasing: pipeline jargon out of all suggested reader prose")
@@ -301,8 +309,7 @@ def test_routine_volume_gate():
     must wait (re-fetching the ~15-min context dumps) until pdf_count
     >= 10 or ~90 minutes pass, then ship with a binding thin-corpus
     note if still short."""
-    md = open(os.path.join(_ROOT, "docs", "superpowers", "routines",
-                           "synthesis-routine.md"), encoding="utf-8").read()
+    md = _routine_text()
     assert "STEP 2.2 — Corpus-volume gate" in md, "volume gate step missing"
     assert "MIN_PDFS = 10" in md, "10-PDF floor missing"
     assert "MAX_WAITS = 9" in md and "WAIT_SECS = 600" in md, \

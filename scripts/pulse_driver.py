@@ -13,10 +13,12 @@ the commit preflight unless the state file shows every required gate
 was actually consulted. A skimmed routine can no longer skip a gate,
 because the skip is detected at the single choke point before commit.
 
-Phase 1 scope: gates, budgets, decision oracle, preflight. The routine
-md's big deterministic blocks (context fetch, adjudication input prep,
-commit machinery) stay where they are; phase 2 (block relocation)
-follows the pilot per the redesign spec.
+Phase 1 (2026-08-20): gates, budgets, decision oracle, preflight.
+Phase 2 (2026-12-02): the routine md's deterministic blocks (context
+fetch, adjudication input prep, QC inputs) are files in
+scripts/pulse_steps/ run by `start` and `step`, and every write to the
+pulse-data branch is `publish` or `commit` here, pushed with git by
+scripts/pulse_push.py. The md keeps the judgment steps and the order.
 
 CONTRACT
 ========
@@ -58,7 +60,20 @@ Commands:
                            its frontmatter and gate seal; refuses unless
                            the last preflight passed and final.md is the
                            text it covered. The bridge recomputes the seal)
-  push_list             -> the one file list STEP 6 pushes
+  start                 -> CONTINUE | BLOCK (STEP 2: fresh trail and
+                           timestamp, then the context fetch)
+  step <name>           runs scripts/pulse_steps/<name>.py, the routine's
+                           mechanical steps (they were heredocs in the
+                           routine's markdown until 2026-12-02)
+  progress <step>       one line in the fire's step log (local, pushed
+                           with the pulse)
+  publish               -> PASS | BLOCK (STEP 6: pushes the composed pulse
+                           and every artifact to pulse-data with git,
+                           scripts/pulse_push.py; refuses a file compose
+                           did not write)
+  commit qc|skip|fail   -> PASS | BLOCK (every other write to pulse-data:
+                           the QC review, the holiday marker, a failure
+                           marker)
   status                -> dump state
 
 State: {tmp}/driver_state.json. `--tmp DIR` overrides /tmp for tests.
@@ -73,6 +88,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+STEPS_DIR = REPO_ROOT / "scripts" / "pulse_steps"
 
 def final_gate_hard_kinds() -> set[str]:
     """The hard-violation kinds STEP 5.75 gates on: the validator's own
@@ -99,6 +115,20 @@ def _seal():
 def _sha(text: str) -> str:
     import hashlib
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _sha_bytes(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(data).hexdigest()
+
+
+def _push_mod():
+    """scripts/pulse_push.py, same import pattern as _omni()."""
+    try:
+        from scripts import pulse_push as m
+    except ImportError:  # run as scripts/pulse_driver.py
+        import pulse_push as m
+    return m
 
 
 def _omni():
@@ -197,6 +227,8 @@ ADVERSARIAL_HARD_KIND_RE = re.compile(
 class Driver:
     def __init__(self, tmp: Path):
         self.tmp = tmp
+        # the checkout whose `origin` the writes to pulse-data go through
+        self.repo = REPO_ROOT
         self.state_path = tmp / "driver_state.json"
         self.state = self._load()
 
@@ -238,6 +270,71 @@ class Driver:
         # surface the tool's own output for the routine log
         print(out.strip())
         return p.returncode, out
+
+    # ------------------------------------------------------------------
+    # The routine's mechanical steps (2026-12-02). They were Python
+    # heredocs inside the routine's markdown, which the model had to cut
+    # out before it could run them: by line number on 2026-11-30 (one came
+    # out with an unclosed quote), with an extractor of its own on 12-01
+    # (a syntax error on the first try). They are files in
+    # scripts/pulse_steps/ now, and the routine runs them by name.
+    # ------------------------------------------------------------------
+    def step(self, name: str) -> tuple[int, str]:
+        """Run scripts/pulse_steps/<name>.py; (exit code, its output)."""
+        import os
+        src = STEPS_DIR / f"{name}.py"
+        if not re.fullmatch(r"[a-z_]+", name) or not src.is_file():
+            known = ", ".join(sorted(p.stem for p in STEPS_DIR.glob("*.py")))
+            print(f"unknown step: {name} (steps: {known})")
+            return 2, ""
+        run = src
+        if self.tmp != Path("/tmp"):
+            # The steps name their files under /tmp. A test's fire lives
+            # somewhere else, so it runs a copy that names that place.
+            run = self.tmp / f"_step_{name}.py"
+            run.write_text(src.read_text(encoding="utf-8").replace(
+                "/tmp/", self.tmp.as_posix() + "/"), encoding="utf-8")
+        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1",
+                   PULSE_REPO=str(self.repo),
+                   PYTHONPATH=os.pathsep.join(
+                       [str(REPO_ROOT), *filter(None, [os.environ.get("PYTHONPATH")])]))
+        # Line by line as it runs: the volume wait can take 90 minutes, and
+        # a step that printed nothing until it ended would look hung.
+        p = subprocess.Popen([sys.executable, str(run)], stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                             errors="replace", cwd=str(REPO_ROOT), env=env)
+        lines = []
+        for line in p.stdout:
+            lines.append(line)
+            print(line, end="", flush=True)
+        p.wait()
+        out = "".join(lines).strip()
+        self.state["history"].append({
+            "step": name, "exit": p.returncode,
+            "at": datetime.datetime.utcnow().isoformat() + "Z"})
+        self._save()
+        print(f"STEP {name}: " + ("ok" if p.returncode == 0 else f"FAILED (exit {p.returncode})"))
+        return p.returncode, out
+
+    def start(self) -> str:
+        """STEP 2: a fresh trail and timestamp for this fire, then the
+        context. A fetch that fails leaves a failure marker on the branch."""
+        for stale in ("driver_state.json", "progress.json", "holiday_skip.txt"):
+            (self.tmp / stale).unlink(missing_ok=True)
+        self.state = {"gates": {}, "budgets": {}, "history": []}
+        ts = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%SZ")
+        (self.tmp / "pulse_ts.txt").write_text(ts, encoding="utf-8")
+        code, out = self.step("fetch_context")
+        if code != 0:
+            err = self.tmp / "fetch_error.txt"
+            err.write_text(out, encoding="utf-8")
+            last = (out.splitlines() or ["no output"])[-1]
+            self.commit("fail", ["STEP 2 (fetch context)", last[:200], "--detail", str(err)])
+            return self._decide("start", "BLOCK",
+                                "the context could not be fetched -- STOP and report; "
+                                "a failure marker was written")
+        self.progress("STEP_2_DONE")
+        return self._decide("start", "CONTINUE", f"pulse ts {ts}")
 
     # ------------------------------------------------------------------
     # omnipulse mode (spec 2026-09-26-omnipulse-body-in-production.md)
@@ -1014,11 +1111,207 @@ class Driver:
             fm.append(f"target_channels: {target}")
         fm.append("---")
         text = _seal().stamp("\n".join(fm) + "\n\n" + final_md)
-        out.write_text(text, encoding="utf-8")
-        return self._decide(
+        out.write_bytes(text.encode("utf-8"))
+        token = self._decide(
             "compose", "PASS",
             f"{out} written, seal {_seal().read_seal(text)}, "
             f"target {target or 'all configured channels'}")
+        # What publish may send: this file, byte for byte.
+        self.state["gates"]["compose"]["file_sha256"] = _sha_bytes(out.read_bytes())
+        self._save()
+        return token
+
+    # ------------------------------------------------------------------
+    # Writes to the pulse-data branch (2026-12-02). Every one goes through
+    # scripts/pulse_push.py: git, in code, the source file's own bytes.
+    # ------------------------------------------------------------------
+    def _ts(self) -> str:
+        return (self.tmp / "pulse_ts.txt").read_text(encoding="utf-8").strip()
+
+    def _push(self, files: dict, message: str) -> dict:
+        return _push_mod().push(files, message, repo=self.repo)
+
+    def _progress_file(self) -> dict:
+        """The step log, when the fire wrote one, as a pushable file."""
+        try:
+            p = self.tmp / "progress.json"
+            if p.stat().st_size:
+                return {f"pulse-output/progress/{self._ts()}.json": p.read_bytes()}
+        except OSError:
+            pass
+        return {}
+
+    def progress(self, step: str, detail: str = "") -> None:
+        """One line in the fire's step log, kept in {tmp}/progress.json and
+        pushed with the pulse. Until 2026-12-02 every step PUT its event to
+        api.github.com, which the environment refuses: the log reached the
+        branch on 9 of 60 pulses."""
+        p = self.tmp / "progress.json"
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            doc = {"events": []}
+        try:
+            doc["ts"] = self._ts()
+        except OSError:
+            pass
+        doc.setdefault("events", []).append({
+            "step": step, "detail": detail[:300],
+            "time": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")})
+        p.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+        print(f"progress: {step}")
+
+    def publish(self) -> str:
+        """STEP 6: push the composed pulse and every artifact of the fire.
+
+        Refuses unless compose passed and final_with_frontmatter.md is
+        still the file compose wrote, with a seal that matches. On a
+        failed push it says so and names nothing else to try: the worker's
+        backup pulse covers a day the routine did not publish."""
+        done = self.state.get("published") or {}
+        if done.get("sha"):
+            # The bridge moves the pulse out of pending/ once it has posted
+            # it. Pushing the file there a second time has nothing to add.
+            return self._decide("publish", "PASS",
+                                f"already published in commit {done['sha'][:12]}")
+        comp = self.state.get("gates", {}).get("compose") or {}
+        if comp.get("decision") != "PASS":
+            return self._decide(
+                "publish", "BLOCK",
+                f"compose is {comp.get('decision') or 'missing'}, not PASS -- "
+                f"run preflight and compose first")
+        try:
+            pulse = (self.tmp / "final_with_frontmatter.md").read_bytes()
+            ts = self._ts()
+        except OSError as e:
+            return self._decide("publish", "BLOCK", f"cannot read the composed pulse: {e}")
+        if _sha_bytes(pulse) != comp.get("file_sha256"):
+            return self._decide(
+                "publish", "BLOCK",
+                "final_with_frontmatter.md is not the file compose wrote -- "
+                "run compose again (never edit that file)")
+        bad = _seal().problem(pulse.decode("utf-8", "replace"))
+        if bad:
+            return self._decide("publish", "BLOCK", bad)
+        files, missing = {}, []
+        for name, dest, required in PUSH_FILES:
+            p = self.tmp / name
+            try:
+                data = p.read_bytes()
+            except OSError:
+                data = b""
+            if data:
+                files[dest.format(ts=ts)] = data
+            elif required:
+                missing.append(name)
+        if missing:
+            return self._decide("publish", "BLOCK", f"required file(s) missing: {missing}")
+        self.progress("STEP_6_PUBLISH")
+        files.update(self._progress_file())
+        # The trail that reaches the branch says a publish was attempted.
+        self.record("publish_started", f"{len(files)} file(s)")
+        files[f"pulse-output/driver/{ts}.json"] = self.state_path.read_bytes()
+        try:
+            res = self._push(files, f"routine: pulse {ts} + artifacts")
+        except Exception as e:
+            return self._decide(
+                "publish", "BLOCK",
+                f"the push failed -- run publish once more; if it BLOCKs again, "
+                f"stop and report this text. Do not push another way. git: {e}")
+        self.state["published"] = {"sha": res["sha"], "paths": res["paths"]}
+        return self._decide(
+            "publish", "PASS",
+            f"commit {res['sha'][:12]}, {len(res['paths'])} file(s) on pulse-data, "
+            f"attempt {res['attempts']}: pulse-output/pending/{ts}.md")
+
+    def _marker(self, title: str, lines: list[str], detail: str = "") -> bytes:
+        """A qc-reviews file that explains a fire with no pulse or no review."""
+        body = [f"# {title}", ""] + lines
+        if detail:
+            body += ["", "## Detail", "", "```", detail.strip()[:4000], "```"]
+        try:
+            log_lines = (self.tmp / "routine.log").read_text(
+                encoding="utf-8", errors="replace").splitlines()[-80:]
+        except OSError:
+            log_lines = ["(routine.log missing)"]
+        body += ["", "## Routine log tail (last 80 lines)", "", "```", *log_lines, "```", ""]
+        return "\n".join(body).encode("utf-8")
+
+    def commit(self, kind: str, args: list[str]) -> str:
+        """Every write to pulse-data that is not the pulse itself.
+
+          commit qc                  the QC review (STEP 7.3), or a marker
+                                     saying the reviewer returned nothing
+          commit skip                the holiday skip marker (STEP 2.1)
+          commit fail <stage> <why> [--detail FILE]   a failure marker
+        """
+        now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%SZ")
+        try:
+            ts = self._ts()
+        except OSError:
+            ts = now
+        if kind == "qc":
+            try:
+                review = (self.tmp / "qc_review.md").read_text(encoding="utf-8").strip()
+            except OSError:
+                review = ""
+            self.progress("STEP_7_QC_DONE" if review else "STEP_7_QC_EMPTY")
+            if review:
+                files = {f"pulse-output/qc-reviews/{ts}.md": (review + "\n").encode("utf-8")}
+                message = f"routine: QC review {ts}"
+            else:
+                files = {f"pulse-output/qc-reviews/{now}.md": self._marker(
+                    f"QC Review — {now}",
+                    ["## Status: FAILED at STEP 7 (QC review)", "",
+                     f"- **Pulse:** {ts}",
+                     "- **Reason:** the QC sub-agent wrote no review "
+                     "(qc_review.md missing or empty). The pulse is already published."])}
+                message = f"routine: FAILURE at STEP 7 (QC review) ({now})"
+        elif kind == "skip":
+            try:
+                holiday = (self.tmp / "holiday_skip.txt").read_text(encoding="utf-8").strip()
+            except OSError:
+                holiday = ""
+            if not holiday:
+                return self._decide("commit_skip", "BLOCK",
+                                    "holiday_skip.txt missing: the holiday gate did not say SKIP_PULSE")
+            files = {f"pulse-output/qc-reviews/{ts}.md": (
+                "# Pulse skipped — US market holiday\n\n"
+                f"- Date: {ts[:10]}\n- Holiday: {holiday}\n"
+                "- No pulse was synthesized or posted (by design — the pulse fires on\n"
+                "  market-open days only). Nothing is wrong. Next scheduled fire is\n"
+                "  the next market-open weekday.\n").encode("utf-8")}
+            message = f"routine: pulse skipped, US market holiday ({holiday}) {ts}"
+        elif kind == "fail":
+            stage = args[0] if args else "unknown stage"
+            reason = " ".join(args[1:]) or "no reason given"
+            detail = ""
+            if "--detail" in args:  # a file, never stdin: a step must not wait on input
+                i = args.index("--detail")
+                try:
+                    detail = Path(args[i + 1]).read_text(encoding="utf-8", errors="replace")
+                except (OSError, IndexError):
+                    detail = ""
+                reason = " ".join(args[1:i]) or "no reason given"
+            self.progress("FAILED", f"{stage}: {reason}")
+            files = {f"pulse-output/qc-reviews/{now}.md": self._marker(
+                f"QC Review — {now}",
+                [f"## Status: FAILED at {stage}", "",
+                 f"- **Time (UTC):** {now}", f"- **Stage:** {stage}",
+                 f"- **Reason:** {reason}"], detail)}
+            message = f"routine: FAILURE at {stage} ({now})"
+        else:
+            print(f"unknown commit kind: {kind}")
+            return "BLOCK"
+        files.update(self._progress_file())
+        gate = f"commit_{kind}"
+        try:
+            res = self._push(files, message)
+        except Exception as e:
+            return self._decide(gate, "BLOCK", f"the push failed -- report this text; "
+                                               f"do not push another way. git: {e}")
+        first = sorted(p for p in res["paths"] if "/progress/" not in p)[0]
+        return self._decide(gate, "PASS", f"commit {res['sha'][:12]}: {first}")
 
     def status(self):
         print(json.dumps(self.state, indent=1))
@@ -1069,65 +1362,53 @@ def main() -> int:
         return 0 if token == "PASS" else 3
     if cmd == "compose":
         return 0 if d.compose() == "PASS" else 3
+    if cmd == "start":
+        return 0 if d.start() == "CONTINUE" else 3
+    if cmd == "step":
+        if len(args) < 2:
+            print("usage: step <name>")
+            return 2
+        return d.step(args[1])[0]
+    if cmd == "publish":
+        return 0 if d.publish() == "PASS" else 3
+    if cmd == "commit":
+        if len(args) < 2:
+            print("usage: commit qc | skip | fail <stage> <why> [--detail FILE]")
+            return 2
+        return 0 if d.commit(args[1], args[2:]) == "PASS" else 3
+    if cmd == "progress":
+        if len(args) > 1:
+            d.progress(args[1], " ".join(args[2:]))
+        return 0
     if cmd == "status":
         d.status()
         return 0
-    if cmd == "push_list":
-        return push_list()
     print(f"unknown command: {cmd}")
     return 2
 
 
-# Every file STEP 6 commits: (/tmp source, pulse-data path with {ts}). The
-# pulse and its adjudication are required; the rest are pushed when the
-# fire produced them.
+# Every file `publish` pushes: (file in the fire's tmp directory, path on
+# pulse-data with {ts}, required). The pulse and its adjudication are
+# required; the rest are pushed when the fire produced them. The driver
+# trail and the step log are added by publish itself.
+#
+# 2026-10-12: the routine pushed only the pulse and its adjudication; the
+# driver trail, lint report and adversarial verdict existed in /tmp and
+# never reached the branch, so the daily QC reported a published pulse as
+# failed. One list in code leaves the push no choice about what to include.
 PUSH_FILES = (
-    ("/tmp/final_with_frontmatter.md", "pulse-output/pending/{ts}.md", True),
-    ("/tmp/adjudication.json", "pulse-output/pending-adjudications/{ts}.json", True),
-    ("/tmp/driver_state.json", "pulse-output/driver/{ts}.json", False),
-    ("/tmp/lint_report.json", "pulse-output/lint/{ts}.json", False),
-    ("/tmp/final_validation.json", "pulse-output/lint/{ts}.final-validation.json", False),
-    ("/tmp/adversarial_verdict.json", "pulse-output/adversarial/{ts}.json", False),
-    ("/tmp/adversarial_residuals.json", "pulse-output/adversarial-residuals/{ts}.json", False),
-    ("/tmp/adjudication_inputs.json", "pulse-output/qc-inputs/{ts}.adjudication-inputs.json", False),
-    ("/tmp/draft.md", "pulse-output/drafts/{ts}.md", False),
-    ("/tmp/stitched.md", "pulse-output/stitched/{ts}.md", False),
-    ("/tmp/scrubbed.md", "pulse-output/scrubbed/{ts}.md", False),
-    ("/tmp/pre_scrub_final.md", "pulse-output/pre-scrub/{ts}.md", False),
+    ("final_with_frontmatter.md", "pulse-output/pending/{ts}.md", True),
+    ("adjudication.json", "pulse-output/pending-adjudications/{ts}.json", True),
+    ("lint_report.json", "pulse-output/lint/{ts}.json", False),
+    ("final_validation.json", "pulse-output/lint/{ts}.final-validation.json", False),
+    ("adversarial_verdict.json", "pulse-output/adversarial/{ts}.json", False),
+    ("adversarial_residuals.json", "pulse-output/adversarial-residuals/{ts}.json", False),
+    ("adjudication_inputs.json", "pulse-output/qc-inputs/{ts}.adjudication-inputs.json", False),
+    ("draft.md", "pulse-output/drafts/{ts}.md", False),
+    ("stitched.md", "pulse-output/stitched/{ts}.md", False),
+    ("scrubbed.md", "pulse-output/scrubbed/{ts}.md", False),
+    ("pre_scrub_final.md", "pulse-output/pre-scrub/{ts}.md", False),
 )
-
-
-def push_list(out_path: str = "/tmp/push_files.json") -> int:
-    """Write the ONE file list STEP 6 pushes, as mcp__github__push_files
-    expects it: [{"path": ..., "content": ...}].
-
-    2026-10-12: with no token in the session, every commit goes through
-    the GitHub connector, and the routine pushed only the pulse and its
-    adjudication; the driver trail, lint report and adversarial verdict
-    existed in /tmp and never reached the branch, so the daily QC reported
-    a published pulse as failed. Building the list here leaves the push
-    no choice about what to include. Exit 3 when the pulse itself is
-    missing (nothing may be pushed without it)."""
-    try:
-        ts = Path("/tmp/pulse_ts.txt").read_text(encoding="utf-8").strip()
-    except OSError:
-        print("push_list: /tmp/pulse_ts.txt missing -- run STEP 2 first")
-        return 3
-    files, missing_required = [], []
-    for src, dest, required in PUSH_FILES:
-        p = Path(src)
-        if p.exists() and p.stat().st_size:
-            files.append({"path": dest.format(ts=ts),
-                          "content": p.read_text(encoding="utf-8", errors="replace")})
-        elif required:
-            missing_required.append(src)
-    if missing_required:
-        print(f"push_list: BLOCK -- required file(s) missing: {missing_required}")
-        return 3
-    Path(out_path).write_text(json.dumps(files), encoding="utf-8")
-    print(f"push_list: {len(files)} file(s) -> {out_path}: "
-          + ", ".join(f["path"].split("/")[1] for f in files))
-    return 0
 
 
 if __name__ == "__main__":

@@ -28,6 +28,16 @@ from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+def _routine_text():
+    """The routine's instructions and the step files it runs. The steps were
+    heredocs inside the markdown until 2026-12-02 (scripts/pulse_steps)."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from scripts.pulse_steps import routine_text
+    return routine_text()
+
+
 def _ok(msg):
     print(f"PASS {msg}")
 
@@ -80,8 +90,7 @@ def test_calendar_marks_printed_pending():
 
 
 def test_routine_has_press_time_check():
-    md = open("docs/superpowers/routines/synthesis-routine.md",
-              encoding="utf-8").read()
+    md = _routine_text()
     assert "STEP 2.5 — Press-time freshness check" in md, "STEP 2.5 missing"
     assert "press_time_note.txt" in md, "note file missing from routine"
     assert "dumped < sched_utc <= now" in md, \

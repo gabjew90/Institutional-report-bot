@@ -23,6 +23,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _routine_text():
+    """The routine's instructions and the step files it runs. The steps were
+    heredocs inside the markdown until 2026-12-02 (scripts/pulse_steps)."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from scripts.pulse_steps import routine_text
+    return routine_text()
+
+
 def _ok(msg):
     print(f"PASS {msg}")
 
@@ -81,11 +91,7 @@ def test_promoted_clusters_carry_member_banks():
 
 
 def test_routine_uses_member_banks_not_round_robin():
-    doc = open(
-        os.path.join(REPO, "docs", "superpowers", "routines",
-                     "synthesis-routine.md"),
-        encoding="utf-8",
-    ).read()
+    doc = _routine_text()
     assert "member_banks" in doc, (
         "the synthesis routine never reads member_banks — synthetic "
         "stances still get fabricated bank attribution"

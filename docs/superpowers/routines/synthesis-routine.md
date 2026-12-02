@@ -5,7 +5,7 @@
 >
 > **If you need to change the bootstrap itself**, edit `routine-bootstrap.md` and update the live routine prompt (the RemoteTrigger API `update` with `{"prompt": ...}`). That's the only time you touch the live prompt.
 >
-> **Secrets:** the `${GH_TOKEN}` reference in the Constants block below is documentation — the live value is the env var that the bootstrap exports at fire start. Do NOT paste the actual token into this file. The token is a fine-grained PAT with write access to `gabjew90/Institutional-report-bot`; rotate it whenever it leaves a controlled environment.
+> **Secrets:** there are none. The routine reads public files and writes to `pulse-data` with `git push` through the session's own checkout (`scripts/pulse_push.py`). No token is read, stored or needed.
 
 **Routine surface assumptions (verified before this prompt was written):**
 - Bash + Python 3 available.
@@ -37,24 +37,26 @@ Files committed during the run:
 ```
 REPO: gabjew90/Institutional-report-bot
 BRANCH: pulse-data
-GH_TOKEN: ${GH_TOKEN}
 ```
 
 ---
 
-## ⚠️ COMMIT TRANSPORT — READ BEFORE ANY COMMIT (environment override, 2026-06-30)
+## WRITES TO `pulse-data` — one transport, in code (2026-12-02)
 
-**The PAT / `api.github.com` write path is BLOCKED in this execution environment.** This routine runs behind the Claude Code agent proxy, which rejects every `api.github.com` request with `HTTP 403 — "GitHub access is not enabled for this session. An org admin must connect the Claude GitHub App for this organization."` — *before the PAT is even evaluated*. The fine-grained PAT is correctly scoped (all repos, Contents read/write) but **inert here**. Confirmed on 2026-06-30 across three consecutive fires. This is NOT a token problem and NOT transient — do not waste retries on it, and do not report it as a missing file or a bad token.
+Every write this routine makes to the `pulse-data` branch is a driver command. There are four, and nothing else writes:
 
-**Therefore: perform EVERY commit through the `mcp__github__*` GitHub tools, NOT the `urllib`/`curl` PUT.** Those tools route through the connected GitHub App, which DOES have write access in this session — that is how `pulse-context/latest.json` reads succeed and how the 2026-06-30 failure marker was committed. You have already done exactly this once; do it for every artifact.
+| When | Command | What it pushes |
+|---|---|---|
+| STEP 6 | `python3 scripts/pulse_driver.py publish` | the composed pulse, its adjudication, the driver trail, the step log and every artifact the fire produced, in one commit |
+| STEP 7.3 | `python3 scripts/pulse_driver.py commit qc` | the QC review |
+| STEP 2.1, on a holiday | `python3 scripts/pulse_driver.py commit skip` | the skip marker |
+| a step that cannot continue | `python3 scripts/pulse_driver.py commit fail "<stage>" "<reason>"` | a failure marker with the log tail |
 
-**This OVERRIDES the commit mechanics in the per-step heredocs below.** Concretely:
-- The Python heredocs that build artifacts stay authoritative for **what** to commit — the destination `path`, the file **content**, `branch: pulse-data`, and the commit **message**. Each step already writes its artifact to a `/tmp` file (`/tmp/draft.md`, `/tmp/scrubbed.md`, `/tmp/lint_report.json`, the adjudication JSON, etc.). The pulse itself is the one exception: it is `/tmp/final_with_frontmatter.md`, built and sealed by `pulse_driver.py compose` in STEP 6, never `/tmp/final.md` and never a file you assemble.
-- For each commit the routine specifies, **call the GitHub MCP create-or-update-file tool** (or a multi-file push tool if your toolset has one, to land several artifacts in one commit) with `owner: gabjew90`, `repo: Institutional-report-bot`, `branch: pulse-data`, the `path`, the file content (read it from the step's `/tmp` file), and the message. If a commit's content exists only in heredoc memory, have the heredoc dump it to a `/tmp` file first, then commit that file via MCP.
-- Do **NOT** execute the heredoc's `urllib`/`curl` PUT and do **NOT** retry it after a 403 — it cannot succeed here. The PAT heredocs are retained only as the content spec; the write goes through MCP.
-- The load-bearing commit is `pulse-output/pending/<ts>.md` (STEP 6) — the bridge worker posts ONLY what lands there. If that MCP commit fails, the pulse does not ship: treat it as terminal and write the failure marker (also via MCP).
+Each prints `DECISION: PASS -- commit <sha>: <path>` or `DECISION: BLOCK -- <reason>`. They push with `git` through this checkout's `origin` remote, send each file's own bytes, and retry when the bridge commits to the branch first.
 
-If a future environment restores direct PAT access this override is harmless — the heredocs still describe the correct commits, and either transport may be used.
+**Do not write to the repository any other way.** No GitHub tool call, no `gh api`, no `curl` or `urllib` PUT, no `git push` of your own, no script of your own. If a command says BLOCK, do what its text says. If it BLOCKs again, stop and report that text. The worker posts a backup pulse at 10:45 ET on a day this routine does not publish, so a refused push is a reported failure, never a reason to improvise a route.
+
+Why: until 2026-12-02 this routine had no working write of its own. Its Python called GitHub's web API, which this environment refuses, so the model was told to pass every file through a GitHub tool call, and it retyped files on the way. From 2026-11-30 the sessions carry no GitHub tool at all. On 2026-12-01 the model wrote its own push script, the session refused it, and a pulse that had passed every gate was never published.
 
 ---
 
@@ -95,378 +97,21 @@ Follow the prompts verbatim. Particularly important rules to triple-check before
 
 ## STEP 2 — Fetch context (with retry + failure reporting)
 
-The fetch is the highest-risk failure point in the routine because it depends on (a) the bridge worker having recently dumped pulse-context, (b) GitHub raw cache having propagated, and (c) network reachability from the routine sandbox. We retry with exponential backoff and commit a failure marker on terminal failure so the human reviewer sees a structured cause rather than an opaque 404.
-
-This step also bootstraps the routine's observability layer:
-- `/tmp/routine.log` — append-only log; tee'd from each step's stdout/stderr. Read by `commit_failure` for context. Truncated at start.
-- `/tmp/pulse_ts.txt` — pulse timestamp. Used by progress + commit + QC steps so all artifacts pair on the same `<ts>`.
-- `/tmp/progress.py` — helper that subsequent steps invoke after major stages to commit progress events to `pulse-output/progress/<ts>.json`.
+`start` gives the fire a fresh driver trail and its timestamp (`/tmp/pulse_ts.txt`, the `<ts>` every artifact of this fire is named by), then fetches the context the bridge dumped to `/tmp/ctx.json`, retrying a slow raw cache. Note `tee` without `-a` here: it starts `/tmp/routine.log` for this fire.
 
 ```bash
-# Truncate routine log at fire start. Subsequent step heredocs pipe their
-# stdout+stderr through `tee -a /tmp/routine.log` so commit_failure can
-# include the last N lines as failure context.
-: > /tmp/routine.log
-# Fresh driver state per fire — the preflight audits THIS run's gate
-# trail, not a stale one (scripts/pulse_driver.py, 2026-08-20).
-rm -f /tmp/driver_state.json
-
-python3 << 'PYEOF' 2>&1 | tee -a /tmp/routine.log
-import urllib.request, urllib.error, time, os, json, base64, datetime, traceback, glob
-
-# Env vars do NOT persist across Bash tool calls — the routine body's
-# `export GH_TOKEN=...` sets it in one ephemeral shell; each subsequent
-# step runs in a fresh shell with empty env. The body therefore writes
-# /tmp/gh_token.txt (and /tmp/target_channels.txt) on startup; every step
-# reads from those files as the canonical source. We still consult the
-# env var first for backward compat with bodies that haven't been updated.
-def _read_token() -> str:
-    v = (os.environ.get('GH_TOKEN') or '').strip()
-    if v:
-        return v
-    try:
-        return open('/tmp/gh_token.txt').read().strip()
-    except FileNotFoundError:
-        return ''
-
-def _read_target_channels() -> str:
-    v = (os.environ.get('TARGET_CHANNELS') or '').strip()
-    if v:
-        return v
-    try:
-        return open('/tmp/target_channels.txt').read().strip()
-    except FileNotFoundError:
-        return ''
-
-GH_TOKEN = _read_token()
-if not GH_TOKEN:
-    # No token is the normal case since 2026-09-30. The bootstrap no
-    # longer carries one: the repo is public, every read here goes to
-    # the raw host without auth, and every commit goes through the
-    # GitHub MCP tool (COMMIT TRANSPORT). The api.github.com paths below
-    # will 403 without it exactly as they did with it.
-    print('note: no GH_TOKEN; reads are unauthenticated and commits go through MCP')
-
-# Re-export so any subprocess this Python invokes (and the rest of this
-# heredoc's logic) sees a consistent value. This does NOT propagate to
-# the next Bash tool call — that's why we also keep the file copy.
-os.environ['GH_TOKEN'] = GH_TOKEN
-tc = _read_target_channels()
-if tc:
-    os.environ['TARGET_CHANNELS'] = tc
-
-URL = 'https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-context/latest.json'
-REPO = 'gabjew90/Institutional-report-bot'
-BRANCH = 'pulse-data'
-
-def _tail(path: str, n: int = 120) -> str:
-    """Return the last N lines of a file, or '(missing)' if absent."""
-    try:
-        with open(path, 'r', errors='replace') as f:
-            lines = f.readlines()
-        return ''.join(lines[-n:])
-    except FileNotFoundError:
-        return '(missing)'
-    except Exception as e:
-        return f'(read error: {e})'
-
-def _tmp_listing() -> str:
-    """List /tmp/ artifacts with sizes + mtimes — shows which steps got
-    far enough to write their outputs before failure.
-    """
-    try:
-        rows = []
-        for p in sorted(glob.glob('/tmp/*')):
-            try:
-                st = os.stat(p)
-                size = st.st_size
-                mt = datetime.datetime.utcfromtimestamp(st.st_mtime).strftime('%H:%M:%SZ')
-                rows.append(f'  {mt}  {size:>9}  {p}')
-            except Exception:
-                rows.append(f'  ???        ?         {p}')
-        return '\n'.join(rows) or '(empty)'
-    except Exception as e:
-        return f'(listing error: {e})'
-
-def _progress_events() -> str:
-    """Return the progress events committed so far for this pulse (if any).
-
-    Reads pulse-output/progress/<ts>.json from GitHub. The file is the
-    routine's own running log of step completions; including it in the
-    failure marker shows exactly which steps ran cleanly before the abort.
-    """
-    try:
-        ts = open('/tmp/pulse_ts.txt').read().strip()
-    except Exception:
-        return '(no /tmp/pulse_ts.txt — fire failed before STEP 2 completed setup)'
-    try:
-        url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/pulse-output/progress/{ts}.json'
-        req = urllib.request.Request(url)  # public repo, no token (see fetch_with_retry)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            d = json.load(resp)
-        ev = d.get('events') or []
-        if not ev:
-            return '(no progress events committed yet)'
-        return '\n'.join(f"  {e.get('time','?')}  {e.get('step','?')}  {e.get('detail','')}" for e in ev)
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return '(no progress file — fire failed before any step committed progress)'
-        return f'(progress fetch HTTP {e.code})'
-    except Exception as e:
-        return f'(progress fetch error: {e})'
-
-def _env_summary() -> str:
-    """Selected env vars relevant to routine state. Token presence shown
-    as ('set'|'missing'), never the value.
-    """
-    keys = ['GH_TOKEN', 'TARGET_CHANNELS', '_ROUTINE_REPO', '_ROUTINE_BRANCH', 'PWD', 'HOSTNAME']
-    rows = []
-    for k in keys:
-        v = os.environ.get(k)
-        if k == 'GH_TOKEN':
-            rows.append(f'  {k}={"set" if v else "MISSING"}')
-        else:
-            rows.append(f'  {k}={v if v else "(unset)"}')
-    return '\n'.join(rows)
-
-def commit_failure(stage: str, reason: str, detail: str = '') -> None:
-    """Write a rich failure marker to pulse-output/qc-reviews/<ts>.md.
-
-    The marker captures everything a human or automated watcher needs to
-    diagnose WHY the routine aborted without spelunking the Claude.ai
-    routine session log:
-
-      - stage + reason + Python traceback (the immediate exception)
-      - last 120 lines of /tmp/routine.log (tee'd output from prior steps)
-      - /tmp/ file listing (which artifacts existed at failure time)
-      - committed progress events (which steps ran cleanly before abort)
-      - env summary (token presence, target_channels, etc.)
-
-    Idempotent: if the commit itself fails, we swallow — the routine's own
-    session log still records the original failure. Stops bad cascading.
-    """
-    ts = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H-%M-%SZ')
-    log_tail = _tail('/tmp/routine.log', 120)
-    tmp_listing = _tmp_listing()
-    progress_events = _progress_events()
-    env_summary = _env_summary()
-    body = f"""# QC Review — {ts}
-
-## Status: FAILED at {stage}
-
-- **Time (UTC):** {ts}
-- **Stage:** {stage}
-- **Reason:** {reason}
-
-## Exception traceback
-
-```
-{detail}
+python3 scripts/pulse_driver.py start 2>&1 | tee /tmp/routine.log
 ```
 
-## Last 120 lines of /tmp/routine.log
-
-```
-{log_tail}
-```
-
-## /tmp artifacts at failure time
-
-```
-{tmp_listing}
-```
-
-## Progress events committed before failure
-
-```
-{progress_events}
-```
-
-## Environment summary
-
-```
-{env_summary}
-```
-"""
-    try:
-        req = urllib.request.Request(
-            f'https://api.github.com/repos/{REPO}/contents/pulse-output/qc-reviews/{ts}.md',
-            data=json.dumps({
-                'message': f'routine: FAILURE at {stage} ({ts})',
-                'content': base64.b64encode(body.encode()).decode(),
-                'branch': BRANCH,
-            }).encode(),
-            headers={
-                'Authorization': f'token {GH_TOKEN}',
-                'Accept': 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-            },
-            method='PUT',
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            print(f'committed failure marker: pulse-output/qc-reviews/{ts}.md')
-    except Exception as e:
-        print(f'WARNING: could not commit failure marker: {e}')
-
-
-def fetch_with_retry(url: str, attempts: int = 3) -> bytes:
-    """Fetch with exponential backoff. 404 may be transient when the bridge
-    just committed pulse-context and GitHub raw cache hasn't propagated.
-    """
-    delays = [5, 15, 30]
-    last_err: Exception | None = None
-    for i in range(attempts):
-        try:
-            # No Authorization header. The repo is public, and the raw
-            # host answers 404 to a token it rejects: on 2026-09-29 all
-            # three attempts 404'd with the token while the same URL
-            # returned 200 without it (the Omnipulse fetch had the same
-            # failure on 2026-09-28).
-            req = urllib.request.Request(url)
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                return resp.read()
-        except urllib.error.HTTPError as e:
-            last_err = e
-            print(f'attempt {i+1}/{attempts}: HTTP {e.code} {e.reason}')
-            if i < attempts - 1 and e.code in (404, 502, 503, 504):
-                time.sleep(delays[i])
-                continue
-            raise
-        except Exception as e:
-            last_err = e
-            print(f'attempt {i+1}/{attempts}: {type(e).__name__}: {e}')
-            if i < attempts - 1:
-                time.sleep(delays[i])
-                continue
-            raise
-    raise RuntimeError(f'fetch_with_retry exhausted: {last_err}')
-
-
-# Persist the failure-commit helper for later steps that may need it. Stored
-# as a JSON-serializable shim — we re-define commit_failure inline whenever
-# a downstream step needs it (see STEP 6, STEP 7), but the LOGIC is here.
-# A copy of GH_TOKEN + REPO + BRANCH lives in env so subsequent steps don't
-# need to re-derive it.
-os.environ['_ROUTINE_REPO'] = REPO
-os.environ['_ROUTINE_BRANCH'] = BRANCH
-
-
-# Generate the pulse timestamp NOW (rather than at STEP 6 commit time) so
-# progress events for this fire all key off the same ts. STEP 6 reads this
-# instead of generating its own. /tmp/pulse_ts.txt is the source of truth.
-pulse_ts = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H-%M-%SZ')
-with open('/tmp/pulse_ts.txt', 'w') as f:
-    f.write(pulse_ts)
-
-
-# Write /tmp/progress.py — a small helper subsequent steps invoke after
-# major stages to commit a progress event to pulse-output/progress/<ts>.json.
-# Read-modify-write with SHA tracking; one accumulating file per pulse.
-# Watcher polls this file and surfaces the latest event for live visibility
-# into a 20-min routine run.
-PROGRESS_HELPER = '''import sys, os, json, base64, urllib.request, urllib.error, datetime
-if len(sys.argv) < 2:
-    sys.exit(0)
-step = sys.argv[1]
-detail = sys.argv[2] if len(sys.argv) > 2 else ""
-try:
-    ts = open("/tmp/pulse_ts.txt").read().strip()
-except Exception:
-    sys.exit(0)
-GH_TOKEN = os.environ.get("GH_TOKEN", "")
-REPO = "gabjew90/Institutional-report-bot"
-BRANCH = "pulse-data"
-path = f"pulse-output/progress/{ts}.json"
-url = f"https://api.github.com/repos/{REPO}/contents/{path}?ref={BRANCH}"
-events = []
-sha = None
-try:
-    req = urllib.request.Request(url, headers={"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        d = json.load(resp)
-        sha = d.get("sha")
-        try:
-            events = json.loads(base64.b64decode(d["content"]).decode()).get("events", [])
-        except Exception:
-            events = []
-except urllib.error.HTTPError as e:
-    if e.code != 404:
-        pass
-except Exception:
-    pass
-now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
-events.append({"step": step, "time": now, "detail": detail})
-new_content = json.dumps({"ts": ts, "events": events}, indent=1)
-body = {"message": f"routine: progress {step}", "content": base64.b64encode(new_content.encode()).decode(), "branch": BRANCH}
-if sha:
-    body["sha"] = sha
-try:
-    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/contents/{path}", data=json.dumps(body).encode(), headers={"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"}, method="PUT")
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        print(f"progress: {step}")
-except Exception as e:
-    print(f"WARNING: progress commit failed for {step}: {e}")
-'''
-with open('/tmp/progress.py', 'w') as f:
-    f.write(PROGRESS_HELPER)
-
-
-try:
-    body = fetch_with_retry(URL)
-    with open('/tmp/ctx.json', 'wb') as f:
-        f.write(body)
-    ctx = json.loads(body)
-    print(
-        f"pdfs: {ctx['pdf_count']}  "
-        f"window: {ctx.get('window_label')}  "
-        f"session: {ctx.get('session_status')}  "
-        f"themes: {len(ctx.get('theme_map', {}))}"
-    )
-    discovery = ctx.get('discovery_audit') or {}
-    print(
-        f"discovery: {len(discovery.get('promoted', []) or [])} promoted, "
-        f"{len(discovery.get('near_miss', []) or [])} near-miss"
-    )
-except Exception as e:
-    detail = traceback.format_exc()
-    commit_failure(
-        stage='STEP 2 (fetch context)',
-        reason=f'{type(e).__name__}: {e}',
-        detail=detail,
-    )
-    raise SystemExit(1)
-PYEOF
-```
-
-If the fetch fails after all retries, the routine commits a failure marker to `pulse-output/qc-reviews/<ts>.md` and aborts with `SystemExit(1)`. Subsequent steps (DRAFT, EDIT, etc.) do not run; downstream `pulse-output/pending/` stays empty.
-
-After STEP 2 succeeds, commit a progress event so the watcher sees the routine is past the highest-risk failure point:
-
-```bash
-python3 /tmp/progress.py "STEP_2_DONE"
-```
+- **`DECISION: CONTINUE`** — the context is in `/tmp/ctx.json`. Go on.
+- **`DECISION: BLOCK`** — the fetch failed after its retries, and the driver has already written a failure marker to `pulse-output/qc-reviews/`. STOP and report the output. Do not run any later step.
 
 ### STEP 2.1 — Market-holiday gate (mandatory)
 
 The pulse fires on market-open days only (owner call, 2026-07-02). The bridge stamps `us_market_holiday` into the context from the NYSE full-closure calendar in `world_context.py`:
 
 ```bash
-python3 << 'PYEOF' 2>&1 | tee -a /tmp/routine.log
-import json, datetime
-ctx = json.load(open('/tmp/ctx.json'))
-flag = ctx.get('us_market_holiday')
-ctx_today = str(ctx.get('today') or '')[:10]
-utc_today = datetime.datetime.utcnow().strftime('%Y-%m-%d')
-# Skip ONLY on a fresh, date-matching, truthy stamp. A None flag means
-# the holiday calendar doesn't cover this year (stale list); a date
-# mismatch means the context itself is stale — both PROCEED. Firing is
-# the default; skipping is the rare, deliberate action.
-if flag and ctx_today == utc_today:
-    print(f"MARKET HOLIDAY: {flag} — skipping today's pulse")
-    open('/tmp/holiday_skip.txt', 'w').write(str(flag))
-else:
-    print(f"holiday gate: proceed (flag={flag!r}, ctx_today={ctx_today}, utc_today={utc_today})")
-PYEOF
+python3 scripts/pulse_driver.py step holiday_check 2>&1 | tee -a /tmp/routine.log
 ```
 
 Then consult the driver — read the literal token:
@@ -477,16 +122,10 @@ python3 scripts/pulse_driver.py gate holiday 2>&1 | tee -a /tmp/routine.log
 
 **If `DECISION: SKIP_PULSE`: STOP the routine here.** Do exactly two things, then end:
 
-1. Commit a skip marker to `pulse-output/qc-reviews/<ts>.md` (via the `mcp__github__*` transport, per the COMMIT TRANSPORT override) with this content — a missing pulse must be self-documenting, never a mystery to debug:
+1. Write the skip marker (a missing pulse must explain itself):
 
-   ```
-   # Pulse skipped — US market holiday
-
-   - Date: <today>
-   - Holiday: <contents of /tmp/holiday_skip.txt>
-   - No pulse was synthesized or posted (by design — the pulse fires on
-     market-open days only). Nothing is wrong. Next scheduled fire is
-     the next market-open weekday.
+   ```bash
+   python3 scripts/pulse_driver.py commit skip 2>&1 | tee -a /tmp/routine.log
    ```
 
 2. Report: "Pulse skipped — <holiday name>, US markets closed. Skip marker committed. No pulse posted (by design)." Do NOT run STEP 2.5 or anything after; do NOT post to Discord.
@@ -498,73 +137,12 @@ A pulse synthesized from a handful of PDFs is thin gruel. 2026-07-16: the upstre
 The bridge re-dumps `pulse-context/latest.json` every ~15 minutes, so waiting and re-fetching picks up the corpus as the worker processes it. Gate: **when `pdf_count` < 10, wait and re-fetch (10-minute intervals, up to 9 attempts = ~90 minutes) until `pdf_count` ≥ 10 or the wait budget is exhausted.**
 
 ```bash
-python3 << 'PYEOF' 2>&1 | tee -a /tmp/routine.log
-import json, time, urllib.request, os, subprocess
-
-MIN_PDFS = 10
-MAX_WAITS = 9          # x 600s = 90 minutes max delay
-WAIT_SECS = 600
-
-def _read_token() -> str:
-    v = (os.environ.get('GH_TOKEN') or '').strip()
-    if v:
-        return v
-    try:
-        return open('/tmp/gh_token.txt').read().strip()
-    except FileNotFoundError:
-        return ''
-
-GH_TOKEN = _read_token()
-URL = 'https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-context/latest.json'
-
-ctx = json.load(open('/tmp/ctx.json'))
-count = ctx.get('pdf_count') or 0
-waited = 0
-while count < MIN_PDFS and waited < MAX_WAITS:
-    waited += 1
-    print(f"volume gate: pdf_count={count} < {MIN_PDFS} — wait {waited}/{MAX_WAITS} ({WAIT_SECS}s), then re-fetch")
-    # progress event so the watcher sees the routine is deliberately waiting
-    try:
-        subprocess.run(['python3', '/tmp/progress.py', f'VOLUME_WAIT_{waited}',
-                        f'pdf_count={count}'], timeout=60)
-    except Exception:
-        pass
-    time.sleep(WAIT_SECS)
-    try:
-        req = urllib.request.Request(URL)  # public repo, no token (see fetch_with_retry)
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            body = resp.read()
-        new_ctx = json.loads(body)
-        new_count = new_ctx.get('pdf_count') or 0
-        # The bridge only re-dumps when there are analyses in the window;
-        # accept the refreshed context only when it isn't going BACKWARD.
-        if new_count >= count:
-            with open('/tmp/ctx.json', 'wb') as f:
-                f.write(body)
-            ctx, count = new_ctx, new_count
-    except Exception as e:
-        print(f"volume gate: re-fetch failed ({e}) — keeping current context")
-
-if count < MIN_PDFS:
-    # Wait budget exhausted — ship anyway (a late thin pulse beats no
-    # pulse; could be a genuinely quiet day), but hand DRAFT a binding
-    # note so the pulse doesn't overreach its evidence.
-    note = (
-        "[THIN-CORPUS NOTE — binding]\n"
-        f"- Only {count} research PDFs are in this window (normal is 60+); "
-        "the research feed ran late or light today. Ship FEWER, deeper "
-        "themes (2-3 max), do not pad breadth, and do not present "
-        "single-bank views as cross-desk consensus — with a corpus this "
-        "thin, name the bank on every claim."
-    )
-    open('/tmp/thin_corpus_note.txt', 'w').write(note)
-    print(f"volume gate: budget exhausted at pdf_count={count} — proceeding with thin-corpus note")
-else:
-    print(f"volume gate: pdf_count={count} — proceed")
-PYEOF
+python3 scripts/pulse_driver.py step volume_wait 2>&1 | tee -a /tmp/routine.log
 python3 scripts/pulse_driver.py gate volume 2>&1 | tee -a /tmp/routine.log
-python3 /tmp/progress.py "STEP_2_2_DONE"
+python3 scripts/pulse_driver.py progress "STEP_2_2_DONE"
 ```
+
+The wait can run for up to 90 minutes on a thin morning (it sleeps 10 minutes between fetches). Let it finish.
 
 **If `/tmp/thin_corpus_note.txt` exists, append its full content to the DRAFT prompt input in STEP 4** (alongside the press-time note). STEP 2.5 runs AFTER this gate so its freshness math evaluates the FINAL context — a 60-minute wait makes the original snapshot stale by definition, and the re-fetched dump resets that clock.
 
@@ -598,31 +176,16 @@ The gate waits up to 10 minutes for today's Omnipulse. It runs before STEP 2.5 s
   instruction below exactly as for OMNIPULSE, with two differences: write
   the H1 yourself from the live tape (there is no supplied headline), and
   write `## _LEANS` from desk calls in the research as on a classic day.
-  If the detail begins `not published` or `fetch error`, the Omnipulse may
-  exist and only the download failed (a token-rejected 404 on the raw host
-  looks like `not published` while the MCP read can still see the file):
-  try the backup route ONCE exactly as the CLASSIC bullet below describes,
-  then act on the new token (the `--from` run returns OMNIPULSE when the
-  copy is good and LIGHT again when it is not). For any other detail do not
-  try the backup route. The driver already did the waiting.
-  `/tmp/light_reason.txt` says why.
+  The driver already did the waiting and the fetching: there is no
+  backup route to try. `/tmp/light_reason.txt` says why.
 - **`DECISION: CLASSIC` with detail `switch off` or `not usable`** — run
   the routine exactly as written, ignoring the omnipulse-day instructions.
 - **`DECISION: CLASSIC` with detail `not published` or `fetch error`** —
-  try the backup route ONCE before going classic: with the GitHub MCP
-  read-file tool, read `pilot/shadow/<today ET>.clean.md` and
-  `pilot/shadow/<today ET>.meta.json` from branch `pilot-data` (owner
-  `gabjew90`, repo `Institutional-report-bot`), save them VERBATIM as
-  `/tmp/omnipulse_src/<today ET>.clean.md` and `.meta.json`, then run
-  `python3 scripts/pulse_driver.py gate omnipulse --from /tmp/omnipulse_src --sha <the .clean.md file's sha from the MCP read>`
-  and act on that token. The sha check rejects a copy that is not
-  byte-for-byte the published file; do not retype or reformat it. If
-  either file does not exist, stay classic. A detail of "local copy
-  unreadable" or "local copy does not match GitHub's sha" comes from the
-  backup route itself and means stay classic.
+  the Omnipulse could not be read. Run the routine exactly as written,
+  ignoring the omnipulse-day instructions.
 
 ```bash
-python3 /tmp/progress.py "STEP_2_4_OMNIPULSE_GATE_DONE"
+python3 scripts/pulse_driver.py progress "STEP_2_4_OMNIPULSE_GATE_DONE"
 ```
 
 ### STEP 2.5 — Press-time freshness check (mandatory)
@@ -630,73 +193,7 @@ python3 /tmp/progress.py "STEP_2_4_OMNIPULSE_GATE_DONE"
 The context is a SNAPSHOT from `dumped_at_utc`; the pulse posts at fire time. Anything that happened in between — most importantly an 8:30 AM ET data print before a ~10:05 post — is invisible to the snapshot, and the calendar inside it still says "upcoming" for events that have since occurred. (2026-07-02 failure: the dump job froze at 09:25 UTC, the pulse consumed 4-hour-stale context and told readers to WATCH the 8:30 payrolls print at 9:06 AM.) Reconcile at press time:
 
 ```bash
-python3 << 'PYEOF' 2>&1 | tee -a /tmp/routine.log
-import json, datetime, re
-ctx = json.load(open('/tmp/ctx.json'))
-now = datetime.datetime.utcnow()
-dumped = datetime.datetime.fromisoformat(
-    (ctx.get('dumped_at_utc') or '').replace('Z', '')[:19]
-)
-age_min = (now - dumped).total_seconds() / 60
-notes = []
-if age_min > 75:
-    from zoneinfo import ZoneInfo
-    et = dumped.replace(tzinfo=datetime.timezone.utc).astimezone(
-        ZoneInfo('America/New_York'))
-    notes.append(
-        f"STALE SNAPSHOT: this context was captured {age_min:.0f} minutes "
-        f"ago (~{et.strftime('%-I:%M %p')} ET). Live prices, news, and "
-        f"'this morning' framings in the context are AS OF THAT TIME. "
-        f"Timestamp any live level you cite ('as of ~{et.strftime('%-I:%M %p')} "
-        f"ET') and do not present them as the current tape."
-    )
-# Events whose scheduled ET time falls between the dump and NOW have
-# already printed even though the snapshot's calendar says upcoming.
-cal = ctx.get('economic_calendar') or ''
-for line in cal.splitlines():
-    m = re.match(r"\s*(\d{2})-(\d{2}) (\d{2}):(\d{2}) ET \| \[US\] ([^|]+)\|?", line)
-    if not m:
-        continue
-    mo, dy, hh, mm, name = m.groups()
-    try:
-        # zoneinfo, NOT a fixed +4h: EDT hardcoding is off by one hour
-        # November through March, which misplaces every 8:30 ET print in
-        # exactly the straddle window this check exists for.
-        from zoneinfo import ZoneInfo
-        sched_et = datetime.datetime(
-            now.year, int(mo), int(dy), int(hh), int(mm),
-            tzinfo=ZoneInfo('America/New_York'))
-        sched_utc = sched_et.astimezone(
-            datetime.timezone.utc).replace(tzinfo=None)
-    except ValueError:
-        continue
-    if dumped < sched_utc <= now and 'ACTUAL=' not in line:
-        notes.append(
-            f"PRESS-TIME EVENT: '{name.strip()}' printed at {hh}:{mm} ET — "
-            f"BEFORE this pulse posts but AFTER this calendar snapshot. "
-            f"The calendar row has no actual, but the CORPUS often does: "
-            f"morning notes analyzed after the print carry it as "
-            f"macro rows with status='released' or data_points with "
-            f"figure_status='released' (on 2026-08-04 the ISM actual sat "
-            f"in a Deutsche Bank note for 7 hours while the pulse claimed "
-            f"no feed had it). SEARCH analyses_json for this event's "
-            f"released figure FIRST and report the ACTUAL with its bank "
-            f"attribution. Only if no analysis carries it: frame as 'the "
-            f"number hit this morning — watch the reaction', NEVER as "
-            f"upcoming, NEVER invent or guess the actual, and NEVER "
-            f"narrate pipeline internals to readers (no 'reached our "
-            f"feed', 'propagating', 'ingested', 'snapshot'). In WHAT TO "
-            f"WATCH, the item is the REACTION, not the print."
-        )
-if notes:
-    open('/tmp/press_time_note.txt', 'w').write(
-        "[PRESS-TIME NOTE — binding, overrides the calendar's "
-        "upcoming/released split]\n" + "\n".join(f"- {n}" for n in notes)
-    )
-    print("press-time note written:", len(notes), "item(s)")
-else:
-    print("press-time check clean — snapshot fresh, no straddled events")
-PYEOF
+python3 scripts/pulse_driver.py step press_time 2>&1 | tee -a /tmp/routine.log
 ```
 
 **If `/tmp/press_time_note.txt` exists, append its full content to the DRAFT prompt input in STEP 4** (after the adjudication block, before the analyses). The note is binding on DRAFT's framing.
@@ -705,7 +202,7 @@ PYEOF
 
 ```bash
 python3 -c 'import json; print(json.load(open("/tmp/ctx.json"))["theme_coverage"])'
-python3 /tmp/progress.py "STEP_3_DONE"
+python3 scripts/pulse_driver.py progress "STEP_3_DONE"
 ```
 
 ## STEP 3.5 — Adjudicate selected themes (parallel sub-agents)
@@ -720,397 +217,7 @@ echo '{"themes": [], "skipped": "omnipulse day"}' > /tmp/adjudication.json
 ### Step 3.5.1 — Prepare per-theme inputs
 
 ```bash
-python3 << 'PYEOF'
-import json
-import re
-
-ctx = json.load(open('/tmp/ctx.json'))
-analyses = json.loads(ctx['analyses_json'])
-# Defensive: theme_map was added to the context payload alongside this
-# routine. If a fire happens before the next dump-context cycle includes
-# it, fall through with no themes — adjudication writes an empty file
-# and DRAFT runs as before.
-theme_map = ctx.get('theme_map') or {}
-if not theme_map:
-    print('WARNING: theme_map missing from context payload — skipping adjudication this fire')
-    import sys; sys.exit(0)
-
-# Rank themes for selection: bank count first, then PDF count, with a small
-# nudge for net-directional themes (supportive - skeptical). Keep the floor
-# permissive (banks >= 2) so cross-bank theme tail isn't lost; the lint pass
-# will discard themes that can't be adjudicated cleanly anyway.
-def weight(info):
-    return (
-        info.get('banks', 0)
-        + 0.1 * (info.get('supportive', 0) - info.get('skeptical', 0))
-        + 0.05 * info.get('pdfs', 0)
-    )
-
-ranked = sorted(
-    [(t, info) for t, info in theme_map.items() if info.get('banks', 0) >= 2],
-    key=lambda kv: -weight(kv[1]),
-)
-
-# Top 8 themes is the upper bound — real selection often comes back smaller
-# after lint. INSIGHTS in the final pulse target 4-6 themes; we adjudicate a
-# few more so the prose layer has headroom.
-selected = ranked[:8]
-print(f"Selected {len(selected)} themes for adjudication:")
-for theme, info in selected:
-    print(f"  - {theme}: {info.get('banks',0)} banks / {info.get('pdfs',0)} PDFs / "
-          f"stance {info.get('supportive',0)}-{info.get('skeptical',0)}-{info.get('neutral',0)}")
-
-# For each selected theme, collect ONLY that theme's evidence:
-#   - theme_stances entries whose theme matches (case-insensitive, stripped)
-#   - tension_points whose theme matches
-#   - key_data_points from PDFs that contributed a stance to this theme
-#     (data points carry no theme label themselves; sourcing PDFs are the
-#     proxy for relevance)
-def norm(s: str) -> str:
-    """Mirror report.synthesizer._normalize_theme_tag exactly so per-theme
-    matching against theme_map keys works.
-
-    theme_map keys are produced by _normalize_theme_tag in synthesizer.py:
-    lowercase, drop leading articles, replace hyphens/slashes/underscores
-    with spaces, strip non-word punctuation, collapse whitespace. The raw
-    theme_stances[*].theme labels in analyses_json keep hyphens and casing
-    ('AI hyperscaler capex super-cycle'). Without mirroring the full
-    normalization, the per-theme filter silently matches zero stances for
-    every multi-word hyphenated theme (e.g. 'super-cycle', 'rate-cut',
-    're-accelerating') and adjudication runs vacuously.
-    """
-    if not s:
-        return ''
-    t = s.lower().strip()
-    for art in ('the ', 'a ', 'an '):
-        if t.startswith(art):
-            t = t[len(art):]
-    t = re.sub(r'[/\-_]', ' ', t)
-    t = re.sub(r'[^\w\s]', '', t)
-    t = re.sub(r'\s+', ' ', t).strip()
-    return t
-
-# Phase A's embedding clustering produces canonical labels (`theme_map`
-# keys) that may merge MULTIPLE raw stance labels into one cluster.
-# Without the normalization map, this loop would only match stances
-# whose normalized tag exactly equals a cluster key — losing every
-# stance whose raw label was a cluster member but not the canonical
-# itself. The 2026-05-08T22-50-50Z run hit this: the 8-bank "AI
-# hyperscaler capex" cluster matched only 1 stance because 7 banks'
-# raw labels (e.g. "AI capex", "hyperscaler buyback collapse",
-# "AI infrastructure spending") all merged into one canonical key.
-#
-# Fix: build a reverse lookup `norm(stance.theme) → canonical_cluster_label`
-# from the theme_normalization map the synthesizer surfaced. Match by
-# resolving stance.theme through this map FIRST, then comparing to the
-# theme_name we're collecting inputs for.
-norm_to_canonical = (ctx.get('theme_normalization') or {}).get('norm_to_canonical') or {}
-
-def stance_belongs_to(stance_theme: str, theme_name: str) -> bool:
-    """Return True if a raw stance label maps to the same canonical
-    cluster as `theme_name`. Falls back to direct normalized equality
-    when the normalization map is empty (older context dumps that
-    pre-date the theme_normalization field — keeps the routine
-    backward-compatible)."""
-    sn = norm(stance_theme)
-    tn = norm(theme_name)
-    if not sn or not tn:
-        return False
-    if sn == tn:
-        return True
-    # Resolve through cluster map: stance might be a cluster member
-    # whose canonical label equals theme_name.
-    canonical_for_stance = norm_to_canonical.get(sn)
-    canonical_for_theme = norm_to_canonical.get(tn, tn)
-    if canonical_for_stance and canonical_for_stance == canonical_for_theme:
-        return True
-    return False
-
-inputs_per_theme = {}
-for theme_name, info in selected:
-    theme_stances = []
-    tension_points = []
-    key_data_points = []
-    contributing_sources = set()
-
-    for a in analyses:
-        src = a.get('source') or 'Unknown'
-        contributed = False
-        for ts in a.get('theme_stances', []) or []:
-            if stance_belongs_to(ts.get('theme', ''), theme_name):
-                theme_stances.append({
-                    'source': src,
-                    'theme': ts.get('theme'),
-                    'stance': ts.get('stance'),
-                    'conviction': ts.get('conviction'),
-                    'key_argument': ts.get('key_argument'),
-                    'primary_instruments': ts.get('primary_instruments') or [],
-                    'vs_consensus': ts.get('vs_consensus'),
-                    'evidence': ts.get('evidence'),
-                })
-                contributed = True
-        for tp in a.get('tensions', []) or []:
-            if stance_belongs_to(tp.get('theme', ''), theme_name):
-                tension_points.append({
-                    'source': src,
-                    'theme': tp.get('theme'),
-                    'bull_case': tp.get('bull_case'),
-                    'bear_case': tp.get('bear_case'),
-                    'what_invalidates': tp.get('what_invalidates'),
-                })
-                contributed = True
-        if contributed:
-            contributing_sources.add(src)
-
-    # Data points from any PDF that contributed evidence to this theme
-    for a in analyses:
-        if (a.get('source') or 'Unknown') in contributing_sources:
-            for kdp in a.get('data_points', []) or []:
-                key_data_points.append({
-                    'source_bank': kdp.get('source_bank') or a.get('source'),
-                    'figure': kdp.get('figure'),
-                    'metric': kdp.get('metric'),
-                    'context': kdp.get('context'),
-                })
-
-    inputs_per_theme[theme_name] = {
-        'theme': theme_name,
-        'discovered': bool(info.get('discovered')),
-        'stance_counts': {
-            'supportive': info.get('supportive', 0),
-            'skeptical': info.get('skeptical', 0),
-            'neutral': info.get('neutral', 0),
-        },
-        'theme_stances': theme_stances,
-        'tension_points': tension_points,
-        'key_data_points': key_data_points,
-    }
-
-# UNIFIED ADJUDICATION INPUT CONTRACT
-#
-# For EVERY theme, regardless of whether it's primary-Phase-A or
-# discovery-Phase-B, regardless of stance count, the sub-agent's input
-# is the union of:
-#
-#   1. Real Phase A stance entries — collected above via the
-#      stance_belongs_to() loop. PDFs that stance-labeled this theme.
-#
-#   2. Phase B mention evidence — from EVERY Phase B cluster that maps
-#      to this theme. Two sources:
-#        - The cluster whose canonical IS this theme (discovery-promoted
-#          themes; this is how Trump-Xi-class topics get evidence).
-#        - Every "covered" near-miss cluster whose nearby_phase_a list
-#          contains this theme (this is how heavyweight primary themes
-#          with thin Phase A seeds get their 16-bank engagement reflected
-#          in adjudication input, not just in theme_map bank counts).
-#
-# This replaces three earlier code paths (real-stance-only, discovery-
-# fallback for empty themes, thin-primary augment for ≤2-stance themes)
-# with one always-on rule. The bug it fixes:
-#
-#   Adjudication kept discarding heavyweight themes (16 banks Hormuz,
-#   14 banks Trump-Xi) because their per-theme inputs looked like 1-bank
-#   themes — only 1 PDF gave a stance, the other 15 banks just mentioned.
-#   Rule 5 correctly applied the thin-theme filter to what was correctly
-#   detected as thin INPUT. The bug was never Rule 5; it was the input
-#   contract dropping 15 of 16 banks' content before adjudication saw it.
-#
-#   The fix is upstream: feed adjudication evidence proportional to the
-#   actual bank engagement, not just what Phase A's stance-labeled PDFs
-#   happened to carry. Once the input is correct, Rule 5 stops being
-#   a forcing function for special cases and just works.
-#
-# Bank attribution: each synthetic stance is attributed to the bank(s)
-# that ACTUALLY produced that member string, via the cluster's
-# `member_banks` map (ground truth serialized by theme_clusterer since
-# 2026-08-04). Never assign a bank a member it didn't say — the old
-# cycle-across-the-union behavior was fabricated attribution, and
-# adjudication validated quotes against those fabricated pairings.
-# Members deduplicated by string identity so the same mention isn't
-# surfaced twice from two different clusters covering the same topic.
-discovery_promoted = (ctx.get('discovery_audit') or {}).get('promoted') or []
-discovery_near_miss = (ctx.get('discovery_audit') or {}).get('near_miss') or []
-
-# Build the lookup: theme_name -> list of Phase B clusters that map to it.
-# Promoted clusters: their canonical IS the theme name.
-# Covered near-miss clusters: their nearby_phase_a list contains the
-# Phase A theme(s) they cover (one cluster can map to multiple themes
-# when it bridges fragmented Phase A labels).
-phase_b_clusters_by_theme: dict[str, list[dict]] = {}
-
-def _add_phase_b_cluster(theme: str, cluster: dict) -> None:
-    phase_b_clusters_by_theme.setdefault(theme, []).append(cluster)
-
-for cluster in discovery_promoted:
-    canonical = cluster.get('canonical')
-    if canonical:
-        _add_phase_b_cluster(canonical, cluster)
-
-for cluster in discovery_near_miss:
-    if cluster.get('reason') != 'covered':
-        continue
-    # Phase B's own promotion bar is 3 banks; below that the cluster is
-    # too thin to be considered a real cross-bank signal. Reusing that
-    # bar here for consistency — single- and two-bank "coverage" isn't
-    # evidence worth augmenting from.
-    if cluster.get('n_banks', 0) < 3:
-        continue
-    nearby = cluster.get('nearby_phase_a') or []
-    for entry in nearby:
-        # nearby_phase_a items are [label, sim] pairs in the audit JSON.
-        label = entry[0] if isinstance(entry, (list, tuple)) else entry
-        if label:
-            _add_phase_b_cluster(label, cluster)
-
-# Total real+synthetic cap per theme. Keeps the sub-agent prompt
-# bounded; if real stances already fill the cap, synthetic augment
-# is a no-op (no dilution). Headroom = MAX_TOTAL_STANCE_ENTRIES -
-# real_count, computed per theme at augment time.
-MAX_TOTAL_STANCE_ENTRIES = 25
-
-
-def _synthesize_stances_from_clusters(
-    target_inputs: dict,
-    clusters: list[dict],
-    theme_name: str,
-    cap: int,
-) -> int:
-    """Append synthetic neutral-stance entries to theme_stances from one
-    or more Phase B clusters that map to this theme. Members are
-    deduplicated by string identity across clusters. Bank attribution
-    cycles across the union of all contributing banks. Also folds in
-    key_data_points from any PDF whose source bank is in the union.
-    Returns the number of synthetic stance entries appended.
-    """
-    if cap <= 0 or not clusters:
-        return 0
-    seen_members: set[str] = set()
-    pooled_members: list[str] = []
-    member_bank_map: dict[str, list[str]] = {}
-    all_banks: set[str] = set()
-    for cluster in clusters:
-        for b in (cluster.get('banks') or []):
-            if b:
-                all_banks.add(b)
-        cluster_mb = cluster.get('member_banks') or {}
-        for m in (cluster.get('members') or []):
-            if not m or m in seen_members:
-                continue
-            seen_members.add(m)
-            pooled_members.append(m)
-            mb = [b for b in (cluster_mb.get(m) or []) if b]
-            if mb:
-                member_bank_map[m] = mb
-            if len(pooled_members) >= cap:
-                break
-        if len(pooled_members) >= cap:
-            break
-
-    if not pooled_members or not all_banks:
-        return 0
-
-    # Bank attribution comes from the cluster's member_banks pairing —
-    # the bank(s) that ACTUALLY said each member string (theme_clusterer
-    # serializes string_to_banks per member since 2026-08-04). The old
-    # round-robin over the bank union fabricated attribution and let
-    # DRAFT print "Bank X argues Y" where X never said Y. A member with
-    # no pairing (legacy payload) is attributed to the cluster
-    # collectively, never to an arbitrary single bank.
-    for member in pooled_members:
-        mb = member_bank_map.get(member)
-        if mb:
-            bank = mb[0] if len(mb) == 1 else " + ".join(mb[:3])
-        else:
-            bank = "multiple desks (unattributed)"
-        target_inputs['theme_stances'].append({
-            'source': bank,
-            'theme': theme_name,
-            'stance': 'neutral',
-            'conviction': None,
-            'key_argument': member,
-            'primary_instruments': [],
-            'vs_consensus': None,
-            'evidence': member,
-        })
-
-    # Fold in key_data_points from any PDF whose source bank is in the
-    # union of contributing banks (same proxy as before — analyses_json
-    # doesn't carry pdf_file_id, so bank-match is our best PDF filter).
-    for a in analyses:
-        if (a.get('source') or 'Unknown') in all_banks:
-            for kdp in a.get('data_points', []) or []:
-                target_inputs['key_data_points'].append({
-                    'source_bank': kdp.get('source_bank') or a.get('source'),
-                    'figure': kdp.get('figure'),
-                    'metric': kdp.get('metric'),
-                    'context': kdp.get('context'),
-                })
-    return len(pooled_members)
-
-
-# Apply uniformly. No source-flag branching, no thin-stance threshold,
-# no fully-empty special case.
-#   - 5 real stances + no Phase B coverage  -> no-op, real stances stand alone.
-#   - 5 real stances + 16-bank Phase B cover -> up to 20 synthetic added.
-#   - 1 real stance  + 16-bank Phase B cover -> up to 24 synthetic added.
-#   - 0 real stances + promoted Phase B     -> up to 25 synthetic added.
-# Pruning below still drops themes with zero inputs after this loop.
-for theme_name in list(inputs_per_theme):
-    inputs = inputs_per_theme[theme_name]
-    clusters = phase_b_clusters_by_theme.get(theme_name) or []
-    if not clusters:
-        continue
-    n_real = len(inputs['theme_stances'])
-    headroom = MAX_TOTAL_STANCE_ENTRIES - n_real
-    if headroom <= 0:
-        continue  # real stances already fill the cap
-    appended = _synthesize_stances_from_clusters(
-        inputs, clusters, theme_name, cap=headroom,
-    )
-    if appended:
-        total_phase_b_banks = sum(c.get('n_banks', 0) for c in clusters)
-        print(
-            f"  unified augment for '{theme_name}': "
-            f"{n_real} real stances + {appended} mention-derived "
-            f"(from {len(clusters)} Phase B cluster(s), {total_phase_b_banks} pooled bank-entries)"
-        )
-
-# Per-theme match diagnostics — surfaces silent vacuous-match bugs (e.g.,
-# theme_map vs theme_stances normalization mismatches) by reporting the
-# actual evidence counts each theme picked up.
-print(f"\nAdjudication input diagnostics:")
-empty_themes = []
-for theme_name, inputs in inputs_per_theme.items():
-    n_st = len(inputs['theme_stances'])
-    n_tp = len(inputs['tension_points'])
-    n_dp = len(inputs['key_data_points'])
-    print(f"  {theme_name}: {n_st} stances, {n_tp} tensions, {n_dp} data_points")
-    if n_st == 0:
-        empty_themes.append(theme_name)
-if empty_themes:
-    print(f"\nWARNING: {len(empty_themes)} theme(s) matched ZERO stances — likely a normalization mismatch between theme_map keys and theme_stances labels. Themes: {empty_themes}")
-
-# Early-exit guard: prune themes with no usable inputs BEFORE dispatching
-# sub-agents. A theme with zero stances/tensions/data_points cannot
-# produce a meaningful adjudication — the sub-agent would emit empty
-# arrays and the lint would pass vacuously (every rule has nothing to
-# validate against). Prune saves ~10s per empty theme of latency and
-# turns silent failures into explicit drops.
-pruned = {
-    t: i for t, i in inputs_per_theme.items()
-    if len(i['theme_stances']) > 0
-       or len(i['tension_points']) > 0
-       or len(i['key_data_points']) > 0
-}
-dropped_for_emptiness = [t for t in inputs_per_theme if t not in pruned]
-if dropped_for_emptiness:
-    print(f"\nDropping {len(dropped_for_emptiness)} theme(s) before dispatch — no usable inputs: {dropped_for_emptiness}")
-inputs_per_theme = pruned
-
-with open('/tmp/adjudication_inputs.json', 'w') as f:
-    json.dump(inputs_per_theme, f, indent=1)
-print(f"\nWrote adjudication inputs for {len(inputs_per_theme)} themes -> /tmp/adjudication_inputs.json")
-PYEOF
+python3 scripts/pulse_driver.py step adjudication_inputs 2>&1 | tee -a /tmp/routine.log
 ```
 
 ### Step 3.5.2 — Dispatch parallel sub-agents (one per theme)
@@ -1127,348 +234,13 @@ Dispatch all selected themes' Agent calls in **one tool block** so they run in p
 ### Step 3.5.3 — Lint and assemble
 
 ```bash
-python3 << 'PYEOF'
-import json, os, re, datetime, glob
-
-ctx = json.load(open('/tmp/ctx.json'))
-inputs_per_theme = json.load(open('/tmp/adjudication_inputs.json'))
-
-def slug(theme: str) -> str:
-    return re.sub(r'[^a-z0-9]+', '_', theme.lower()).strip('_')
-
-validated = []
-discarded = []
-
-for theme, inputs in inputs_per_theme.items():
-    raw_path = f'/tmp/adj_raw_{slug(theme)}.json'
-    if not os.path.exists(raw_path):
-        discarded.append({'theme': theme, 'reason': 'sub_agent_no_output'})
-        continue
-
-    raw = open(raw_path).read().strip()
-    # Sub-agents sometimes emit fenced JSON; strip a leading/trailing fence.
-    if raw.startswith('```'):
-        raw = re.sub(r'^```[a-zA-Z]*\n', '', raw)
-        raw = re.sub(r'\n```\s*$', '', raw)
-    try:
-        adj = json.loads(raw)
-    except json.JSONDecodeError as e:
-        discarded.append({'theme': theme, 'reason': f'json_decode: {e}'})
-        continue
-
-    # Lint -------------------------------------------------------------------
-    valid_evidence = {ts['evidence'] for ts in inputs['theme_stances']
-                       if ts.get('evidence')}
-    valid_sources = {ts.get('source') for ts in inputs['theme_stances']
-                     if ts.get('source')}
-    valid_what_invalidates = ' || '.join(
-        (tp.get('what_invalidates') or '') for tp in inputs['tension_points']
-    )
-    valid_data_strings = ' || '.join(
-        f"{kdp.get('figure','')} | {kdp.get('metric','')} | {kdp.get('context','')}"
-        for kdp in inputs['key_data_points']
-    )
-
-    fail_reason = None
-
-    # Rule 0: a theme with empty inputs cannot legitimately produce non-empty
-    # output. Defense in depth — the early-exit guard at the end of 3.5.1
-    # should prevent this from reaching the sub-agent at all, but if a
-    # theme somehow slipped through with empty inputs AND the agent emitted
-    # any facts/predictions, the only honest reading is fabrication.
-    inputs_empty = (
-        not inputs['theme_stances']
-        and not inputs['tension_points']
-        and not inputs['key_data_points']
-    )
-    output_nonempty = (
-        bool(adj.get('facts_agreed'))
-        or bool(adj.get('facts_contested'))
-        or bool(adj.get('falsifiable_predictions'))
-    )
-    if inputs_empty and output_nonempty:
-        fail_reason = 'inputs empty but adjudication has non-empty output arrays — fabrication suspected'
-
-    # Rule 1: evidence_quotes must exact-match a theme_stances.evidence
-    if not fail_reason:
-        pass  # fall through to existing checks below
-    for fa in adj.get('facts_agreed', []) or []:
-        for q in fa.get('evidence_quotes', []) or []:
-            if q not in valid_evidence:
-                fail_reason = f'facts_agreed evidence_quote not in inputs: {q!r}'
-                break
-        if fail_reason: break
-    if not fail_reason:
-        for fc in adj.get('facts_contested', []) or []:
-            for k in ('for_evidence', 'against_evidence'):
-                v = fc.get(k)
-                if v and v not in valid_evidence:
-                    fail_reason = f'facts_contested {k} not in inputs: {v!r}'
-                    break
-            if fail_reason: break
-
-    # Agency / wire-service / Tier-2 bank whitelist. Two distinct
-    # categories pooled here as a fallback for when the adjudicator
-    # correctly cites a source that isn't in this theme's
-    # theme_stances:
-    #
-    # (a) Non-bank entities that produce market-moving data (oil
-    #     supply, monetary policy, trade flows). The 2026-06-01 QC
-    #     found two 4-bank discovered themes (`middle east conflict
-    #     impacts`, `US Strategic Petroleum Reserve drawdown`)
-    #     discarded for the identical error
-    #     `falsifiable_prediction bank not in inputs: 'IEA'` —
-    #     adjudicator correctly identified IEA as the oil-supply
-    #     source, but IEA isn't a bank.
-    #
-    # (b) Known Tier-2 European bank desks that frequently appear in
-    #     the corpus but may not land in theme_stances for every
-    #     theme (Phase B contextual-mention promotion is capped at
-    #     MAX_TOTAL_STANCE_ENTRIES headroom; if Phase A real stances
-    #     already use the budget, the Tier-2 desk's mention doesn't
-    #     make it into theme_stances even though it's in the corpus).
-    #     The 2026-06-04 QC and 2026-06-08 QC both flagged the same
-    #     false-positive class: Berenberg (4 PDFs in 06-08 corpus)
-    #     discarded from `fed policy outlook` on `bank not in inputs:
-    #     'Berenberg'` because the synthetic-stance budget had been
-    #     consumed by other banks first. Same pattern hit Scotiabank
-    #     on 06-04. Adding the known European Tier-2 desks to this
-    #     fallback whitelist is conceptually a "known-source allowlist"
-    #     rather than a strict agency list — the comment/name now
-    #     reflects that.
-    AGENCY_WHITELIST = frozenset({
-        # (a) Agencies / wire services
-        'IEA', 'International Energy Agency',
-        'EIA', 'US EIA', 'Energy Information Administration',
-        'OPEC', 'OPEC+',
-        'Bloomberg', 'Reuters',
-        'BIS', 'Bank for International Settlements',
-        'IMF', 'International Monetary Fund',
-        'World Bank',
-        'BLS', 'Bureau of Labor Statistics',
-        'BEA', 'Bureau of Economic Analysis',
-        'Federal Reserve', 'FOMC', 'Fed',
-        'ECB', 'BOJ', 'BoE', 'PBOC',
-        'OECD', 'WTO',
-        # (b) Known Tier-2 European + APAC bank desks that frequently
-        # appear in the corpus via contextual mentions (Phase B) and
-        # may not land in theme_stances on every theme due to the
-        # synthetic-stance budget cap. These are real banks already
-        # validated as input PDF sources on past pulses; allowlisting
-        # prevents the "bank not in inputs" false-positive observed
-        # on Berenberg (2026-06-08) and Scotiabank (2026-06-04).
-        'Berenberg',
-        'UniCredit',
-        'Mizuho International', 'Mizuho',
-        'Crédit Agricole CIB', 'Credit Agricole CIB', 'CA-CIB',
-        'ANZ Research', 'ANZ',
-        'SEB',
-        'Lloyds', 'Lloyds Banking Group',
-        'Scotiabank',
-        'Nordea',
-        'Danske Bank', 'Danske',
-        'Rabobank',
-        'ING',
-        'BNP Paribas', 'BNP',
-        'Société Générale', 'SocGen',
-        'Natixis',
-        'Commerzbank',
-        'Standard Chartered', 'StanChart',
-        'TS Lombard',
-        'BCA Research', 'BCA',
-        'The Market Ear', 'TME',
-    })
-
-    def _is_valid_source(name: str) -> bool:
-        # COMPOSITE SOURCES (fixed 2026-09-01). The adjudicator writes
-        # a joint attribution as one string when two banks assert the
-        # same fact -- "Deutsche Bank + Goldman Sachs". Exact matching
-        # rejected those, so a theme whose only multi-bank fact was
-        # jointly sourced was DISCARDED for a bug, not a judgment: on
-        # 2026-09-01 the `jackson hole symposium` theme dropped this
-        # way, and the published MAIN EVENT was built on Jackson Hole
-        # without ever naming it.
-        #
-        # Split on the separators the adjudicator actually uses and
-        # require EVERY part to be valid: a composite is only as
-        # trustworthy as its weakest attribution, so "Goldman Sachs +
-        # SomeMadeUpDesk" must still fail.
-        if not name:
-            return True
-        if name in valid_sources or name in AGENCY_WHITELIST:
-            return True
-        parts = [p.strip() for p in re.split(r'\s*(?:\+|&|/|,| and )\s*', name) if p.strip()]
-        if len(parts) < 2:
-            return False
-        return all(p in valid_sources or p in AGENCY_WHITELIST
-                   for p in parts)
-
-    # Rule 2: banks must appear in input sources (or agency whitelist)
-    if not fail_reason:
-        for fa in adj.get('facts_agreed', []) or []:
-            for bank in fa.get('banks_for', []) or []:
-                if not _is_valid_source(bank):
-                    fail_reason = f'facts_agreed banks_for not in input sources or agency whitelist: {bank!r}'
-                    break
-            if fail_reason: break
-    if not fail_reason:
-        for fc in adj.get('facts_contested', []) or []:
-            for k in ('banks_for', 'banks_against'):
-                for bank in fc.get(k, []) or []:
-                    if not _is_valid_source(bank):
-                        fail_reason = f'facts_contested {k} not in input sources or agency whitelist: {bank!r}'
-                        break
-                if fail_reason: break
-            if fail_reason: break
-
-    # Rule 3: falsifiable_predictions must trace (banks or agency whitelist)
-    if not fail_reason:
-        for pred in adj.get('falsifiable_predictions', []) or []:
-            claim = pred.get('claim') or ''
-            if claim and (claim not in valid_what_invalidates and
-                          claim not in valid_data_strings):
-                fail_reason = f'falsifiable_prediction claim not in inputs: {claim!r}'
-                break
-            bank = pred.get('bank')
-            if bank and not _is_valid_source(bank):
-                fail_reason = f'falsifiable_prediction bank not in inputs or agency whitelist: {bank!r}'
-                break
-
-    # Rule 4: stance_counts must match
-    if not fail_reason:
-        if adj.get('stance_counts') != inputs['stance_counts']:
-            fail_reason = (f"stance_counts mismatch: "
-                           f"{adj.get('stance_counts')} vs {inputs['stance_counts']}")
-
-    # Rule 5 (LOOSENED twice): facts_agreed entries are kept if ANY of
-    #   (a) the fact itself has ≥2 banks_for, OR
-    #   (b) the THEME has ≥2 banks supportive, OR
-    #   (c) the THEME has ≥2 banks neutral (DISCOVERY branch — see below).
-    #
-    # First loosen (b) — the original rule (drop facts cited by only one
-    # bank) silently nuked the most-covered theme on the 2026-05-08T23-33-34Z
-    # run. The 8-bank `ai hyperscaler capex` theme had Goldman's $755B
-    # number, UniCredit's $710-725B number, BofA's AI Big 10 stat — each
-    # cited by only one bank but ALL backing a theme with 6 supportive
-    # stances. Original Rule 5 dropped them all → theme had no remaining
-    # content → discarded.
-    #
-    # Second loosen (c) — discovered themes (Phase B promoted) have
-    # supportive=0 / neutral=N because no bank took a primary stance.
-    # Branch (b) silently nukes them too. The 2026-05-13 Trump-Xi theme
-    # (12 banks neutral, 0 supportive) lost every adjudicated fact under
-    # the post-first-loosen rule and was dropped from the pulse. Branch (c)
-    # treats high neutral count as equivalent consensus signal — banks
-    # engaged with the topic at the mention level even without a stance.
-    theme_supportive_count = (inputs.get('stance_counts') or {}).get('supportive', 0)
-    theme_neutral_count = (inputs.get('stance_counts') or {}).get('neutral', 0)
-    theme_consensus_floor = max(theme_supportive_count, theme_neutral_count)
-    if not fail_reason and adj.get('facts_agreed'):
-        before = len(adj['facts_agreed'])
-        adj['facts_agreed'] = [
-            fa for fa in adj['facts_agreed']
-            if (
-                len(fa.get('banks_for') or []) >= 2
-                or theme_consensus_floor >= 2
-            )
-        ]
-        dropped = before - len(adj['facts_agreed'])
-        if dropped:
-            print(f"  facts_agreed: dropped {dropped} single-bank entr{'y' if dropped == 1 else 'ies'} from {theme!r} (theme consensus floor: {theme_consensus_floor} = max(supportive={theme_supportive_count}, neutral={theme_neutral_count}))")
-
-    # Rule 6: falsifiable_predictions[*].deadline must be either an ISO
-    # date prefix OR a short conditional substring. Catches the failure
-    # mode where the sub-agent puts a description ("Anthropic backlog
-    # account for GOOGL") in the deadline field. Filter bad entries in
-    # place rather than failing the theme.
-    if not fail_reason and adj.get('falsifiable_predictions'):
-        before = len(adj['falsifiable_predictions'])
-        def _deadline_ok(pred):
-            dl = (pred.get('deadline') or '').strip()
-            if not dl:
-                return False
-            # ISO date at the start (with optional rest like time)
-            if re.match(r'^\d{4}-\d{2}-\d{2}', dl):
-                return True
-            # Short conditional/relative — must be <= 30 chars and look
-            # like a deadline cue, not a noun phrase description. The
-            # description-shape heuristic: contains an article + verb-ish
-            # word combination ("the X of Y", "for Y", "account for Y").
-            if len(dl) > 40:
-                return False
-            description_smell = (
-                ' for ' in dl.lower()
-                or 'account' in dl.lower()
-                or 'estimate' in dl.lower()
-                or dl.lower().startswith('the ')
-            )
-            if description_smell:
-                return False
-            return True
-        adj['falsifiable_predictions'] = [
-            p for p in adj['falsifiable_predictions'] if _deadline_ok(p)
-        ]
-        dropped = before - len(adj['falsifiable_predictions'])
-        if dropped:
-            print(f"  falsifiable_predictions: dropped {dropped} entr{'y' if dropped == 1 else 'ies'} with bad deadline format from {theme!r}")
-
-    # Final emptiness check after Rule 5 / 6 filtering — if the entire
-    # adjudication block is now empty (no agreed, no contested, no
-    # predictions), the theme adjudication has no remaining signal value.
-    # Discard it so DRAFT doesn't waste prompt budget on an empty block.
-    if not fail_reason:
-        post_filter_empty = (
-            not adj.get('facts_agreed')
-            and not adj.get('facts_contested')
-            and not adj.get('falsifiable_predictions')
-        )
-        if post_filter_empty:
-            fail_reason = 'after Rule 5/6 filtering, theme has no remaining content (single-bank facts dropped, bad deadlines dropped)'
-
-    # Self-discard: the model marked `selected: false` itself (the
-    # ADJUDICATION_SYSTEM prompt now instructs it to do so when evidence
-    # is too thin for honest commitment). Trust that signal.
-    if not fail_reason and adj.get('selected') is False:
-        fail_reason = 'self-discarded by adjudicator (insufficient evidence to commit)'
-
-    # Ungrounded-claims check: facts_agreed has entries but NONE of them
-    # carry a single verbatim evidence quote. That means the adjudicator
-    # composed claims it couldn't ground in the corpus — exactly the
-    # rubber-stamp failure mode we want to catch. Even one quote across
-    # all entries is fine; zero across all entries is the signal.
-    if not fail_reason:
-        fa = adj.get('facts_agreed') or []
-        if fa:
-            total_quotes = sum(
-                len(entry.get('evidence_quotes') or []) for entry in fa
-            )
-            if total_quotes == 0:
-                fail_reason = 'ungrounded: facts_agreed has entries but no evidence_quotes across any of them'
-
-    if fail_reason:
-        discarded.append({'theme': theme, 'reason': fail_reason})
-    else:
-        validated.append(adj)
-
-adj_file = {
-    'pulse_date': ctx.get('today'),
-    'window_label': ctx.get('window_label', ''),
-    'themes': validated,
-    'discarded_themes': discarded,
-}
-with open('/tmp/adjudication.json', 'w') as f:
-    json.dump(adj_file, f, indent=2)
-
-print(f"Adjudication: {len(validated)} validated, {len(discarded)} discarded")
-for d in discarded:
-    print(f"  DISCARDED {d['theme']}: {d['reason']}")
-PYEOF
+python3 scripts/pulse_driver.py step adjudication_assemble 2>&1 | tee -a /tmp/routine.log
 ```
 
 If `validated` is empty, log a warning and continue — DRAFT will fall back to its existing per-PDF JSON inputs. The pulse still ships.
 
 ```bash
-python3 /tmp/progress.py "STEP_3_5_DONE"
+python3 scripts/pulse_driver.py progress "STEP_3_5_DONE"
 ```
 
 ## STEP 4 — Generate DRAFT (Stage 1)
@@ -1510,7 +282,7 @@ The driver splices the body in at STEP 4.5 whatever DRAFT wrote there.
 Save to `/tmp/draft.md` via Python.
 
 ```bash
-python3 /tmp/progress.py "STEP_4_DONE"
+python3 scripts/pulse_driver.py progress "STEP_4_DONE"
 ```
 
 ## STEP 4.5 — Structural validate DRAFT (deterministic check, mandatory)
@@ -1566,7 +338,7 @@ the driver's now):
 - **Exit 1 or 2** — validator error (missing file, bad ctx.json). Log and proceed to STEP 5 with no violations recorded.
 
 ```bash
-python3 /tmp/progress.py "STEP_4_5_VALIDATE_DONE"
+python3 scripts/pulse_driver.py progress "STEP_4_5_VALIDATE_DONE"
 ```
 
 ## STEP 5 — Stitch + Edit (Stage 2, two sub-passes)
@@ -1577,7 +349,7 @@ The post-DRAFT pass is split into a deterministic STITCH (Python, no LLM) follow
 
 ```bash
 python3 scripts/pulse_stitch.py /tmp/draft.md /tmp/stitched.md
-python3 /tmp/progress.py "STEP_5A_STITCH_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5A_STITCH_DONE"
 ```
 
 Foreign cashtag scrub (`$TSCO` → "Tesco", `$CNA` → "Centrica", etc.) and ETF normalization (`$SPX` → `$SPY`, `$NDX` → `$QQQ`, `$RUT` → `$IWM`). Single source of truth: `scripts/pulse_stitch.py` constants. The script prints what it changed; review the log briefly to confirm nothing surprising got rewritten.
@@ -1628,7 +400,7 @@ Dispatch ONE Agent call with the assembled prompt. The sub-agent applies the ful
 Do not pass any tools to the sub-agent — it doesn't need file access; the prompt is fully self-contained.
 
 ```bash
-python3 /tmp/progress.py "STEP_5B_EDIT_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5B_EDIT_DONE"
 ```
 
 ## STEP 5.5 — Lint final markdown (deterministic regex scan)
@@ -1639,7 +411,7 @@ The repo is already cloned in the routine sandbox via `session_context.sources`,
 
 ```bash
 python3 scripts/pulse_driver.py gate lint 2>&1 | tee -a /tmp/routine.log
-python3 /tmp/progress.py "STEP_5_5_LINT_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5_5_LINT_DONE"
 ```
 
 The driver runs the linter, reads the `.decision` sidecar (the SINGLE
@@ -1662,23 +434,7 @@ This is the layer that closes the voice-enforcement gap: the EDIT sub-agent hand
 Read the decision sidecar `/tmp/lint_report.json.decision` — pulse_lint's own hard/soft classification. Do NOT re-derive the classification here: the old inline filter (which treated only the top-3-coverage kind as soft) disagreed with pulse_lint's five SOFT_ISSUE_KINDS (`jargon-bare`, `top-3-theme-missing`, `discovered-theme-missing`, `slot-stat-overlap`, `slot-lean-overlap`) and dispatched SCRUB on soft-only lint — including slot overlaps SCRUB structurally cannot fix, reproducing the 2026-05-29 cosmetic-regression class. Also filter the report SCRUB will consume down to hard issues:
 
 ```bash
-python3 << 'PYEOF'
-import json
-dec = json.load(open('/tmp/lint_report.json.decision'))
-issues = json.load(open('/tmp/lint_report.json'))
-soft_kinds = set(dec.get('soft_kinds') or [])
-hard = [i for i in issues if i.get('kind') not in soft_kinds]
-# SCRUB's input: hard issues ONLY. Feeding the full report inflated
-# {issue_count} and defeated SCRUB's own zero-issue no-op gate.
-with open('/tmp/lint_hard.json', 'w') as f:
-    json.dump(hard, f, indent=1)
-print(f"hard_lint_issues: {dec['hard_issue_count']}")
-print(f"soft_lint_issues: {dec['soft_issue_count']}")
-decision = 'dispatch' if dec['scrub_recommended'] else 'skip'
-with open('/tmp/scrub_decision.txt', 'w') as f:
-    f.write(decision)
-print(f'SCRUB_DECISION: {decision}')
-PYEOF
+python3 scripts/pulse_driver.py step scrub_decision 2>&1 | tee -a /tmp/routine.log
 ```
 
 **HARD GATE — read the output literally:**
@@ -1742,7 +498,7 @@ python3 scripts/pulse_driver.py gate scrub_relint 2>&1 | tee -a /tmp/routine.log
 After SCRUB completes (or if SCRUB was skipped), commit a progress event:
 
 ```bash
-python3 /tmp/progress.py "STEP_5_7_SCRUB_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5_7_SCRUB_DONE"
 ```
 
 **Maximum 2 SCRUB iterations.** If lint still has hard issues after the second pass, commit the pulse with the residual lint report; don't block delivery on perfect voice compliance.
@@ -1766,7 +522,7 @@ The driver re-runs the validator on `/tmp/final.md`, computes the EDIT/SCRUB-int
 - Violations the DRAFT run already carried (waived at 4.5 after its re-roll budget) do not re-block here — this gate exists to catch what EDIT/SCRUB *introduced*.
 
 ```bash
-python3 /tmp/progress.py "STEP_5_75_FINAL_VALIDATE_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5_75_FINAL_VALIDATE_DONE"
 ```
 
 ## STEP 5.8 — Strip internal-notes sections (mechanical, mandatory)
@@ -1790,7 +546,7 @@ After the strip, the QC review can still see the editorial intent because EDIT/D
 Commit a progress event:
 
 ```bash
-python3 /tmp/progress.py "STEP_5_8_STRIP_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5_8_STRIP_DONE"
 ```
 
 ## STEP 5.85 — Adversarial pre-commit check (BLOCKING — redesign step 3)
@@ -1815,7 +571,7 @@ Severity is GATE-ASSIGNED from each finding's `kind` (the four contract kinds ma
 The checker's hard findings are quote-grounded: the gate verifies each quoted passage actually appears in `/tmp/final.md` and demotes any that don't to soft. A checker that hallucinates cannot block a commit or burn a repair round.
 
 ```bash
-python3 /tmp/progress.py "STEP_5_85_ADVERSARIAL_DONE"
+python3 scripts/pulse_driver.py progress "STEP_5_85_ADVERSARIAL_DONE"
 ```
 
 ## STEP 6 — Compose with frontmatter and commit BOTH files (PRODUCTION — ALL CHANNELS)
@@ -1833,18 +589,19 @@ python3 scripts/pulse_driver.py preflight 2>&1 | tee -a /tmp/routine.log
 
 ```bash
 python3 scripts/pulse_driver.py compose 2>&1 | tee -a /tmp/routine.log
-python3 scripts/pulse_driver.py push_list 2>&1 | tee -a /tmp/routine.log
 ```
 
 - **compose `DECISION: PASS`** — `/tmp/final_with_frontmatter.md` now holds the frontmatter (pdf count, token estimates, `body_source`, the light-day reason, the residual count, the test channel when `/tmp/target_channels.txt` names one) and a `gate_seal` line. Do not edit that file and do not build it yourself. The bridge recomputes the seal over the file that reaches the branch: a pulse with no seal, or one whose text differs by a word from what compose wrote, fails the bridge's check and pages the owner.
 - **compose `DECISION: BLOCK`** — it names the reason: the last preflight was not a PASS, or `/tmp/final.md` changed after the PASS. Run the gates the change needs, re-run preflight, then compose. Never write `/tmp/final_with_frontmatter.md` by hand to get past a BLOCK.
-- **push_list `BLOCK`** — the pulse file or its adjudication is missing. Fix that, then re-run.
 
-Then make **ONE** `mcp__github__push_files` call (`owner: gabjew90`, `repo: Institutional-report-bot`, `branch: pulse-data`, message `routine: pulse <ts> + artifacts`) whose `files` is the **entire** JSON array in `/tmp/push_files.json`: the pulse, its adjudication, the driver trail, the lint report, the final validation, the adversarial verdict and every other artifact the fire produced. Do not choose a subset. **Pass each file's `content` exactly as it is in `/tmp/push_files.json`: do not shorten, summarise, reformat or retype it.** The pulse is checked against its seal, and an abridged driver trail is not a record of the run. On 2026-10-12 the routine pushed only the pulse and its adjudication, the driver trail never reached the branch, and the daily QC reported a published pulse as failed. The bridge posts only what reaches `pulse-output/pending/`, so this push is terminal-critical; if it fails, retry it once, then push the pulse file alone (its content still exactly as composed) so the pulse still ships, and say so in the report.
+**Then code publishes it. You do not push anything yourself.**
 
 ```bash
-python3 /tmp/progress.py "STEP_6_COMMIT_DONE"
+python3 scripts/pulse_driver.py publish 2>&1 | tee -a /tmp/routine.log
 ```
+
+- **`DECISION: PASS`** — one commit on `pulse-data` now holds the pulse at `pulse-output/pending/<ts>.md`, its adjudication, the driver trail, the step log and every artifact this fire produced. The bridge posts what lands in `pending/`. Note the commit sha in the output for STEP 8.
+- **`DECISION: BLOCK`** — the output says why. `compose is ... not PASS` or `not the file compose wrote`: run preflight and compose again, then publish. `required file(s) missing`: produce that file, then publish. `the push failed`: run `publish` once more. If it says `the push failed` a second time, STOP and report the full text. Do not push the files any other way (see WRITES TO `pulse-data` at the top): the worker's backup pulse covers the day.
 
 ## STEP 7 — QC self-review (sub-agent dispatch)
 
@@ -1855,324 +612,7 @@ This step is **non-blocking and must not be skipped on errors**. The pulse has a
 ### Step 7.1 — Build QC inputs
 
 ```bash
-python3 << 'PYEOF'
-import json, os, datetime
-
-ctx = json.load(open('/tmp/ctx.json'))
-
-# Adjudication file (may be empty if STEP 3.5 produced no validated themes)
-adj_file = {}
-if os.path.exists('/tmp/adjudication.json'):
-    try:
-        adj_file = json.load(open('/tmp/adjudication.json'))
-    except Exception:
-        adj_file = {}
-
-# Lint report (final, post-SCRUB if SCRUB ran). Cap at 50 entries to keep
-# the QC prompt under control on lint-heavy runs.
-lint_report = []
-if os.path.exists('/tmp/lint_report.json'):
-    try:
-        lint_report = json.load(open('/tmp/lint_report.json'))
-    except Exception:
-        lint_report = []
-lint_summary = lint_report[:50]
-
-# Intermediate artifacts. Each missing artifact gets a placeholder so the
-# QC prompt always has the same shape.
-def _read_or(path: str, default: str) -> str:
-    if os.path.exists(path):
-        try:
-            return open(path).read()
-        except Exception:
-            return default
-    return default
-
-draft_md = _read_or('/tmp/draft.md', '(draft not produced)')
-stitched_md = _read_or('/tmp/stitched.md', '(stitched not produced)')
-final_md = _read_or('/tmp/final.md', '(final not produced)')
-# Pre-SCRUB final.md = EDIT output before SCRUB rewrote sentences. Saved
-# by STEP 5.7.2 before SCRUB overwrote /tmp/final.md. If SCRUB didn't run
-# (zero hard lint issues), this file is absent and the EDIT output equals
-# the final committed output — handoffs_summary marks SCRUB as skipped.
-pre_scrub_md = _read_or('/tmp/pre_scrub_final.md', '(SCRUB did not run; EDIT output == final)')
-
-# Phase-B discovery audit: what the discovery layer promoted vs near-miss.
-# Empty if the synthesizer's discovery_audit was not surfaced in the
-# context payload (older context dumps), in which case QC reviews
-# coverage qualitatively without the structured data.
-discovery_audit = ctx.get('discovery_audit') or {}
-
-# Adjudication discard reasons in compact form
-discarded = adj_file.get('discarded_themes', []) or []
-discard_reasons = '; '.join(
-    f"{(d.get('theme') or '?')}: {(d.get('reason') or '?')}"
-    for d in discarded
-) or '(none)'
-
-# Sub-agent handoff summary — what each dispatched sub-agent received and
-# returned. QC uses this to assess whether prompts were constructed
-# correctly, whether sub-agents engaged with their inputs, and whether
-# transformation magnitude (line/char delta) suggests a working pass.
-def _sz(s: str) -> str:
-    """Format size as '<chars> chars / <lines> lines'."""
-    if not isinstance(s, str):
-        return '?'
-    return f"{len(s)} chars / {s.count(chr(10)) + 1} lines"
-
-def _canon_number(tok: str) -> float | None:
-    """Normalize a numeric token to a canonical float magnitude so that
-    differently-formatted-but-equal values match: "$222 million" → 222e6,
-    "$222M" → 222e6, "$3 billion" → 3e9, "$3B" → 3e9, "$81,086" → 81086,
-    "4.4%" → 4.4, "50bps" → 50, "0.3x" → 0.3. Returns None if the token
-    doesn't parse (the caller falls back to exact-string matching).
-    """
-    import re as _re
-    t = tok.strip().lower().replace(',', '').replace('$', '').replace('+', '')
-    m = _re.match(r'^(-?\d+(?:\.\d+)?)\s*(million|billion|thousand|trillion|m|b|k|t|bps?|x|%)?\b', t)
-    if not m:
-        return None
-    val = float(m.group(1))
-    unit = m.group(2) or ''
-    mult = {
-        'thousand': 1e3, 'k': 1e3,
-        'million': 1e6, 'm': 1e6,
-        'billion': 1e9, 'b': 1e9,
-        'trillion': 1e12, 't': 1e12,
-    }.get(unit, 1.0)
-    return val * mult
-
-def _extract_numbers(text: str) -> set[str]:
-    """Extract numeric tokens worth fact-checking. Filters to financial
-    units (dollar amounts incl. spelled-out "million/billion", percentages,
-    basis points, year-like 4-digit numbers, multiples) since those are the
-    high-leverage hallucination targets. Skips short integers (1, 2, 3) and
-    decimal-only floats which are too generic to track.
-    """
-    import re as _re
-    patterns = [
-        r'\$\s?[\d,]+\.?\d*\s*(?:million|billion|trillion|thousand)?\b',  # $222 million, $755B-style handled below too
-        r'\$[\d,]+\.?\d*[BMKTbmkt]?',        # $755B, $1.8B, $1,234
-        r'[+-]?\d+\.?\d*\s*%',                # +5%, -0.3%, 4.4 %
-        r'\d+\s*bp[s]?\b',                    # 50bps, 25 bp
-        r'\b\d{4,}\b',                        # 4+ digit numbers (years, levels like 5800)
-        r'\d+\.\d+x\b',                       # multiples like 0.3x, 5.4x
-    ]
-    out: set[str] = set()
-    for p in patterns:
-        out.update(m.strip() for m in _re.findall(p, text))
-    return out
-
-def _edit_introduced_numbers() -> tuple[list[str], int]:
-    """Return (truly_unverified_numbers, count_explained_by_live_data).
-
-    Compares post-SCRUB final.md against the EDIT input (stitched.md) and
-    the live-data context (market/news/calendars/corpus). A number in
-    final that isn't in either set is a candidate hallucination — BUT
-    before flagging it, we also check whether its CANONICAL MAGNITUDE
-    matches any allowed value within a rounding tolerance. This kills the
-    false positives the prior version produced: "$222 million" in the
-    news_snapshot vs "$222M" in the final, or "$81,086" in the
-    market_snapshot vs "$81,100" rounded in the RECAP. Only numbers that
-    don't match by EXACT STRING and don't match by CANONICAL MAGNITUDE
-    (within ±1%) get flagged.
-    """
-    stitched = _read_or('/tmp/stitched.md', '')
-    final = _read_or('/tmp/final.md', '')
-    if not stitched or not final:
-        return [], 0
-    stitched_nums = _extract_numbers(stitched)
-    final_nums = _extract_numbers(final)
-    live_blob = '\n'.join([
-        ctx.get('market_snapshot') or '',
-        ctx.get('news_snapshot') or '',
-        ctx.get('economic_calendar') or '',
-        ctx.get('earnings_calendar') or '',
-        ctx.get('analyses_json') or '',  # corpus contents — analyst-cited numbers
-    ])
-    live_nums = _extract_numbers(live_blob)
-    allowed_strings = stitched_nums | live_nums
-    # Canonical magnitudes of every allowed value, for rounding-tolerant match.
-    allowed_canon = []
-    for s in allowed_strings:
-        c = _canon_number(s)
-        if c is not None:
-            allowed_canon.append(c)
-
-    new_in_final = final_nums - stitched_nums
-    explained = 0
-    truly_unverified: list[str] = []
-    for tok in sorted(new_in_final):
-        if tok in live_nums:
-            explained += 1
-            continue
-        c = _canon_number(tok)
-        if c is not None and any(
-            abs(c - a) <= max(abs(a), abs(c)) * 0.01  # ±1% tolerance
-            for a in allowed_canon
-        ):
-            explained += 1
-            continue
-        truly_unverified.append(tok)
-    return truly_unverified, explained
-
-# Adjudication: count dispatched and outcome
-n_dispatched = len(adj_file.get('themes', []) or []) + len(discarded)
-adj_themes_list = ', '.join(
-    (t.get('theme') or '?') for t in (adj_file.get('themes', []) or [])
-) or '(none validated)'
-
-# Pre-SCRUB exists iff SCRUB ran (STEP 5.7.2 made the copy before
-# overwriting /tmp/final.md).
-scrub_ran = os.path.exists('/tmp/pre_scrub_final.md')
-
-# Pre-EDIT artifact (what EDIT received) is the post-STITCH stitched.md.
-# Post-EDIT artifact is /tmp/pre_scrub_final.md (if SCRUB ran) OR
-# /tmp/final.md (if SCRUB skipped).
-post_edit_md = pre_scrub_md if scrub_ran else final_md
-
-# Sub-agent prompt files (saved by their respective steps before dispatch)
-edit_prompt = _read_or('/tmp/agent_io/edit-prompt.txt', '(prompt not saved)')
-scrub_prompt = _read_or('/tmp/agent_io/scrub-prompt.txt', '(prompt not saved)')
-
-handoffs_summary = f"""ADJUDICATION sub-agents:
-  - Dispatched: {n_dispatched} (one per selected theme)
-  - Validated: {len(adj_file.get('themes', []) or [])}
-  - Discarded: {len(discarded)}
-  - Validated themes: {adj_themes_list}
-  - Discard reasons: {discard_reasons}
-
-EDIT sub-agent (single dispatch):
-  - Prompt size: {len(edit_prompt)} chars (saved to /tmp/agent_io/edit-prompt.txt)
-  - Input  (stitched.md):     {_sz(stitched_md)}
-  - Output (post-EDIT md):    {_sz(post_edit_md)}
-
-SCRUB sub-agent:
-  - Status: {'RAN' if scrub_ran else 'SKIPPED (zero hard lint issues from EDIT output)'}"""
-
-if scrub_ran:
-    handoffs_summary += f"""
-  - Prompt size: {len(scrub_prompt)} chars (saved to /tmp/agent_io/scrub-prompt.txt)
-  - Input  (pre-SCRUB / EDIT output): {_sz(post_edit_md)}
-  - Output (post-SCRUB / final):      {_sz(final_md)}
-  - Lint issues input:  {len(lint_report)} total (capped at {len(lint_summary)} in this view)"""
-
-# EDIT-introduced numbers (fact-provenance check). Numbers in final.md that
-# weren't in stitched.md or in the live-data context. Each entry is a
-# candidate hallucination worth verifying.
-unverified_numbers, explained_count = _edit_introduced_numbers()
-handoffs_summary += f"""
-
-EDIT FACT-PROVENANCE CHECK:
-  - Numbers introduced by EDIT/SCRUB after stitched.md: {len(unverified_numbers) + explained_count} total
-  - Explained by live-data context (market/news/calendar/corpus): {explained_count}
-  - UNVERIFIED (not in stitched.md, not in live data — candidate hallucinations): {len(unverified_numbers)}"""
-if unverified_numbers:
-    handoffs_summary += "\n  - Unverified tokens: " + ", ".join(unverified_numbers[:20])
-    if len(unverified_numbers) > 20:
-        handoffs_summary += f", ... +{len(unverified_numbers) - 20} more"
-
-# Use the SAME timestamp the pulse was committed under so the QC review
-# filename pairs cleanly with the pulse markdown filename.
-ts = open('/tmp/pulse_ts.txt').read().strip() if os.path.exists('/tmp/pulse_ts.txt') \
-     else datetime.datetime.utcnow().strftime('%Y-%m-%dT%H-%M-%SZ')
-
-# --- Day-over-day comparison inputs ---------------------------------------
-# Fetch the PREVIOUS scheduled pulse's final markdown + its QC review so the
-# QC sub-agent can assess whether the recurring issues got fixed and whether
-# the writing is trending better. "Previous scheduled pulse" = the most
-# recent pulse-output/archive/<ts>.md that (a) isn't today's pulse, (b) isn't
-# a test fire (no `target_channels:` in its frontmatter). Best-effort: if
-# anything fails, prev_pulse_md / prev_qc_review default to a "(none)"
-# placeholder and the QC review just skips the comparison section.
-GH_TOKEN = _read_token()
-REPO = 'gabjew90/Institutional-report-bot'
-BRANCH = 'pulse-data'
-
-def _gh_get_json(path: str):
-    url = f'https://api.github.com/repos/{REPO}/contents/{path}?ref={BRANCH}'
-    req = urllib.request.Request(url, headers={'Authorization': f'token {GH_TOKEN}', 'Accept': 'application/vnd.github+json'})
-    with urllib.request.urlopen(req, timeout=12) as resp:
-        return json.load(resp)
-
-def _gh_get_text(path: str) -> str:
-    import base64 as _b64
-    d = _gh_get_json(path)
-    return _b64.b64decode(d.get('content', '')).decode('utf-8', errors='replace')
-
-prev_pulse_md = '(none — no prior scheduled pulse found)'
-prev_qc_review = '(none — no prior QC review found)'
-prev_ts = None
-try:
-    listing = _gh_get_json('pulse-output/archive')
-    archive_files = sorted(
-        (f['name'] for f in listing if isinstance(f, dict) and f.get('name', '').endswith('.md')),
-        reverse=True,
-    )
-    for fname in archive_files:
-        base = fname[:-3]
-        if base == ts:
-            continue  # that's today's pulse (if the bridge already archived it)
-        # Fetch + check frontmatter for target_channels (test-fire marker).
-        try:
-            content = _gh_get_text(f'pulse-output/archive/{fname}')
-        except Exception:
-            continue
-        # crude frontmatter scan: target_channels line means it's a test fire
-        head = content[:600]
-        if 'target_channels:' in head:
-            continue  # skip test fires
-        prev_pulse_md = content
-        prev_ts = base
-        break
-    if prev_ts:
-        try:
-            prev_qc_review = _gh_get_text(f'pulse-output/qc-reviews/{prev_ts}.md')
-        except Exception:
-            prev_qc_review = '(prior pulse found but its QC review is missing)'
-except Exception as e:
-    print(f'WARNING: day-over-day fetch failed: {e}')
-
-# Cap the prior-pulse inputs so the QC prompt stays manageable.
-if len(prev_pulse_md) > 12000:
-    prev_pulse_md = prev_pulse_md[:12000] + '\n\n[... truncated for prompt size ...]'
-if len(prev_qc_review) > 9000:
-    prev_qc_review = prev_qc_review[:9000] + '\n\n[... truncated for prompt size ...]'
-# -------------------------------------------------------------------------
-
-qc_inputs = {
-    'timestamp': ts,
-    'theme_coverage': ctx.get('theme_coverage', '(missing)'),
-    'discovery_audit_json': json.dumps(discovery_audit, indent=1),
-    'n_validated': len(adj_file.get('themes', []) or []),
-    'n_discarded': len(discarded),
-    'discard_reasons': discard_reasons,
-    'lint_summary_json': json.dumps(lint_summary, indent=1),
-    'draft_md': draft_md,
-    'stitched_md': stitched_md,
-    'final_md': final_md,
-    'pre_scrub_md': pre_scrub_md,
-    'handoffs_summary': handoffs_summary,
-    # Open directional reads at DRAFT time — QC grades the settlement
-    # rule against this list (2026-08-12 overhaul).
-    'open_reads_block': ctx.get('open_reads_block', '(unavailable)'),
-    'prev_pulse_ts': prev_ts or '(none)',
-    'prev_pulse_md': prev_pulse_md,
-    'prev_qc_review': prev_qc_review,
-}
-with open('/tmp/qc_inputs.json', 'w') as f:
-    json.dump(qc_inputs, f, indent=1)
-
-print(f"QC inputs prepared:")
-print(f"  promoted discoveries: {len(discovery_audit.get('promoted', []) or [])}")
-print(f"  near-miss clusters:   {len(discovery_audit.get('near_miss', []) or [])}")
-print(f"  lint issues in scope: {len(lint_summary)} (of {len(lint_report)} total)")
-print(f"  adjudication: {qc_inputs['n_validated']} validated, {qc_inputs['n_discarded']} discarded")
-print(f"  SCRUB ran: {scrub_ran}")
-print(f"  EDIT prompt saved: {os.path.exists('/tmp/agent_io/edit-prompt.txt')}")
-print(f"  SCRUB prompt saved: {os.path.exists('/tmp/agent_io/scrub-prompt.txt')}")
-print(f"  prev scheduled pulse for comparison: {prev_ts or '(none found)'}")
-PYEOF
+python3 scripts/pulse_driver.py step qc_inputs 2>&1 | tee -a /tmp/routine.log
 ```
 
 ### Step 7.2 — Dispatch QC sub-agent
@@ -2198,153 +638,25 @@ If the sub-agent errors out OR returns empty content, log a warning and proceed 
 ### Step 7.3 — Commit QC review
 
 ```bash
-python3 << 'PYEOF' 2>&1 | tee -a /tmp/routine.log
-import os, base64, urllib.request, json, datetime, traceback
-
-def _read_token() -> str:
-    v = (os.environ.get('GH_TOKEN') or '').strip()
-    if v:
-        return v
-    try:
-        return open('/tmp/gh_token.txt').read().strip()
-    except FileNotFoundError:
-        return ''
-
-GH_TOKEN = _read_token()
-if not GH_TOKEN:
-    print('FATAL: STEP 7.3 has no GH_TOKEN — cannot commit QC review')
-    raise SystemExit(2)
-os.environ['GH_TOKEN'] = GH_TOKEN
-REPO = 'gabjew90/Institutional-report-bot'
-BRANCH = 'pulse-data'
-
-
-def _commit_failure(stage: str, reason: str, detail: str = '') -> None:
-    """Lightweight failure marker — same shape as STEP 2's, redefined here
-    so STEP 7 doesn't depend on prior heredoc namespaces. Captures
-    the absence-of-output case (QC sub-agent produced nothing) AND any
-    exception thrown during commit. Without this, a failed STEP 7 was
-    invisible: no QC review file, no failure marker, just absence.
-    """
-    ts = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H-%M-%SZ')
-    body = f"""# QC Review — {ts}
-
-## Status: FAILED at {stage}
-
-- **Time (UTC):** {ts}
-- **Stage:** {stage}
-- **Reason:** {reason}
-
-## Detail
-
-```
-{detail}
+python3 scripts/pulse_driver.py commit qc 2>&1 | tee -a /tmp/routine.log
 ```
 
-## Routine log tail (last 80 lines)
-
-```
-"""
-    try:
-        with open('/tmp/routine.log', 'r', errors='replace') as f:
-            tail = ''.join(f.readlines()[-80:])
-    except Exception:
-        tail = '(routine.log missing)'
-    body += tail + "\n```\n"
-    try:
-        req = urllib.request.Request(
-            f'https://api.github.com/repos/{REPO}/contents/pulse-output/qc-reviews/{ts}.md',
-            data=json.dumps({
-                'message': f'routine: FAILURE at {stage} ({ts})',
-                'content': base64.b64encode(body.encode()).decode(),
-                'branch': BRANCH,
-            }).encode(),
-            headers={
-                'Authorization': f'token {GH_TOKEN}',
-                'Accept': 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-            },
-            method='PUT',
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            print(f'committed failure marker: pulse-output/qc-reviews/{ts}.md')
-    except Exception as e:
-        print(f'WARNING: could not commit failure marker: {e}')
-
-
-if not os.path.exists('/tmp/qc_review.md'):
-    print('no /tmp/qc_review.md — QC sub-agent produced no output')
-    _commit_failure(
-        stage='STEP 7 (QC review)',
-        reason='QC sub-agent produced no output (/tmp/qc_review.md missing)',
-        detail='STEP 7.2 dispatched the QC sub-agent but no review markdown landed at /tmp/qc_review.md. Either the sub-agent errored, returned empty content, or was never dispatched. The pulse markdown is already committed and the bridge will deliver it; the QC review is missing for this run.',
-    )
-    raise SystemExit(0)
-
-content_str = open('/tmp/qc_review.md').read().strip()
-if not content_str:
-    print('QC review file is empty')
-    _commit_failure(
-        stage='STEP 7 (QC review)',
-        reason='QC review markdown is empty (sub-agent returned blank content)',
-        detail='/tmp/qc_review.md exists but contains no content after strip(). Sub-agent likely produced empty output or whitespace-only response.',
-    )
-    raise SystemExit(0)
-
-ts = open('/tmp/pulse_ts.txt').read().strip() if os.path.exists('/tmp/pulse_ts.txt') \
-     else json.load(open('/tmp/qc_inputs.json'))['timestamp']
-qc_path = f'pulse-output/qc-reviews/{ts}.md'
-
-try:
-    body = {
-        'message': f'routine: QC review {ts}',
-        'content': base64.b64encode(content_str.encode()).decode(),
-        'branch': BRANCH,
-    }
-    req = urllib.request.Request(
-        f'https://api.github.com/repos/{REPO}/contents/{qc_path}',
-        data=json.dumps(body).encode(),
-        headers={
-            'Authorization': f'token {GH_TOKEN}',
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json',
-            'X-GitHub-Api-Version': '2022-11-28',
-        },
-        method='PUT',
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        result = json.loads(resp.read())
-    print('committed QC review:', qc_path)
-    print('commit sha:', (result.get('commit') or {}).get('sha', '')[:12])
-except Exception as e:
-    print(f'ERROR committing QC review: {e}')
-    _commit_failure(
-        stage='STEP 7 (QC review commit)',
-        reason=f'{type(e).__name__}: {e}',
-        detail=f'Got QC review markdown from sub-agent ({len(content_str)} chars) but the GitHub PUT to {qc_path} failed.\n\n{traceback.format_exc()}',
-    )
-    raise SystemExit(1)
-PYEOF
-```
-
-```bash
-python3 /tmp/progress.py "STEP_7_QC_DONE"
-```
+It pushes `/tmp/qc_review.md` to `pulse-output/qc-reviews/<ts>.md`. When the file is missing or empty it pushes a marker saying the reviewer returned nothing. Either way, go on to STEP 8. On `DECISION: BLOCK`, report the text and go on: the pulse is already published.
 
 ## STEP 8 — Confirm
 
 Report:
-- Pulse filename + commit sha
-- Adjudication filename + commit sha
+- Pulse filename + the commit sha `publish` printed
 - pdf_count and final word count
 - Top 3 INSIGHT theme headers
 - Adjudication summary: `<N> validated, <N> discarded` (and the discard reasons if any — those are signals worth surfacing)
-- QC review filename + commit sha (or "QC review skipped" if STEP 7 didn't commit)
+- QC review filename + the commit sha `commit qc` printed (or "QC review not written" with the BLOCK text)
+- Any command that said BLOCK or FAILED during the fire, with its text
 
 ## Critical rules
 
 - Synthesis happens in YOUR reasoning. No external LLM calls except the parallel adjudication sub-agents in Step 3.5.2, which use the `Agent` tool.
 - Use Python for ALL file I/O.
 - Follow ALL the rules above.
-- If any step fails, report what failed and stop. The pulse markdown commit at the end is the gate — don't commit a pulse you weren't able to fully verify.
-- The adjudication file is paired to the pulse by base name (`<ts>.md` ↔ `<ts>.json`). Use the same `ts` for both commits; do not regenerate the timestamp between them.
+- If any step fails, report what failed and stop. `publish` at the end is the gate — don't publish a pulse you weren't able to fully verify.
+- Every write to the repository is one of the four driver commands in WRITES TO `pulse-data`. Nothing else.

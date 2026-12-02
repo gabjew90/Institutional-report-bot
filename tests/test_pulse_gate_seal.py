@@ -242,8 +242,9 @@ def test_a_pulse_that_stays_pending_is_reported_once(monkeypatch):
 def test_the_routine_composes_with_the_driver_and_the_dead_script_is_gone():
     md = (REPO / "docs/superpowers/routines/synthesis-routine.md").read_text(encoding="utf-8")
     step6 = md[md.index("## STEP 6"):md.index("## STEP 7")]
-    order = [step6.index(f"pulse_driver.py {c}") for c in ("preflight", "compose", "push_list")]
+    order = [step6.index(f"pulse_driver.py {c}") for c in ("preflight", "compose", "publish")]
     assert order == sorted(order)
-    assert "exactly as it is in `/tmp/push_files.json`" in step6
+    # code pushes the file compose wrote (tests/test_pulse_push.py)
+    assert "You do not push anything yourself" in step6
     # the 340-line script the model was told to read and not run
     assert "PYEOF" not in step6 and "frontmatter_lines" not in md

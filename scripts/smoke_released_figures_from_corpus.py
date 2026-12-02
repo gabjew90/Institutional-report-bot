@@ -29,6 +29,16 @@ sys.path.insert(0, os.path.join(
 import pulse_draft_validate as pdv  # noqa: E402
 
 
+def _routine_text():
+    """The routine's instructions and the step files it runs. The steps were
+    heredocs inside the markdown until 2026-12-02 (scripts/pulse_steps)."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from scripts.pulse_steps import routine_text
+    return routine_text()
+
+
 def _ok(msg):
     print(f"PASS {msg}")
 
@@ -98,8 +108,7 @@ def test_press_time_note_prefers_corpus_actual():
     the actual BEFORE falling back to reaction-framing, and must never
     narrate pipeline plumbing to readers."""
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    doc = open(os.path.join(repo, "docs", "superpowers", "routines",
-                            "synthesis-routine.md"), encoding="utf-8").read()
+    doc = _routine_text()
     assert "status\": \"released" in doc or "status='released'" in doc or \
         "figure_status" in doc, (
         "the press-time note never points DRAFT at the corpus's released "
@@ -111,8 +120,7 @@ def test_press_time_note_prefers_corpus_actual():
 
 def test_straddle_uses_zoneinfo_not_fixed_edt():
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    doc = open(os.path.join(repo, "docs", "superpowers", "routines",
-                            "synthesis-routine.md"), encoding="utf-8").read()
+    doc = _routine_text()
     assert "timedelta(hours=4)" not in doc, (
         "press-time straddle still hardcodes EDT — off by one hour "
         "November through March, misclassifying every 8:30 ET print"

@@ -5,6 +5,8 @@
 > **No secrets in this prompt (2026-09-30).** The bootstrap used to embed a GitHub PAT and write it to `/tmp/gh_token.txt`. On 2026-09-30 Claude.ai's auto-mode classifier blocked that first command as credential leakage and no pulse ran. The token was dead weight anyway: the repo is public, the routine's data reads go to the raw host unauthenticated, and its commits go through the GitHub MCP tool because `api.github.com` is blocked in the routine's sandbox. The routine's Python treats a missing token as the normal case.
 >
 > **The routine is read from the checkout, not downloaded (2026-10-01).** The bootstrap used to `curl` `synthesis-routine.md` from the raw host and then run the Python blocks inside it. The classifier blocked that as "Code from External" at 10:08 ET on 10/1 (and once on 9/30, where a re-fire passed), so it fails at random. The session already clones this repository at the working branch's latest commit, so the bootstrap copies the file from the checkout: the code it runs is the repository's own.
+>
+> **Writes are driver commands (2026-12-02).** The prompt told the model to commit through GitHub tools. The sessions stopped carrying those tools on 2026-11-30, and on 12-01 the model's own push script was refused and no pulse was published. `scripts/pulse_driver.py publish` and `commit` push with git through the session's checkout (`scripts/pulse_push.py`).
 
 ---
 
@@ -22,6 +24,6 @@ head -3 /tmp/routine.md
 
 If the file is missing or empty, STOP and report that. Do not proceed without it.
 
-There is no GitHub token in this session and none is needed: the routine reads the public repo's data files without auth and commits every artifact through the GitHub MCP tools (the routine's COMMIT TRANSPORT section). `/tmp/target_channels.txt` carries the optional test-channel filter.
+There is no GitHub token in this session and none is needed: the routine reads the public repo's data files without auth, and every write to the `pulse-data` branch is a `python3 scripts/pulse_driver.py` command that pushes with git through this checkout (the routine's WRITES TO `pulse-data` section). Do not write to the repository any other way. `/tmp/target_channels.txt` carries the optional test-channel filter.
 
 When you finish executing `/tmp/routine.md`, report exactly what STEP 8 of the markdown says to report. Do not add commentary beyond that.

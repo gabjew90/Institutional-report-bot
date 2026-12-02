@@ -170,12 +170,9 @@ def _dump_context_job_inner() -> None:
             # dump, so its prices, news and calendar are current. On
             # 2026-10-06 the last dump was at 4:34 AM ET and the 10 AM
             # pulse quoted those prices and called Monday's ISM print
-            # "not in hand yet". The research is the last 96 hours'
-            # and the context says none of it is new.
-            from datetime import timedelta as _td
-            cutoff = (datetime.utcnow() - _td(hours=96)).isoformat()
-            window_label = "no new research: last 96h, live data refreshed"
-            rows = db.get_analyses_since(cutoff)
+            # "not in hand yet". The research is the newest stretch that
+            # has any, and the context says none of it is new.
+            cutoff, window_label, rows = _stale_research_window(datetime.utcnow())
             no_new_research = True
         if not rows:
             log.info(f"Bridge: no analyses since {cutoff[:16]} — skipping context dump")
@@ -1423,6 +1420,34 @@ def publish_web_fragment_job() -> None:
             f"Bridge: web publish — {new_fragments} new fragments, "
             f"{len(archive_entries)} archive entries"
         )
+
+
+# How far back a morning with no new research looks for notes to dump
+# beside the live data: 96 hours, then 7 days, then 14.
+_STALE_WINDOWS = ((96, "96h"), (24 * 7, "7d"), (24 * 14, "14d"))
+
+
+def _stale_research_window(now_utc) -> tuple[str, str, list]:
+    """(cutoff, window label, rows) for a pre-pulse dump with no new
+    research: the shortest of the windows above that holds a HIGH or
+    MEDIUM note.
+
+    The first version looked back 96 hours and skipped the dump when that
+    was empty too. Dropbox delivered nothing from 2026-11-26 22:08 UTC, so
+    on the morning of 12-01 the newest note was 109 hours old, every dump
+    from 11:00 to 14:00 UTC was skipped, and the routine read the context
+    of 11-30 15:20 UTC: its pulse quoted Monday's 10:20 AM prices on
+    Tuesday. The live data is what the dump is for on such a morning, so
+    older notes are better than no dump."""
+    from datetime import timedelta
+    cutoff, label = "", ""
+    for hours, name in _STALE_WINDOWS:
+        cutoff = (now_utc - timedelta(hours=hours)).isoformat()
+        label = f"no new research: last {name}, live data refreshed"
+        rows = db.get_analyses_since(cutoff)
+        if any((r.get("priority") or "").lower() != "low" for r in rows):
+            return cutoff, label, rows
+    return cutoff, label, []
 
 
 def _before_scheduled_pulse(now_utc) -> bool:

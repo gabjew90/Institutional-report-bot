@@ -15,6 +15,16 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+def _routine_text():
+    """The routine's instructions and the step files it runs. The steps were
+    heredocs inside the markdown until 2026-12-02 (scripts/pulse_steps)."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from scripts.pulse_steps import routine_text
+    return routine_text()
+
+
 def _ok(msg):
     print(f"PASS {msg}")
 
@@ -65,14 +75,15 @@ def test_bridge_stamps_flag():
 
 
 def test_routine_gate_wired():
-    md = open("docs/superpowers/routines/synthesis-routine.md",
-              encoding="utf-8").read()
+    md = _routine_text()
     assert "STEP 2.1 — Market-holiday gate" in md, "gate step missing"
-    assert md.count("holiday_skip.txt") >= 2, \
-        "gate must write the skip file AND the stop-rule must read it"
+    driver = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pulse_driver.py"),
+                  encoding="utf-8").read()
+    assert "holiday_skip.txt" in md and driver.count("holiday_skip.txt") >= 2, \
+        "the step must write the skip file AND the gate and the marker must read it"
     assert "flag and ctx_today == utc_today" in md, \
         "skip requires a fresh, date-matching, truthy stamp"
-    assert "Pulse skipped — US market holiday" in md, \
+    assert "pulse_driver.py commit skip" in md and "Pulse skipped — US market holiday" in driver, \
         "the skip must commit a self-documenting marker"
     assert "Do NOT run STEP 2.5" in md, "the stop rule must halt the routine"
     _ok("routine: STEP 2.1 gate + skip marker + hard stop wired")

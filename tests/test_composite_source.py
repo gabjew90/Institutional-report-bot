@@ -16,7 +16,8 @@ import re
 import sys
 from pathlib import Path
 
-ROUTINE = Path("docs/superpowers/routines/synthesis-routine.md")
+# the heredoc became a file on 2026-12-02
+ROUTINE = Path("scripts/pulse_steps/adjudication_assemble.py")
 
 VALID = {"Goldman Sachs", "Deutsche Bank", "JPMorgan", "Citi",
          "Morgan Stanley", "TS Lombard"}
