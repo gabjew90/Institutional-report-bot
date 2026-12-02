@@ -1,0 +1,47 @@
+{
+ "unread_source_files_at_edit": 0,
+ "given_up_at_edit": 95,
+ "pack": {
+  "documents": 49,
+  "cards": 2380,
+  "max_doc_id": 30500
+ },
+ "provenance": {
+  "model_requested": "claude-opus-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "76da3fd3b4b8"
+ },
+ "reasked": true,
+ "structural_problems": [],
+ "citations": {
+  "card_citations": 120,
+  "brief_citations": 5,
+  "distinct_cards_cited": 119,
+  "card_count": 2380,
+  "quintiles": [
+   6,
+   22,
+   37,
+   25,
+   30
+  ],
+  "edge_quintile_share": 0.3,
+  "metric4_flag": false,
+  "failures": [
+   {
+    "sentence": "Vanda Research tracks retail single-stock orders, and the share of the 500 most-traded stocks retail net buys has fallen from around 70% in the third quarter of 2025 to 42% this quarter [c1580].",
+    "cite": "c1580",
+    "reason": "figures not in cited card(s): ['500']"
+   }
+  ],
+  "word_count": 1952,
+  "dropped": [
+   {
+    "sentence": "Vanda Research tracks retail single-stock orders, and the share of the 500 most-traded stocks retail net buys has fallen from around 70% in the third quarter of 2025 to 42% this quarter [c1580].",
+    "reason": "figures not in cited card(s): ['500']"
+   }
+  ],
+  "dropped_share": 0.017,
+  "remaining_failures": 0
+ }
+}
