@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T14:14:18.185127Z",
-  "count": 60,
+  "updated_at": "2026-12-02T14:55:49.480231Z",
+  "count": 59,
   "pulses": [
     {
       "ts": "2026-12-02T14-04-52Z",
@@ -607,14 +607,6 @@
       "target_channels": "",
       "archive_sha": "f06b31ef4639f0b6883f3c461ec1c25445371124",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-03T14-08-42Z.html"
-    },
-    {
-      "ts": "2026-09-02T14-08-29Z",
-      "filename": "2026-09-02T14-08-29Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-02T14-08-29Z.md",
-      "target_channels": "",
-      "archive_sha": "97442f39972fc7009912d9222e36bcc286642337",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-02T14-08-29Z.html"
     }
   ]
 }
