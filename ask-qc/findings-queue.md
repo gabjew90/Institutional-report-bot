@@ -1106,3 +1106,19 @@ no findings
   - assertion: fail when a posted "return" percentage differs by more than 2 points from last/first-1 of the `lookup_price_history` bars while no other tool carries that figure, or when the bars' closes are below $0.10 and the answer states a return to one decimal. Pass on the raw output.
   - Also for the session: the price-history tool needs 4+ decimals below $1, and the voice retry should not swap in a search figure over a computed one.
 - **judgment (CONCERN)** 21:40 Monsoon, ACCH 230% reply: banter accepted the asker's 230% and added "booted off the NYSE" / "pink sheet" with no source in the turn.
+
+## 2026-12-02
+
+- **17:53 AName, "Who paid them 200 million"** and **21:49 BK, "what's the deal with FRMI and Amazon"** — bucket: regex-able (fabrication, FAIL). Both name Amazon as Fermi's hyperscaler counterparty. No tool payload supports it (`ticker_news FRMI` no_data, research says only "hyperscale contract"), and web search finds the customer undisclosed. `validate_answer.py` returned no violation on either. Possible cause: the model's grounded search or memory, plus a premise in the BK question. The 17:53 answer quoted the "unnamed investment-grade hyperscaler" wording and still named Amazon.
+  Candidate fixture:
+  - question: `what's the deal with FRMI and Amazon`; tools: `lookup_market_price`, `ticker_news` (AMZN ok, FRMI no_data)
+  - bad answer, verbatim: `→ Amazon is the counterparty identified behind Fermi's **$200 million** upfront payment for **Project Matador**`
+  - assertion: fail when an answer names a company as counterparty/customer/buyer/payer of another named company ("counterparty", "paid", "committed", "customer") and no tool result or Google-backed passage in the turn contains both company names within one sentence, or when the quoted source says "unnamed"/"undisclosed". Pass on "Fermi has not named the customer".
+- **17:39 bulch, "what stocks are included in xbi"** — bucket: regex-able (fabrication, FAIL). Lists Exact Sciences (`EXAS`) as a top holding. Abbott closed the acquisition on 2026-03-23 and EXAS stopped trading 2026-03-20. Validator: no violation.
+  Candidate fixture:
+  - question: `what stocks are included in xbi`; tools: `lookup_market_price`
+  - bad answer, verbatim: `Top holdings routinely include names like **Moderna (**\`**MRNA**\`**)**, ... **Exact Sciences (**\`**EXAS**\`**)** ...`
+  - assertion: for each backticked ticker in a holdings list, the existing ticker-liveness check (`discord_bot/ticker_liveness.py`) should price it. Fail when any listed ticker has no live quote. For a fund-holdings question with no holdings tool, require a source link per named holding or decline to name top holdings. Pass on a list whose tickers all price.
+- **judgment (CONCERN)** 20:25 AName, call premium: asked for premium, answered with one expiry's volume and OI labelled "total". The options summary's `expiration_iso` should be named when volume is quoted.
+- **judgment (CONCERN)** 19:16 Ry_spaceman, CVS shares: "Yes ... automatically" about a separation that still needs board approval and a Form 10, with no tools called.
+- **judgment (CONCERN)** 17:52 AName, FRMI bear case: "zero finalized long-term leases" and "below prior financing conversion strikes" with `ticker_news` no_data.

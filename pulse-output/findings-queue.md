@@ -1463,3 +1463,13 @@ Not filing a fresh queue item for the staleness itself, per the
 - **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (16:47 EST, 114 PDFs against 328). Sixth day running. RECAP oil and OPEC claims cannot be audited. Archive the dump keyed by `QC_PULSE_TS`.
 - **prompt-session** — SCRUB's `discovered-theme-missing` instruction ("<N>-plus desks flag it; no consensus on direction") is the corpus meta-narration the pulse voice bans, and SCRUB made unflagged RECAP edits (dropped the Goldman attribution, changed "Nasdaq futures"). Per the self-review, confirmed in the published RECAP.
 - **observation** — Nvidia SEC probe (29 banks) missing for the third run and Anthropic IPO overhang for the second, both per the self-review. The two-tier merge counts a bearish risk cluster as covered by a bullish event. Not re-verified here, since the dump is a different day's.
+
+## 2026-12-03 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (15:20Z, 10:20 EST, vs compose at 14:07Z; its prev_consensus_block already holds today's pulse). RECAP prices, including the 10.9% BTC move, cannot be audited. Archive the dump keyed by `QC_PULSE_TS`.
+- **deterministic-fixable** — Driver trail names no violation for REROLL_DRAFT or DISPATCH_FIXUP and keeps no repair diff (`budgets` shows draft_rerolls 1, omnipulse_body_cuts 1). Same gap as 11-19 to 11-27.
+- **deterministic-fixable** — `released-actual-missing` fires on November payrolls (prints Friday 12-04) on a light day, and the draft clears it by inserting the TS Lombard 45% line, the same flag, figure and remedy as 12-02. Decide "released" from the calendar date, not from the text.
+- **deterministic-fixable** — `consensus-amnesia` after EDIT was cleared by moving the Fed sentence into its own paragraph with no wording change, leaving an orphan one-line paragraph. A check satisfied by layout is not testing content.
+- **prompt-session** — RECAP "technology shares fell again" is wrong: the 12-02 pulse had $QQQ +1.80%. Verified against the archive. Light-day DRAFT and EDIT should not use "again" for a move unless the previous edition is checked.
+- **prompt-session** — Light-day WATCH drops the desk figures yesterday's pulse carried on the same events (ISM prices-paid 73.0, Goldman and Barclays payroll estimates, Cleveland Fed CPI tracking), so it is thinner than a light edition needs to be.
+- **observation** — Rabobank's 96% hike probability comes from a Thanksgiving-week note, printed the week of the decision.
+- **observation** — Phase A two-tier augment lands its borrowed bank list on a different one-PDF theme each run on a fixed corpus (per the self-review, not re-verified here).
