@@ -34,8 +34,10 @@ from array import array
 import json
 import logging
 import math
+import re
 import threading
-from collections import OrderedDict
+import time
+from collections import OrderedDict, deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
@@ -117,10 +119,57 @@ def _memo_put(name: str, key: str, value) -> None:
 
 
 def clear_caches() -> None:
-    """Tests: forget cached vectors and results."""
+    """Tests: forget cached vectors, results and the pacing window."""
     with _cache_lock:
         _embed_cache.clear()
         _memo.clear()
+    with _pace_lock:
+        _sent.clear()
+
+
+# Pacing (2026-12-03). Google counts every string of an embed_content batch
+# as one request against a per-minute limit, 5,000 a minute per project per
+# model on this key's tier. A cold build embeds every string of the corpus,
+# and the cache above is in memory, so every deploy and every recycle of the
+# batch process is a cold build. On 2026-12-03 one sent 707 tags and 4,291
+# mentions inside a minute: the chunk that took the count past 5,000 was
+# refused three times within 5 seconds, the context build failed, and the
+# 4,200 vectors already fetched were thrown away with it. The sender now
+# counts what it sent in the last minute and waits before a chunk that would
+# pass the budget. Two processes embed against the one limit, each with its
+# own count (the bot process for the backup pulse, the batch process for the
+# context), so the budget is under half of it: 2 x 2,400 = 4,800.
+_EMBED_PER_MINUTE = 2400
+_EMBED_WINDOW_S = 60.0
+_sent: "deque[tuple[float, int]]" = deque()
+_pace_lock = threading.Lock()
+_clock = time.monotonic
+_sleep = time.sleep
+
+
+def _pace(n: int) -> None:
+    """Wait until `n` more strings fit in this minute's budget, then count
+    them as sent."""
+    while True:
+        with _pace_lock:
+            now = _clock()
+            while _sent and now - _sent[0][0] >= _EMBED_WINDOW_S:
+                _sent.popleft()
+            if not _sent or sum(c for _t, c in _sent) + n <= _EMBED_PER_MINUTE:
+                _sent.append((now, n))
+                return
+            wait = _EMBED_WINDOW_S - (now - _sent[0][0])
+        _sleep(max(wait, 0.05))
+
+
+def _cache_put(vectors: dict) -> None:
+    with _cache_lock:
+        for s, v in vectors.items():
+            if v:
+                _embed_cache[s] = array("d", v)
+                _embed_cache.move_to_end(s)
+        while len(_embed_cache) > _EMBED_CACHE_MAX:
+            _embed_cache.popitem(last=False)
 
 
 def _cosine(a: list[float], b: list[float]) -> float:
@@ -134,22 +183,37 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return dot / (na * nb)
 
 
-_EMBED_CHUNK_MAX_RETRIES = 3
+_EMBED_CHUNK_MAX_RETRIES = 5
 _EMBED_CHUNK_RETRY_BASE_DELAY_S = 1.5
+# A refused chunk is retried on the limit's own clock: at least as long as
+# Google asks ("Please retry in 5.4s"), and doubling from 5 s, so the waits
+# of one chunk add up to more than the one-minute window the limit counts.
+_EMBED_RATE_RETRY_BASE_S = 5.0
+_RETRY_IN_RE = re.compile(r"retry in ([0-9]+(?:\.[0-9]+)?)\s*s", re.I)
+
+
+def _retry_delay(err: Exception, attempt: int) -> float:
+    text = str(err)
+    if "429" in text or "RESOURCE_EXHAUSTED" in text:
+        m = _RETRY_IN_RE.search(text)
+        asked = float(m.group(1)) + 1.0 if m else 0.0
+        return min(max(asked, _EMBED_RATE_RETRY_BASE_S * (2 ** (attempt - 1))),
+                   _EMBED_WINDOW_S + 5.0)
+    return _EMBED_CHUNK_RETRY_BASE_DELAY_S * (2 ** (attempt - 1))
 
 
 def _embed_strings(client: genai.Client, strings: list[str]) -> dict[str, list[float]]:
     """Batch-embed a list of unique strings, chunked to stay under the
     embed_content per-request size cap. Returns {string: vector}.
 
-    Each chunk gets up to _EMBED_CHUNK_MAX_RETRIES attempts with
-    exponential backoff. If a chunk still fails after all retries,
-    the WHOLE embedding stage raises — silent partial fallback
-    historically degraded Phase A clustering on Gemini rate-limit
-    events (theme_clusterer.py:117 comment from earlier:
-    "chunk fails → logged + skipped; partial coverage degrades
-    clustering quality"). The fix is hard-fail: a skipped pulse
-    is recoverable; a silently degraded one ships bad data.
+    Chunks are paced under the per-minute limit (`_pace`). Each chunk
+    gets up to _EMBED_CHUNK_MAX_RETRIES attempts. If a chunk still fails
+    after all of them, the whole embedding stage raises. A failed chunk
+    used to be logged and skipped, and clustering on partial coverage
+    shipped a fragmented theme map with no sign of it. A skipped build
+    is recoverable and a silently degraded one is not. The chunks that
+    did come back are cached as they arrive, so the next build asks only
+    for what is missing.
 
     Returns {} only when `strings` is empty.
     """
@@ -162,15 +226,8 @@ def _embed_strings(client: genai.Client, strings: list[str]) -> dict[str, list[f
             if v is not None:
                 _embed_cache.move_to_end(s)
                 cached[s] = v
-    out = _embed_uncached(client, [s for s in dict.fromkeys(strings) if s not in cached])
-    with _cache_lock:
-        for s, v in out.items():
-            if v:
-                _embed_cache[s] = array("d", v)
-                _embed_cache.move_to_end(s)
-        while len(_embed_cache) > _EMBED_CACHE_MAX:
-            _embed_cache.popitem(last=False)
-    cached.update(out)
+    cached.update(_embed_uncached(
+        client, [s for s in dict.fromkeys(strings) if s not in cached]))
     return cached
 
 
@@ -179,11 +236,12 @@ def _embed_uncached(client: genai.Client, strings: list[str]) -> dict[str, list[
         return {}
     out: dict[str, list[float]] = {}
     n_chunks = (len(strings) + _EMBED_BATCH_SIZE - 1) // _EMBED_BATCH_SIZE
-    import time
     for i in range(0, len(strings), _EMBED_BATCH_SIZE):
         chunk = strings[i : i + _EMBED_BATCH_SIZE]
         last_err: Exception | None = None
+        fetched: dict[str, list[float]] = {}
         for attempt in range(1, _EMBED_CHUNK_MAX_RETRIES + 1):
+            _pace(len(chunk))
             try:
                 result = client.models.embed_content(
                     model=_EMBED_MODEL,
@@ -194,20 +252,23 @@ def _embed_uncached(client: genai.Client, strings: list[str]) -> dict[str, list[
                     getattr(e, "values", None) or list(e)
                     for e in result.embeddings
                 ]
-                out.update(dict(zip(chunk, vectors)))
+                fetched = dict(zip(chunk, vectors))
                 last_err = None
                 break  # chunk succeeded, move on
             except Exception as e:
                 last_err = e
                 if attempt < _EMBED_CHUNK_MAX_RETRIES:
-                    delay = _EMBED_CHUNK_RETRY_BASE_DELAY_S * (2 ** (attempt - 1))
+                    delay = _retry_delay(e, attempt)
                     log.warning(
                         f"Embedding chunk {i // _EMBED_BATCH_SIZE + 1}/{n_chunks} "
                         f"({len(chunk)} strings) failed attempt "
-                        f"{attempt}/{_EMBED_CHUNK_MAX_RETRIES}: {e}. "
+                        f"{attempt}/{_EMBED_CHUNK_MAX_RETRIES}: {str(e)[:500]}. "
                         f"Retrying in {delay:.1f}s."
                     )
-                    time.sleep(delay)
+                    _sleep(delay)
+        if last_err is None:
+            out.update(fetched)
+            _cache_put(fetched)
         if last_err is not None:
             # All retries exhausted. Hard-fail the whole stage rather
             # than silently degrading clustering quality. Caller
@@ -218,7 +279,7 @@ def _embed_uncached(client: genai.Client, strings: list[str]) -> dict[str, list[
                 f"({len(chunk)} strings) failed after "
                 f"{_EMBED_CHUNK_MAX_RETRIES} attempts. "
                 f"Refusing to ship partial-coverage clustering. "
-                f"Last error: {last_err}"
+                f"Last error: {str(last_err)[:600]}"
             )
     return out
 

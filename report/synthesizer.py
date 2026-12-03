@@ -1,5 +1,6 @@
 """Cross-PDF synthesis using Gemini to generate Market Pulse reports."""
 
+import asyncio
 import json
 import logging
 import re
@@ -2070,7 +2071,10 @@ async def synthesize_daily_pulse(
     # Programmatic theme classifier — count distinct banks per theme bucket
     # so DRAFT prompt can anchor INSIGHTS ordering on actual coverage,
     # not Gemini's gestalt of "what feels dominant."
-    theme_map = _classify_themes(analyses)
+    # In a thread: the embedding calls are blocking HTTP and are paced
+    # under a per-minute limit (theme_clusterer._pace), and this coroutine
+    # runs on the bot's event loop for the backup pulse.
+    theme_map = await asyncio.to_thread(_classify_themes, analyses)
     theme_coverage_block = (
         _format_theme_coverage(theme_map)
         + _format_high_conviction_calls(analyses)

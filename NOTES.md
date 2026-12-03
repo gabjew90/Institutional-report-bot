@@ -4574,3 +4574,15 @@ Audit run 15 A2, next in the owner's order. "what ACCH positions do people have"
 Measured: 1 of 1,028 logged questions is this exact question, so the direct answer is narrow. The wider effect is the room tool: over 14 days it called 97 member-and-ticker pairs held, and 27 of those were options that had expired or contracts that were closed. 78 under the position reading.
 
 Not built: a price beside each holder, and the whole-room listing as code-posted lines.
+
+## 2026-12-03: the embedding limit, and the first scheduled pulse on commands
+
+The owner raised "embedding quota". The worker's log has it: at 11:14 UTC the first context build of the day failed with 429 RESOURCE_EXHAUSTED on `gemini-embedding`, limit 5,000 embed requests a minute (tier 2, per project per model). The build was cold (the batch process had been up 496 minutes but had skipped every build since the last deploy because nothing was new, and the 96-hour look-back only starts in the morning). It sent 707 tags and then 4,291 mentions in chunks of 100. Chunk 43 of 46 is the one that takes the count from 4,907 to 5,007, and it failed in both runs, so the limit counts strings, not calls. The retries waited 1.5 and 3 seconds while the reply said 5.4. The job failed, the 4,200 vectors fetched were dropped because the cache was written only after the whole call, and 11 seconds later the process recycled itself at 726 MB. The 11:30 build was cold again, hit the same chunk, and passed on its third attempt by a few seconds. Builds from 11:45 on reused the result. Today's pulse was not affected.
+
+It was two strings under the limit. A corpus slightly larger fails every cold build, each one starting from zero.
+
+Fixed in `report/theme_clusterer.py`: the sender counts the strings sent in the last minute and waits before a chunk that would pass 2,400 (the bot process and the batch process share the limit and each keeps its own count, so a cold build of 5,000 strings takes about two minutes); a refused chunk waits at least what the reply asks and, over five attempts, longer than the minute the limit counts; each chunk is cached when it arrives. `synthesize_daily_pulse` runs the theme classification in a thread, because for the backup pulse it runs on the bot's event loop and the calls block.
+
+Not done: a failed context build still only writes a log line. Nothing pages. The embedding calls are also not in the spend ledger (the clusterer builds a bare client).
+
+The first scheduled pulse on the new commands posted at 14:08 UTC (routine commit "pulse 2026-12-03T14-04-43Z + artifacts" at 14:07, QC review committed at 14:10).
