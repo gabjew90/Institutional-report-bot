@@ -4586,3 +4586,13 @@ Fixed in `report/theme_clusterer.py`: the sender counts the strings sent in the 
 Not done: a failed context build still only writes a log line. Nothing pages. The embedding calls are also not in the spend ledger (the clusterer builds a bare client).
 
 The first scheduled pulse on the new commands posted at 14:08 UTC (routine commit "pulse 2026-12-03T14-04-43Z + artifacts" at 14:07, QC review committed at 14:10).
+
+## 2026-12-04: the nightly profile run failed reading its own bundle
+
+The 02:00 UTC `profile-lane` run failed 14 seconds in with a JSON error on the bundle the worker had just pushed. The bundle is one JSON row per line, written with `ensure_ascii=False` and read with `str.splitlines()`, which also ends a line at U+2028, U+2029 and U+0085. Nine U+2028 in members' messages cut the 19 rows into 28 pieces. The run wrote no results file, the push step had nothing to commit, and the refresh was set to wait out its 40 minutes and then write every profile with Gemini.
+
+Fixed in `scripts/profile_lane.py`: a row is written with those three characters escaped and rows are split on the newline alone, so either side reads a file the other wrote before the change. A bundle that cannot be read leaves an empty results file, so the refresh falls to Gemini at the next poll.
+
+Tonight's run was rescued before the deadline: the fix went to the test branch `ci/profile-lane-rows` (no deploy), the workflow was run from it on the same bundle at 02:15 UTC, and it wrote 19 of 19 in under two minutes. The worker's refresh read them (`claude_drafts_received` 19, `claude_drafts_kept` 19) and finished at 02:20. Two members kept their previous profile: a hard lint failure on one room-reaction line each, still failing after the retry.
+
+Seen in the same log, not changed: the nightly guard sweep prints the code-written count lines of the Personality section as dropped ("not in their messages") and the section is then written again from the counts. All 61 stored profiles carry the lines afterwards, so the effect is log noise and an inflated `dropped` count in the sweep's summary.

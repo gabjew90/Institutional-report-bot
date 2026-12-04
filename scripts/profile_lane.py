@@ -141,12 +141,28 @@ def get_file(path: str, token: str) -> bytes:
         return r.read()
 
 
+# Characters json.dumps(ensure_ascii=False) leaves as they are and
+# str.splitlines() treats as the end of a line. On 2026-12-04 nine U+2028 in
+# members' messages cut the nightly bundle's 19 rows into 28 pieces and the
+# run failed reading it. A row is written with them escaped and rows are
+# split on "\n" alone, so either side reads a file the other wrote before
+# this change.
+_LINE_ENDS = {chr(0x2028): "\\u2028", chr(0x2029): "\\u2029", chr(0x85): "\\u0085"}
+
+
+def _row(r: dict) -> str:
+    s = json.dumps(r, ensure_ascii=False)
+    for ch, esc in _LINE_ENDS.items():
+        s = s.replace(ch, esc)
+    return s
+
+
 def _jsonl_gz(rows: list[dict]) -> bytes:
-    return gzip.compress("\n".join(json.dumps(r, ensure_ascii=False) for r in rows).encode("utf-8"))
+    return gzip.compress("\n".join(_row(r) for r in rows).encode("utf-8"))
 
 
 def _read_jsonl_gz(data: bytes) -> list[dict]:
-    return [json.loads(line) for line in gzip.decompress(data).decode("utf-8").splitlines() if line.strip()]
+    return [json.loads(line) for line in gzip.decompress(data).decode("utf-8").split("\n") if line.strip()]
 
 
 # ------------------------------------------------------------ the worker
@@ -282,7 +298,16 @@ def claude(checkout: str, bundle_path: str, workers: int = 3) -> int:
     if not _BUNDLE_RE.match(bundle_path or ""):
         print("claude: the bundle path is not bundles/ or nightly/<stamp>.jsonl.gz")
         return 2
-    rows = _read_jsonl_gz(Path(checkout, bundle_path).read_bytes())
+    dest = Path(checkout, results_path(bundle_path))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        rows = _read_jsonl_gz(Path(checkout, bundle_path).read_bytes())
+    except Exception as e:  # missing, cut short (EOFError), not gzip, not JSON
+        # an empty results file, so the waiting refresh hands its members to
+        # Gemini at the next poll and does not sit out the deadline
+        dest.write_bytes(_jsonl_gz([]))
+        print(f"claude: the bundle could not be read ({type(e).__name__}), empty results written")
+        return 1
     cwd = tempfile.mkdtemp(prefix="profile-lane-")
     stop = {"limit": False}
 
@@ -296,8 +321,6 @@ def claude(checkout: str, bundle_path: str, workers: int = 3) -> int:
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         out = list(ex.map(run, rows))
-    dest = Path(checkout, results_path(bundle_path))
-    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(_jsonl_gz(out))
     ok = [o for o in out if o.get("text")]
     print(f"claude: {len(ok)} of {len(rows)} written, {sum(1 for o in out if o.get('err'))} failed, "

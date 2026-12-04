@@ -80,6 +80,38 @@ def test_the_runner_writes_results_beside_the_bundle_and_prints_counts_only(tmp_
     assert P.claude(str(tmp_path), "../etc/passwd", workers=1) == 2
 
 
+_SEPS = ("one" + chr(0x2028) + "two" + chr(0x2029) + "three" + chr(0x85) + "four" + chr(0x0b) + "five"
+         + chr(0x1c) + "six" + chr(13) + chr(10) + "seven")
+
+
+def test_a_line_separator_in_a_message_does_not_split_a_row():
+    """2026-12-04: nine U+2028 in members' messages cut the nightly bundle's
+    19 rows into 28 pieces, the runner failed reading it and every profile
+    went to Gemini."""
+    rows = [{"user_id": 1, "prompt": _SEPS}, {"user_id": 2, "prompt": "plain"}]
+    data = P._jsonl_gz(rows)
+    assert P._read_jsonl_gz(data) == rows
+    # a reader from before the change (splitlines) reads the new file too
+    old = [json.loads(x) for x in gzip.decompress(data).decode("utf-8").splitlines() if x.strip()]
+    assert old == rows
+    # and this reader reads a file written before the change
+    before = gzip.compress("\n".join(json.dumps(r, ensure_ascii=False) for r in rows).encode("utf-8"))
+    assert P._read_jsonl_gz(before) == rows
+    assert P._read_jsonl_gz(P._jsonl_gz([])) == []
+
+
+def test_a_bundle_that_cannot_be_read_leaves_empty_results(tmp_path, capsys):
+    """The run died before it wrote a results file, the push step had
+    nothing to commit, and the refresh waited out its 40 minutes."""
+    b = tmp_path / "nightly"
+    b.mkdir()
+    (b / "20261204T020030Z.jsonl.gz").write_bytes(gzip.compress(b'{"user_id": 1, "prompt": "cut'))
+    assert P.claude(str(tmp_path), "nightly/20261204T020030Z.jsonl.gz", workers=1) == 1
+    out = tmp_path / "results" / "20261204T020030Z.claude.jsonl.gz"
+    assert P._read_jsonl_gz(out.read_bytes()) == []
+    assert "could not be read" in capsys.readouterr().out
+
+
 def test_the_workflow_keeps_member_data_out_of_this_repository():
     doc = yaml.safe_load(Path(".github/workflows/profile-lane.yml").read_text(encoding="utf-8"))
     on = doc.get("on") or doc.get(True)
