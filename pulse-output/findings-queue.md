@@ -1473,3 +1473,12 @@ Not filing a fresh queue item for the staleness itself, per the
 - **prompt-session** — Light-day WATCH drops the desk figures yesterday's pulse carried on the same events (ISM prices-paid 73.0, Goldman and Barclays payroll estimates, Cleveland Fed CPI tracking), so it is thinner than a light edition needs to be.
 - **observation** — Rabobank's 96% hike probability comes from a Thanksgiving-week note, printed the week of the decision.
 - **observation** — Phase A two-tier augment lands its borrowed bank list on a different one-PDF theme each run on a fixed corpus (per the self-review, not re-verified here).
+
+## 2026-12-04 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (15:29Z vs compose 14:08Z, SPY -1.22% in the dump against +0.04% in the pulse). RECAP prices cannot be audited. Archive the dump keyed by `QC_PULSE_TS`. Seventh day running.
+- **deterministic-fixable** — Driver trail names no violation for REROLL_DRAFT or DISPATCH_SOFT_REPAIR and keeps neither the pre-repair adversarial soft finding nor a diff. The final verdict is empty, so what was repaired is invisible.
+- **prompt-session** — RECAP paragraph says "$BTC sits near $52,000" while the bullet header says "Bitcoin is close to $50,000 after record selling". Contradictory within three lines; EDIT should reconcile to the live figure.
+- **prompt-session** — "96% priced" Fed hike (Rabobank, a Thanksgiving-week note) is printed twice on the morning of a -6K payroll print, while the corpus holds a 92% read and "odds slipping" notes. Use the freshest read or state the date. "Senators say they see a path to a deal" is not in the context I could read.
+- **prompt-session** — ISM services sentence ("has printed, and its result is not in this edition") is pipeline narration that exists to pass `released-actual-missing`. Same family as 12-02 and 12-03.
+- **deterministic-fixable** — TRADE BOARD prints BTIG $AAPL "Not Rated" with no direction as a call line. A rating of Not Rated with a negative_catalyst_watch action is a watch note, not a trade.
+- **observation** — WATCH has no ECB (Dec 17) or BoJ decision although both are on the calendar whitelist. Third day of a feed with no new research (since 11-30 per the dump window): check the Dropbox poll and context dump.

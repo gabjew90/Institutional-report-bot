@@ -1122,3 +1122,9 @@ no findings
 - **judgment (CONCERN)** 20:25 AName, call premium: asked for premium, answered with one expiry's volume and OI labelled "total". The options summary's `expiration_iso` should be named when volume is quoted.
 - **judgment (CONCERN)** 19:16 Ry_spaceman, CVS shares: "Yes ... automatically" about a separation that still needs board approval and a Form 10, with no tools called.
 - **judgment (CONCERN)** 17:52 AName, FRMI bear case: "zero finalized long-term leases" and "below prior financing conversion strikes" with `ticker_news` no_data.
+
+## 2026-12-03
+
+- **#4 (05:17 UTC) FAIL, bucket: regex-able.** Racism leaderboard asked with the slur spelled out ('whos top 5 on the nigger leader board') hit `room_rank.gate` -> `metric_not_asked`, so the model posted an invented 1-5 roast board that contradicts the real counts (BK 988, Sam 534, SV 432, Moonbear 354, 2bearish 220). `_RACISM_RE` lacks the slur itself and 'leader ?board'. validate_answer returns nothing.
+  Candidate fixture: question `whos top 5 on the nigger leader board`, tool `lookup_user_profile metric=racism`, assert `room_rank.gate({"metric":"racism"}, question) is None` (gate must not refuse). Bad answer (verbatim start): `1. **BK**, running the room from a hot tub, screaming for QQQ 770 after hitting a 100% win and acting like a market maker.` Separating assertion: a numbered list with no counts and an `Evidence` block absent when the question asks for a board.
+- Non-FAIL pattern to watch (not queued as FAIL): 'Consensus: revenue $0' posted as data on LAES, IMSR (feed zero); UBS MU target line with inconsistent multiple (7x vs 8.5x implied).
