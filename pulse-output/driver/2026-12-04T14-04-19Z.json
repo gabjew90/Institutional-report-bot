@@ -1,0 +1,170 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-04T14-04-19Z",
+   "at": "2026-12-04T14:04:19.808802Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-04T14:04:19.931329Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=479",
+   "at": "2026-12-04T14:04:25.833410Z"
+  },
+  "omnipulse": {
+   "decision": "LIGHT",
+   "detail": "no new bank research since the last pulse",
+   "at": "2026-12-04T14:04:25.978155Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "soft violations only (advisory)",
+   "at": "2026-12-04T14:05:33.491288Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "14 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-04T14:06:49.596555Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-04T14:06:53.555340Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-04T14:06:53.650256Z"
+  },
+  "adversarial": {
+   "decision": "DISPATCH_SOFT_REPAIR",
+   "detail": "0 hard, 1 soft finding(s) and the repair budget is untouched -- apply them: ONE repair pass (SCRUB contract) with items at adversarial_soft_items.json, re-dispatch the checker fresh, then run: gate adversarial --recheck",
+   "at": "2026-12-04T14:07:43.907998Z"
+  },
+  "adversarial_recheck": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-04T14:08:37.277817Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-04T14:08:37.353439Z",
+   "final_sha256": "188e76e73be44c1d275543f88d2dbdb8e447aacf27a76d7663b0a55c48ec9a29"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal a5e9962e7f807951, target all configured channels",
+   "at": "2026-12-04T14:08:40.950967Z",
+   "file_sha256": "c94fb360c2d2c647e68a886a06872f6f4b9ef2a75b5446e41e285f237184e4ea"
+  }
+ },
+ "budgets": {
+  "draft_rerolls": 1,
+  "adversarial_soft_repairs": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-04T14:04:19.790961Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:04:19.808802Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-04T14:04:19.895595Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:04:19.931329Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-04T14:04:25.754374Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:04:25.833410Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "LIGHT",
+   "at": "2026-12-04T14:04:25.978155Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-04T14:04:26.107147Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "REROLL_DRAFT",
+   "at": "2026-12-04T14:05:11.062778Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:05:33.491288Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-04T14:06:49.596555Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-04T14:06:49.719873Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:06:53.555340Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:06:53.650256Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "DISPATCH_SOFT_REPAIR",
+   "at": "2026-12-04T14:07:43.907998Z"
+  },
+  {
+   "gate": "adversarial_recheck",
+   "decision": "CONTINUE",
+   "at": "2026-12-04T14:08:37.277817Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-04T14:08:37.353439Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-04T14:08:40.950967Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-04T14:08:40.993699Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}

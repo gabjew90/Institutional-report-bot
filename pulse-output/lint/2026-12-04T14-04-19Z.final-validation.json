@@ -1,0 +1,52 @@
+{
+ "violations": [
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "28% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-6.0, 4.0, 4.1, 4.14, 45.0, 165.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "28",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, the November jobs report is the story. Payrolls fell by 6,000 at 8:30 AM ET against the 92,000 gain expected and October's 165,000, while the unemployment rate dipped to 4.0"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "5.04% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-6.0, 4.0, 4.1, 4.14, 45.0, 165.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "5.04",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, the November jobs report is the story. Payrolls fell by 6,000 at 8:30 AM ET against the 92,000 gain expected and October's 165,000, while the unemployment rate dipped to 4.0"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "0.04% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-6.0, 4.0, 4.1, 4.14, 45.0, 165.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "0.04",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, the November jobs report is the story. Payrolls fell by 6,000 at 8:30 AM ET against the 92,000 gain expected and October's 165,000, while the unemployment rate dipped to 4.0"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "0.89% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-6.0, 4.0, 4.1, 4.14, 45.0, 165.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "0.89",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "Heading into today's open, the November jobs report is the story. Payrolls fell by 6,000 at 8:30 AM ET against the 92,000 gain expected and October's 165,000, while the unemployment rate dipped to 4.0"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "96% is stated for Payrolls but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-6.0, 45.0, 165.0]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "96",
+   "event": "PAYROLLS",
+   "matches_estimate": false,
+   "sentence": "- **Wednesday, Dec 9: Fed decision (2:00 PM ET), Broadcom and Adobe after the close.** A quarter-point hike was 96% priced before this morning's jobs report (Rabobank). The drop in payrolls is the fir"
+  }
+ ],
+ "hard_count": 0,
+ "soft_count": 5,
+ "exit_code": 4
+}
