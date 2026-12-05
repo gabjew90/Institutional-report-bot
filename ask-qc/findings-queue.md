@@ -1128,3 +1128,13 @@ no findings
 - **#4 (05:17 UTC) FAIL, bucket: regex-able.** Racism leaderboard asked with the slur spelled out ('whos top 5 on the nigger leader board') hit `room_rank.gate` -> `metric_not_asked`, so the model posted an invented 1-5 roast board that contradicts the real counts (BK 988, Sam 534, SV 432, Moonbear 354, 2bearish 220). `_RACISM_RE` lacks the slur itself and 'leader ?board'. validate_answer returns nothing.
   Candidate fixture: question `whos top 5 on the nigger leader board`, tool `lookup_user_profile metric=racism`, assert `room_rank.gate({"metric":"racism"}, question) is None` (gate must not refuse). Bad answer (verbatim start): `1. **BK**, running the room from a hot tub, screaming for QQQ 770 after hitting a 100% win and acting like a market maker.` Separating assertion: a numbered list with no counts and an `Evidence` block absent when the question asks for a board.
 - Non-FAIL pattern to watch (not queued as FAIL): 'Consensus: revenue $0' posted as data on LAES, IMSR (feed zero); UBS MU target line with inconsistent multiple (7x vs 8.5x implied).
+
+## 2026-12-04
+
+- **23:00 Ry_spaceman, "whats tom lee and saylor liquidation price?"** — bucket: regex-able (fabrication, FAIL). "roughly 31% underwater" for cost $75,424 vs spot $45,879 (true figure 39.2%). validate_answer returns no violation, and the Trace line counted figures 4 of 4 sourced.
+  Candidate fixture:
+  - question: `whats tom lee and saylor liquidation price?`; tools: `lookup_market_price`
+  - bad answer, verbatim: `...holds **852,500 BTC** at an average purchase cost of **$75,424**, meaning the corporate stack sits roughly **31% underwater** against spot`
+  - assertion: when a sentence has a cost basis X, a spot S (from the price tool) and a "N% underwater/below cost/down" figure, fail if |N - (1 - S/X)*100| > 1.5. Pass on "39% underwater".
+- **judgment (CONCERN)** 02:03 ZebraCake, soft NFP: calendar tool fired but route says `ungrounded`; repricing claims stated as fact with no data.
+- **judgment (CONCERN)** 04:38 abearish, Huang testimony: House "Dec. 1-2" dates unverified and "further subpoenas" speculation; core answer (no more testimony after Dec 3) confirmed.
