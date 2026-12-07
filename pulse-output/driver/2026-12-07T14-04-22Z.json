@@ -1,0 +1,159 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-07T14-04-22Z",
+   "at": "2026-12-07T14:04:22.838665Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-07T14:04:22.978831Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=479",
+   "at": "2026-12-07T14:04:28.807971Z"
+  },
+  "omnipulse": {
+   "decision": "LIGHT",
+   "detail": "no new bank research since the last pulse",
+   "at": "2026-12-07T14:04:28.959744Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "clean",
+   "at": "2026-12-07T14:06:00.247892Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "16 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-07T14:07:03.484924Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-07T14:07:16.231070Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-07T14:07:16.332557Z"
+  },
+  "adversarial": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-07T14:07:42.838086Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-07T14:07:45.665779Z",
+   "final_sha256": "45351bbe94069d08f26e8258d0a7756a1e1ef5e81c0835a364a526de50c5d256"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 6d46e964c1f90067, target all configured channels",
+   "at": "2026-12-07T14:07:49.335054Z",
+   "file_sha256": "846d8fd937dddd9b79cd7b0c719a8b04cd4c66e43be3a673a710b8fa02c4a6ba"
+  }
+ },
+ "budgets": {
+  "draft_rerolls": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-07T14:04:22.838049Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:04:22.838665Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-07T14:04:22.935085Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:04:22.978831Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-07T14:04:28.739031Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:04:28.807971Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "LIGHT",
+   "at": "2026-12-07T14:04:28.959744Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-07T14:04:29.110718Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "REROLL_DRAFT",
+   "at": "2026-12-07T14:05:39.823975Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:06:00.247892Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-07T14:07:03.484924Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-07T14:07:03.623681Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:07:16.231070Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:07:16.332557Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "CONTINUE",
+   "at": "2026-12-07T14:07:42.838086Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-07T14:07:45.665779Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-07T14:07:49.335054Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-07T14:07:49.392112Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
