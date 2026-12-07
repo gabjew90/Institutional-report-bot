@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-04T14:10:10.800934Z",
+  "updated_at": "2026-12-07T14:09:10.068329Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-07T14-04-22Z",
+      "filename": "2026-12-07T14-04-22Z.md",
+      "title": "Tech slides into Fed week",
+      "date_utc": "2026-12-07",
+      "pdf_count": 479,
+      "themes": [],
+      "archive_sha": "e6d3b7e1f2caff66d200d20943be38e282cfe30e",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-07T14-04-22Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-07T14-04-22Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-04T14-04-19Z",
       "filename": "2026-12-04T14-04-19Z.md",
@@ -473,14 +485,6 @@
       "target_channels": "",
       "archive_sha": "6287fc7018051f316d541e7a3a5e4be6e89c568d",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-09T14-07-56Z.html"
-    },
-    {
-      "ts": "2026-09-08T14-07-39Z",
-      "filename": "2026-09-08T14-07-39Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-08T14-07-39Z.md",
-      "target_channels": "",
-      "archive_sha": "e02b048698f56720f575c1a8f02be0bc3ce91d0d",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-08T14-07-39Z.html"
     }
   ]
 }
