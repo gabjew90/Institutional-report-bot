@@ -1,0 +1,352 @@
+{
+ "brief": "Since last Wednesday's reversal candle, The Market Ear has tracked a potential year-end equity squeeze: NDX has moved above its 21-day moving average for the first time since the recent selloff began, positioning stays relatively clean, and the risk of a violent upside chase is rising. Nomura's McElligott flags about $22m combined premium in new QQQ and SPY year-end upside calls, while single-name implied volatility across AI and mega-cap tech has compressed sharply, making upside cheaper just as investors chase it. Separately, UBS screens global equity underlyings by potential payout on two-month 25-delta calls if spot retraces to three-month highs, finding only materials and tech-related names offer more than 4x payouts. UBS highlights three defined-risk call spreads, on COPX, SMH and the KOSPI 200/EWY, each needing only a partial retracement to deliver payout multiples of 6.8x to 10.5x premium, with the Korean structure the highest of the three. The piece argues none of these trades requires a full retracement of the recent decline to pay off well.",
+ "cards": [
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "Options positioning into the potential year-end rally remains relatively clean.",
+   "anchor": "Positioning remains relatively clean, and the risk",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "The risk of a violent upside chase in equities is growing.",
+   "anchor": "the risk\nof a violent upside chase is growing",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "The Nasdaq 100 is trading above its 21-day moving average for the first time since the recent selloff began.",
+   "anchor": "NDX trading above the 21-day moving\naverage for the first time since the implosion began",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nomura",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "A trader bought 58,000 QQQ December 31 715 strike calls for $2.60 each.",
+   "anchor": "58k QQQ Dec 31 715 calls bought for $2.60.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [
+    "QQQ"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "through Dec 31 expiry"
+  },
+  {
+   "bank": "Nomura",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "A trader bought 55,000 SPY December 31 775 strike calls for $1.17 each.",
+   "anchor": "55k SPY Dec 31 775 calls bought for $1.17.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "through Dec 31 expiry"
+  },
+  {
+   "bank": "Nomura",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "Roughly $22 million in combined premium has been spent on these QQQ and SPY year-end upside call trades.",
+   "anchor": "That is almost $22 million in combined premium spent on year-end upside.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [
+    "QQQ",
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "through Dec 31 expiry"
+  },
+  {
+   "bank": "Nomura",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "Single-name implied volatility across AI and mega-cap tech stocks has compressed substantially over the past three trading sessions.",
+   "anchor": "a substantial compression in single-name implied volatility across AI and mega-cap tech over the past three sessions",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "In UBS's screen of global equity underlyings by net payout on two-month 25-delta calls if spot returns to three-month highs, only materials and technology-related indices offer more than 4x net payouts.",
+   "anchor": "the only underlyings offering more than 4x net payouts are materials and technology-related indices",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "two-month"
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "Copper miners, semiconductors and memory-related exposures dominate the top of UBS's upside convexity screen.",
+   "anchor": "Copper miners, semis and memory-related exposures dominate the top of the list.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "COPX is down 35% over the past three months, compared with a 17% decline in copper itself over the same period.",
+   "anchor": "COPX is down 35% over the past three months, versus a 17% decline in copper itself.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [
+    "COPX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "COPX is the highest-ranked underlying in UBS's upside convexity screen.",
+   "anchor": "It is the highest-ranked underlying in the UBS upside convexity screen.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [
+    "COPX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "UBS highlights the COPX January 15 70/80 call spread at $1.28, offering a maximum net payout of 6.8x premium on roughly a 50% retracement back toward the highs.",
+   "anchor": "the COPX Jan 15 70/80 call spread at $1.28, offering a maximum net payout of 6.8x premium",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "target",
+   "instruments": [
+    "COPX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "through Jan 15 expiry"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "COPX is up from recent lows but remains below its negative trend line and its 21-day moving average.",
+   "anchor": "COPX is up from recent puke lows, but remains below the negative trend line and the 21 day MA.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [
+    "COPX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "SMH stands out as the most interesting broad-based tech upside play in UBS's analysis.",
+   "anchor": "SMH stands out as the most interesting broad-based tech upside play in the UBS analysis",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [
+    "SMH"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "SMH offers more attractive potential payouts than SOXX in UBS's screen, with greater exposure to the recently battered NVDA.",
+   "anchor": "more attractive potential payouts than SOXX and greater exposure to the recently battered NVDA",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [
+    "SMH",
+    "SOXX",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "UBS highlights the SMH January 15 515/560 call spread at $5.55, offering a maximum net payout of 7.1x premium.",
+   "anchor": "the SMH Jan 15 515/560 call spread at $5.55, offering a maximum net payout of 7.1x premium",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "target",
+   "instruments": [
+    "SMH"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "through Jan 15 expiry"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "SMH is taking out its negative trend line and testing its 21-day moving average for the first time since the recent selloff began.",
+   "anchor": "SMH is taking out the negative trend line as of writing, testing the 21-day moving average for the first time since the implosion began.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [
+    "SMH"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "Memory exposure features prominently in UBS's upside screens, with DRAM, EWY and the KOSPI 200 all ranking among the more attractive rebound plays.",
+   "anchor": "Memory exposure features prominently in the UBS upside screens, with DRAM, EWY and KOSPI 200 all ranking among the more attractive rebound plays.",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "UBS favors Korean exposure given the magnitude of the decline in Samsung and SK Hynix shares.",
+   "anchor": "UBS favors Korean exposure given the magnitude of the puke in Samsung and SK Hynix",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "UBS's preference for Korean exposure is also tied to the government's increasing efforts to stabilize the equity market.",
+   "anchor": "the government's increasing efforts to stabilize the equity market",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "The KOSPI 200 January 14 950/1030 call spread costs 6.98 index points, offering a maximum net payout of 10.5x premium.",
+   "anchor": "The KOSPI 200 Jan 14 950/1030 call spread costs 6.98 index points, offering a maximum net payout of 10.5x premium",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "through Jan 14 expiry"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "The KOSPI 200 call spread's 10.5x payout is the highest payout multiple among the three featured option structures.",
+   "anchor": "the highest payout multiple among the three featured structures",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "If Santa Comes, Here's How To Play It",
+   "claim": "EWY is now trading comfortably above its 21-day moving average.",
+   "anchor": "EWY is now trading rather comfortably above the 21-day moving average",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "level",
+   "instruments": [
+    "EWY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/30699__if-santa-comes-here-s-how-to-play-it.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 23,
+  "matched": 23,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
