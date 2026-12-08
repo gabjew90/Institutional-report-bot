@@ -1,0 +1,266 @@
+ 
+52 Gigawatts In One Year? Goldman Doubles Down 
+On Data Center Buildout Just As Everyone Else 
+Stops Believing In It 
+ 
+BY TYLER DURDEN 
+MONDAY, NOV 30, 2026 - 02:05 AM 
+The AI trade may be in correction, but the power meter never got the memo. 
+While chip stocks have been through the wringer since October, CoreWeave's bonds trade 
+around 80 cents on the dollar and our "paperweights" have graduated to a fire sale, the 
+buildings that were already under construction keep getting plugged in. And according to 
+Goldman's power analyst Hongcen Wei, they are getting plugged in faster than ever. In his 
+latest Power Analyst note, "US Data Center Power Demand: Accelerated Growth Through (At 
+Least) 2028" (available to pro subs), Goldman's commodity team finds that US data center 
+power capacity is up 12 GW from a year ago, or 33%, which works out to about 9 GW of extra 
+power demand. That's more than double the 4 GW average annual increase of 2022-2025. Here 
+is the momentum, in the bank's words: 
+Year to date, data center power capacity and demand have increased by nearly 30% yoy in the 
+US, contributing to more than one third of US total power demand growth. Data center 
+expansion continues to accelerate across major US regional power markets, with YoY capacity 
+growth reaching 4.4 GW in PJM (Mid-Atlantic), 2.4 GW in ERCOT (Texas), and 2.1 GW in MISO 
+(Midwest). 
+In other words, one industry is now responsible for more than a third of all the electricity demand 
+growth in the United States, and it's doing it while growing at roughly seven times the pace of 
+the grid it sits on: 
+ 
+
+ 
+ 
+The acceleration is everywhere that matters. As of the end of October, each of the three biggest 
+data center power markets had already brought more capacity online than in all of 2025: 4.4 
+GW in PJM, 2.4 GW in ERCOT and 2.1 GW in MISO on a year-over-year basis. 
+ 
+So far, so bullish. And then Wei extends the forecast to 2028, which is where things get 
+interesting... and where, as regular readers know, most of the gigawatts go to die. 
+ 
+
+ 
+From 18 To 28 To 52 
+First, the house-keeping. Based on the latest project schedules from Aterio (the 
+satellite-checked database half of Wall Street now uses), Goldman nudged its end-2027 US 
+capacity estimate to 92 GW from 90 GW. That implies 28 GW of growth next year, or 44%, on 
+top of the 18 GW being added this year, and puts today's installed base at roughly 64 GW. 
+Then comes 2028. Here is the forecast itself: 
+The extension of our project schedule-based US data center power capacity estimates to 2028 
+suggests that 52 GW of extra capacity is likely to come online in 2028, given current 
+development schedules and assuming that the pace of delays and cancellations follows its 
+historical norm. Compared to expected annual additions of 18/10/4 GW in 
+2026/2025/2021-2024 in data center power capacity, our estimates point to a significant and 
+sustained acceleration in the next two years (Exhibit 5). 
+Some perspective on what 52 GW in a single year means. It is almost three times this year's 
+record. It's more than the US added in the six years from 2021 through 2026 combined (about 
+44 GW by Goldman's own numbers). And it would take the country to roughly 144 GW by the 
+end of 2028, more than doubling everything that exists today in 24 months. 
+How do you get there? Well, by building more boxes, bigger boxes and hotter boxes. Of the 34 
+GW gap between 2028's additions and 2026's, Goldman attributes 15.9 GW to a higher number 
+of buildings, 9.5 GW to power density and 9.0 GW to square footage: 
+ 
+ 
+
+ 
+The average data center building has gone from 16 MW in 2020 to 31 MW today, and Goldman 
+sees it at 49 MW by 2028. Floor area and power density each grew about 6% a year through 
+2026; the bank now pencils in 11% and 14% a year, respectively, courtesy of ever hungrier 
+chips. 
+ 
+And for all the talk of data centers spreading across the heartland, the map barely changes: 
+Virginia and Texas alone account for 19 GW, or 36%, of the 2028 additions, and the three 
+incumbent grids (PJM, ERCOT and MISO) for 35 GW, or 68%. Hold that thought, because one 
+of those two states just elected a governor who ran on freezing the whole thing. 
+Goldman's Own Gas Desk Isn't Using 52 Either 
+Why does a commodity team care? Because every one of those gigawatts has to be fed, and in 
+America that mostly means natural gas (we noted back in September that US data centers are 
+on track to burn more gas than most nations). Wei says the 2028 number supports the bank's 
+view that power markets keep tightening, adds upside risk to its gas-for-power demand 
+estimates and reinforces its bullish 2028-2030 Henry Hub forecast. 
+Here's the part we found most telling, though. In describing what its gas forecast actually 
+assumes, the bank spells out the gap: 
+ 
+
+ 
+Our US natural gas forecast embeds an average annual data center-driven power demand 
+growth of 18 GW for 2027-2035, consistent with our equity research colleagues' average 
+2026-2030 estimate. This is equivalent to 28 GW annual additions in data center power 
+capacity, which aligns closely with our project-schedule based estimates for 2027 but sits well 
+below the 52 GW of additions suggested by our project-schedule-based approach for 2028 
+(Exhibit 8). 
+Translation: the Henry Hub forecast runs on 28 GW of data center additions a year. The 
+schedule says 52. The bank frames the 24 GW difference as upside risk, and maybe it is. 
+ 
+But 28 GW also happens to be almost exactly the amount of 2028 capacity that someone is 
+physically building right now (more on that in a second). Put differently, the people at Goldman 
+who have to forecast an actual molecule are sticking with the number that has concrete under it. 
+A gas plant doesn't get built on a press release, and apparently neither does a gas forecast. 
+Assuming The "Historical Norm" 
+To be fair to Wei and team, 52 GW is already a heavily haircut number. Goldman only counts 
+projects that are under construction or have locked up the essentials (financing, permits, 
+interconnection, land and water), and then discounts what's left based on how past cohorts 
+ 
+
+ 
+actually delivered: about 60% of what is scheduled for the next 12 months shows up on time, 
+and about 50% over two years. Reading off the bank's own chart, Aterio's raw schedule points 
+to something like 225 GW by the end of 2028. Goldman's 144 GW throws out roughly 80 GW of 
+it. 
+ 
+The entire forecast, however, hangs on one condition, which the note repeats several times. 
+The 52 GW arrives "assuming that the pace of delays and cancellations follows its historical 
+norm." 
+Which brings us to the obvious question: what, exactly, is normal about the past four weeks? 
+The historical norm was set in a world where the governor of Texas wanted every data center he 
+could get, where junk buyers funded shells sight unseen and where Nvidia backstopped anyone 
+with a lease. It does not include a blue tsunami that Goldman's own economists said could 
+freeze up to 45% of planned capacity, a data center debt market where the buyers have left the 
+building, or SoftBank torching $3.7 billion of deposits on power equipment it no longer needs. 
+Even before any of that, the norm was moving the wrong way: back in May, the same team had 
+end-2027 capacity at roughly 95 GW. So this week's nudge higher to 92 GW is from 90 GW, 
+which was itself a cut. 
+Goldman flags the problem itself: 
+That said, potential policy shifts post the midterm elections might lead to extra project 
+delays/cancellations, not captured by our approach based on historical schedule realizations. 
+ 
+
+ 
+While active construction sites carry partial insulation, we see elevated downside policy risks to 
+concentrate in pre-construction projects, which may not have secured all permits and could be 
+impacted by post-election changes (Exhibit 9, blue area). Consequently, the further an activation 
+date extends into the future, the higher the activation risk. 
+And the bank's own data shows how quickly the concrete runs out. Most of what is due by the 
+third quarter of 2028 is already being built. After that, less than half of the scheduled capacity 
+has reached any physical milestone: 
+ 
+Now put numbers on it. For 2027, only 5 GW of the 28 GW has yet to start construction. For 
+2028 it's 26 GW out of 52 GW. Exactly half. 
+ 
+
+ 
+ 
+Some math: at the $49 billion all-in price of a gigawatt, those 26 GW are roughly $1.3 trillion of 
+data centers which must break ground in the next year or so, in this credit market, for the 2028 
+forecast to hold. Very approximate (Goldman counts power capacity, the $49 billion is per IT 
+gigawatt), but it gives a sense of the ask. 
+And where is the unbuilt half? Take a wild guess. Texas leads with about 6.4 GW, followed by 
+Virginia (3.2 GW), Arizona (2.8 GW), Georgia (1.9 GW), Pennsylvania (1.8 GW) and Ohio (1.6 
+GW): 
+ 
+
+ 
+ 
+Five of the ten most exposed states (Texas, Georgia, Ohio, Nevada and Iowa) just flipped to a 
+Democratic governor. In Arizona, where a moratorium is on the January agenda, 86% of what is 
+scheduled for 2028 has no construction behind it; in Nevada it's 77%, in Pennsylvania 70%. 
+ 
+
+ 
+ 
+Goldman's take on the overlap is refreshingly blunt, and it names names: 
+Post-2028 expansion faces elevated scrutiny in states such as Texas, Ohio, and Georgia, given 
+the policy agendas laid out by elected new government officials. Simultaneously, jurisdictions 
+without executive political turnover still face mounting local community pushback amid 
+deteriorating national sentiment toward data center expansion, particularly in states such as 
+Virginia and Arizona. 
+No grid is spared. More than half of PJM's 2028 additions are not under construction, 45% of 
+ERCOT's, and about 70% in the Desert Southwest and the Northwest: 
+ 
+
+ 
+ 
+None of this will come as a shock to regular readers. Three weeks ago we put out this chart 
+from a different Goldman analyst (chart source Goldman's Michael Ng) with a four-word caption: 
+"2028 is the cliff." 
+ 
+Goldman's power team has now confirmed it from the other direction. 
+ 
+
+ 
+Everyone Else's 2028 
+What makes the 52 GW stand out is that it lands in the middle of the most skeptical month the 
+buildout has ever had. A quick refresher of what the rest of the Street (and Goldman's other 
+desks) has published since the election: 
+●​ Bernstein ran the same Aterio database through a credibility screen and found that only 
+199 GW of America's 586 GW pipeline, or 34%, is real. The rest is bragawatts. That 
+echoed Wood Mackenzie, which concluded in August that more than two-thirds of the 
+power sought for US data centers will never materialize. 
+●​ Morgan Stanley sized Texas and Ohio alone at about 12 GW of capacity at risk through 
+2030, including 4.9 GW of the 25 GW it had slated for 2028. Yes, Morgan Stanley's 
+entire 2028 is smaller than the half of Goldman's which hasn't broken ground (the 
+definitions differ, but still). 
+●​ JPMorgan's Michael Cembalest counted 52.5 GW of 2028 capacity sitting in states 
+whose next governor wants a pause or new conditions. That is, give or take a rounding 
+error, Goldman's whole number. The bank's equity strategists, for their part, asked 
+whether you can build a $2 trillion capex cycle without a permit in their Global Equity 
+Strategy note (available to pro subs). 
+●​ Nomura, as we discussed earlier today in "Rubin's Rocky Ramp", tracks 79.7 GW of AI 
+data center projects globally for 2028 and considers just 37 GW of it confirmed or on 
+track, in its Asia AI Server note (also available to pro subs). Its word for 2028 was risks, 
+where Goldman's is acceleration. 
+Line them up and you get one year with a very wide range of answers, most of them from the 
+same building: 
+ 
+
+ 
+ 
+The trackers outside Wall Street tell the same story. Data Center Watch counted 75 projects 
+worth about $130 billion blocked or delayed by local opposition in the first quarter and another 
+45 worth $68 billion in the second, per Bloomberg. Relae found that cancellations more than 
+doubled in the third quarter from a year earlier. And all of that was before the midterms. We 
+called the start of it in April, when Compass walked from Northern Virginia, and by September 
+we were not exactly subtle about where the announced gigawatts were heading: 
+Is there another side? Sure. SemiAnalysis argued in June that the headlines about half of 2026 
+being canceled mostly counted early-stage announcements nobody serious ever had in their 
+numbers, and that the well-funded builds were barely slipping. Goldman makes a similar point 
+about its own 52 GW, arguing that the scarcity of compute could push developers to build faster 
+than history suggests. Goldman's rebuttal, for the record: 
+As our data center equity research colleagues continue to forecast tight compute capacity over 
+the medium term, we expect this supply constraint to incentivize data center companies and 
+hyperscalers to expedite their development processes, including faster construction and 
+adoptions of behind-the-meter power sources and modular data center systems, contributing to 
+a project realization rate potentially tracking above the historical norm and introducing upside 
+risk to our schedule-based estimates. 
+Perhaps. But building faster than usual is a strange thing to expect from a pipeline where the 
+first step is now a meeting with a governor who campaigned against you. And the chips don't 
+wait for the building, which is why we asked this the day after the election: 
+Three weeks later, Asia answered. 
+ 
+
+ 
+What Gets A Permit: The Ones That Bring Their Own Power 
+There is one detail in Goldman's upside case worth dwelling on, because it's the only part of the 
+forecast we'd underwrite. The bank expects developers to lean on behind-the-meter power and 
+modular builds to get around the queue. And that is exactly what the first post-election evidence 
+shows. 
+When Texas lifted its permit freeze this month, the first data center permit went to SpaceX's $24 
+billion Starbase project, which comes with its own gas-fired plant. Core Scientific (CORZ) is 
+testing the same window before Gina Hinojosa is sworn in on January 19. Everyone else gets to 
+wait for a Legislature that sits until the end of May, in a state whose own regulator says much of 
+ERCOT's 474 GW queue will never show up. Elsewhere, Georgia residents will get a vote on a 
+$17 billion campus, and it's hardly an American problem: this morning we learned that Norway 
+has paused grid reservations after data centers asked for 34 GW in a country whose peak 
+demand is 25 GW. 
+Which, well, is what we have been saying for almost a year: 
+Goldman came around in September, when it said behind-the-meter would power 25% of all 
+data centers by 2030. After this month that is probably the floor. A data center that shows up 
+with its own turbines (or, eventually, its own reactor) takes the ratepayer argument off the table, 
+which matters after an election day where the industry lost 44 of 45 local votes. 
+52 On Paper, 26 In The Dirt 
+So which is it: a record acceleration through 2028, or a cliff? 
+Both halves of Goldman's note are probably right, just for different years. The next 12-18 
+months are locked in: the buildings are up, the chips are bought, and data center power demand 
+will keep growing at a pace that tightens every grid it touches, no matter what Nvidia's stock 
+does. That part is very bullish for anyone selling electrons, gas or (our preference) uranium. 
+The 52 GW is another matter. It needs a pace of delays and cancellations that follows the norm 
+of a market which no longer exists, in states which just voted against it, funded by lenders who 
+are selling the loans they already have. Our guess is that 2028 ends up a lot closer to the 26 
+GW with a construction crew, plus whatever shows up with its own power plant, than to the 
+number on the cover. Goldman's gas desk seems to agree. 
+ 
+
+ 
+Much more in the full Goldman "US Data Center Power Demand: Accelerated Growth Through 
+(At Least) 2028" note, the Nomura "Asia AI Server" note and JPMorgan's Global Equity Strategy 
+note, all available to pro subs. 
+ 
+ 
+ 
+ 
