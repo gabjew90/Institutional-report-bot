@@ -1,0 +1,476 @@
+{
+ "brief": "A $3.1bn loan for Zankore, an Indonesian AI infrastructure startup, has stalled in syndication past its October deadline, leaving the five underwriters (Citi, ING, Natixis, Qatar National Bank, UOB) holding more than planned. Unlike other Southeast Asian AI loans frozen since Washington's Nov 16 cloud-loophole closure, Zankore has no Chinese tenant and serves US fintech firms, undercutting Goldman's thesis that only China-exposed landlords would be hurt. Three causes: Nvidia's six-year, 100MW compute backstop was never signed, Zankore hasn't approved its own financial model, and lead banks now need Bureau of Industry and Security clearance since Indonesia requires US sign-off for chip shipments (Nvidia already halted server shipments there). The question for Nvidia's fast-growing guarantee book shifts from whether Nvidia can pay (AA-rated, cash-rich) to whether it will keep signing, as Jensen Huang testifies to the Senate on chip diversion and CFO Kress tightens vetting of neoclouds. UBS sees a dealmaking pause pulling $50bn from the ecosystem; Goldman still expects $545bn of 2027 AI project-finance debt, much needing investment-grade backing to price tightly.",
+ "cards": [
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "A $3.1 billion syndicated loan for Indonesian AI infrastructure startup Zankore has stalled, with the sell-down to other underwriters that was due by the end of October still incomplete more than a month later.",
+   "anchor": "the sell-down to other underwriters and bookrunners was supposed to wrap up by the end of October and, more than a month later, still hasn't",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The five original underwriters on the Zankore loan are Citi, ING, Natixis, Qatar National Bank and UOB.",
+   "anchor": "the five original underwriters (Citi, ING, Natixis, Qatar National Bank and UOB)",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Every other Southeast Asian AI financing that froze after Washington closed the cloud loophole on Nov 16 had a Chinese tenant somewhere in its structure.",
+   "anchor": "Every other financing that froze after Washington closed the \"cloud loophole\" on Nov 16 had a Chinese tenant somewhere in the structure",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The frozen Southeast Asian AI financings included ByteDance behind the $480 million Aolani loan and Bain's $6.6 billion Bridge facility, Alibaba behind Digital Halo, and Tencent behind GMI Cloud.",
+   "anchor": "ByteDance behind the $480 million Aolani loan and Bain's $6.6 billion Bridge facility, Alibaba behind Digital Halo, Tencent behind GMI Cloud",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Zankore has no Chinese tenant in its structure, and its chips are intended to serve American fintech firms.",
+   "anchor": "Zankore has none of that. Its chips are meant to serve American fintech firms",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Zankore's sponsors are Indosat and Qatar's Ooredoo, with Ooredoo putting up $800 million for a 49% stake.",
+   "anchor": "its sponsors are Indosat and Qatar's Ooredoo (which put up $800 million for a 49% stake)",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The Zankore venture launched in August alongside Nokia and Nvidia.",
+   "anchor": "the venture was launched in August alongside Nokia and Nvidia itself",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Nvidia agreed to a six-year contract to buy any compute Zankore couldn't sell, up to 100 megawatts.",
+   "anchor": "Nvidia had agreed to a six-year contract to buy any compute Zankore couldn't sell, up to 100 megawatts",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "six years"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The 100 megawatts Nvidia agreed to backstop for Zankore is the entire first phase of the project.",
+   "anchor": "which just happens to be the entire first phase of the project",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Zankore borrowed $3.1 billion for five years at SOFR+330bps, roughly 7.3% all-in with SOFR around 4%.",
+   "anchor": "lend it $3.1 billion for five years at SOFR+330bps, or roughly 7.3% all-in with SOFR around 4%",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "five years"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Zankore's all-in borrowing cost is tighter than the 7.6% CoreWeave pays on a chip loan secured by a Meta contract.",
+   "anchor": "that's tighter than the 7.6% CoreWeave is paying on a chip loan secured by a Meta contract",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Zankore was all of one month old when it signed the Nvidia-backstopped loan facility in September.",
+   "anchor": "a company that was all of one month old when it signed the facility in September",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The Nvidia backstop for the Zankore loan was never signed because the terms of the purchase contract have not been finalized.",
+   "anchor": "The backstop was never signed. Nvidia agreed to it, but the terms of the purchase contract still haven't been finalized.",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Zankore has not yet approved the final financial model that lenders need for credit approval.",
+   "anchor": "Zankore has yet to approve the final financial model lenders need for credit approval.",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The lead banks on the Zankore loan must get clearance from the Bureau of Industry and Security, through external counsel, before they can resume work.",
+   "anchor": "the lead banks must get clearance from the Bureau of Industry and Security, through external counsel, before they can even resume work.",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Indonesia is one of four Southeast Asian countries where advanced chip shipments now require Washington's sign-off.",
+   "anchor": "Indonesia is one of the four Southeast Asian countries where advanced chip shipments now need Washington's sign-off",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Nvidia halted server shipments to Indonesia last week.",
+   "anchor": "where Nvidia halted server shipments last week",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "last week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Goldman Sachs APAC data center analyst Timothy Zhao argued that damage from the cloud-loophole closure would be concentrated in China-heavy Malaysian landlords while diversified operators with other customers would come through fine.",
+   "anchor": "that the damage would be concentrated in China-heavy Malaysian landlords while diversified operators with other customers came through fine",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "UBS's Tim Arcuri estimated that a temporary pause in Nvidia's dealmaking could pull $50 billion or more out of the AI financing ecosystem.",
+   "anchor": "UBS's Tim Arcuri estimated last month that even a temporary pause in Nvidia's dealmaking could pull $50 billion or more out of the ecosystem",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Goldman Sachs's credit strategists are forecasting $545 billion of AI project finance debt issuance next year.",
+   "anchor": "Goldman's credit strategists are counting on $545 billion of AI project finance debt next year",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "next year"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Much of the AI project finance debt expected next year only clears at single-digit yields if an investment-grade name stands behind it.",
+   "anchor": "that paper only clears at single-digit yields if an investment grade name stands behind it",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "next year"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "If the investment-grade backing behind an AI project finance loan is removed or delayed, its pricing moves toward the unsecured rate CoreWeave pays.",
+   "anchor": "Take the name away, or just delay it, and S+330 becomes something a lot closer to what CoreWeave pays unsecured",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "forecast",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Nvidia carries an AA credit rating and a large cash position, though S&P has put that rating on watch negative over governance concerns.",
+   "anchor": "a company with an AA rating and a very large pile of cash, even if S&P has put that rating on watch negative over governance",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Nvidia CFO Colette Kress told UBS that Nvidia now has to be diligent and selective with neoclouds, checking the site, the timing and the offtaker.",
+   "anchor": "she told UBS that Nvidia now has to be diligent and selective with neoclouds, checking the site, the timing, the offtaker",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Nvidia's guarantee line is the fastest-growing part of its off-balance-sheet book.",
+   "anchor": "the guarantee line is by far the fastest-growing part of it",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Bulls expect the Zankore stall to resolve as paperwork, with the backstop signed, BIS clearance obtained and the loan sold by January.",
+   "anchor": "Bulls will say this is paperwork: backstop gets signed, BIS clears the banks, and the loan is sold by January.",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "by January"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Nvidia CEO Jensen Huang spent the morning testifying before the Senate about how the company's chips ended up in China, rather than negotiating the Zankore backstop's terms.",
+   "anchor": "the guarantor's CEO is spending this morning in front of the Senate explaining how his chips ended up in China, not negotiating take-or-pay terms",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "ZeroHedge has warned since October 2025 that the AI buildout runs on debt.",
+   "anchor": "We have been warning since October 2025 that the AI buildout runs on debt",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "since October 2025"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "For the past year, a large share of AI buildout debt has relied on Nvidia's signature.",
+   "anchor": "for the past year a good chunk of that debt has run on Nvidia's signature",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "the past year"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "The Zankore stall shows lenders are no longer just confident Nvidia can pay on its guarantees but are now asking whether Nvidia will sign them.",
+   "anchor": "Nobody is seriously asking whether Nvidia can pay. What the Zankore stall shows is that lenders are now asking whether Nvidia will sign.",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Since the Zankore backstop was agreed, Nvidia CEO Jensen Huang resigned and returned, the company hired a chief compliance officer, and CFO Colette Kress began tightening Nvidia's commitments.",
+   "anchor": "the CEO resigned and came back, the company hired a chief compliance officer, and CFO Colette Kress began closing the open checkbook",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "$3.1 Billion Nvidia-Backed Chip Loan Stalls As Lenders Ask What A Bank Of Nvidia Guarantee Is Worth",
+   "claim": "Concern is spreading in Asia over what Nvidia's troubles mean for the billions in credit support it has offered to get chip loans done.",
+   "anchor": "concern is spreading in Asia over what Nvidia's troubles mean for the billions in credit support it has offered to get chip loans",
+   "topic": "Nvidia loan guarantee stress",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/31575__3-1-billion-nvidia-backed-chip-loan-stalls-as-lenders-ask-wh.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 32,
+  "matched": 32,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
