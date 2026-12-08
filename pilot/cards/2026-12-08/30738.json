@@ -1,0 +1,754 @@
+{
+ "brief": "Amazon's chip and productivity-app pushes this week are pitched as new growth engines for a company whose core problem is spending more than it earns. Bloomberg reported Amazon will sell Trainium AI chips externally starting late 2027, and is launching Quick apps to rival Office in January. Jassy's hypothetical $50bn run-rate, which counts internal AWS sales, becomes Bloomberg's $100bn forecast, though Amazon has only reported revenue north of $25bn, and its two outside anchor customers, Anthropic and OpenAI, are simultaneously building their own chips and buying Google TPU capacity. Trainium3's roughly half-price sticker cost shrinks to about a 14% real advantage once power and data-center build costs are counted, per SemiAnalysis and Bernstein's TPU-cost modeling. Meanwhile Amazon's trailing free cash flow is -$42.4bn, debt has nearly tripled, and it is funding $220bn of capex this year partly via $115bn of new debt. Goldman (Buy, $370 target, Conviction List) and Deutsche Bank (Buy, $325 target, $330bn 2027 capex forecast) stay bullish; Morgan Stanley earlier told clients to sell chips and buy hyperscalers. The piece closes arguing the AI coding agents that let Amazon build Trainium's software and Quick quickly also threaten to commoditize Amazon's own chip venture.",
+ "cards": [
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon posted a $33.5 billion quarterly cash burn in its most recent quarter.",
+   "anchor": "One month and one $33.5 billion quarterly cash burn later",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon's trailing free cash flow is -$42.4 billion and its long-term debt has nearly tripled since January 2026.",
+   "anchor": "whose trailing free cash flow is -$42.4 billion and whose long-term debt has nearly tripled since January",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon traded among the Mag 7 leaders in Monday's premarket session.",
+   "anchor": "Amazon was among the Mag 7 leaders in the premarket",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Nvidia lagged the market in premarket trading ahead of Jensen Huang's testimony before the House and Senate this week.",
+   "anchor": "Nvidia lagged ahead of Jensen Huang's two trips to a not especially friendly Congress this week",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon's Trainium AI chip will be sold to outside customers, with the first systems landing in customers' own data centers in late 2027.",
+   "anchor": "will be sold to outsiders, with the first systems landing in customers' own data centers in late 2027",
+   "topic": "Amazon AI chip business",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "late 2027"
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Andy Jassy said that had Amazon sold its AI chips instead of renting them out, the unit would be a roughly $50 billion-a-year business.",
+   "anchor": "had Amazon sold its chips instead of renting them, the unit would be a roughly $50 billion-a-year business",
+   "topic": "Amazon AI chip business",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon executives have said its AI chip business is growing more than 100% a year.",
+   "anchor": "the chips business is growing more than 100% a year",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Bloomberg projects Amazon's AI chip business will reach $100 billion in revenue by the time its first external systems ship.",
+   "anchor": "which is how Bloomberg gets to $100 billion by the time the first box ships",
+   "topic": "Amazon AI chip business",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "late 2027"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "The only AI chip revenue Amazon has actually reported puts the business north of $25 billion.",
+   "anchor": "the latest one we have is north of $25 billion",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "AWS is running at about $184 billion in annual revenue.",
+   "anchor": "AWS itself is running at about $184 billion a year",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon has invested $18 billion into Anthropic.",
+   "anchor": "Anthropic, into which Amazon has put $18 billion",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Anthropic has lined up at least $286 billion of compute capacity on Google's TPUs.",
+   "anchor": "Anthropic has lined up at least $286 billion of compute on Google's TPUs",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Anthropic is building its own chip design team and OpenAI is also designing its own silicon, even as both remain Amazon's anchor Trainium customers.",
+   "anchor": "is building its own chip team, while OpenAI is designing its own silicon too",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon has signed Pinterest, Uber and Nasdaq as outside Trainium customers.",
+   "anchor": "Amazon has landed Pinterest, Uber and Nasdaq",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "PINS",
+    "UBER",
+    "NDAQ"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon has spent $7.5 billion on chip compatibility tools, about 30% of the chip unit's last reported run-rate.",
+   "anchor": "that's $7.5 billion for chip compatibility tools, or about 30% of the chip unit's last reported run-rate",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman's US sales desk says Trainium and Inferentia volumes are up 20x from a year ago.",
+   "anchor": "Trainium and Inferentia volumes were up 20x from a year ago",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman's US sales desk says customers saved about $2 billion in the third quarter using Amazon's AI chips.",
+   "anchor": "customers saved about $2 billion in Q3 using Amazon's chips",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon management claims its AI chips deliver 30-40% better price-performance.",
+   "anchor": "that management touts 30-40% better price-performance",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "A Trainium3 chip costs an estimated $20,000 to $25,000, less than half the roughly $53,000 cost of a comparable Nvidia GB200.",
+   "anchor": "A Trainium3 chip costs an estimated $20,000 to $25,000, less than half the roughly $53,000 for a comparable Nvidia GB200",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Once operating costs and real-world delivered compute are counted, Trainium3's cost advantage over Nvidia's GB200 shrinks to about 14%.",
+   "anchor": "the discount shrinks to about 14%",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "A Google TPU v7 pod costs an estimated $2.7 million, versus $7.5 million for Nvidia's Vera Rubin rack.",
+   "anchor": "a Google TPU v7 pod costs an estimated $2.7 million versus $7.5 million for Nvidia's Vera Rubin rack",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "GOOGL",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "The all-in cost of building a gigawatt of AI data center capacity is $39.0 billion using Google's TPU versus $39.5 billion using Nvidia's rack.",
+   "anchor": "the all-in cost of a gigawatt of capacity is $39.0 billion for the former and $39.5 billion for the latter",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "GOOGL",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Filling one gigawatt of capacity takes almost three times as many Google TPU pods as Nvidia racks, 9,783 versus 3,557.",
+   "anchor": "it takes almost three times as many of them (9,783 vs 3,557) to fill the same gigawatt",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "GOOGL",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "The $12.7 billion of land, building, cooling and power infrastructure outside the server rack costs the same regardless of which chip is used.",
+   "anchor": "the $12.7 billion of land, building, cooling and power gear outside the rack costs the same no matter whose logo is on the silicon",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "GOOGL",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon's chip chief says the main constraint on scaling Trainium supply is securing enough manufacturing capacity from TSMC.",
+   "anchor": "the main challenge is getting enough capacity out of TSMC",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon is competing for the same TSMC manufacturing capacity as Nvidia, AMD and Google, among others.",
+   "anchor": "Amazon is queuing at the same fab as Nvidia, AMD, Google and everybody else",
+   "topic": "Amazon AI chip business",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "TSM",
+    "NVDA",
+    "AMD",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Polymarket is pricing Nvidia B200 rental rates to fall 23% by December 2027 and 43% by the end of 2028.",
+   "anchor": "Polymarket is already pricing rental rates on Nvidia's B200 to fall 23% by December 2027 and 43% by the end of 2028",
+   "topic": "Amazon AI chip business",
+   "status": "forecast",
+   "instruments": [
+    "NVDA",
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "through 2028"
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon's Quick Docs is in customer testing now, with Quick Sheets and Quick Slides arriving in January.",
+   "anchor": "Quick Docs is in customer testing now; Quick Sheets and Quick Slides arrive in January",
+   "topic": "Amazon Quick productivity apps",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "January"
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon's Quick business editions are priced from $3 to $40 per user per month.",
+   "anchor": "Business editions run from $3 to $40 per user per month",
+   "topic": "Amazon Quick productivity apps",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "AWS's own agentic AI chief concedes that Amazon has not fully moved off Word, Excel and PowerPoint internally.",
+   "anchor": "AWS's own agentic AI chief concedes that Amazon hasn't fully moved off Word, Excel and PowerPoint itself",
+   "topic": "Amazon Quick productivity apps",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman's Eric Sheridan has Amazon on the bank's Conviction List with a $370 price target, about 46% above Friday's $254 close.",
+   "anchor": "has Amazon on the bank's Conviction List with a $370 target, some 46% above Friday's $254 close",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "target",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-month"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman cites Amazon management's recent framing of 40% or more year-over-year growth across 2027 and 2028 as part of its bullish AWS thesis.",
+   "anchor": "reflected in AMZN mgmt's recent framing of 40% or more YoY growth across 2027 and 2028",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2027 and 2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman's Eric Sheridan calls Amazon the most compelling risk/reward in the bank's mega/large cap coverage at current levels.",
+   "anchor": "leaves the stock as the most compelling risk/reward in our mega/large cap coverage from current levels",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman's Sean Johnstone says AWS has reportedly booked all of its 2027 AI computing capacity, with most of 2028's capacity also expected to be reserved.",
+   "anchor": "AWS reportedly has all 2027 AI computing capacity booked, with most 2028 capacity also expected to be reserved",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027 and 2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Goldman's Sean Johnstone says AWS's AI compute backlog reportedly stands at $580 billion.",
+   "anchor": "also expected to be reserved. Backlog reportedly stands at US$580bn.",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Deutsche Bank",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Deutsche Bank's Benjamin Black rates Amazon a Buy with a $325 price target.",
+   "anchor": "Deutsche Bank's Benjamin Black, who also rates the stock a buy ($325 target)",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "target",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Deutsche Bank",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Deutsche Bank's Benjamin Black raised his 2027 Amazon capex forecast to roughly $330 billion, with the buy side already at the mid-to-high $300 billions.",
+   "anchor": "he raised his 2027 capex forecast to roughly $330 billion, with the buyside by then already in the mid-to-high $300 billions",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Morgan Stanley's Mike Wilson told clients in July to get out of chip stocks and buy the hyperscalers.",
+   "anchor": "Morgan Stanley's Mike Wilson told clients to get out of chip stocks and buy the hyperscalers",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon will spend about $220 billion on capex this year.",
+   "anchor": "Amazon will spend about $220 billion on capex this year",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "this year"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon raised $115 billion of long-term debt in nine months.",
+   "anchor": "It raised $115 billion of long-term debt in nine months",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon has lined up a new facility to borrow up to roughly $80 billion more between early 2027 and the third quarter of 2028 to pay for servers.",
+   "anchor": "it has lined up a new facility to borrow up to roughly $80 billion more between early 2027 and Q3 2028 just to pay for servers",
+   "topic": "Amazon capex, debt and stock outlook",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "early 2027 to Q3 2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "AI coding agents are what let Amazon fix Trainium's software and build an Office lookalike in a fraction of the usual development time.",
+   "anchor": "That's how Amazon fixed Trainium's software and how it built an Office lookalike in a fraction of the usual time",
+   "topic": "AI coding agents erode moats",
+   "status": "released",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Majestic Labs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Former Google chip design chief Ofer Shacham says Nvidia's CUDA software moat has been broken, opening the field to other chip architectures.",
+   "anchor": "The moat of CUDA has been broken. Suddenly, the world is open.",
+   "topic": "AI coding agents erode moats",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "An investor letter relayed by Goldman's Sean Johnstone argues AI will make chip designs obsolete, a view a growing number of investors are raising with Goldman's desk.",
+   "anchor": "He thinks that AI will make chip designs obsolete something I have started to have pushed at me by a small number of investors",
+   "topic": "AI coding agents erode moats",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "The Situational Awareness investor letter relayed by Goldman flags Salesforce, Adobe, ServiceNow, C3.ai, Synopsys, Arm, Nvidia, AMD and Broadcom as more exposed to AI-driven moat erosion.",
+   "anchor": "More cautious / at risk of moat erosion: Salesforce, Adobe, ServiceNow, C3.ai, Synopsys, Arm, Nvidia, AMD, Broadcom",
+   "topic": "AI coding agents erode moats",
+   "status": "forecast",
+   "instruments": [
+    "CRM",
+    "ADBE",
+    "NOW",
+    "AI",
+    "SNPS",
+    "ARM",
+    "NVDA",
+    "AMD",
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "ZeroHedge argues the more likely outcome is that Amazon's chip business turns out crowded and discount-driven, competing with Google, AMD and Broadcom and its own two best customers for the same wafers.",
+   "anchor": "Amazon gets its chip business and finds it is a crowded, discount-driven one, competing with Google, AMD, Broadcom and its own two best customers",
+   "topic": "AI coding agents erode moats",
+   "status": "forecast",
+   "instruments": [
+    "AMZN",
+    "GOOGL",
+    "AMD",
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Amazon",
+   "document": "Our Moment Is Nigh : Amazon Wants To Be Nvidia And Microsoft At The Same Time (While Burning $42 Billion A Year)",
+   "claim": "Amazon's chip chief Peter DeSantis told Bloomberg: \"We think our moment is nigh.\"",
+   "anchor": "\"We think our moment is nigh,\" DeSantis told Bloomberg",
+   "topic": "Amazon AI chip business",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/30738__our-moment-is-nigh-amazon-wants-to-be-nvidia-and-microsoft-a.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 47,
+  "matched": 47,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 2,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
