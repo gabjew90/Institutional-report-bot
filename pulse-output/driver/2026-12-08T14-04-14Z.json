@@ -1,0 +1,159 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-08T14-04-14Z",
+   "at": "2026-12-08T14:04:14.656619Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-08T14:04:17.954511Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=479",
+   "at": "2026-12-08T14:04:18.148239Z"
+  },
+  "omnipulse": {
+   "decision": "LIGHT",
+   "detail": "no new bank research since the last pulse",
+   "at": "2026-12-08T14:04:21.095272Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "clean",
+   "at": "2026-12-08T14:05:04.007496Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "15 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-08T14:05:55.235901Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-08T14:06:00.989406Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-08T14:06:01.104176Z"
+  },
+  "adversarial": {
+   "decision": "DISPATCH_REPAIR",
+   "detail": "1 hard finding(s), 1 soft; repair 1/2; items at adversarial_repair_items.json; after the repair agent, RE-DISPATCH the checker fresh, then run: gate adversarial --recheck",
+   "at": "2026-12-08T14:06:32.265059Z"
+  },
+  "adversarial_recheck": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings, 1 soft (recorded)",
+   "at": "2026-12-08T14:07:08.301152Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-08T14:07:12.157075Z",
+   "final_sha256": "c437ee066be72906e5cdd727065ac061f851063bd55f02d5b1497ea594b0bf3a"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 23684435901523cd, target all configured channels",
+   "at": "2026-12-08T14:07:12.221709Z",
+   "file_sha256": "91d04a71a51ae905e4ea71b15277811e5ced00b6279fbc0db1734b50f9b15052"
+  }
+ },
+ "budgets": {
+  "adversarial_repairs": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-08T14:04:14.656006Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:04:14.656619Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-08T14:04:17.909885Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:04:17.954511Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-08T14:04:18.068339Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:04:18.148239Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "LIGHT",
+   "at": "2026-12-08T14:04:21.095272Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-08T14:04:25.353822Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:05:04.007496Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-08T14:05:55.235901Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:06:00.989406Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:06:01.104176Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "DISPATCH_REPAIR",
+   "at": "2026-12-08T14:06:32.265059Z"
+  },
+  {
+   "gate": "adversarial_recheck",
+   "decision": "CONTINUE",
+   "at": "2026-12-08T14:07:08.301152Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-08T14:07:12.157075Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-08T14:07:12.221709Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-08T14:07:12.263344Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
