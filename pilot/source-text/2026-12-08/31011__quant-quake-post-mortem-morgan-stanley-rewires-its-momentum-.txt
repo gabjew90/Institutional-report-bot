@@ -1,0 +1,199 @@
+ 
+Quant-Quake Post-Mortem: Morgan Stanley 
+Rewires Its Momentum Bets After October's 
+Massacre, Names 30 Stocks For 2027 
+ 
+BY TYLER DURDEN 
+TUESDAY, DEC 01, 2026 - 04:00 AM 
+For anyone running a factor book, October was the month the floor gave way. 
+In October, the S&P 500 fell just 0.9%. Underneath, the US momentum factor lost 13.4%, 
+growth lost 14.8%, and the boring, low-beta stocks everyone had sold to fund their AI longs rose 
+16.9%, the best of any major factor. In Japan momentum lost 14.4%, and in Europe, where the 
+STOXX 600 actually rose 1.9%, it still lost 12.1%. Three regions, three different index outcomes, 
+one identical quant massacre. 
+That's the scorecard from Morgan Stanley's quant team, led by Ronald Ho, whose freshly 
+published "2027 Global DM Quant Equity Outlook" (available to pro subs) does two things: it 
+dissects what happened in what we called at the time "not your ordinary momentum unwind", 
+and it rewires the bank's factor playbook so it doesn't happen again. 
+Regular readers know we have been tracking this unwind since early August, when the same 
+bank first laid out how to survive "The Great Momentum Unwind." Back then it looked like an air 
+pocket. By late October it was more violent than the dot-com crash. Below we walk through the 
+damage region by region, what Morgan Stanley's quants changed as a result, and the 30 US 
+stocks their new factor mix spits out (17 of which are tech, after a tech crash). 
+Three Markets, One Massacre 
+Start with the US, where the index-level calm hid a full-blown rotation. From their October 6 
+highs, the S&P fell 3.1% and the MSCI USA IT index lost 9.7% "as concerns grew over the debt 
+financing new data centres." Energy (+13.9%) and Staples (+11.5%) led; Communication 
+Services (-15.1%) and Tech (-6.9%) brought up the rear. MS describes what that did to the 
+factors: 
+ 
+
+ 
+Composite Value gained 15.3%, more than reversing September's decline. As investors 
+reassessed the pace and financing of AI-related investment, market leadership rotated away 
+from growth and technology stocks toward cheaper parts of the market, providing a strong 
+backdrop for Value. 
+Momentum, meanwhile, gave back all of September's 11.3% gain and then some. A mid-month 
+bounce briefly narrowed its loss from 14.7% on October 22 to 7.7% by the 28th, "before 
+renewed concerns around AI capex and data-centre financing triggered another leg lower into 
+month-end." And Low Vol, the factor nobody wanted all year, ripped 16.9%, with nearly half of 
+that coming in the final two sessions. Nothing says "orderly rotation" like a defensive factor 
+making half its monthly gain in 48 hours. 
+Here is how it looked across all three regions: 
+ 
+And here is the US in Morgan Stanley's own words and colors, with October shaded: 
+ 
+
+ 
+ 
+Europe was arguably worse, because there wasn't even an index selloff to blame. The STOXX 
+600 rose 1.9% while momentum fell 12.1%, more than erasing September's 5.1% gain, as 
+investors piled into defensives and oil producers on Hormuz supply fears (Brent rose 13.6% on 
+the month). The kicker, per MS, was that both legs of the trade went wrong at once: 
+high-momentum stocks fell 5.4% while the low-momentum shorts rallied 6.7%. "The two-sided 
+move — weakness in recent winners alongside a rebound in prior laggards — amplified the 
+Momentum drawdown." European AI stocks fell even as their consensus earnings estimates 
+kept rising. Beat and... sell. 
+ 
+ 
+
+ 
+In Japan, TOPIX fell 3.5% and the Nikkei lost 5.2% as the global tech selloff "reached the stocks 
+that had led Japan's rally." Momentum's month-to-date loss hit 17.3% on October 26 before a 
+late bounce, with the damage concentrated in the long leg: Japan's former leaders (the top 
+quintile) fell 11.8%. Low Vol gained 14.7%. And as a bonus for anyone long Japanese equities, 
+the BoJ "surprised" MS's economists with plans to sell equity ETFs at roughly 2.6 times the 
+current annual pace from January 2027. Happy holidays. 
+ 
+For context, this is what the desks were saying in real time. Goldman's Rich Privorotsky, writing 
+on October 23 in the bank's "What Matters Today" note, as the GS High Beta Momentum pair 
+(GSPRHIMO) completed a 43% drawdown that erased all of its YTD gains (it had been up 
+~70% at its June peak): 
+Yesterday made the least sense of any day in this selloff... Perhaps we're overthinking the 
+concerns around AI demand and the issue is simply a repricing of the cost of capital. The 
+assumption of effectively unlimited cheap capital to fund this buildout is being challenged. You 
+either cut capex, delay deployment or increasingly fund through equity. None are particularly 
+supportive of equity prices. 
+Systematic L/S managers lost 1.3% that day, a 3.4 standard deviation move and the third-worst 
+day since December 2023 (all three in the prior two months). Goldman's Bobby Molavi put it 
+more simply a few days later: "Unplayable." 
+ 
+
+ 
+"Sizeable Offsets": Why The Index Barely Noticed 
+How does a market drop just 1% while its biggest style factors swing 15% in either direction? 
+MS answers with a neat decomposition that maps each region's factor exposure onto October's 
+factor returns. In US dollar terms, MSCI Europe gained 0.4%, MSCI US fell 1.0% and MSCI 
+Japan fell 4.2%, but in the quants' words, "the relatively modest headline moves in Europe and 
+the US masked sizeable offsets between style factors and non-style effects." 
+ 
+In the US, positive momentum exposure made momentum the largest drag, with Low Vol 
+(rallying against the index's negative exposure) a close second; Value and Small Size were the 
+offsets. In Japan, Low Vol was "the dominant drag."Europe, meanwhile, came into October short 
+momentum, which turned the crash into a tailwind, and it was the residual, non-style bucket that 
+decided its gain. Put differently, the US index was effectively long the factor that crashed and 
+short the factor that ripped. That would explain a few hedge fund P&Ls. 
+Momentum, Re-Engineered 
+So what do you do with a factor that can lose 13% in a month? Morgan Stanley's answer is to 
+keep the momentum, lose the price. In both Europe and Japan, the bank is dropping its 
+earnings-revisions call (in Europe, partly because "the revisions factor approaches the most 
+expensive decile of its valuation history") and replacing it with something called Earnings 
+Window Momentum (EWM). 
+The idea is simple. Take each stock's trailing 12-month excess return and keep only the part 
+earned within two trading days either side of its earnings announcements, i.e. the moves driven 
+ 
+
+ 
+by actual news about the business rather than by flows, crowding and vibes. Historically, that is 
+where most of the alpha lives: 
+ 
+The trade-off is less return for far less pain: since 2002, EWM compounded at 4.8% a year 
+versus 6.2% for standard price momentum, with 6.8% volatility instead of 17.6%, and a 
+maximum drawdown of -23% versus -58%: 
+ 
+ 
+
+ 
+The stat that matters most after October is the crash test. MS isolates every momentum crash 
+since 1990 (month-ends when price momentum's trailing three-month return was in its worst 
+10%). In those episodes, price momentum lost 17.6% on average; EWM lost 4.4%. MS's other 
+two European picks, Trailing Earnings Yield and Low YoY Asset Growth, were flat and +4.2% 
+respectively: 
+ 
+MS favours EWM "as a way to retain exposure to earnings-related price trends while reducing 
+vulnerability to abrupt style reversals." Translation: momentum is fine, as long as you only 
+believe the moves that came with earnings attached. Which, given how many AI stocks spent 
+2026 rallying on capex announcements made by other companies, is probably the most 
+sensible thing a quant has written all year. 
+ 
+
+ 
+The US Playbook: Follow The Upgrades, Not The Price 
+In the US, MS keeps its three calls unchanged: EPS Up vs. Down Revisions (the share of 
+analysts raising vs. cutting estimates), Low PEG (cheap relative to expected growth) and 
+R&D-to-Market Cap (companies whose research spend is large relative to what the market pays 
+for them). The backdrop is the bank's year-ahead call: an S&P target of 8,700 by end-2027 on 
+14% EPS growth, from 7,237 on November 23, with the 10Y parked near 5% all year. 
+ 
+The revisions factor is MS's preferred form of US momentum precisely because it tracks 
+changes in expectations rather than prices. The evidence: "earnings upgrades are supported by 
+subsequent delivery." The most-upgraded quintile beat consensus more often and delivered 
+bigger median EPS surprises than the most-downgraded in each of the last eight reporting 
+seasons, with surprises of 5% to 11% versus 1% to 4% (roughly, read off the chart): 
+ 
+
+ 
+ 
+The bank also lays out the obvious risk in plain English: "A very significant slowdown in AI 
+capex would pressure equities, given the market's concentration in technology." 
+The 30 Stocks Morgan Stanley's Quants Want 
+Finally, the part everyone skips to. MS runs a screen on the MSCI US universe: average each 
+stock's percentile score on the three US factors, throw out anything in the bottom third on any of 
+them, and keep the top 30. Here is the list, with market data as of November 23: 
+ 
+
+ 
+ 
+A few things jump out: 
+●​ Regeneron (REGN) tops the list with an overall score of 0.99, followed by Hewlett 
+Packard Enterprise (HPE) and Western Digital (WDC) at 0.98. WDC scores 0.99 on 
+revisions alone, which tracks: MS's hardware team said in October it was "firing on all 
+cylinders" (though even WDC fell during the selloff despite a roughly 20% EPS guidance 
+beat and raise, per Goldman). 
+●​ 17 of the 30 are Information Technology, including NXP, Teradyne, Marvell, Lam 
+Research, KLA, Synopsys, Oracle and Salesforce. So much for rotating out of tech; the 
+quants are rotating into cheaper tech. 
+●​ Only two are MS Top Picks: Amazon (AMZN, score 0.92) and eBay (EBAY, 0.91). Eli 
+Lilly, the only other $1 trillion-plus name on the list, scrapes in at 0.86. 
+●​ Ford (F) scores 0.99 on R&D-to-Market Cap, which says less about Ford's innovation 
+pipeline than about a $48.8BN market cap. Cheapness is a factor too. 
+●​ HPE, the No. 2 name, underperformed last week on "margin guidance friction," per 
+Goldman's flow desk. Screens rebalance monthly; stocks don't wait. 
+One Month Later, The Machines Are Still Spinning 
+The one thing the outlook can't capture is that the momentum crash didn't end on October 31. 
+By mid-November, as we noted at the time, AI stocks had moved to the short leg of the 
+momentum factor, and the best trade of the first half had round-tripped to zero: 
+Then came the squeeze. Eleven days before Jensen Huang's surprise reinstatement as Nvidia 
+CEO, we warned: 
+ 
+
+ 
+Violent it was. NVDA soared 31.5% last Monday and the S&P had its best day since April 
+2025... and then, as McElligott put it, "AS YOU WERE": two days later the Nasdaq 100 was 
+20% below its peak. The S&P still ended the holiday week up 5.6%, its best week since April 
+2025, but Goldman's Privorotsky flags the catch: "AI credit hasn't kept pace with the equity 
+bounce and some neocloud spreads are back near the wides... If credit rolls over again, that's 
+my signal to cut equity length." 
+Which is why MS's quant rewrite matters more than its index target. The bank is betting that 
+2027 rewards earnings delivery over price trends, cheapness over crowding, and companies 
+that can fund themselves over those that need the market to fund them. We'd agree with the 
+diagnosis. We are less sure about the 8,700, because that same October scorecard shows how 
+much of the index still rides on the factor that just lost 13% in a month. The quants have built a 
+momentum signal that survives crashes; the S&P 500 hasn't. We'll check back after Jensen's 
+testimony on Thursday and next week's Fed. 
+Much more in the full Morgan Stanley "2027 Global DM Quant Equity Outlook" note, available to 
+pro subs. 
+ 
+ 
+ 
+ 
