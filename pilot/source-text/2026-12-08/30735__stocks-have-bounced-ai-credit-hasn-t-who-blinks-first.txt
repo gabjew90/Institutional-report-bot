@@ -1,0 +1,173 @@
+ 
+Stocks Have Bounced, AI Credit Hasn't: Who Blinks 
+First? 
+ 
+BY TYLER DURDEN 
+MONDAY, NOV 30, 2026 - 04:45 PM 
+Asia's chip stocks went vertical overnight. 
+ 
+The Kospi jumped 6%, SK Hynix soared 11%, Samsung added 7%, TSMC rose 4.6% and Tokyo 
+Electron gained about 6%. That all came courtesy of Asia's "national teams": Korea is raising 
+fresh capital for its stabilization fund, Taiwan has already deployed its own, and Hynix doubled 
+its daily buyback orders to 700K shares. China's Shanghai Composite rose another 2% as well, 
+following last Friday's "national team" signal that briefly turned Beijing into the world's most 
+motivated dip buyer. 
+So everything is great. Well, almost. Goldman's head of EMEA Delta One trading Rich 
+Privorotsky summed it up in his note this morning (available to pro subs): 
+Positioning still feels light while rate impulse, energy and vol are helping. The niggle is credit. AI 
+credit hasn't kept pace with the equity bounce and some neocloud spreads are back near the 
+wides. 
+ 
+
+ 
+And then he said the line that matters, which is also why we have spent so much of the past 
+year on the plumbing that finances the AI buildout: 
+If credit rolls over again, that's my signal to cut equity length. 
+In other words, the stock market's best trader-friendly setup in weeks comes with a tripwire, and 
+the tripwire sits in the bond market. 
+ 
+Light Positioning, Falling Vol And A Month-End Bid 
+Start with the good news, of which there is plenty. Privorotsky says vol "is still the biggest 
+tailwind". Last week brought a lot of compression, with the VIX back to 23.81, but "the VIX curve 
+is nearly flat and there's room for it to come in with a couple of quiet sessions." 
+The CTA overhang doesn't faze him either: 
+CTA models still show selling, but those estimates are backward looking and the clips can shrink 
+quickly once the tape stabilizes. Trying to time the last wave of CTA supply is a bit of a fool's 
+errand. 
+Then there is the calendar. Month end "looks supportive too", with potentially "$15bn+ of S&P 
+buying penciled in". 
+And the pros are hardly loaded up. Privorotsky attached a side-note with a chart from 
+Goldman's strategists, captioned "Positioning reset, not capitulation". It shows that over the past 
+six weeks leveraged investors have dumped Nasdaq 100 futures at the fastest pace in this 
+three-year sample. The 6-week change in non-commercial net positioning has gone from a 
+record +30% of open interest in the summer to roughly -17% (chart source CFTC, GS GIR): 
+ 
+
+ 
+ 
+Put differently, the people who chased the summer melt-up have now sold most of it. Which, as 
+Privorotsky also notes, is part of the bull case: "Few people I speak to want to chase this, which 
+is part of why it can keep going." Regular readers will recall he called the post-Jensen ramp a 
+week ago "bear market" price action. Since then he has turned steadily more constructive, with 
+conditions attached. 
+A GB300 Serial Number, From Malaysia To Shanghai 
+The Nvidia story kept moving over the weekend too. Per Privorotsky: 
+Gigabyte confirmed this morning that the GB300 serial number cited in the Shanghai loan filing 
+traces back to a sample rack shipped under license to a Malaysian client in late 2025. While this 
+clarifies the primary export compliance, how the unit routed to Shanghai remains unconfirmed 
+ahead of Jensen's Capitol Hill testimony this week. 
+That is the serial number we flagged on Friday, when Bloomberg traced restricted Blackwell 
+chips to a Shanghai data center project linked to Megaspeed founder Alice Huang. There, 
+Shanghai Shuoyao pledged a GB300 NVL72 rack as collateral for a $14 million loan from 
+Shanghai Innovation Bank, and Shanghai Kezhan put up a GB200 server for a $13.5 million 
+loan from a leasing firm owned by a Shanghai government agency. Nor was it the first time 
+Huang-linked hardware turned up in Shanghai loan paperwork: earlier in the month Bloomberg 
+traced 22 Dell servers with H800s that a Shanghai Longteng subsidiary had pledged as 
+collateral. 
+ 
+
+ 
+Translation: the paperwork was clean when the rack left. Nobody can (or will) say what 
+happened once it landed in Malaysia. That was precisely the loophole we flagged when 
+Washington shut it two weeks ago: 
+One day earlier we noted that 3.8GW of Malaysian data center capacity, about a quarter of the 
+country's entire pipeline, is tied to Chinese operators. And last Thursday Nvidia told Dell, 
+Supermicro and others to halt server shipments to Malaysia, Singapore, Thailand and 
+Indonesia, days after Commerce put Megaspeed on the Entity List on the same day Jensen 
+walked back into Santa Clara. 
+Privorotsky thinks the Gigabyte update, along with Trump's Sunday backing for "next-gen 
+semiconductor leadership", is "supportive on the margin." Fair enough. But "how the unit routed 
+to Shanghai remains unconfirmed" is exactly the question senators will ask Jensen this week, 
+and history suggests that sort of hearing tends to produce more questions than answers. 
+The Niggle: Equities Bounced, AI Credit Didn't 
+Which brings us back to credit, and the reason Privorotsky's "niggle" is more than a niggle. 
+AI bonds have been lagging their own equity for over a year, as Goldman's Sara Grut pointed 
+out on Friday in "CCCs Blow Past 1,200bps As AI Debt Hits $705 Billion." Goldman's chart of 
+USD AI-related corporate bonds vs. the GS AI equity basket shows it best. Even after the 
+November rout, AI stocks are still up roughly 40% since January 2025, while AI bonds have 
+given up roughly 3% in excess returns, the worst of the whole period (chart source GS): 
+ 
+ 
+
+ 
+Napkin math: that is a gap of more than 40 points between what equity holders and bondholders 
+think the same AI buildout is worth, and it is the bondholders who get paid last. 
+The stress is worst at the bottom of the stack, where the neoclouds and data center developers 
+live. Grut's HY breakdown shows data center bonds, which were up nearly 8% in excess returns 
+at the summer peak, round-tripping all the way back to roughly flat: 
+ 
+The CDS market shows the same thing. JPMorgan's 5Y CDS by AI sector, which we showed in 
+our preview of the bank's 2027 outlook, has "downstream" names (the users and financiers of 
+compute) above 210bps, more than triple their level a year ago. Upstream and midstream have 
+gone parabolic since the summer, too: 
+ 
+ 
+
+ 
+So what is keeping neocloud spreads pinned near the wides while the Kospi rips 6%? Probably 
+the same thing that drove the Malaysia story. As we explained last Thursday in "From 
+Paperweight To Fire Sale," once Washington closed the rental loophole, the GPUs that were 
+"plugged in, running, and rented to China" suddenly had no legal tenant. Asian data centers are 
+now racing to dump that capacity on US buyers, and banks are pulling neocloud loans. Lenders 
+have learned the hard way that a GB300 rack in a filing is only as good as the license behind it, 
+and that the collateral loses value much faster than the loan amortizes. 
+Then there is CoreWeave (CRWV), the neocloud bellwether, whose bonds hit their lowest price 
+on record last week even as management kept selling stock: 
+None of this should surprise anyone who has read us since October 2025, when we warned that 
+AI had quietly become a debt bubble too, overtaking the banks as the largest sector in the IG 
+market. The sequence since has run like a checklist: AI default swaps hit records in early 
+November, credit yawned while stocks panicked, and then a week ago credit finally cracked as 
+junk had its worst week of 2026. 
+Privorotsky is hardly alone in treating bonds as the tell. In its 2027 outlook, BofA's derivatives 
+team argued that bonds will flash first, but stocks have much more to lose. BofA points to 
+roughly $215 billion of data center project finance raised since August 2025, and SPV bonds 
+paying 40-130bps over their sponsors' own paper, while warning that "the debt often outlasts the 
+economic life of the chips it finances." 
+Spain Shifts Right, France Gets Another Warning, China Gets 
+Cheaper 
+The macro backdrop is a bit more mixed. In Europe, Spain has moved right: "PP and Vox have 
+the seats between them, so the initial read is tougher immigration policy and potentially a more 
+business friendly tax agenda," which "could give Spain a relative bid today." In France, S&P cut 
+its A+ outlook to negative on Friday. Privorotsky finds it "hard to imagine a huge reaction given 
+where the other agencies already are, but keep an eye on OAT spreads." We will, since France 
+has made a habit of finding new ways to disappoint bondholders. 
+In China, this morning's manufacturing PMI was a deflation story. The input price index fell 7.3 
+points to 49.5 and factory gate prices fell 5.4 points to 46.3. Cheaper commodities explain part 
+of it, but "with production expanding and orders still contracting, the reflation story remains a 
+tough sell." That matters for the US too: Privorotsky will be watching Tuesday's ISM prices paid 
+"for any echo of China." 
+ 
+
+ 
+And in cyber, there was "substantial noise over the weekend with whispers of frontier AI labs 
+cracking RSA-2048." His verdict: "There is no demonstrated real world break." Scott Aaronson 
+voiced high conviction in the theoretical math but stressed there is no imminent threat to 
+production cryptosystems. If that ever changes, Privorotsky says enterprise certificate 
+re-architecture "would become an urgent market driver." Until then, file it under weekend X 
+fodder. 
+The week ahead is busy: 
+●​ Monday: month-end flows, German CPI 
+●​ Tuesday: Marvell earnings, ISM manufacturing (watch prices paid) 
+●​ Thursday: ISM services 
+●​ Friday: November payrolls 
+●​ Next week: the Fed on Wednesday, then November CPI the very next morning. The 
+Cleveland Fed nowcast has headline roughly flat and core at +0.21% MoM, and 
+Privorotsky says "a print anywhere near that could matter more than the meeting itself." 
+Watch The Bonds, Not The Kospi 
+Put it together and Privorotsky's setup reads as constructive, with an escape hatch. Positioning 
+is light, vol is falling, rates and energy are helping, month-end flows are supportive, and nobody 
+wants to chase, "which is part of why it can keep going." But the exit sign is lit, and it hangs over 
+neocloud spreads. 
+We'll go one step further. When equities bounce on government-sponsored buying in Seoul and 
+Taipei while AI bonds sit near their wides, we'd trust the bonds. Equity holders are paid for hope. 
+Lenders are paid to ask how a licensed sample rack in Malaysia ended up as loan collateral in 
+Shanghai, and those lenders are now pulling the plug on neocloud loans. The bounce can 
+probably run through month-end and maybe into payrolls. But if Jensen's testimony this week 
+raises more questions than it answers, credit is likely to roll over before the Kospi does. 
+Then again, we have been saying the bonds would flash first since October 2025. Credit is 
+finally starting to agree. 
+Much more in the full Privorotsky "GS Basics" note, available to pro subs. 
+ 
+ 
+ 
+ 
