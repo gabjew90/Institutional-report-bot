@@ -1,0 +1,238 @@
+ 
+Apollo, Blue Owl Warn Even 30 GW Is A Stretch For 
+2027 As AI Buildout Outgrows The Junk Market 
+ 
+BY TYLER DURDEN 
+TUESDAY, DEC 01, 2026 - 09:20 PM 
+For three years the answer to "what stops the AI buildout?" has been some version of power. 
+Turbines, transformers, interconnection queues, and since November 3, governors. 
+This week, two of the largest private lenders to the whole enterprise gave a different answer. At 
+the UBS Global Technology & AI Conference, a financing panel with Apollo's head of AI Reed 
+Rayman and Blue Owl's digital infrastructure chief Matt A'Hearn left UBS semiconductor analyst 
+Tim Arcuri with a blunt takeaway (available to pro subs): "capital is emerging as an even more 
+important gating factor than powered shell." 
+And the number that goes with it: both firms think that even the ~30 GW of new AI capacity the 
+Street has penciled in for 2027 will be hard to install. UBS itself thinks the powered shell 
+available next year is slightly above that figure, so the buildings are probably there. What's 
+missing is the money, and the hands, to fill them. 
+None of this is about demand (for now). Blue Owl told the room that capacity is leased the 
+moment it becomes available, and often before. Seagate, Semtech and Teradyne all took the 
+same stage and reported no cancellations, no pushouts and record backlogs. Everybody wants 
+the compute. The question nobody on the sell-side had seriously asked until this quarter is who 
+lends the money to build it. 
+Regular readers know we have been asking precisely that question for a while. We first pointed 
+out that AI is now a debt bubble too in October 2025, we asked who funds the data center 
+pipeline now that junk buyers have left the building three weeks ago, and when Broadcom's 
+Hock Tan warned in October that financing could become a bigger bottleneck than component 
+shortages, chip stocks sold off and then everyone moved on.  
+Now the people who actually write the checks are saying it. 
+ 
+
+ 
+Half Of The Bill Has To Come From Somewhere Else 
+Apollo's illustration was simple, and it echoes what we have said on multiple occasions: assume 
+the hyperscalers can pay for roughly half of AI capex out of their own cash flow. The other half 
+has to be raised outside. Here is how the bank summarized Apollo's math: 
+Apollo views capital as an increasingly important constraint alongside compute and power. 
+Apollo illustrated that if hyperscalers fund ~50% of AI capex internally, the remaining ~50% 
+would require external financing, which it believes traditional non-IG markets are not large 
+enough to support. 
+How big is half? Here is some quick math. We have shown that the all-in price of a gigawatt is 
+about $49 billion once the chips go in. Thirty of them is roughly $1.5 trillion, and half of that is 
+about $735 billion of outside money, in one year. Use Goldman's more conservative ~$40 million 
+per megawatt and it's still $600 billion. (All very approximate, and the Street's 30 GW may 
+include capacity outside the US.) 
+For comparison, Goldman's credit team sees $545 billion of AI project finance next year, in its 
+"From Shell to Compute" note. That forecast was already a stretch: it is more than double this 
+year's $225 billion and seven times 2025. 
+ 
+Now look at where that kind of money can come from. Apollo's point is that the traditional 
+non-investment grade pools (junk bonds, leveraged loans, direct lending) are simply too small. 
+We can put a number on that one too, because we first counted in October: 
+Read that again. The entire junk-bond data center market, every deal ever done, backs about 4 
+GW. The Street wants 30 GW next year, and Goldman's power team has the US alone adding 
+ 
+
+ 
+28 GW in 2027 on the way to 52 GW in 2028. And that junk market has been all but shut to new 
+AI bonds since the end of September. 
+ 
+So the money has to come from investment grade buyers. The catch: investment grade buyers 
+have rules. Apollo cited roughly 1.5-2% as the most a credit portfolio will hold in any single 
+name. Well, at that limit, one $60 billion Anthropic financing needs $3 to $4 trillion of portfolios, 
+every one of them full to the brim on a single borrower. Then do it again for OpenAI, SpaceX 
+and Oracle. 
+Apollo's workaround is its own insurance balance sheet, which the firm described as its way into 
+private IG. Which reminds us that in October we put out this chart from Barclays, showing just 
+how much of that balance sheet is already spoken for. Athene's digital infrastructure exposure is 
+more than 100% of statutory surplus including funds withheld. Diversification at its finest. 
+ 
+ 
+
+ 
+What A Name Is Worth 
+If capital is scarce, it gets rationed, and the rationing is done by credit rating. The panel's 
+message was that deals with an IG backstop can reach far deeper pools of money, and deals 
+without one mostly can't. 
+Apollo was also refreshingly candid about what the so-called chip financings are. Lenders are 
+underwriting the lease and whoever signed it. The GPUs, and whatever they might fetch in five 
+years, barely enter into it (our paperweights say hello). The firm walked through what that 
+means in the Broadcom/Anthropic deal: 
+Apollo characterized current "chip financings" as contract financings because underwriting is 
+based primarily on the underlying lease/offtake contract and counterparty rather than chip 
+residual values. In the AVGO/ANT example, AVGO provided an 85% backstop, with the 
+AVGO-backed portion pricing ~150bps wide of AVGO credit versus ~11-12% for the unwrapped 
+ANT risk. 
+Translation: with Broadcom standing behind 85% of the paper, lenders ask for about 150bps 
+over Broadcom. The slice that is just Anthropic costs 11-12%. That is the price of money for one 
+of the most valuable AI labs on the planet when nobody else's name is on it! 
+CoreWeave gets the same treatment: 
+Apollo distinguished CRWV's contract-level financing from its unsecured corporate debt, noting 
+its DDTLs were trading at par while unsecured debt was trading at ~17-18%. Apollo said the 
+contract-financing market remains functional, while unsecured financing reflects broader 
+business-model risk. 
+We showed the same split on Monday, when CoreWeave went out renting Meta's rating: about 
+7.6% when Meta's contract is the collateral, and 17-18% by Apollo's count when it's just 
+CoreWeave (16.2% on Monday, so it's higher now). 
+ 
+
+ 
+ 
+Bernstein's data center team, led by Madison Rezaei, reaches the same place from the opposite 
+direction. In the latest refresh of its pipeline credibility work (note available to pro subs), which 
+we covered in Gigawatts vs. Bragawatts, the tenant on the lease is the second-largest reason a 
+project gets marked down: about 113 GW of the 387 GW haircut. A hyperscaler tenant gets full 
+credit. OpenAI gets 0.50. CoreWeave gets 0.45. 
+ 
+The result is a pipeline that only really exists where the balance sheets are. Hyperscalers 
+building for themselves keep 75% of what they have announced, colos 62%. Neoclouds keep 
+ 
+
+ 
+29%, or 7 GW out of 24 GW, and four companies (Amazon, Google, Microsoft and Meta) 
+account for 39% of everything Bernstein believes will get built. 
+ 
+To be fair, Bernstein also noted in the same report that financing had loosened for developers 
+like Crusoe, Sabey and Serverfarm even as signing tenants got tougher. Maybe so, three weeks 
+ago. Apollo's version is that the contract-financing market still works, while unsecured lending to 
+a neocloud now prices the risk of the whole business model. For the non-IG names, the panel's 
+menu was customer prepayments, vendor financing or equity. Of those, the vendor has already 
+said last call, and Nvidia's $500 billion financing platform (Apollo is one of the six partners) had 
+closed exactly zero deals at last count. 
+For those keeping score at home, here is the running tally of what happens to everyone who 
+needed the cheap money and didn't get it: 
+ 
+
+ 
+ 
+ 
+
+ 
+The Hyperscalers' Own People Are Saying The Same Thing 
+What about the half that hyperscalers are supposed to fund themselves? Well, Bernstein's 
+Varun Govindaraj spoke with five hyperscaler data center architecture and procurement leads 
+after the midterms (note also available to pro subs), mostly to ask about moratoria. The headline 
+finding was reassuring: anything due online through 2027 or early 2028 is locked in, and the 
+bank expects only a temporary air pocket in cooling and power equipment orders in Q4 and Q1 
+while Texas sorts itself out. 
+But one of the five volunteered something that had nothing to do with politics, and put it bluntly: 
+One of the biggest constraints is the amount of debt companies are taking on to fund this capex. 
+There is increasing focus on not taking on additional debt because higher debt means higher 
+interest expense, particularly when companies do not have certainty around when the 
+investment will begin generating returns. 
+I think that is contributing to the slowdown. With interest rates still high, companies do not 
+necessarily want to continue adding debt, particularly where existing investments are already 
+putting pressure on cash balances. So the ability and willingness to finance additional capex is 
+an important factor in whether spending continues at the same pace. 
+In other words, the people placing the equipment orders now say the debt load is what decides 
+whether the next project happens. The same expert added that future commitments will depend 
+on whether companies have the cash on hand. That was two weeks before the UBS panel. 
+It also explains another trend from those calls. One expert put third-party capacity at more than 
+50% of the hyperscaler mix, up from 30-40% two or three years ago. Renting from a colo moves 
+the building, and the debt on it, to somebody else's balance sheet, which regular readers will 
+recognize from our $4.1 trillion off-balance sheet tracker. That somebody is quite often Blue 
+Owl, which has been holding the private credit bag on Meta's Hyperion since the SPV template 
+was invented. On the panel, Blue Owl said it prefers to focus on who ultimately bears the lease 
+obligation instead of calling any of this circular. Fair enough. We'd just note that the answer to 
+"who bears it" is the same four or five names every time, which is the concentration problem all 
+over again. 
+And Bernstein's own pipeline math shows why 30 GW is hard even with the money. There are 
+87 GW under construction in North America, and 86% of that should finish. Everything else, 497 
+GW of announcements, converts at 25%. A data center takes two to three years to build, so 
+2027's capacity had to break ground a while ago; of the 11 GW in Texas that was targeted for 
+2027 and hasn't started, Bernstein gives credit for 0.3 GW. 
+ 
+
+ 
+ 
+And Then There Are The Chillers 
+Apollo listed four constraints: data centers, power, chips and capital. The Bernstein team would 
+probably add a fifth, less glamorous one. Chiller lead times have stretched to 12-18 months, 
+according to a separate round of procurement checks (note available to pro subs). One 
+procurement lead explained how the queue works: 
+Chiller lead times are currently ~18 months versus ~12 months previously. Without a 
+take-or-pay agreement, customers generally need to place a purchase order (PO) further in 
+advance (so that the supplier has sufficient time to remarket the production slot if an order is 
+canceled). Lead times also depend on the customer tier, with hyperscalers typically receiving 
+greater priority. 
+In other words, to get a chiller in mid-2028 you either order it today or sign a take-or-pay. Both 
+require capital to be committed a year and a half before the first dollar of rent arrives. Scarce 
+money and long lead times make each other worse: a developer who can't close financing can't 
+hold a production slot, and a developer without a slot can't give its lender a delivery date. 
+In a follow-up over the weekend (see "Sizing the Demand-Supply Curve"), Bernstein added up 
+every announced factory expansion at Trane, Johnson Controls, Carrier, Modine, Vertiv, Daikin 
+and LG. Even with all of it, US data center chiller demand grows by about $9.9 billion through 
+2030 against roughly $8.0 billion of new supply. 
+ 
+
+ 
+ 
+The shortfall widens every year until 2029, and the market is still about $2 billion short at the 
+end of the decade. That assumes the rest of non-residential construction stays as weak as it is 
+now and doesn't start competing for the same factories. 
+ 
+ 
+
+ 
+A Lot More Stock Is Coming 
+So where does the money come from? Apollo's answer was the least popular one available. 
+From UBS's write-up of the panel: 
+Apollo expects hyperscalers and chip companies to increasingly use equity because it does not 
+believe debt markets alone can fund the build-out. Blue Owl said capital is becoming more 
+selective and concentrated among established borrowers, developers and investors. 
+That is a credit shop telling a room full of equity investors that they are the lender of last resort. 
+And it has been happening all year. Alphabet raised $80 billion of equity in June, Meta followed 
+with $95 billion in October, and on Tuesday morning Amazon went equity-linked with a $13 
+billion convert. The day Meta launched, we tallied it up: 
+Apollo was on the other side of that SpaceX deal, having led the $40 billion chip loan in the first 
+place, so it knows better than most how much room is left. Its CEO Marc Rowan told CNBC this 
+week that the AI boom could need as much as $8 trillion of financing. A firm that expects $8 
+trillion of demand for its product is saying, at the same conference, that debt alone can't do it. 
+Scarcity Is A Great Business, If You Already Own The Scarce 
+Thing 
+The panel ended on who wins from all this, which UBS relays as follows: 
+Blue Owl said the scale required to be a strategic hyperscaler partner increasingly limits 
+participation to a smaller set of capital providers. Power, infrastructure and community/permitting 
+constraints are also making development more difficult, while Apollo noted the advantage for 
+incumbents already controlling power, land and compute. 
+We agree with that part. If capital and power are both rationed, whoever already has the land, 
+the interconnect and an IG rating gets to charge more for all three, and Bernstein's 29% survival 
+rate for neoclouds will probably turn out to be generous. 
+Where we part ways with the consensus is on what it means for the 30 GW. The bulls will hear 
+that demand is fine and stop listening. But a buildout that is fully leased and still can't get funded 
+is a stranger thing than one that is short of customers. It means the 2027 numbers in every chip 
+and power model depend on a few trillion dollars of portfolios finding room for the same five 
+borrowers, or on those borrowers selling stock. The 30 GW slips, and what does get built gets 
+paid for by shareholders. 
+ 
+
+ 
+Then again, shareholders have been asked for $188 billion in six months and haven't said no 
+yet. 
+ 
+Much more in the full UBS "Global Technology & AI Conference - Highlights From Day 1" note, 
+Bernstein's "Data Center Pipeline Probabilities", "Hyperscaler channel checks post-midterm" 
+and "Data Center Chillers: Sizing the Demand-Supply Curve" notes, and Goldman's "From Shell 
+to Compute", all available to pro subs. 
+ 
+ 
