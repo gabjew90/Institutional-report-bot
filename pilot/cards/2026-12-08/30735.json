@@ -721,15 +721,14 @@
    "bank": "Goldman Sachs",
    "document": "Stocks Have Bounced, AI Credit Hasn't: Who Blinks First",
    "claim": "Privorotsky pencils in potentially more than $15 billion of S&P 500 buying flow around month end.",
-   "anchor": "Month end \"looks supportive too\", with potentially \"$15bn+ of S&P buying penciled in.",
+   "anchor": "Month end \"looks supportive too\", with potentially \"$15bn+ of S&P buying penciled in\".",
    "topic": "equity bounce positioning and vol tailwinds",
    "status": "forecast",
    "instruments": [],
    "macro_key": "SPX",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "rest",
@@ -741,8 +740,8 @@
  },
  "verify": {
   "total": 54,
-  "matched": 53,
-  "failed": 1,
+  "matched": 54,
+  "failed": 0,
   "too_short": 0,
   "label_count": 4,
   "labels_over_cap": 0,
@@ -751,6 +750,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
