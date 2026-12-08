@@ -1175,3 +1175,49 @@ def test_who_is_in_the_top_5_is_a_league_question_not_room_positions():
     assert R.classify("who is in the top 5").shape != R.ROOM_CROWDING
     assert R.classify("whos in nvda").shape == R.ROOM_CROWDING
     assert R.classify("who is in NVDA rn").shape == R.ROOM_CROWDING
+
+
+def test_a_member_mention_is_never_a_ticker():
+    # 2026-12-08: "@BK (bankerkyle)" was read as Bank of New York Mellon.
+    assert R.extract_tickers("what are the odds of @BK (bankerkyle) missing the playoffs?") == []
+    assert R.extract_tickers("lol @Sam (theorb_18574) what is NVDA doing") == ["NVDA"]
+    assert R.extract_tickers("ask @Wizard of Alt (wizard_of_alt) about MU") == ["MU"]
+    # the username in the mention is not one either (abullish_xyz gave XYZ)
+    assert R.extract_tickers("how many of @abe (abullish_xyz) gambles opened in profit") == []
+
+
+def test_the_league_outranks_a_stock_shape_in_the_football_channel():
+    # 2026-12-07 and 12-08: PPG Industries for "what's my avg PPG", and the
+    # bank's stock for a manager's playoff odds.
+    for q in ("what’s my avg PPG", "what are the odds of BK missing the playoffs?",
+              "what are the odds of @BK (bankerkyle) missing the playoffs?"):
+        r = R.classify(q, fantasy_enabled=True, channel_name=_FC, asker_manager="Arxfic")
+        assert r.shape == R.FANTASY, (q, r.shape, r.reason)
+        assert not any(t in (R.T_PRICE, R.T_SNAPSHOT) for t, _ in r.prefetch), (q, r.prefetch)
+    r = R.classify("what are the odds of BK missing the playoffs?", fantasy_enabled=True,
+                   channel_name=_FC, asker_manager="Arxfic")
+    assert (R.T_FANTASY, {"topic": "table"}) in r.prefetch, r.prefetch
+    # A cashtag or a market word keeps the stock question a stock question,
+    # and so does a price question with no league word.
+    for q, shape in (("what's the price of $PPG", R.PRICE), ("whats nvda at", R.PRICE),
+                     ("any news on PPG stock", R.TICKER_OPINION)):
+        got = R.classify(q, fantasy_enabled=True, channel_name=_FC).shape
+        assert got != R.FANTASY, (q, got)
+    # Outside the football channel nothing changes.
+    assert R.classify("what’s my avg PPG", fantasy_enabled=True, channel_name=_SC).shape != R.FANTASY
+
+
+def test_a_members_gambles_are_the_trade_log_without_a_ticker():
+    r = R.classify("statistically how many of @abe (abullish_xyz) earnings gambles has opened "
+                   "up in profit within the past 6 months", names_member=True)
+    assert r.shape == R.MEMBER_LEDGER, (r.shape, r.reason)
+
+
+def test_a_mention_does_not_swallow_the_ticker_after_it():
+    assert R.extract_tickers("@BK is long NVDA (calls)") == ["NVDA"]
+    assert R.extract_tickers("@abe what about MU (earnings)?") == ["MU"]
+
+
+def test_a_league_trade_in_the_football_channel_is_not_the_trade_log():
+    q = "did kyle win the trade when he traded bowers"
+    assert R.classify(q, fantasy_enabled=True, channel_name=_FC).shape != R.MEMBER_LEDGER

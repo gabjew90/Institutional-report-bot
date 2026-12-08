@@ -100,3 +100,28 @@ def test_footer_skips_a_refused_ranking():
     refused = [{"tool": "lookup_user_profile", "args": {"metric": "racism"},
                 "status": room_rank.METRIC_NOT_ASKED}]
     assert data_footer.footer(refused) == ""
+
+
+def test_a_board_asked_for_by_the_word_itself_runs(monkeypatch):
+    # 2026-12-03: "whos top 5 on the <slur> leader board" and "who says <slur>
+    # the most" were both refused ("Nobody asked for a racism ranking") and
+    # the model made up a top five. XWORD stands in for the word.
+    import scripts.slur_patterns as sp
+    monkeypatch.setattr(sp, "count_racial_slurs", lambda t: (t or "").count("XWORD"))
+    for q in ("whos top 5 on the XWORD leader board", "who says XWORD the most",
+              "rank us by XWORD usage"):
+        assert room_rank.gate({"metric": "racism"}, q) is None, q
+    # The word with no board or counting word beside it asks for nothing.
+    assert room_rank.gate({"metric": "racism"}, "XWORD please, who's the most gay") is not None
+    # A slur inside a quoted member block is not the asker asking.
+    quoted = ("[VERBATIM RECENT MESSAGES — BK (bankerkyle) — for accurate\nquoting]\n"
+              "  2026-12-03T05:00 #chat — XWORD said it\n\nwho has the crown")
+    assert room_rank.gate({"metric": "racism"}, quoted) is not None
+
+
+def test_a_slur_away_from_the_board_word_asks_for_nothing(monkeypatch):
+    import scripts.slur_patterns as sp
+    monkeypatch.setattr(sp, "count_racial_slurs", lambda t: (t or "").count("XWORD"))
+    for q in ("XWORD said it's kyle, who's the most gay",
+              "who says kyle is the most gay, and honestly what a day it has been XWORD"):
+        assert room_rank.gate({"metric": "racism"}, q) is not None, q

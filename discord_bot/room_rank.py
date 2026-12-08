@@ -60,7 +60,33 @@ def asked_metrics(question: str) -> set[str]:
     # out: a slur someone else typed is not the asker asking for a board.
     q = re.sub(r"\[VERBATIM RECENT MESSAGES[^\]]*\].*?(?=\n\[|\Z)", " ",
                question or "", flags=re.S)
-    return {name for name, rx in _METRIC_RES.items() if rx.search(q)}
+    asked = {name for name, rx in _METRIC_RES.items() if rx.search(q)}
+    if _asks_slur_board(asker_message(question)):
+        asked.add("racism")
+    return asked
+
+
+# The board asked for by the word itself: "top 5 on the <slur> leader board",
+# "who says <slur> the most". _RACISM_RE knows "n-word" and not the word, so
+# on 2026-12-03 the gate answered "Nobody asked for a racism ranking" twice
+# and the model made up a top five. The word has to sit beside the board or
+# counting word: a slur elsewhere in the message is ordinary room talk and
+# asks for nothing ("<slur> said it's kyle, who's the most gay").
+_BOARD_NOUN_RE = re.compile(r"leader\s*board|\bboard\b|\brank(?:ed|ing|ings)?\b|\btop\s+\d+", re.I)
+_SAY_VERB_RE = re.compile(r"\b(?:says?|saying|uses?|using|drops?|dropping|types?|typing)\b", re.I)
+_NEAR = 24      # characters either side: "top 5 on the <slur> leader board"
+
+
+def _asks_slur_board(message: str) -> bool:
+    from scripts.slur_patterns import count_racial_slurs
+    msg = message or ""
+    if not count_racial_slurs(msg):
+        return False
+    for m in _BOARD_NOUN_RE.finditer(msg):
+        if count_racial_slurs(msg[max(0, m.start() - _NEAR):m.end() + _NEAR]):
+            return True
+    # "who says <slur> the most": the word is what is said, so it follows the verb
+    return any(count_racial_slurs(msg[m.end():m.end() + _NEAR]) for m in _SAY_VERB_RE.finditer(msg))
 
 
 def gate(args: dict, question: str) -> dict | None:

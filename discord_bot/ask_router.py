@@ -208,6 +208,13 @@ class Route:
 
 _CASHTAG_RE = re.compile(r"\$([A-Za-z]{1,5}(?:\.[A-Za-z])?)\b")
 _BARE_RE = re.compile(r"\b([A-Z]{2,5}(?:\.[A-Z])?)\b")
+# A member mention as the bot receives it: "@BK (bankerkyle)", "@Wizard of
+# Alt (wizard_of_alt)", or a bare "@2pale". A display name of several words
+# is taken only when the token in parentheses looks like a username (a digit,
+# dot or underscore), so "@BK is long NVDA (calls)" loses "@BK" and keeps NVDA.
+_MENTION_RE = re.compile(
+    r"@[^\n@()]{1,40}?\s\((?=[^)]*[_.\d])[A-Za-z0-9_.]{2,32}\)"
+    r"|@[^\s@()]{1,40}(?:\s\([A-Za-z0-9_.]{2,32}\))?")
 _NOT_TICKERS = {
     "AI", "IT", "US", "USA", "UK", "EU", "CEO", "CFO", "ETF", "IPO", "PMI", "GDP", "CPI",
     "PCE", "PPI", "NFP", "FOMC", "FED", "ISM", "EPS", "ATH", "ATL", "YTD", "QTD", "MTD",
@@ -440,7 +447,10 @@ def extract_tickers(text: str, *, lowercase: bool = True,
     no listed one is found, so "what does elmt do? How much stake does
     DOD have in it?" is about ELMT. A capitalised company name in a ticker
     slot becomes its symbol ("When is Exxon earnings" -> XOM)."""
-    text = text or ""
+    # "@BK (bankerkyle)" is a member, not Bank of New York Mellon (2026-12-08:
+    # "what are the odds of @BK (bankerkyle) missing the playoffs?" got a
+    # rundown on the bank's stock).
+    text = _MENTION_RE.sub(" ", text or "")
     out: list[str] = []
     for m in _CASHTAG_RE.finditer(text):
         t = m.group(1).upper()
@@ -896,6 +906,8 @@ _FOOTBALL_RE = re.compile(
     # "am i winning", "whats the score of my game", "do i have any zero
     # players", "who's projected lowest" (2026-10-28 scoreboard)
     r"|scor(?:e|es|ing)|players?|projected|projections?|swap|best\s+team|worst\s+team"
+    # "what's my avg PPG" was answered about PPG Industries (2026-12-07)
+    r"|ppg|points\s+per\s+game"
     r"|win\s+(?:it\s+all|the\s+(?:whole\s+thing|league|title|chip))"
     r"|am\s+i\s+(?:winning|losing|ahead|behind)|my\s+(?:game|opponent|guys)"
     r"|bust|boom|sleeper|breakout|my\s+team|first\s+place|last\s+place"
@@ -1896,6 +1908,31 @@ def _classify(question: str, *, fantasy_enabled: bool = False,
               channel_name: str = "", asker_manager: str = "",
               channel_id: int | None = None, names_member: bool = False,
               carry: bool = True) -> Route:
+    """`_classify_shapes`, then the football channel's rule: a question with
+    a league word that a stock or news shape claimed without a cashtag or a
+    market word is a league question. The channel rule inside
+    `_classify_shapes` runs last, so "what's my avg PPG" and "what are the
+    odds of BK missing the playoffs" were answered about PPG Industries and
+    Bank of New York Mellon (2026-12-07 and 12-08)."""
+    r = _classify_shapes(question, fantasy_enabled=fantasy_enabled, channel_name=channel_name,
+                         asker_manager=asker_manager, channel_id=channel_id,
+                         names_member=names_member, carry=carry)
+    if (r.shape in (NEWS_EVENT, TICKER_OPINION, COMPANY_PROFILE, PRICE, PRICE_HISTORY,
+                    HISTORICAL_STAT)
+            and fantasy_enabled and in_fantasy_channel(channel_name, channel_id)):
+        q = _EARN_TYPO_RE.sub("earnings", _last_line(question))
+        if (_FOOTBALL_RE.search(q) and not _CASHTAG_RE.search(q)
+                and not _MARKET_WORD_RE.search(q)):
+            return _as_fantasy(Route(shape=UNKNOWN, tickers=[]), q,
+                               f"league word in the football channel, ahead of {r.shape}",
+                               default_topic=None, asker_manager=asker_manager)
+    return r
+
+
+def _classify_shapes(question: str, *, fantasy_enabled: bool = False,
+                     channel_name: str = "", asker_manager: str = "",
+                     channel_id: int | None = None, names_member: bool = False,
+                     carry: bool = True) -> Route:
     # "what time are nvda earninfs released": a misspelt "earnings" is read
     # as the word, so the earnings shapes and the ticker slot beside it see it
     q = _EARN_TYPO_RE.sub("earnings", _last_line(question))
@@ -1940,7 +1977,12 @@ def _classify(question: str, *, fantasy_enabled: bool = False,
     # (2026-10-26 audit A18: it got the GLW outline).
     if (names_member or re.search(r"\b(?:abe|kyle|bk|jamal)\b", ql)) and re.search(
             r"\b(?:bought|sold|closed|opened|traded|played|took|buy|sell|entered|exited)\b", ql) and (
-            tickers or re.search(r"\b(?:calls?|puts?|shares|position)\b", ql)):
+            tickers or re.search(r"\b(?:calls?|puts?|shares|position)\b", ql)
+            # "gambles", "trades": "how many of @abe earnings gambles has opened
+            # up in profit" reached this rule only because the username in the
+            # mention, abullish_xyz, was read as the ticker XYZ. Not in the
+            # football channel, where a trade is a league trade.
+            or (not in_channel and re.search(r"\b(?:trades?|plays?|gambles?|bets?)\b", ql))):
         r.shape, r.reason = MEMBER_LEDGER, "a member's trades in a name"
         return r
     # A coin that shares a stock's symbol: "$tree token" under a wallet ad
@@ -2236,7 +2278,10 @@ def _classify(question: str, *, fantasy_enabled: bool = False,
     # league question if it carries any football word. Words too generic
     # to gate on globally (start, bench, points, my team) are safe here.
     # Pure banter still falls through to the classifier.
-    if in_channel and _FOOTBALL_RE.search(q):
+    # A real symbol beside a cashtag or a market word is still a stock
+    # question here ("any news on PPG stock", now that PPG is a league word).
+    if in_channel and _FOOTBALL_RE.search(q) and not (
+            strong and (_CASHTAG_RE.search(q) or _MARKET_WORD_RE.search(q))):
         return _as_fantasy(r, q, "football words in the football channel",
                            default_topic=None, asker_manager=asker_manager)
     # A stock question no pattern above claimed still gets the stock data
