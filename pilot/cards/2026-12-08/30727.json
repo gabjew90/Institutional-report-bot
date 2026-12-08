@@ -1,0 +1,143 @@
+{
+ "brief": "UBS Sales & Trading lists seven year-end derivatives themes, delivered mainly as chart pages with limited supporting text. It argues positioning has largely reset, supporting a case to chase an upside equity squeeze, and that global underlyings offer attractive convexity for a spot rebound into year-end, reinforced by significant short positioning in S&P options that the desk expects will generate large pro-trend hedging flows through December. As a check on UBS Research's bullish house view, it flags that the 12% decline from Oct 6 to Nov 20 and the bounce that followed resembles the initial drawdowns that preceded the longer dotcom and 2022 bear markets. Separately, it argues gold will find it hard to stay correlated to risk given the rates reaction; reports that UBS Research sees Chinese A-shares bottoming following the State Council and recommends CSI 500 call spreads to add upside exposure; and flags recent tech-sector volatility as an opportunity to add SX5E-SPX forward-volatility exposure into next year.",
+ "cards": [
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS says positioning has largely reset, framing the question of how best to chase a potential upside squeeze in equities from current levels.",
+   "anchor": "With positioning largely reset, how best to chase potential upside squeeze from here?",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS flags that global underlyings offer attractive convexity for a spot rebound into year-end.",
+   "anchor": "Global underlyings offering attractive convexity for a spot rebound into year-end",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "year-end"
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS expects significant short positioning in S&P options into year-end to create large pro-trend hedging flows through December.",
+   "anchor": "Significant short positioning in S&P options into year-end looks set to create large pro-trend hedging flows through December",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "through December"
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "The S&P fell 12% from Oct 6th to Nov 20th before bouncing.",
+   "anchor": "The 12% decline from Oct 6th to Nov 20th (and ensuing bounce)",
+   "topic": "equity bear case historical analog",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Oct 6 to Nov 20"
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS flags that the recent decline-and-bounce pattern resembles the initial drawdowns that preceded the longer dotcom and 2022 bear markets, a risk case if the bullish UBS Research view is wrong.",
+   "anchor": "is comparable to the initial drawdowns that kicked off the longer-run dotcom and 2022 declines.",
+   "topic": "equity bear case historical analog",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS says it will be hard for gold to stay correlated to risk assets given the reaction in rates.",
+   "anchor": "Hard for Gold to stay correlated to risk given Rates reaction",
+   "topic": "gold-risk correlation breakdown",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GOLD",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS Research sees Chinese A-shares bottoming following the State Council.",
+   "anchor": "UBS Research sees A-share bottoming following State Council.",
+   "topic": "China A-share rebound trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS recommends using CSI 500 call spreads to add upside exposure to the China A-share rebound.",
+   "anchor": "Use CSI 500 call spreads to add upside exposures",
+   "topic": "China A-share rebound trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "UBS S&T - Year-End Rebound Plays -- SPX Hedge -- SPX vs Gold -- A-Share Upside -- SX5E-SPX FwdVol - Shane Carroll - 2026-12-01",
+   "claim": "UBS recommends using recent tech-sector volatility to add SX5E-SPX forward-volatility exposure into next year.",
+   "anchor": "Use recent tech volatility to add SX5E-SPX forward-volatility exposures into next year",
+   "topic": "SX5E-SPX forward volatility trade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "into next year"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/30727__ubs-s-t-year-end-rebound-plays-spx-hedge-spx-vs-gold-a-share.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 9,
+  "matched": 9,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
