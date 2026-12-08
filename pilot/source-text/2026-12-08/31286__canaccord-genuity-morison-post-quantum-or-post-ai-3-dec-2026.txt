@@ -1,0 +1,243 @@
+US Equity Research
+3 December 2026
+Industry Update
+Software - Security & Communications 
+Company
+Rating
+Price
+Target
+Software - Security & Communications
+CRWD-
+NASDAQ
+Hold
+US$239.25
+US$210.00
+OKTA-
+NASDAQ
+Buy
+US$210.34
+US$215.00
+QLYS-
+NASDAQ
+Buy
+US$211.24
+US$220.00
+S-NYSE
+Buy
+US$25.63
+US$25.00
+TENB-
+NASDAQ
+Buy
+US$49.89
+US$54.00
+ZS-NASDAQ
+Hold
+US$264.94
+US$238.00
+Priced as of close of business 2 December 2026
+Luke Morison, CFA | Analyst | Canaccord Genuity LLC (US) | lmorison@cgf.com | 617.371.3837
+Kingsley Crane | Analyst | Canaccord Genuity LLC (US) | kcrane@cgf.com | 212.849.3954
+Post-quantum, or post-AI?
+Key takeaways
+• Since our Nov 30 note, the NSA, CISA and ONCD have said US frontier AI companies
+privately disclosed discoveries affecting cryptography in use today. Cloudflare's CEO
+says what his company was briefed on is separate from Anthropic's lattice papers.
+• The government's fix is a faster move to the post-quantum standards, which suggests
+the problem sits in RSA and elliptic-curve rather than ML-KEM. That's our view, but it
+aligns with everything that's public so far.
+• If AI is now finding weaknesses in widely-used cryptography, standards are unlikely
+to settle after one migration. We think that rewards architectures that can change
+algorithms centrally and quickly, and pulls forward the move off on-premise
+appliances and legacy VPN.
+• That favors cloud-delivered platforms (NET, ZS/CRWD, PANW's SASE and machine-
+identity businesses) over appliance-heavy vendors (CHKP most clearly, FTNT to a
+lesser degree). We see this as a share-shift story more than a new-product one.
+• The stocks have mostly sorted this out already. Since the Nov 27 close, NET, PANW
+and ZS are up 26–29%, the neutral names mostly 16–21% and CHKP just 3%,
+against 15% for the HACK cybersecurity ETF. Thursday's leg was broader, with OKTA,
+FTNT and QLYS keeping pace with the share gainers.
+On Monday, we called Anthropic's lattice papers an impressive piece of science with little
+near-term bearing on security budgets, and said a practical attack on RSA would be a
+much bigger deal. Three days later, that second point seems increasingly likely to us.
+On Wednesday evening the NSA, CISA and ONCD said US frontier AI companies had
+privately disclosed discoveries affecting "some cryptography currently in use," and the
+NSA told operators of national security systems to "immediately accelerate" their move
+to post-quantum cryptography. Within hours, eight of the largest US tech companies,
+Anthropic among them, signed on to the guidance. Cloudflare CEO Matthew Prince then
+said his company had been briefed on something that was "a big deal" and "siloed"
+from the lattice work, and told followers to assume anything using RSA or elliptic-curve
+cryptography is exposed. Security stocks have now rallied hard twice in four sessions.
+What follows is our own interpretation, but a reading that we think fits the public
+record. Nobody tells you to migrate to an algorithm they've just found a hole in, so if
+the government's answer is to get to the post-quantum standards faster, the problem
+most likely sits in today's public-key cryptography (RSA and elliptic-curve) and not in
+ML-KEM. The statement also describes the AI findings as a threat alongside quantum
+computing rather than part of it, and Prince floated "post-AI" as possibly the better
+label. Our working guess is that one or more labs found a meaningful improvement
+in attacks on RSA or elliptic-curve and reported it privately. Anthropic is an obvious
+candidate given it has clearly been pointing models at cryptographic standards, and the
+lattice papers may have been the part it was comfortable publishing.
+Two things keep us from going further. The agencies say the advances pose no
+"immediate and widespread threat," which sounds more like something that pulls the
+timeline forward (an attack needing fewer quantum resources, or a classical method
+that's still very expensive) than a working break. And the statement says "companies,"
+plural, so we wouldn't pin this on one lab.
+Canaccord Genuity is the global capital markets group of Canaccord Genuity Group Inc. (CF : TSX)
+The recommendations and opinions expressed in this research report accurately reflect the research analyst's personal, independent and objective
+views about any and all the companies and securities that are the subject of this report discussed herein.
+For important information, please see the Important Disclosures beginning on page 6 of this document.
+
+Software - Security & Communications
+Industry Update
+If all of that's right, it's likely to have material implications across the cybersecurity
+space. Most encryption migration so far has been about key exchange, which
+protects traffic recorded today from being decrypted later, and on the public web
+that work is largely done. About 70% of human HTTPS traffic to Cloudflare already
+uses hybrid post-quantum key agreement. What hasn't moved is authentication,
+meaning the signatures behind certificates, login tokens, code signing and VPN
+identity. Federal deadlines for signatures run a year behind key exchange, and real
+deployments trail further still.
+The bigger implication, in our view, is about architecture rather than any one
+product. If AI models can find weaknesses in cryptography that has been trusted
+for decades, the post-quantum standards probably won't be the last change, and
+security teams should plan for algorithms that keep adapting. That puts a premium
+on crypto-agility (the ability to swap algorithms across an environment quickly,
+without touching every device). Cloud-delivered platforms update in one place
+for every customer. On-premise firewalls, VPN concentrators and homegrown
+certificate setups have to be upgraded box by box, and plenty of older hardware
+can't run the new algorithms well, if at all. A security team that expects to do
+this once might patch what it has. One that expects to do it repeatedly has every
+reason to retire the legacy gear and move sooner to platforms that handle it for
+them.
+We think that speeds up share shift toward the most modern architectures.
+Cloudflare is the clearest example, having already turned post-quantum on by
+default for every customer. Zscaler (effectively CRWD now) and PANW's Prisma
+Access benefit for the same reason, and both stand to pick up remote-access VPN
+replacements that may now move up the priority list. PANW also owns CyberArk/
+Venafi, whose automated certificate management is the modern answer to rotating
+signing keys at scale. In our view, the likeliest share donors are appliance-
+centric vendors whose installed base has to be upgraded site by site, CHKP most
+clearly. FTNT sits in between, with broad post-quantum support in FortiOS but a
+business still anchored on on-premise boxes. Inventory (QLYS, TENB) and endpoint
+(CRWD's core, S) see little share shift either way, and OKTA, as a cloud identity
+provider, should hold up better than on-premise directories but is chasing the same
+modernization as Microsoft.
+The market has been pretty discerning so far. The ranking since Nov 27 roughly
+follows our framework, which tells us that investors are already treating this as
+a share-shift story rather than a rising tide. What hasn't happened yet is any
+real separation within the neutral group. Thursday's leg uplifted OKTA, FTNT and
+QLYS nearly as much as the potential share gainers, which looks more like money
+chasing the theme than a view on who actually benefits, which is where we see the
+most room for the tape to correct.
+Source: Canaccord Genuity, Capital IQ
+3 December 2026
+2
+
+Software - Security & Communications
+Industry Update
+What's public and our readthrough
+What's public
+• Nov 28–30. Posts on X claimed a frontier lab had cracked RSA-2048,
+without naming the lab or offering any evidence. Germany's BSI said it was
+reviewing the claims, and three sources told Reuters that Anthropic's upcoming
+announcement was about post-quantum encryption rather than RSA.
+• Nov 30. Anthropic published four papers describing a quantum algorithm
+aimed at the math behind ML-KEM and ML-DSA, with the results found by an
+internal Claude model. A 21-member review group (CIRG) said it falls far short
+of compromising NIST standards.
+• Dec 2. A joint statement from the NSA, CISA and ONCD said frontier AI
+companies had disclosed discoveries affecting "some cryptography currently in
+use" that pose no "immediate and widespread threat." The NSA separately told
+national security systems to speed up their post-quantum migration. Neither
+document names the companies, the algorithms or the findings.
+• Dec 2. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and
+Oracle backed the guidance and urged migration to NIST's standards "as soon as
+possible."
+• Dec 2–3. Prince said Cloudflare had been briefed on "a big deal" it can't detail
+yet, described it as "two completely separate things" from the lattice papers,
+and told users to assume anything using RSA or elliptic-curve is affected. A reply
+saying "there are things worse than" an RSA-2048 crack has since been deleted.
+• Dec 3. Bitcoin fell about 10–13%, which fits the market pricing in risk to elliptic-
+curve signatures, the kind that secure most wallets.
+Our readthrough
+Our read is that the exposure is in classical cryptography, since the fix the NSA
+prescribes is the post-quantum standards themselves. AI looks like the thing doing
+the finding rather than quantum hardware, which is how the statement frames it
+and why Prince characterized it as "post-AI." The "no immediate and widespread
+threat" language points to a weakening that shortens the timeline rather than an
+attack anyone can run today. And "companies," plural, suggests this may not be
+one lab alone.
+What we don't know
+• Whether RSA, elliptic-curve or both are affected. Elliptic-curve would be broader,
+since it covers most key exchange and signatures on the modern web.
+• Whether the improvement is classical or requires quantum hardware.
+Who gains share if it's worse than disclosed
+Share gainers
+• NET is the purest example of the architecture we think wins. Cloudflare One
+covers its web gateway, Zero Trust and WAN with post-quantum encryption, with
+about 70% of human HTTPS traffic to Cloudflare already protected. If algorithms
+keep changing, it's evidence of how fast a cloud platform can move.
+• ZS (effectively CRWD now) inspects post-quantum traffic inline and can protect
+sessions even when the destination server hasn't been upgraded, with changes
+pushed centrally rather than box by box. Remote-access VPN is one of the more
+exposed pieces of legacy infrastructure, and Zscaler's private access product is
+a direct replacement for it. With a deal pending, that upside would go to CRWD
+holders.
+• PANW wins on two fronts, in our view. Prisma Access (its cloud-delivered
+SASE service) competes for the same VPN and branch replacements as Zscaler
+and Cloudflare. CyberArk/Venafi automates certificate and machine-identity
+management and already supports ML-DSA (the NIST post-quantum signature
+standard), which is how large companies will rotate signing keys. Its firewall
+base is the counterweight. Cipher translation (letting the firewall run post-
+quantum on the outside while older apps stay classical inside) is useful, but it
+helps customers keep legacy systems running longer, which cuts against the
+shift we're describing.
+3 December 2026
+3
+
+Software - Security & Communications
+Industry Update
+Neutral
+• FTNT has some of the broadest post-quantum support in the group, with
+FortiOS 8.0 bringing ML-KEM and ML-DSA to FortiGate, SD-WAN and VPN. But
+the business is still anchored on on-premise appliances that customers upgrade
+one site at a time, and Fortinet's own pitch is that the new algorithms run on
+existing hardware. We believe that this protects its installed base without giving
+anyone a new reason to move to Fortinet. We see it as roughly neutral, with risk
+to the downside if the move to cloud-delivered security speeds up.
+• QLYS and TENB help customers find where vulnerable cryptography lives, and
+Tenable already flags quantum-vulnerable TLS and SSH ciphers. That's useful,
+but it doesn't change who wins the architecture, in our view.
+• CRWD's core endpoint business and S don't sit in the cryptographic path and
+are already cloud-native, so there's no legacy installed base for this to displace.
+• OKTA can change signing algorithms for every tenant at once as a cloud identity
+provider, which should help it against on-premise directories. But it signs every
+login token with RSA or elliptic-curve today, and Microsoft's Entra is chasing the
+same modernization. We'd characterize it as neutral for now.
+Share donors
+• CHKP is the most exposed. Its business leans on on-premise gateways that
+customers upgrade site by site, and as of its last public roadmap, R82 had
+added ML-KEM for site-to-site VPN while remote-access VPN was still exposed.
+If buyers start retiring legacy appliances and VPN faster, we believe it is the
+obvious source of share.
+• Legacy remote-access VPN more broadly, including Cisco's installed base,
+is likely to be pulled into replacement cycles sooner, since VPN identity relies on
+exactly the algorithms in question and the hardware is often hard to upgrade.
+Source: Canaccord Genuity, Capital IQ
+3 December 2026
+4
+
+Software - Security & Communications
+Industry Update
+What we're watching
+• Any publication, NIST bulletin or CVE that names RSA or elliptic-curve would
+confirm the scenario. A clarification that the briefing was about the lattice work
+would kill it.
+• An earlier federal deadline for post-quantum signatures (ML-DSA) would be the
+clearest sign that authentication is now urgent.
+• Commentary on VPN-to-zero-trust replacements and SASE pipelines at NET, ZS/
+CRWD and PANW, and on the appliance versus cloud mix at CHKP and FTNT, at
+upcoming prints and conferences.
+3 December 2026
+5
