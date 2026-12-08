@@ -1,0 +1,216 @@
+ 
+"Our Moment Is Nigh": Amazon Wants To Be Nvidia 
+And Microsoft At The Same Time (While Burning 
+$42 Billion A Year) 
+ 
+BY TYLER DURDEN 
+MONDAY, NOV 30, 2026 - 05:45 PM 
+For most of 2026, Amazon has been the megacap that never works: the one where every dollar 
+of AWS upside shows up with more than a dollar of new spending attached. 
+One month and one $33.5 billion quarterly cash burn later, the company would very much like to 
+talk about something else. And so, over the holiday weekend and again this morning, as AWS 
+opened its annual re:Invent conference in Las Vegas, Bloomberg delivered two new stories in 
+the space of 24 hours: Amazon is building a multibillion-dollar business to sell its homegrown AI 
+chips to other companies, and it is launching AI-powered document, spreadsheet and slide apps 
+to compete with Office. 
+In other words, Amazon now wants to be Nvidia and Microsoft at the same time, which is 
+ambitious for a company whose trailing free cash flow is -$42.4 billion and whose long-term debt 
+has nearly tripled since January. 
+The market, which hasn't had much to cheer about lately, will probably take it: Amazon was 
+among the Mag 7 leaders in the premarket, while Nvidia lagged ahead of Jensen Huang's two 
+trips to a not especially friendly Congress this week (House on Tuesday, Senate on Thursday). 
+It's been that kind of month for Nvidia. 
+A $50 Billion Business Whose Best Customer Is... Amazon 
+Start with the chips. Ten minutes into last month's earnings call, Andy Jassy said out loud what 
+Amazon had only hinted at before: Trainium, the AI accelerator it has so far only rented out from 
+inside AWS data centers, will be sold to outsiders, with the first systems landing in customers' 
+own data centers in late 2027. Jeff Bezos, per Bloomberg, thinks the business will become 
+Amazon's fourth pillar alongside Prime, the marketplace and AWS. 
+ 
+
+ 
+The numbers being thrown around are not small. Jassy said earlier this year that had Amazon 
+sold its chips instead of renting them, the unit would be a roughly $50 billion-a-year business. 
+Executives have since said the chips business is growing more than 100% a year, which is how 
+Bloomberg gets to $100 billion by the time the first box ships. 
+ 
+Two things about that chart. First, the only numbers Amazon has actually reported are the three 
+on the left, and the latest one we have is north of $25 billion. Second, and more important, 
+Jassy's $50 billion was explicitly a figure that counts sales to AWS. For context, AWS itself is 
+running at about $184 billion a year, so the hypothetical $100 billion chip company would be 
+more than half the size of the cloud it sits inside. Most of that "revenue" is Amazon's left pocket 
+paying its right pocket. 
+As for the outside customers, there are really two that matter: Anthropic, into which Amazon has 
+put $18 billion, and OpenAI, both of which got their Trainium access as part of deals in which 
+Amazon pumped tens of billions of dollars into the labs. Regular readers will recognize the 
+structure, since we have been tracking AI's circular financing for a while: Amazon funds the lab, 
+the lab commits to the chip, the chip becomes a "franchise." 
+And even the captive customers are hedging. Bloomberg notes that Anthropic has lined up at 
+least $286 billion of compute on Google's TPUs and is building its own chip team, while OpenAI 
+is designing its own silicon too. So the two anchor tenants of the fourth pillar are, well, both 
+working on moving out. 
+Beyond them, Amazon has landed Pinterest, Uber and Nasdaq, helped along by discounts and 
+other incentives, and it is testing Trainium in data centers it didn't build. It has even rehired Mike 
+Clayville, who helped build AWS's corporate sales arm, to figure out how to sell the things. The 
+plan is to ship complete, ready-to-use systems first; Graviton CPUs could follow. 
+ 
+
+ 
+Half Price On The Sticker, 14% Off In The Data Center 
+So why hasn't everyone already switched? Because for years Trainium's problem was software. 
+Nvidia's CUDA lets developers get code running on its GPUs with little fuss; Trainium's tools 
+were, by the admission of Amazon's own chip chief, clunky. One AWS partner told Bloomberg 
+that users of the early software couldn't tell why the chips behaved the way they did, and 
+Anthropic needed dozens of engineers in 2025 to get its 1 million-plus Trainium chips running 
+smoothly. One startup chief who tried Trainium for some inference work, but still mostly runs 
+Nvidia, gave Bloomberg his verdict on the difference: "You get what you pay for," Goel said. 
+"The chips are super-reliable." 
+Amazon says that is now fixed. With help from AI coding agents its engineers rebuilt the 
+toolchain into two modes: one with fine-grained control for the likes of Anthropic and OpenAI, 
+who will fight for the last 5% of performance, and an easy one that converts PyTorch code 
+automatically. And where the agents didn't suffice, the checkbook did: 
+Yes, that's $7.5 billion for chip compatibility tools, or about 30% of the chip unit's last reported 
+run-rate, spent so that customers can actually use the product. 
+Which leaves price, and here the pitch gets interesting. Goldman's TMT specialist Sean 
+Johnstone had flagged the pitch a month ago in his morning note (available to pro subs): 
+... interesting comments on Trainium and workloads - Amazon sees its vertically integrated AI 
+stack as a structural cost and margin advantage for AWS, with most Bedrock workloads already 
+running on Trainium, which offers attractive price-performance and economics, while owned or 
+long-leased data centres avoid the ~35ppt operating-margin disadvantage Jassy associates 
+with neocloud infrastructure. Jassy believes Bedrock could ultimately become as large as EC2 
+as customers adopt multiple AI models, with 6-8 models expected to be good enough for >95% 
+of workloads within 2-3 years. 
+Goldman's US sales desk added at the time that Trainium and Inferentia volumes were up 20x 
+from a year ago, that customers saved about $2 billion in Q3 using Amazon's chips, and that 
+management touts 30-40% better price-performance. 
+Now compare that with what SemiAnalysis told Bloomberg. A Trainium3 chip costs an estimated 
+$20,000 to $25,000, less than half the roughly $53,000 for a comparable Nvidia GB200. But 
+once operating costs and the computing power the chip actually delivers in practice are 
+counted, the discount shrinks to about 14%, and even that depends on how well the workload 
+has been ported. 
+ 
+
+ 
+ 
+Why does a chip at half the price save so little? Bernstein's Daniel Zhu and Stacy Rasgon 
+answered that, probably without meaning to, in their October note "AI Value Chain: How much 
+does a GW of AI ASIC data center capacity actually cost?" (also available to pro subs). They 
+didn't model Trainium, but they did model Google's TPU and OpenAI's in-house design against 
+Nvidia, and the result is remarkable: a Google TPU v7 pod costs an estimated $2.7 million 
+versus $7.5 million for Nvidia's Vera Rubin rack, yet the all-in cost of a gigawatt of capacity is 
+$39.0 billion for the former and $39.5 billion for the latter. 
+ 
+Put differently, a rack that costs 64% less produces a data center that costs 1% less. The 
+cheaper pod draws less power, so it takes almost three times as many of them (9,783 vs 3,557) 
+to fill the same gigawatt, and the $12.7 billion of land, building, cooling and power gear outside 
+the rack costs the same no matter whose logo is on the silicon. When megawatts are the scarce 
+resource, as Amazon knows better than most given the billions in Nvidia racks collecting dust in 
+its warehouses, a cheap chip is a much smaller advantage than the price tag suggests. 
+ 
+
+ 
+Two more factors sit between Amazon and that $100 billion. 
+●​ Supply. Amazon's chip boss Peter DeSantis told Bloomberg the main challenge is 
+getting enough capacity out of TSMC, which is to say Amazon is queuing at the same 
+fab as Nvidia, AMD, Google and everybody else. 
+●​ Timing. The first external systems ship in late 2027. As we showed last week, 
+Polymarket is already pricing rental rates on Nvidia's B200 to fall 23% by December 
+2027 and 43% by the end of 2028. Amazon will be opening its store just as the market 
+expects the going rate for compute to roll over. 
+ 
+Meanwhile, In Redmond's Backyard 
+Then there is the second front. This morning AWS said it is adding word processing, 
+spreadsheet and presentation apps to Quick, its tool for turning internal company data into 
+financial analysis and marketing plans. Quick Docs is in customer testing now; Quick Sheets 
+and Quick Slides arrive in January. Business editions run from $3 to $40 per user per month. 
+Bloomberg describes it as Amazon's latest attempt at workplace apps, a polite way of saying the 
+earlier ones missed (the rumors of an AWS Office rival go back at least to 2017). In fact, until 
+this morning Quick's best-known trick was a set of plug-ins for Word, Excel and PowerPoint that 
+went live in August. The executive fronting this one is AWS marketing chief Julia White, who 
+ 
+
+ 
+(naturally) helped launch the web versions of Office at Microsoft more than a decade ago. 
+Asked why Amazon is copying the format, White said: "People are familiar with those formats." 
+Two details stand out. First, White says the apps were built with significant help from AI coding 
+agents, which substantially cut development time. Second, per CNBC, AWS's own agentic AI 
+chief concedes that Amazon hasn't fully moved off Word, Excel and PowerPoint itself. Nothing 
+says "Office killer" like a vendor that still files its expense reports in Excel. 
+Goldman's Favorite Megacap, Deutsche's $330 Billion Capex Bill 
+The sell-side, for its part, was already on board before either story hit. The loudest bull is 
+Goldman's Eric Sheridan, who has Amazon on the bank's Conviction List with a $370 target, 
+some 46% above Friday's $254 close, and who framed the debate ahead of re:Invent as follows 
+in his latest note (available to pro subs): 
+In this report, we focus on two key areas: 1) AMZN is in the midst of key strategic shifts around 
+the competitive positioning in its core Commerce operations (anchored around Everyday 
+Essentials & Grocery volume, faster delivery speeds, the role of agentic driven consumer 
+behavior going forward & the potential for operating margin upside from automation/robotics 
+efforts) & 2) the secular growth backdrop supporting our bullish view around AWS (driven by AI 
+workloads, custom silicon efforts, non-AI workloads), which are all reflected in AMZN mgmt's 
+recent framing of 40% or more YoY growth across 2027 and 2028. In total, our work and the 
+current valuation of AMZN shares leaves the stock as the most compelling risk/reward in our 
+mega/large cap coverage from current levels, and we reiterate our Buy rating and $370 
+12-month price target on the shares. 
+The trading desk is leaning the same way. Johnstone, in this morning's note: 
+This week we have AWS re:Invent -conference which is expected to highlight Trainium 3 
+deployment, Trainium 4 development, larger UltraServer configurations and next-generation 
+Graviton CPUs. AWS reportedly has all 2027 AI computing capacity booked, with most 2028 
+capacity also expected to be reserved. Backlog reportedly stands at US$580bn. 
+Deutsche Bank's Benjamin Black, who also rates the stock a buy ($325 target), put a number on 
+the other side of the ledger in his Q3 preview: he raised his 2027 capex forecast to roughly $330 
+billion, with the buyside by then already in the mid-to-high $300 billions, though he allowed that 
+cheaper internal silicon and partner-funded capacity could take some of the edge off what 
+Amazon has to fund itself. 
+ 
+
+ 
+That last point is the real bull case for selling chips, and it's a fair one. A chip Amazon rents out 
+sits on Amazon's balance sheet and depreciates over five years. A chip Amazon sells is 
+someone else's capex. For a company in Amazon's position, that is no small thing. 
+It's also a neat full circle. Back in July, Morgan Stanley's Mike Wilson told clients to get out of 
+chip stocks and buy the hyperscalers. Four months later, the biggest hyperscaler has decided it 
+would rather be a chip stock. 
+The Moat-Killer Cuts Both Ways 
+Which brings us back to why the stock never works. Recall that on the night of earnings we had 
+a feeling: 
+It didn't, and the reason hasn't changed. Amazon will spend about $220 billion on capex this 
+year and, by management's own account, meaningfully more next year. It raised $115 billion of 
+long-term debt in nine months, and it has lined up a new facility to borrow up to roughly $80 
+billion more between early 2027 and Q3 2028 just to pay for servers. We have been saying 
+since last October that the AI buildout is a debt story, and Amazon is now one of its fattest 
+chapters. 
+ 
+Against that bill, both of this week's new businesses rest on the same idea: that AI coding 
+agents have made the old moats crossable. That's how Amazon fixed Trainium's software and 
+how it built an Office lookalike in a fraction of the usual time. The trouble is that the argument 
+doesn't stop at Amazon's door. As Ofer Shacham, a former Google chip design chief, told 
+Bloomberg: 
+ 
+
+ 
+"Two years ago, you would have told me nobody could write anything for other chips because 
+it's all CUDA," said Ofer Shacham, a onetime Google chip design chief who runs Majestic Labs, 
+an AI infrastructure startup. "The moat of CUDA has been broken. Suddenly, the world is open." 
+Goldman's desk is hearing the same thing from clients. Summarizing the latest Situational 
+Awareness investor letter this morning, Johnstone relays the punchline: 
+He thinks that AI will make chip designs obsolete something I have started to have pushed at 
+me by a small number of investors. 
+More cautious / at risk of moat erosion: Salesforce, Adobe, ServiceNow, C3.ai, Synopsys, Arm, 
+Nvidia, AMD, Broadcom 
+If a few months of coding agents can drain Nvidia's moat and Microsoft's, they can obviously 
+drain Amazon's too. Bloomberg itself notes that a flood of chip startups has access to the very 
+same agents. So the more likely outcome, we think, is that Amazon gets its chip business and 
+finds it is a crowded, discount-driven one, competing with Google, AMD, Broadcom and its own 
+two best customers for the same TSMC wafers, while the capex and the debt that paid for the 
+attempt stay exactly where they are. 
+"We think our moment is nigh," DeSantis told Bloomberg.  
+Maybe so. The invoice certainly is. 
+AWS chief Matt Garman's re:Invent keynote is Tuesday at 11:30am ET; we'll see how much of 
+the $100 billion survives contact with an actual price list. 
+Much more in the full Goldman "Framing Key Areas of Investor Focus Ahead of Holiday 
+Shopping & AWS Re:Invent" note and Bernstein's "How much does a GW of AI ASIC data 
+center capacity actually cost?", both available to pro subs. 
+ 
+ 
+ 
+ 
