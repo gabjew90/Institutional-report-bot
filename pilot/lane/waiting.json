@@ -1,42 +1,5 @@
 {
-"written_at": "2026-12-08T19:01:39Z",
+"written_at": "2026-12-08T19:09:30Z",
 "timeout_minutes": 120,
-"waiting": [
-{
-"id": 31171,
-"date": "2026-12-08",
-"priority": "high",
-"deadline": "2026-12-08T20:37:35Z"
-},
-{
-"id": 30915,
-"date": "2026-12-08",
-"priority": "medium",
-"deadline": "2026-12-08T19:40:08Z"
-},
-{
-"id": 31165,
-"date": "2026-12-08",
-"priority": "medium",
-"deadline": "2026-12-08T19:43:19Z"
-},
-{
-"id": 31174,
-"date": "2026-12-08",
-"priority": "medium",
-"deadline": "2026-12-08T19:45:35Z"
-},
-{
-"id": 31444,
-"date": "2026-12-08",
-"priority": "medium",
-"deadline": "2026-12-08T20:04:20Z"
-},
-{
-"id": 31495,
-"date": "2026-12-08",
-"priority": "medium",
-"deadline": "2026-12-08T20:04:41Z"
-}
-]
+"waiting": []
 }
