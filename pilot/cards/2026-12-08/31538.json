@@ -1,0 +1,357 @@
+{
+ "brief": "A three-day escalation, Anthropic's mathematical breakthrough, the NSA urging a faster transition to quantum-resistant encryption, and eight major tech firms backing the migration, has driven cybersecurity stocks into near-parabolic territory even as the broader AI trade struggles. BofA says this has compressed what was seen as a 4-5 year encryption migration into 1-2 years, though it expects financial benefits to build over quarters or years rather than an immediate revenue jump. DigiCert data shows 87% of enterprises are planning or testing post-quantum cryptography but only 7% have deployed it at scale. BofA flags Palo Alto, Fortinet and Check Point as best positioned for a hardware refresh, with Cisco and F5 potential networking beneficiaries, but also notes CISOs say much of the migration could be handled via software and cloud updates rather than new hardware purchases. CrowdStrike, Cloudflare (both around 43x sales) and Palo Alto (27x) all posted double-digit single-session gains and now trade above consensus price targets, while bitcoin fell as the same AI advance raised encryption-risk questions for crypto. TME's take: the structural story is more compelling, but chasing the trade now, with CIBR overbought and up 20% in six sessions, is tactically late.",
+ "cards": [
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "CIBR, the cybersecurity ETF, is up about 20% in six trading sessions and is now trading well above its 50-day moving average in overbought territory.",
+   "anchor": "CIBR is up some 20% in just six sessions, trading well above the 50-day moving average",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "The Market Ear says momentum in cybersecurity stocks is impressive, but chasing the sector now is a little late, at least in the short term.",
+   "anchor": "Momentum is impressive, but chasing the cyber space here feels a little late, at least in the short term.",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "short term"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "A three-day escalation that began with a mathematical breakthrough from Anthropic triggered the cybersecurity stock rally.",
+   "anchor": "This wasn't a single headline, but rather a three-day escalation. First came Anthropic's mathematical",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "The NSA urged an accelerated transition to quantum-resistant encryption as part of the escalation that drove the cybersecurity rally.",
+   "anchor": "followed by the NSA urging an accelerated transition to quantum-resistant encryption.",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Eight of the biggest technology companies, including Amazon, Apple, Google and Microsoft, backed the accelerated migration to quantum-resistant encryption.",
+   "anchor": "Then eight of the biggest names in tech, including Amazon, Apple, Google, Microsoft and OpenAI,",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [
+    "AMZN",
+    "AAPL",
+    "GOOGL",
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BofA",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "BofA says the market had previously viewed the quantum-resistant encryption migration as a 4-5 year process.",
+   "anchor": "recent AI developments have compressed what many viewed as a 4\u20135 year",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BofA",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "BofA says the encryption migration has been compressed into a much more urgent 1-2 year window.",
+   "anchor": "encryption migration into a much more urgent 1\u20132 year window.",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "1-2 years"
+  },
+  {
+   "bank": "DigiCert",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "DigiCert data shows that about 87% of enterprises are planning or testing post-quantum cryptography.",
+   "anchor": "Meanwhile, DigiCert data shows that some 87% of enterprises are planning or testing post-quantum",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "DigiCert",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "DigiCert data shows only around 7% of enterprises have deployed post-quantum cryptography at meaningful scale.",
+   "anchor": "cryptography, but only around 7% have deployed it at meaningful scale.",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BofA",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "BofA sees Palo Alto, Fortinet and Check Point as particularly well positioned for an accelerated encryption-driven hardware refresh cycle.",
+   "anchor": "BofA sees Palo Alto, Fortinet and Check Point as particularly well positioned for an accelerated",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [
+    "PANW",
+    "FTNT",
+    "CHKP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BofA",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "BofA says Cisco and F5 could potentially benefit from the accelerated hardware refresh cycle on the networking side.",
+   "anchor": "hardware refresh cycle, with Cisco and F5 potentially benefiting on the networking side.",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [
+    "CSCO",
+    "FFIV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BofA",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "BofA's conversations with chief information security officers suggest much of the remaining encryption migration could be handled through existing software and cloud provider updates rather than new hardware purchases.",
+   "anchor": "remaining migration could be handled through updates from existing software and cloud providers",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "The Market Ear says the hardware refresh dynamic is positive for cybersecurity broadly, but not necessarily equally positive for every stock that has already rallied sharply.",
+   "anchor": "Positive for cyber, but not necessarily equally positive for every name that just went vertical.",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Palo Alto, CrowdStrike and Cloudflare all posted double-digit percentage gains in a single trading session.",
+   "anchor": "Palo Alto, CrowdStrike and Cloudflare all posted double-digit gains in a single session.",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [
+    "PANW",
+    "CRWD",
+    "NET"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Palo Alto, CrowdStrike and Cloudflare were hardly depressed heading into the latest rally, so the gains built on already-elevated levels.",
+   "anchor": "these names were hardly depressed going into the latest squeeze.",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [
+    "PANW",
+    "CRWD",
+    "NET"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "CrowdStrike and Cloudflare are both trading at around 43 times sales, while Palo Alto trades at 27 times sales.",
+   "anchor": "CrowdStrike and Cloudflare are both trading at around 43x sales, with Palo Alto at 27x.",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [
+    "CRWD",
+    "NET",
+    "PANW"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Palo Alto, CrowdStrike and Cloudflare are all trading above their respective Wall Street consensus price targets.",
+   "anchor": "all three major cyber names are now trading above their respective consensus price targets",
+   "topic": "AI encryption risk",
+   "status": "target",
+   "instruments": [
+    "PANW",
+    "CRWD",
+    "NET"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "The Market Ear says the market is starting to price in years of potential cybersecurity spending in a matter of trading sessions.",
+   "anchor": "The market is starting to price in years of potential spending in a matter of sessions.",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Cybersecurity and quantum computing stocks are exploding higher while bitcoin is getting hit hard, as the same technological development cuts both ways across the two markets.",
+   "anchor": "exploding higher while bitcoin is getting smoked.",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Nobody is claiming today's encryption has actually been broken; what has changed is the perceived amount of time available to prepare for that possibility.",
+   "anchor": "Nobody is claiming that today's encryption has been broken. What appears to have changed is the",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BofA",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "BofA expects the financial benefits of the encryption migration to build over quarters or years rather than producing an immediate jump in sector revenues.",
+   "anchor": "quarters or years rather than an immediate jump in revenues across the sector.",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "The Market Ear says the structural cybersecurity story has become much more compelling even as the near-term trading setup has grown less attractive.",
+   "anchor": "The structural cyber story has arguably become much more compelling, just as the short-term",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "Wall Street Is Suddenly Pricing In Years Of Cybersecurity Spending In A Matter Of Days",
+   "claim": "Cybersecurity stocks are showing relative strength even as the broader AI trade struggles with questions about monetization.",
+   "anchor": "otherwise struggling tech tape. While the broader AI trade is suffering from questions surrounding",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/31538__wall-street-is-suddenly-pricing-in-years-of-cybersecurity-sp.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 23,
+  "matched": 23,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
