@@ -1,0 +1,362 @@
+4 December 2026
+US SMID-Cap & Global Software, US Networking & Comms Equipment
+Cybersecurity vs. Quantum: Likely little cyber revenue benefit
+Peter Weed
++1 917 344 8390
+peter.weed@bernsteinsg.com
+Mark L. Moerdler, Ph.D.
++1 917 344 8506
+mark.moerdler@bernsteinsg.com
+Daniel Zhu
++1 917 344 8309
+daniel.zhu@bernsteinsg.com
+Firoz Valliji, CFA
++1 917 344 8316
+firoz.valliji@bernsteinsg.com
+Shelly Tang, CFA
++1 917 344 8342
+shelly.tang@bernsteinsg.com
+Luwei Yang
++1 917 344 8342
+luwei.yang@bernsteinsg.com
+We believe cybersecurity is up 15%+ broadly today on the latest narrative tailwind / worries
+around quantum risk from NSA’s notice. We ARE probably within a 3+ year time horizon
+(maybe less) that legacy encryption will be broken (more in the ‘Details’ section) but...
+We hate to rain on the parade, but we don’t believe most cybersecurity vendors will see
+large benefit from the latest worries around quantum’s (future) potential to crack traditional
+RSA 2048-style encryption. Our argument isn’t based on a disbelief that we are within a 3+
+year time horizon that the methods and technology won’t be available, instead it is based on
+how these risks will be addressed and what vendors benefit from it.
+Positively, a lot of progress already exists. Quantum and math advancements are not a
+new concern, it's been debated for decades. Many (most?) SaaS, infrastructure, telco, etc.
+vendors have already been moving post-Quantum over the last several years. Cloudflare,
+which delivers most SaaS/mobile apps over the internet, already moved major parts of their
+platform post-Quantum as early as 2022 (and plans to complete by 2027). As has Akamai
+starting in ‘23, which delivers a lot of the internet’s web content. Look to the hyperscalers,
+and the answer is the same, with the likes of AWS that started ramping post-Quantum
+in their infrastructure over the last couple of years. Telcos, like Verizon in the US started
+moving in 2021. Not to mention databases like Oracle 19c.
+Importantly the data/network exposed cyber vendors went post-Quantum some
+time ago. Palo Alto moved there in the PanOS 11.1+ in 2023, Fortinet in FortiOS /
+Fortigate at a similar time, and Zscaler handling it natively through their web security.
+The issue for cyber vendors: limited revenue opportunity… Encryption is largely open
+source and an expected standard feature from cyber vendors, so it's hard to charge for. The
+real work will be finding and fixing the gaps: scanning customer-facing SaaS/infrastructure
+and internal IT apps (especially internally developed apps) to identify what needs patching
+(i.e., increased tailwinds for patching). The vendor opportunity there sits mostly with Cloud
+Posture Management and DevSecOps tools that scan a company's cloud, apps, and devices
+that can flag weak spots like outdated encryption or unpatched software. CrowdStrike,
+Palo Alto, and SentileOne have offerings, as do others like Wiz from Google, Armis from
+ServiceNow, and Datadog. From a revenue point of view there is already A LOT of tailwind
+from existing patchmageddon / vulnpocolypse issues, so not sure crypto worry really could
+add more demand. We also note that most of the effort will be product, cloud op, and IT ops
+teams doing the scanning and updates (good for service providers!).
+...upside is further modernization tailwinds? Not sure we have more capacity.
+Modernization is already a major benefit being felt by the likes of Palo Alto (e.g., virtual
+firewalls on all the new cloud infrastructure, XIAM to view real time signals of AI-driven
+threats), Crowdstrike (e.g., legacy modernization of endpoint into EDR/XDR + adding AI-
+threat detection), and Okta (e.g., modernization requiring cloud native identity tooling). The
+challenge for more modernization effort is we already have this as a top priority. Patching
+has been in full-swing since the summer, and it may be difficult for there to be even more
+effort allocated to this. We’ve discussed the downside to cloud consumption and maybe
+even SaaS vendors as teams pause new projects (Exhibit 1, Exhibit 2).
+See the Disclosure Appendix of this report for required disclosures, analyst certifications and other
+important information. Alternatively, visit our  Global Research Disclosure Website.
+www.bernsteinresearch.com
+First Published: 04 Dec 2026 05:05 UTC  Completion Date: 04 Dec 2026 00:07 UTC
+
+Peter Weed    +1 917 344 8390  peter.weed@bernsteinsg.com
+4 December 2026
+BERNSTEIN TICKER TABLE
+3 Dec 2026
+TTM
+Adjusted EPS
+Adjusted P/E (x)
+Closing
+Price
+Rel.
+Ticker
+Rating
+Cur
+Price
+Target
+Perf.
+Cur
+2026A
+2027E
+2028E
+2026A
+2027E
+2028E
+NET (Cloudflare)
+M
+USD
+373.65
+265.00
+74.7%
+USD
+0.92
+1.39
+2.47
+404.1
+269.4
+151.5
+CRWD (CrowdStrike)
+M
+USD
+271.62
+174.00
+99.2%
+USD
+0.93
+1.30
+1.77
+291.3
+208.6
+153.6
+FTNT (Fortinet)
+M
+USD
+164.58
+136.00
+90.7%
+USD
+2.76
+3.64
+4.14
+59.7
+45.2
+39.8
+OKTA (Okta)
+M
+USD
+232.17
+177.00
+160.8%
+USD
+3.50
+4.06
+4.74
+66.3
+57.2
+48.9
+PANW (Palo Alto Networks)
+M
+USD
+461.91
+368.00
+130.4%
+USD
+3.84
+4.41
+5.47
+120.2
+104.6
+84.5
+S (SentinelOne)
+M
+USD
+26.58
+25.00
+48.6%
+USD
+0.20
+0.36
+0.56
+132.6
+72.9
+47.5
+CSCO (Cisco)
+M
+USD
+109.06
+110.00
+32.1%
+USD
+4.33
+5.52
+6.01
+25.2
+19.7
+18.1
+MSFT (Microsoft)
+O
+USD
+467.11
+722.00
+(10.3)%
+USD
+17.28
+20.63
+25.85
+27.0
+22.6
+18.1
+ORCL (Oracle)
+O
+USD
+107.69
+325.00
+(56.3)%
+USD
+7.63
+8.37
+12.19
+14.1
+12.9
+8.8
+QNT (Quantinuum)
+O
+USD
+56.15
+96.00
+NA
+USD
+(3.23)
+(2.62)
+(17.4)
+(21.4)
+SPX
+7,405.98
+O - Outperform, M - Market-Perform, U - Underperform, NR - Not Rated, CS - Coverage Suspended
+CSCO, QNT estimate is Reported EPS; CSCO, QNT valuation is Reported P/E (x); NET, FTNT, QNT base year is 2025;
+Source: Bloomberg, Bernstein estimates and analysis.
+INVESTMENT IMPLICATIONS
+SMID-Cap Software
+We expect limited incremental revenue benefit for names across our cybersecurity coverage. For vendors that sit directly
+in the flow of network traffic, including NET, ZS, FTNT, and PANW, the shift away from RSA-2048 toward post-quantum
+cryptography primarily requires back-end platform updates to support new encryption standards, work that is already underway
+or completed across these vendors. We view post-quantum support as a must-have capability and part of the underlying
+product infrastructure, rather than a differentiated feature that can command meaningful incremental pricing.
+The more direct revenue opportunity lies in security posture management, particularly CSPM (Cloud Security Posture
+Management), where PANW, CRWD, and S participate. However, CSPM is already seeing major demand from Patchmageddon /
+Vulnpocolypse that we mentioned above. This makes it harder for there to be a lot of incremental demand from this added
+souce. Not to mention this is a relatively crowded space, meaning incremental growth would primarily require vendors to win
+new customers or take share from competitors. We do not see the transition to post-quantum cryptography materially changing
+the demand and competitive positioning of these offerings.
+PANW also has exposure to application security posture management, but we see similar dynamics, with growth largely
+dependent on share gains rather than market creation. But PANW is not as contemporary as the latest vendors here, so we
+expect share loss under their current offerings, if anything.
+Overall, we believe the post-quantum transition should have limited incremental revenue impact across our coverage.
+No change to our ratings or price targets.
+Global Software
+For the hyperscalers and the SaaS vendors in our coverage the effect, if there is an effect, is incremental additional costs
+relating to patching or replacing technology that uses RSA keys with another encryption solution or simply replacing the random
+number key generation technology. This is not something that can be charged though to customers. The potential upside is
+renewed pressure on customers to move on-premise workloads to the Cloud, which is happening anyway but could in some
+small cases move more quickly. Likely not enough to move their revenue numbers.
+For Quantinuum, which we believe is the leading pure-play quantum computing hardware / software company, the fact that
+quantum hardware is required to deliver the compute necessary to break RSA encrypted information is a good validation for the
+unique capabilities for quantum. Unless there is a government agency desiring to break some other countries’ systems, there
+is unlikely going to be any revenue from using quantum to break keys. In addition, to break RSA keys requires quantum logical
+qubits at 2x+1 the number of bits in the RSA key which is not available today and for 1024bit RSA encryption is going to take
+US SMID-CAP & GLOBAL SOFTWARE, US NETWORKING & COMMS EQUIPMENT
+2
+
+Peter Weed    +1 917 344 8390  peter.weed@bernsteinsg.com
+4 December 2026
+until at least 2029 when Quantinuum Apollo is available. The potential for Quantinuum is from revenue from their Quantum
+Origin software solution that generates a provable random number for use in replacement encryption technology. We see this as
+incrementally positive upside for revenue and the story.
+Networking & Communications Equipments
+While incremental spending intention on cybersecurity is directionally positive for Cisco… if the stock price is
+running ahead of the fundamentals for the cybersecurity pure plays, that is even more so for Cisco. Security software
+is ~13% of Cisco’s revenues, and growth has lagged that of the pure plays, moderating impact to total company growth and
+also indicating that there is some risk the incremental dollar will go to the pure plays instead of Cisco. Conversely, the stock
+is up 13%; if a 15% reaction for pureplays is an overreaction, that is all the more true for Cisco. While cybersecurity threats
+increase the urgency of product refreshes for cybersecurity-exposed networking hardware, Cisco started shipping routers
+post-quantum cryptography with 2023, so an NSA deadline to refresh by 2030 does not point to meaningful acceleration vs.
+the typical ~5 year refresh cycle. While there are undoubtedly many end users who have been extending refresh cycles and are
+still using older hardware, that may continue to be true with or without the NSA’s guidelines. We maintain our Market-Perform
+rating on Cisco, and our $110 price target.
+US SMID-CAP & GLOBAL SOFTWARE, US NETWORKING & COMMS EQUIPMENT
+3
+
+Peter Weed    +1 917 344 8390  peter.weed@bernsteinsg.com
+4 December 2026
+DETAILS
+Where in the tech topology does encryption sit? Connections and data. Generally the places encryption sits is at the
+boundaries between connections. This could include at the point of the actual connection itself to the internet/telco provider
+(e.g., router, device, wifi access point), the telco’s network to others, as well as at the virtual layers inside computers and
+networks — the CDN, the web connection, API connections, etc. And let's not forget the data in SaaS vendors, in file shares, the
+databases, the backup/recovery systems, or even content owners on their digital rights management. All of these providers
+want to maintain secure data and secure connections. These vendors are responsible for updating and supporting the latest
+encryption standards and will be responsible for including quantum safe technologies. Most of this is not directly monetized
+and uses industry open source standards. The one area with some monetization is where the keys are stored, in vaults (e.g.,
+Hashicorp Vault), although that space has struggled with significant monetization historically.
+Worry context: we ARE probably within a 3+ year time horizon (maybe less) to where historically common encryption
+will be broken. To be clear the time horizon is compressing, as new math is reducing the complexity of cracking these problems
+— effectively the bar for quantum computing scale is going down. It is even possible that the famous P vs. NP math question will
+be solved in the favor of traditional CPU/GPU method compute can be used to crack the math underpinning RSA 2048-style
+encryption. There is no evidence we can find that the latest worries are because of the latter point. The problem is that even with
+that in the future, internet traffic can be aggregated immediately and then decrypted in the future. We could debate how useful
+this would be when the data isn’t fresh, but the nearer the future time when decryption is practical the fresher the data will be
+when it is decrypted.
+Why the urgency now? Ensure vendors / service providers are post-Quantum ready now, not in 5+ years. Recently the
+time horizon seemed to be 5+ years (so data risks modest), but we think the latest acceleration in math discoveries emphasize
+the new 3-5 year time horizon could even compress slightly but not massively as the number of quantum logical qubits are
+increasing not linearly year over year but in steps as the technology changes / improves. Therefore, this is really a 3-5 year time
+horizon which creates time for companies that are focused today on solving their future exposure.
+While most major software vendors and hyperscalers have committed to moving all their systems to post-Quantum encryption
+already, some may have time horizons published or promised that extend into the early 2030s (e.g., see Microsoft earlier
+promising full protection by 2033). The effect is already been seen, with the likes of Cloudflare rapidly emphasizing full post-
+Quantum support by 2027.
+US SMID-CAP & GLOBAL SOFTWARE, US NETWORKING & COMMS EQUIPMENT
+4
+
+Peter Weed    +1 917 344 8390  peter.weed@bernsteinsg.com
+4 December 2026
+EXHIBIT 1: Historically, AWS web metrics have dipped
+around Thanksgiving before flattening or slowing
+through year-end as code freezes take place (and
+workers take holiday). This year, however, the year-
+end weakness appears deeper — we believe due to some
+unpatched critical systems access being restricted until
+patching work can catch up (hopefully early in the New
+Year)
+-30%
+-25%
+-20%
+-15%
+-10%
+-5%
+0%
+5%
+10%
+15%
+AWS Q4 SSO Web Metrics: % change 
+relative to Q3 average
+2023
+2024
+2025
+2026
+Thanksgiving (US)
+Europe school 
+holidays
+Source: Similarweb, Bernstein analysis
+EXHIBIT 2: Token usage for coding tasks through
+OpenRouter are an indication of new software
+features / projects being built. We saw a dip after
+tokenmaaxing early this year then just slow growth
+that mirrors the initial Patchmageddon exploration for
+product flaw effort timing - teams pausing new and
+working on finding cyber issues to patch. This then
+was followed by a MASSIVE uptick in those patches
+being designed in August to early October, followed by
+a brief dip during outages caused by the work going into
+production in late October / early November and then
+sustained heavy rates of coding (but limited increases
+any longer as the levels seem to have hit a maximum
+that teams can deal with).
+ -
+ 10,000
+ 20,000
+ 30,000
+ 40,000
+ 50,000
+ 60,000
+Token Usage for Coding Tasks on 
+OpenRouter (in billions)
+Source: OpenRouter, Bernstein research
+US SMID-CAP & GLOBAL SOFTWARE, US NETWORKING & COMMS EQUIPMENT
+5
