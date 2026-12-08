@@ -1,0 +1,228 @@
+Crypto & Blockchain | FinTech & Digital
+Assets
+EQUITY RESEARCH
+December 4, 2026
+Research Analysts:
+Gareth Gacetta
+212-915-1251
+Gareth.Gacetta@cantor.com
+Nathan Frankovitz
+929-706-2050
+Nathan.Frankovitz@cantor.com
+Brett Knoblauch, CFA
+212-610-2221
+Brett.Knoblauch@cantor.com
+Ramsey El-Assal
+212-915-1239
+Ramsey.El-Assal@cantor.com
+Industry Report
+AI has Supercharged Threats to Crypto, But the
+Industry is Rising to the Challenge.
+Quantum and AI threats fuse together, pushing down crypto asset prices. On
+Wednesday evening (12/2), Cloudflare CEO Matthew Prince posted on X about a
+joint statement from eight large technology companies urging a faster move to post-
+quantum cryptography, and the broader crypto market sold off sharply. The posts
+landed one day after the NSA told operators of national security systems to accelerate
+their migration, and two days after a large, leading AI platform published theoretical
+research on the math behind two post-quantum standards.
+Some good news: the quantum threat remains hypothetical in nature. We note that
+there is still no evidence showing that Bitcoin's or any covered chain's signatures have
+been broken, and every ecosystem we cover except Hyperliquid either has a post-
+quantum plan or is building one.
+Some bad news: AI has also created new non-quantum attack vectors that caught
+the crypto industry off guard. The mathematical advances underpinning post-
+quantum vulnerabilities show that AI may also be capable of launching non-quantum,
+classical attacks on many of the cryptographic standards underpinning blockchain
+technology—and these attacks could be more near-term in nature vs. the quantum
+threat.
+Our take: the industry is rallying, with key players already planning to deploy
+countermeasures. Despite the shock from recent announcements, we believe that
+security solutions exist for Crypto, and that key industry players are rapidly deploying
+new strategies to counter the threats. Leading the pack, in our view, is the Ethereum
+Foundation, which in the last 48 hours has: 1) accelerated the post-quantum roadmap
+from 2029 to 2027 and 2) announced the intent to put all of L1 on a single, more secure
+(Keccak/SHA-3) Hash function. Bitcoin remains the main concern due to unwieldy
+governance, but we see a silver lining in recent news around the threat from AI and
+quantum: it should raise the urgency level across the board, perhaps giving the Bitcoin
+community the nudge it needs to more rapidly implement a post-quantum security
+roadmap.
+Please see important disclosures, analyst certifications, and information regarding the status of non-US analysts in the disclosure section of this
+report found on pages 9 - 10.
+
+December 4, 2026
+ 
+Hyperliquid 7-day Liquidations totaled $1.06bn as of 12/3, with longs accounting for
+over 70%. Bitcoin alone represented $776m (73% of the total), of which $589m was
+long. Bitcoin fell to a low of $50,823 on Thursday morning, below its aggregate realized
+price of $52,799, as liquidations accumulated.
+Forced selling was concentrated and long-heavy. BTC and ETH accounted for about
+80% of liquidations, with longs making up 76% of BTC's and 83% of ETH's. ZEC, the
+only covered token higher in the price chart that follows, was the exception, with
+liquidations split roughly evenly between longs and shorts. In equity- and commodity-
+linked contracts, liquidations were mostly short-side (S&P500 94%), the opposite of
+crypto. Liquidations can amplify a move, and this one was overwhelmingly levered
+longs in BTC. The figures cover Hyperliquid only, and the 7-day window includes days
+before the leading AI platform's Nov 30 papers.
+Figure 1: 7-day Hyperliquid Liquidations
+Key takeaways
+●No government or company statement has confirmed that RSA, elliptic curve
+cryptography or any specific algorithm has been broken. The NSA, CISA and
+ONCD said recent AI advances do not present an immediate and widespread
+threat. On Dec 3, Ethereum Foundation researcher Justin Drake speculated that
+an improved classical attack on elliptic-curve discrete log may exist. He called it
+a best guess, and it is unconfirmed.
+●The leading AI platform's research is theoretical. Its papers address lattice
+problems, and the AI platform and an outside review group say they pose no
+practical threat to ML-KEM or ML-DSA. One paper's title calls its algorithms
+"galactic," a term for algorithms too costly to run in practice.
+●Prince said his own briefing was a separate matter that he can't detail. In our
+view, that ambiguity, not any disclosed finding, drove the market reaction.
+●The NSA's directive applies to U.S. national security systems, not to blockchains.
+Neither it nor the tech companies' statement mentions Bitcoin.
+2
+ 
+
+December 4, 2026
+ 
+●Ecosystems differ in readiness. SOL (post-quantum consensus by end-2027),
+SUI (mainnet in Q1 2027) and ETH (Ethereum Foundation goal of end-2027)
+have stated targets. ZEC's near-term fix is a proposal, BTC has proposals but no
+activation plan, and Hyperliquid has no official roadmap.
+●Ironically—and despite the selloff in crypto assets--the broader technology and
+financial services industries are arguably less secure and further behind when
+it comes to post-quantum, AI-hardened defenses. Case in point: Cloudflare (N,
+covered by T. Blakey) is the loudest voice here, but its own operational record
+logged more major outages (11) than any of the 16 entities we tracked (See Figure
+7 below), but that should also be expected given Cloudflare has ~25% of the
+internet running on its rails.
+Chronology. The quantum-security debate that has simmered since Google Quantum
+AI's March 2026 paper, which estimated that fewer than 500,000 physical qubits could
+break the elliptic curve cryptography behind Bitcoin in minutes, was revived in late
+November, when a new risk entered the discussion: AI. Rumors that frontier labs had
+broken RSA gave way on Nov. 30 to four theoretical lattice-cryptography papers from
+the leading AI platform. The papers target the mathematics behind the ML-KEM and
+ML-DSA post-quantum standards, not RSA, and the leading platform said they pose
+no practical threat at real-world key sizes. Even so, the NSA on Dec. 2 urged national
+security system owners to begin the post-quantum transition immediately. A joint
+NSA, CISA and ONCD statement said recent AI advances "do not present an immediate
+and widespread threat," but called for infrastructure upgrades to be accelerated. On
+Dec. 3, Cloudflare pulled its full post-quantum target forward from 2029 to 2027, citing
+AI-accelerated research alongside quantum computing. The figure below sets out the
+sequence.
+Figure 2: Timeline of events
+Source: Cantor Fitzgerald Research
+The Crypto Industry is Rising to the Challenge. Despite the rapid emergence of the
+Quantum and AI threat to Crypto, it is important to emphasize that the industry has,
+by and large, been preparing for these emerging threats. The key difference today is
+that the timelines for defensive measures and remediation are being compressed/
+3
+ 
+
+December 4, 2026
+ 
+pulled forward. We note further (See Figure 3) that, today, token price action showed
+significant dispersion, with protocols perceived as having made more progress on
+a post-quantum roadmap outperforming those seen as further behind the security
+curve, with Bitcoin specifically underperforming the group.
+L1 Token Ecosystems in Our Coverage. ZEC is the only token in our coverage in positive
+territory since Wednesday morning, up 18.2% since 8am ET, while BTC is down 10.1%
+and has lagged the group's rebound. ETH, SOL, HYPE, and SUI are lower by 1.5% to
+2.9%. Most of the selloff bottomed on Thursday morning. Dispersion was the story.
+ZEC and BTC are about 28 points apart, while ETH, SOL, HYPE, and SUI are within 1.4
+points of each other.
+Figure 3: Token Price Action
+Source: Hyperliquid, Cantor Research. Hourly % change in perp price, Dec 2 8:00am ET through Dec
+3, 5:19pm ET.
+Measured against BTC, every token in our coverage outperformed on the day. The
+spot price of ETH, SOL, HYPE, and SUI tokens gained 9.0%, 7.9%, 11.5%, and 9.1%,
+respectively, on BTC, while ZEC stood out, up 33.3% on the day as of 5:00pm ET.
+Figure 4: Token price ratios.
+In our view, the day's price action is partly a read on perceived preparedness for
+AI, quantum and classical-math threats, and the cleanest signal is ZEC versus BTC.
+We view ZEC as the closest economic comp to BTC, yet the two ended the period at
+4
+ 
+
+December 4, 2026
+ 
+opposite ends of the pack (Figures 3 and 4). We think the difference is preparation:
+Zakura urged retiring ZEC's pairing-based Sapling pool on Nov 26 and proposed Bonsai
+on Dec 3, while BTC has proposals but no activation plan. ETH, SOL and SUI, which all
+have stated post-quantum targets, moved in a tight pack, well ahead of BTC. HYPE,
+which we believe is valued more on cash flow than on a store-of-value narrative, held
+up slightly better than that pack. Figure 5 shows where each ecosystem stands: most
+have at least a proposal or plan, but most dates are goals, not shipped code.
+Figure 5: Where each token ecosystem stands on post-quantum readiness.
+Source: Solana Foundation, Sui (Mysten Labs), Ethereum Foundation, Zakura, Glassnode,
+Cointelegraph, The Block, Shielded Labs, Cantor Fitzgerald Research. Glassnode data as of Nov 10,
+2026.
+The ecosystems differ on three things: what is exposed, which post-quantum
+approach they chose, and how fast they can ship. BTC's largest issue is static: about
+7.1M BTC (~35% of supply) sits in addresses with visible public keys. ETH and SOL use
+pairing-based BLS in consensus, which Justin Drake called "even more exposed" (he
+cited no source), and ZEC's Sapling pool is also pairing-based. ETH, SOL (consensus)
+and ZEC (Bonsai) favor hash-based signatures. SUI offers opt-in ML-DSA accounts
+(lattice-based) plus hash-based vaults, and Solana's recovery keys also support lattice
+schemes. On speed, BTC's BIP-360 needs a soft fork and community consensus and has
+no activation date. SOL and SUI have dated targets, and ETH's EIP-8141 is scheduled
+for Hegotá with no activation date.
+5
+ 
+
+December 4, 2026
+ 
+Stated dates cluster in 2027: SUI (Q1), SOL (Q1 and year-end), the Ethereum
+Foundation's goal of PQ security before end-2027, and Shielded Labs' end-2027 target
+for ZEC. ETH's later dates are looser: the EF's September roadmap says Dec 2029, and
+Drake has said he hopes to finish by Dec 2028. BTC has no date at all. Solid circles are
+announced targets; diamonds are goals, proposals or hopes, not commitments.
+Figure 6: Stated targets vs. proposals, Dec 2026 to 2029
+Source: Solana Foundation, Sui (Mysten Labs), Ethereum Foundation,
+Zakura, Cloudflare, Cointelegraph, The Block, Shielded Labs, Cantor
+Fitzgerald Research.
+Conventional Architecture Is Just As Exposed. The exposure isn't unique to crypto:
+Cloudflare CEO Matthew Prince told followers to "assume anything that uses RSA or
+Elliptic Curve Cryptography," and the NSA's directive covers national security systems,
+not blockchains. Big tech already accounts for most major outages we tracked (57% of
+incidents and 82% of outage hours over 5 years; 56% and 68% excluding CrowdStrike
+(OW, covered by J. Ruykhaver)), and Cloudflare logged the most (11 of 56). The seven
+we reviewed were ordinary operational failures, not AI or attacks.
+"Post-quantum" may also be a misnomer. Prince wrote it is "maybe more
+appropriately called post-AI," and both Cloudflare and the NSA cited frontier AI
+discoveries alongside quantum concerns, though the NSA, CISA and ONCD said recent
+AI advances "do not present an immediate and widespread threat." On Dec 3,
+Ethereum Foundation researcher Justin Drake asserted that an improved classical
+attack on elliptic-curve discrete log exists, but cited no source. Only his runtime
+and strength estimates were labeled "speculative best guesses." We have found no
+confirmation.
+6
+ 
+
+December 4, 2026
+ 
+Figure 7: Major Tech Outages Over The Last Five Years
+* CrowdStrike's 240 hrs is time to ~99% endpoint recovery (~10 days), not a hosted-service outage;
+the faulty update was live ~1 hr. Shares shown with and without it.
+Source: Company post-mortems and status pages (Cloudflare, AWS, Google Cloud, Microsoft Azure),
+network post-mortems and status pages (Solana, Polygon, Arbitrum, Base, Starknet, Sui), third-party
+outage trackers (StatusGator, IsDown, UptimeRobot, ThousandEyes), and press reports (The Block,
+Cointelegraph, The Register, Network World). Window is Dec 2021–Dec 2026, as of Dec 3, 2026.
+Curated major incidents, not an exhaustive count. Hours are time to restoration as reported, with
+no overlap adjustment.
+Digital Asset Treasuries
+Treasury value across our coverage has fallen 7.1% over the last 24 hours to ~$63.7bn,
+with most mNAVs compressing on the day. The coverage median mNAV now stands
+at ~0.94x, with five names trading at a premium to their treasury value. Shares
+underperformed their treasuries at nearly every name. MSTR (OW, covered by R. El-
+7
+ 
+
+December 4, 2026
+ 
+Assal) fell 14.2% against a 9.1% decline in its treasury. PURR (OW) and HYPD (OW) were
+the only names where shares fell while treasuries rose. HYPE gained 2.3%, but PURR
+fell 2.2%, and its mNAV compressed 6.5% to 0.87x, while HYPD's mNAV compressed
+4.6% to 0.52x, the lowest multiple in coverage. SUIG's (OW) mNAV compressed the
+most, falling 13.0% to 0.64x as shares fell 11.6% against a 0.5% drop in treasury value.
+8
+ 
