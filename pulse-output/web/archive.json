@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-07T14:09:10.068329Z",
+  "updated_at": "2026-12-08T14:09:10.178762Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-08T14-04-14Z",
+      "filename": "2026-12-08T14-04-14Z.md",
+      "title": "Selling runs into Fed",
+      "date_utc": "2026-12-08",
+      "pdf_count": 479,
+      "themes": [],
+      "archive_sha": "cc86c282f197ea4865801394d545cb4928530bdf",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-08T14-04-14Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-08T14-04-14Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-07T14-04-22Z",
       "filename": "2026-12-07T14-04-22Z.md",
@@ -477,14 +489,6 @@
       "target_channels": "",
       "archive_sha": "9f84fb1541469564ff91048e99f2188f163bcced",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-10T14-06-50Z.html"
-    },
-    {
-      "ts": "2026-09-09T14-07-56Z",
-      "filename": "2026-09-09T14-07-56Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-09T14-07-56Z.md",
-      "target_channels": "",
-      "archive_sha": "6287fc7018051f316d541e7a3a5e4be6e89c568d",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-09T14-07-56Z.html"
     }
   ]
 }
