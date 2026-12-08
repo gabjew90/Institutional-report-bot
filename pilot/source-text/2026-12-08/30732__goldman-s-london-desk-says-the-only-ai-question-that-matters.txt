@@ -1,0 +1,206 @@
+ 
+Goldman's London Desk Says The Only AI Question 
+That Matters Still Has No Answer 
+ 
+BY TYLER DURDEN 
+MONDAY, NOV 30, 2026 - 08:15 PM 
+The AI trade got everything it asked for into year-end: the financing deals, the earnings, the IPO, 
+even Jensen's return. 
+Multiples shrugged at all of it. 
+That is the starting point of "POINTS - Stalling", the latest note from Goldman's London 
+franchise sales desk (available to pro subs), in which Edoardo Lorenzo Greco comes back from 
+a few weeks away to find that the one question driving EPS growth and equity performance 
+hasn't moved an inch: 
+... can AI capex be truly monetized? I will start from the conclusion: the tension between the 
+need to add compute capacity and the urge to use it as efficiently as possible has never been 
+greater. 
+In other words, the market spent two years paying up for more compute, and it is now being 
+asked to pay for compute that gets used less wastefully. Those are two very different trades, 
+and as regular readers know (we have called AI a debt story since last October), only one of 
+them services the debt. 
+The IPO Changed The Question 
+Greco's sharpest observation is about the listing everyone had been waiting for, which put the 
+scrutiny of public markets on the business model of a pure frontier-model operator, one that 
+rents its capacity from the hyperscalers. (He doesn't name it. Goldman's US desk did mention 
+that ANT got its first index add at Wednesday's close and that it bought more than 2 million 
+shares for clients, so draw your own conclusions.) 
+His point is simple. A company that rents its compute has every incentive to stretch that 
+committed capacity as far as it will go, packing more monetizable work into each GPU, and to 
+move the debate away from who owns the most chips and toward whose model design is better. 
+ 
+
+ 
+That's perfectly rational for the tenant. For the landlord whose cloud backlog is built on those 
+commitments, well, it's a different story: 
+it remains a waiting game to see how much of that compute capacity gets used for monetizable 
+use cases, and at which pace. If the pace of monetization (and utilization of that compute) turns 
+out to be smoother and lower than expected, investors will have to solve on what it means for 
+the pace of future cloud growth, and not only for the fact that the level of capex is slowing (i.e 
+the bullish case of improving margins as AI adoption drives revenue for the hyperscalers). 
+Translation: if utilization and monetization ramp more slowly than hoped, investors stop asking 
+whether capex slows (which was supposed to be the bullish margin story) and start asking what 
+it means for cloud growth itself. Greco adds that the relentless underperformance of the 
+neoclouds may be sending the same signal, namely less scarcity for the most advanced 
+compute than everyone hoped, although he concedes that much tighter financial conditions 
+could be the real culprit there. 
+If this sounds familiar, it should. A day later Goldman's Rich Privorotsky made the supply-side 
+version of the same argument, which we covered on Friday in "China's National Team Sparks A 
+15% Rip": running AI models has become roughly 3x to 15x cheaper and faster in a year, 
+smarter models are used to design leaner ones, and the whole thing looks uncomfortably 
+familiar: 
+This looks uncomfortably like telecom in 2000: investors correctly predicted that internet traffic 
+would explode, but new fiber technology dramatically multiplied network capacity, wholesale 
+bandwidth prices collapsed and the companies laying the cables did not fare well. The danger 
+today is not that people will stop using AI it is that computing becomes so cheap so quickly that 
+data center investments fail to generate the returns investors are counting on (ie arguments on 
+supply and revenues' are the same). 
+The demand side isn't cooperating either. Last week Ramp's CEO said that AI's Jevons paradox 
+broke, and over the weekend, we showed that AI usage is exploding but nobody's paying more. 
+Privorotsky, to his credit, asked clients to send him rebuttals. We'd like to read them too. 
+Too Many GPUs, Priced Accordingly 
+Greco says he deliberately skipped the debate over whether semis are heading into oversupply, 
+since in his view the market has already priced too much of it. His colleague Sean Johnstone on 
+the TMT specialist sales desk didn't skip it, and the pricing data in his Thursday note are 
+probably why the question won't go away. 
+ 
+
+ 
+According to Johnstone, SpaceX has cut spot rates for smaller clusters of Nvidia (NVDA) B200 
+and B300 GPUs to $10-12 per GPU-hour from $15-15.50, roughly a 28% cut at the midpoint. 
+Separately, SemiAnalysis says SpaceX is offering other customers part of the cluster it currently 
+rents to Anthropic, available as early as 2027, at around $5 per GPU-hour. Johnstone wonders 
+if that's just Elon negotiating in public, cautions that small spot bookings say little about where 
+large contracts are heading, and points out that the SemiAnalysis spot composites are still 
+trending higher (chart SemiAnalysis, via Goldman): 
+ 
+Maybe. But readers have watched this movie from the first reel: we covered the GPU landlord 
+blinking, and then the fire sale of Asia's orphaned China GPUs after the new BIS rule, a 
+secondary-market flood that Johnstone's note also describes. We had been asking about it for a 
+while: 
+Equity investors can argue about whether the glut is temporary. The credit market has its own 
+view: 
+CoreWeave five-year CDS is around 1,314bp, implying roughly a 68% probability of default over 
+five years, while its bonds yield close to 18%. Oracle's five-year CDS is around 356bp and 
+SoftBank's is 501bp, with record CDS levels at Oracle and Alphabet suggesting concerns are 
+spreading to higher-quality names. 
+That's a 68% implied probability of default within five years at the poster child of the neocloud 
+model, CoreWeave (CRWV), whose bonds yield close to 18%. Gartner, you'll recall, thinks over 
+80% of neoclouds will fold, and with Oracle (ORCL) and Alphabet (GOOGL) protection at record 
+levels, the worry is no longer confined to the levered renters.  
+ 
+
+ 
+Europe Prices The 2027 Air Pocket 
+The same doubts have reached the picks-and-shovels names in Europe. Jeremy Elster of 
+Goldman's European industrials desk wrote on Thursday that after Nvidia halted chip shipments 
+to Southeast Asia and billions in data center deals ground to a halt, a data center order air 
+pocket for some period of 2027 is now the base case, and that the question he hears most from 
+clients is what they can buy that is defensive, relatively AI-agnostic and hasn't already run. Even 
+Rolls-Royce got hit, a victim of contagion from the AI trade into power systems. Diversification at 
+its finest. 
+It fits with what we've seen elsewhere this week: Nomura sees its own air pocket in 2028, and 
+Goldman's own power team has half of that year's capacity additions not yet under construction, 
+as we discussed earlier today in "Half Of 2028 Is Still A Drawing". 
+In a separate note on Wednesday, Greco flagged the damage: European industrials exposed to 
+data centers and semis now trade at 15.6x 12-month forward EV/EBIT, down from a peak of 
+23.6x in May, even though organic growth and margin estimates have not come down and are 
+still expected to pass their historical peaks in the near term. The worry, he says, is the lack of 
+visibility into 2028; the 2027 numbers look safe enough. Greco's description of the tape: 
+A few weeks ago everyone would have considered a bargain to pick up some Schneider flat on 
+the year but the narrative of trimming everything in the AI postcode is relentless. Top-down 
+investors point to a trifecta of clouds as tariffs are back hitting the headlines, Fed is yet to give a 
+last hawkish tilt before any pivot, global manufacturing PMIs are softening…miners, copper, GS 
+Global 800V DC baskets are all getting punished today. 
+So what is priced in? That's the subject of a normalization analysis by Goldman analyst Daniela 
+Costa [MARKETDESK LINK] (also available to pro subs), which comes at the question from four 
+angles: i) a return to normal cycles versus the historical premium, ii) the hit to multiples from a 
+50%, 25% or 10% drop in data center and semis sales, iii) how much of today's EV is justified 
+by non-AI sales, and iv) the multiple implied for each company's AI business. 
+The headline: normalizing earnings to historical trends implies about 20% EBIT downside, which 
+equates to a 68% drop in data center sales on average. For five of the eleven names, it would 
+take a complete end to data center sales: 
+ 
+
+ 
+ 
+And looked at through valuation, the data center businesses are actually a drag: on Goldman's 
+numbers the average one is being valued at only around 10x EV/EBIT. Strip the data center 
+business out altogether and Siemens would have just 1% downside, while VAT Group would 
+lose 69%: 
+ 
+Putting the methods together, ABB, Accelleron and Wartsila screen as carrying the most 
+AI-related valuation risk, while Schneider, Siemens and Atlas Copco are already pricing 
+normalization: 
+ 
+
+ 
+ 
+Greco's order of preference is equipment names first, then data center power, with 
+semis-exposed names a distant last since client flows show no desire whatsoever to add semis. 
+If you only wanted one, the desk's pick is Siemens, on the back of the non-data center growth 
+Goldman pencils in out to 2029: 
+ 
+A Very Clean Deck (Of Shorts) 
+Back to Thursday's note, where Greco's summary of the month is grim: more uncertainty for the 
+next few weeks, high volatility and significant performance destruction in AI and momentum 
+trades. Fundamental TMT long/short funds are down 7.6% month-to-date, and on Wednesday 
+systematic long/short managers lost 1% in a single session (a -2.4 standard deviation event, per 
+Johnstone) with two-thirds of funds printing negative alpha. That was the day the SOX fell as 
+much as 8% intraday before closing just 0.65% lower. From its early-autumn high to this month's 
+low, the index lost roughly 36% (Bloomberg chart via Goldman): 
+ 
+
+ 
+ 
+With elevated vol and (at the time) five trading weeks left in the year, Greco doesn't see a recipe 
+for adding risk. He also thinks it's too risky to trade a dovish pivot when December is almost 
+certain to deliver a Fed hike, followed by another in March, even if markets have already done 
+much of Warsh's work for him. His conclusion: 
+Adding all of these together: those are likely to keep us in an environment of "bear" market 
+rallies (bear in mind that GSR doesn't envisage any recession), with nets to stay low… 
+The one thing the bulls have going for them is that positioning is, as Greco puts it, very clean. 
+According to Goldman's Prime Book (charts first circulated by John Flood on Wednesday), AI 
+stocks' share of total hedge fund net exposure is the lowest since September 2025, the AI 
+long/short ratio is the lowest since October 2024, and AI shorts as a share of global gross 
+exposure are at multi-year highs (chart source GS Prime Book): 
+ 
+Goldman's Hedge Fund Crowding Monitor says the same thing in z-scores. Short crowding in 
+semis rose to 0.72, the 99th percentile, while in the bank's Broad AI basket it nearly doubled in 
+two weeks: 
+ 
+
+ 
+ 
+None of which will shock anyone who read Goldman's Coppersmith last weekend, when he 
+found that hedge funds have puked while everyone else hasn't, or the bank's warning that the 
+machines had $100 billion more to sell. 
+So Who Blinks First: The Analysts Or The Shorts? 
+Which brings us to the line Greco borrows, in both of his notes this week, from Goldman's US 
+tech trader Peter Bartlett, who sums it up: 
+"now that most of the expected-positive AI catalysts into YE have hit (financing deals, earnings, 
+IPOs, Jensen's return, etc)... and most of which failed to breathe meaningful life back into 
+multiples, the question is now are we waiting for estimate CUTS before Semis / AI-Infra can 
+bottom?" 
+He isn't alone in asking. As we noted in "Giving Thanks For The Trump Put" this weekend, 
+Morgan Stanley's thematic team is telling clients to wait for revision cuts before adding risk, on 
+the very same pages where Mike Wilson calls the capitulation a fat pitch. Meanwhile, semis 
+EPS estimates sit at a record and the numbers for Europe's data center suppliers haven't been 
+cut. So the multiples have collapsed, the shorts are at multi-year highs... and the numbers that 
+would justify either haven't moved. 
+Tactically, that probably means the next big move is a squeeze: positioning this lopsided, a vol 
+reset and Privorotsky's own tactical bullishness all point the same way, and Greco himself is 
+braced for bear market rallies. But a squeeze doesn't answer the question he opened with. Our 
+view is that the cuts come before the bottom does, because "are we waiting for estimate CUTS 
+before Semis / AI-Infra can bottom?" is the kind of question a trader only asks once he knows 
+ 
+
+ 
+the answer. There's also Jensen Huang's Congressional hearing next week, and a Fed that is 
+hiking into all of it. 
+Then again, when the tenant's best idea is to use less of what the landlord borrowed to build, 
+somebody's estimates are wrong. 
+Much more in the full Greco "POINTS - Stalling" note, available to pro subs. 
+ 
+ 
+ 
+ 
