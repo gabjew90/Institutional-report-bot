@@ -1,0 +1,704 @@
+{
+ "brief": "Jensen Huang resigned as Nvidia CEO on 12 November amid revelations about his private life and suspicions of Chinese espionage; Nvidia fell up to 14% intraday and the S&P 500 entered correction. The board reinstated him on 23 November citing input from senior US government levels, and Trump said he convinced them. Nvidia then gained 30% in a session (about $950bn of market value), with the Nasdaq up 6.8% and the S&P 500 up 4.7%, with no change to earnings estimates. The note reads this as AI's first bailout: a legal/regulatory rescue of the buildout's keystone, not a financial one, fitting a pattern of US government stakes in Intel, MP Materials, Lithium Americas and US Steel. Nvidia is systemic through its financing role ($30bn in OpenAI, a $500bn vendor-credit pool) and because the wealthiest 10% of US households drive about half of consumption and hold most equities, making a crash a wealth shock. But the note argues the rally is about positioning, not fundamentals: AI circular-financing stocks stayed down, bonds and credit barely moved, the Fed is still expected to hike, and earnings estimates still look too high. Conclusion: AI may be too big to fail, not too big to fall.",
+ "cards": [
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note frames Washington's rescue of Nvidia's CEO as AI's first bailout, but says markets should not mistake it for a cure.",
+   "anchor": "Washington's rescue of Nvidia's CEO is AI's first bailout, but markets should not mistake it for a cure.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note's central conclusion is that Washington has acknowledged the AI buildout has become too strategically important to fail, and that Huang himself is treated as too indispensable to lose.",
+   "anchor": "Washington has acknowledged that the AI build-out has become too strategically important to fail, and that Huang himself is treated as too indispensable to lose.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note's sober reading of 23 November's market action is that Huang's return buys time rather than changing the AI narrative.",
+   "anchor": "A sober reading of the market action on 23 November suggests that Huang's return buys time rather than changing the AI narrative.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Jensen Huang resigned as Nvidia CEO on 12 November amid revelations about his private life and suspicions of Chinese espionage.",
+   "anchor": "resignation on 12 November, amid revelations about his private life and suspicions of Chinese espionage,",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Nvidia's board unanimously approved Huang's reinstatement as CEO on 23 November.",
+   "anchor": "his reinstatement at the head of Nvidia, approved unanimously by the board on 23 November.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Nvidia's board said it received input from senior levels of the United States government before concluding Huang's return posed no national security risk.",
+   "anchor": "received input from \"senior levels of the United States government\" before concluding that Huang's return posed no national security risk.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note's first explanation is that Nvidia, both a supplier to and a financier of the AI boom, was deemed too big to fail.",
+   "anchor": "Nvidia, both a supplier to and a financier of the AI boom, was deemed",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note's second explanation is that Huang enjoys exceptional influence within the US administration, which it says offers little reassurance.",
+   "anchor": "The second, that Huang enjoys exceptional influence within the US administration, offers little reassurance.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note compares the standing ovation Huang received to the celebrations that followed the rescue of Silicon Valley Bank's depositors in March 2023.",
+   "anchor": "recalls the celebrations that followed the rescue of Silicon Valley Bank",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Evercore research called Huang's reinstatement AI's first bailout, not of a balance sheet but of the architecture supporting a trillion-dollar industrial buildout.",
+   "anchor": "\"This is AI's first bailout \u2014 not of a balance sheet, but of the architecture supporting a trillion-dollar industrial buildout.\"",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Nvidia fell up to 14% intraday on 12 November, losing about $182bn of value in the session, after Huang's resignation.",
+   "anchor": "Nvidia falls up to 14% intraday, losing about $182bn of value in the session.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "On 17 November Nvidia reported quarterly revenue of $115.8bn, up 103% year on year, and the stock sell-off continued regardless.",
+   "anchor": "Nvidia reports quarterly revenue of $115.8bn, up 103% year on year, and the sell-off continues.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The S&P 500 entered a correction after seven straight losing sessions in the week of 16 November.",
+   "anchor": "The S&P 500 enters correction after seven straight losing sessions.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "On 23 November Nvidia's board reinstated Huang after US government input, Trump said he convinced them, and Nvidia rose 30% while the Nasdaq gained 6.8% and the S&P 500 gained 4.7%.",
+   "anchor": "Board reinstates Huang after US government input; Trump: \"I convinced them.\" Nvidia +30%, Nasdaq +6.8%, S&P 500 +4.7%.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "On 23 November Nvidia gained 30% and added about $950bn of market value in a single session with no change to earnings estimates.",
+   "anchor": "Nvidia gained 30%, adding some $950bn of market value in a single session without any change to earnings estimates.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Since 2025 Washington has taken stakes or special rights in about a dozen strategic companies, including roughly 10% of Intel, 15% of MP Materials, 5% of Lithium Americas and a golden share in US Steel.",
+   "anchor": "roughly 10% of Intel, 15% of MP Materials, 5% of Lithium Americas and a golden share in US Steel.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "More than $10bn of US public money has been converted into equity stakes in strategic companies since 2025.",
+   "anchor": "More than $10bn of public money has been converted into shares.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FISCAL",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note frames the shift as one from free-market capitalism toward a politically directed model in which proximity to power becomes a factor in valuing a company.",
+   "anchor": "proximity to power becomes a factor in its own right when valuing a company.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Nvidia invested $30bn in OpenAI this year and more than $40bn in AI equity overall.",
+   "anchor": "invested $30bn in OpenAI this year and more than $40bn in AI equity overall",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "In August Nvidia set up a $500bn pool with financial partners to help customers buy its chips on credit.",
+   "anchor": "and in August set up a $500bn pool with financial partners to help customers buy its chips on credit.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says that if Nvidia wobbles, it is not one company falling but the keystone of a web of cross-financing linking AI labs, data-centre operators, power suppliers and private credit.",
+   "anchor": "it is not one company falling but the keystone of a web of cross-financing linking labs, data-centre operators, power suppliers and private credit.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says Washington lets Nvidia sell less advanced chips to China while keeping its most powerful products under control, making the chips a bargaining chip with Beijing.",
+   "anchor": "Washington lets less advanced products be sold to China while keeping the most powerful ones under control.",
+   "topic": "Nvidia chip diversion to China",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "According to Moody's Analytics, the top 10% of US households now account for almost half of consumer spending, the highest share since at least 1989.",
+   "anchor": "the top 10% of US households now account for almost half of consumer spending, the highest share since at least 1989.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "Nvidia alone represents 6% to 8% of the S&P 500, so a crash in the stock would deliver a wealth shock to the households that underpin US consumption.",
+   "anchor": "Nvidia alone representing 6% to 8% of the S&P 500",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note describes the 'Trump put' as the belief that the White House will step in, through words, trade policy, or corporate governance as in the Nvidia case, to stop markets from falling too far.",
+   "anchor": "the belief that the White House will step in, through words, trade policy or, as here, corporate governance, to stop markets from falling too far.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "A basket of stocks exposed to AI circular financing has fallen sharply from its mid-2026 peak, and Anthropic's IPO kept lagging even as other AI names rallied.",
+   "anchor": "A basket of stocks exposed to AI circular financing has fallen sharply from its mid-2026 peak, and Anthropic's IPO kept lagging",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "On 23 November longer-dated Treasuries rallied and the yield curve flattened, a sign the equity bounce did not come with higher growth expectations.",
+   "anchor": "Longer-dated Treasuries rallied and the yield curve flattened on the same day, a sign that the equity bounce did not come with",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "UST",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "After the 23 November close, outlooks from companies across the AI hardware chain fell short of what the market was pricing.",
+   "anchor": "After the close, outlooks from companies across the AI hardware chain fell short of what the market was pricing.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "High-yield spreads, which had widened markedly the previous week, tightened by only a few basis points after Huang's reinstatement, signalling credit barely moved.",
+   "anchor": "High-yield spreads, which had widened markedly the previous week, tightened by only a few basis points.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says markets are pricing two, possibly three, rate hikes by June, and that the Fed is not part of the 'Trump put'.",
+   "anchor": "Markets are pricing two, possibly three, rate hikes by June.",
+   "topic": "Fed hiking path and equity risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "by June"
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note argues a political rescue that postpones the reckoning in runaway AI capital spending makes further Fed tightening more likely, not less, just as AI companies need to raise vast amounts of capital.",
+   "anchor": "makes further tightening more likely, not less,",
+   "topic": "Fed hiking path and equity risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says earnings expectations for the S&P 500 over the next few years still look elevated and are likely to need resetting lower.",
+   "anchor": "still look elevated and are likely to need resetting lower.",
+   "topic": "earnings estimate bubble",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "next few years"
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says tech earnings revisions are the number to watch.",
+   "anchor": "Tech earnings revisions are the number to watch.",
+   "topic": "earnings estimate bubble",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says Nvidia and neoclouds are immediate beneficiaries of the perceived political backstop and lower ecosystem financing risk from Huang's reinstatement.",
+   "anchor": "Immediate beneficiaries of the perceived political backstop and lower ecosystem financing risk.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says frontier AI labs face growing pressure on pricing power from open-weight models that Nvidia actively supports.",
+   "anchor": "Growing pressure on pricing power from open-weight models that Nvidia actively supports.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says Broadcom and custom silicon are potential long-term winners as hyperscalers seek to reduce dependence on a single, now politically entangled, supplier.",
+   "anchor": "Potential long-term winners as hyperscalers seek to reduce their dependence on a single, now politically entangled, supplier.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note calls Meta the strategic swing vote between competing AI camps.",
+   "anchor": "The strategic swing vote between competing AI camps.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says credit markets are the better barometer than share prices for whether AI financing stress is really easing.",
+   "anchor": "The better barometer: spreads, not share prices, will show whether financing stress is really easing.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note warns that if investors believe the state will not let Nvidia or AI as a whole fail, they will underprice risk, as with the 2008 too-big-to-fail banks.",
+   "anchor": "If investors believe the state will not let Nvidia, or AI as a whole, fail, they will underprice risk.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note argues a compressed risk premium pulls more capital into the same assets while circular financing inflates apparent demand for chips, risking a bigger bubble.",
+   "anchor": "A compressed risk premium pulls more capital into the same assets, while circular financing inflates apparent demand for chips.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says Nvidia itself is not especially expensive, trading at about 12 times forward earnings at the low of the crisis.",
+   "anchor": "Nvidia itself is not especially expensive, at about 12 times forward earnings at the low of the crisis;",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says the fragility lies downstream, among indebted AI customers whose solvency depends on the cycle continuing.",
+   "anchor": "the fragility lies downstream, among indebted customers whose solvency depends on the cycle continuing.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says a board that rejected the founder's return and then reversed course after presidential pressure raises questions about its independence.",
+   "anchor": "and then reversed course after presidential pressure raises questions about its independence.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note says Democrats have announced congressional investigations into Nvidia's board reversal.",
+   "anchor": "about its independence. Democrats have announced congressional investigations.",
+   "topic": "Nvidia political bailout",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note warns that for foreign investors, America's economic rule of law, long a pillar of US exceptionalism, is becoming a political variable.",
+   "anchor": "For foreign investors, America's economic rule of law, long a pillar of US exceptionalism, is becoming a political variable.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note argues the more indispensable Nvidia becomes to Washington, the harder it will be for Nvidia to remain independent of Washington on China sales, pricing or capital allocation.",
+   "anchor": "The more indispensable Nvidia becomes to Washington, the harder it will be for Nvidia to remain independent of Washington, on China sales,",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note's bottom line is that government support may reduce the risk the AI investment cycle ends prematurely while increasing the risk that it ultimately goes too far.",
+   "anchor": "Government support may reduce the risk that the AI investment cycle ends prematurely, while increasing the risk that it ultimately goes too far.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Syz Private Banking",
+   "document": "Focus 261201 BlackJacketSwan",
+   "claim": "The note concludes that AI may have become too big to fail, but that does not make it too big to fall.",
+   "anchor": "AI may have become too big to fail. That does not make it too big to fall.",
+   "topic": "Nvidia political bailout",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/30695__focus-261201-blackjacketswan.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 48,
+  "matched": 48,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
