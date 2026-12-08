@@ -1,0 +1,416 @@
+M
+ Global Idea
+Digital Assets
+Trust, but Upgrade: What the 
+NSA Warning Means for Bitcoin
+The NSA's warning puts a known long-term risk on the clock, but 
+no public finding shows a practical attack. The cryptography risk 
+is shared with banks; the lack of recourse is not. Bitcoin's test is 
+whether governance can upgrade in time; tokenized assets with 
+built-in controls are better insulated.
+Morgan Stanley & Co. International plc+
+Felix Stratmann
+Equity Strategist
+ Felix.Stratmann@morganstanley.com  
+  +44 20 7677-0365 
+Morgan Stanley & Co. LLC
+Michael J. Cyprys, CFA, CPA
+Equity Analyst
+ Michael.Cyprys@morganstanley.com  
+  +1 212 761-7619 
+James E Faucette
+Equity Analyst
+ James.Faucette@morganstanley.com  
+  +1 212 296-5771 
+Kade O'Reilly
+Research Associate
+ Kade.O'Reilly@morganstanley.com  
+  +1 212 761-2913 
+Barron Thomas
+Research Associate
+ Barron.Thomas@morganstanley.com  
+  +1 212 761-2624 
+On Dec 2, the NSA urged operators of US national security systems to accelerate 
+post-quantum upgrades. It cited private disclosures from AI firms but left the 
+affected systems unnamed. We see little change in the near-term risk to Bitcoin.
+AI could reduce the computing power needed to forge Bitcoin signatures. Known 
+quantum attacks still require hardware beyond today’s capabilities.
+About 7M BTC sit in addresses with visible public keys, including ~1.7M in early-
+era outputs, many presumed lost. Whether those coins are eventually stolen or 
+frozen, effective supply changes. A contested upgrade could split the chain, forcing 
+exchanges, custodians and ETF issuers to choose which to support. 
+Tokenized assets are better insulated. For most tokenized funds and other assets, 
+the wallet key is an access credential rather than the asset itself, and control 
+mechanisms can correct unauthorized transactions. 
+Looking ahead… Benign scenario: Independent experts establish that the findings 
+have no practical bearing on Bitcoin signatures. Price bounces back and macro takes 
+over as the key driver, per our outlook. Base case: Ambiguity: The affected systems 
+remain undisclosed, but no practical attack on Bitcoin emerges. Uncertainty persists 
+and prevents prices from recovering.  Adverse: Independent work shows that 
+recovering a Bitcoin key is feasible with attainable resources and within a relevant 
+Morgan Stanley does and seeks to do business with 
+companies covered in Morgan Stanley Research. As a result, 
+investors should be aware that the firm may have a conflict of 
+interest that could affect the objectivity of Morgan Stanley 
+Research. Investors should consider Morgan Stanley 
+Research as only a single factor in making their investment 
+decision.
+For analyst certification and other important disclosures, 
+refer to the Disclosure Section, located at the end of this 
+report.
++= Analysts employed by non-U.S. affiliates are not registered 
+with FINRA, may not be associated persons of the member 
+and may not be subject to FINRA restrictions on 
+communications with a subject company, public appearances 
+and trading securities held by a research analyst account. 
+Key Takeaways
+Bitcoin fell as much as 14% to $50,900 after the NSA urged faster upgrades to 
+prepare for post-quantum cryptography. 
+No public finding shows Bitcoin's signatures are affected. The NSA did not say 
+which algorithms are affected, and US agencies see no immediate threat.
+Key risk is that AI could uncover mathematical shortcuts or reduce the compute 
+necessary to break the  digital signatures that authorize Bitcoin payments.
+We see HOOD’s selloff as an attractive entry point, while quantum concerns 
+could stall the crypto trading recovery and put GEMI and COIN estimates at risk. 
+For CRCL, we see a material slowdown in crypto trading as an incremental risk to 
+our $34 PT, while GLXY’s valuation is largely tied to its AI data center 
+opportunity.
+December 3, 2026 07:56 PM GMT
+
+M
+ Global Idea
+2
+timeframe. An even sharper repricing becomes more likely. 
+
+M
+ Global Idea
+Morgan Stanley Research
+3
+Same Risk, New Urgency
+Bitcoin fell as much as 14% to about $50,900 on December 3, its lowest level since 
+August 2024. The NSA’s warning landed in an already weak market: US spot bitcoin ETFs 
+had recorded about $4.2 billion of outflows over the ten trading sessions through 
+December 1. The outstanding question is whether the discoveries disclosed to the US 
+government affect the signatures Bitcoin uses to authorize payments. No public 
+finding has established that they do. We believe the probability of quantum computers 
+and/or AI being able to crack Bitcoin is probably not meaningfully higher than it was 
+before, but long-term concerns have been brought to the forefront, which we discuss 
+below.
+What Changed this Week?
+December 2:  The US National Security Agency (NSA) disclosed a reason for urgency but 
+left the affected systems unnamed. It urged operators of US National Security Systems to 
+accelerate their transition to post-quantum cryptography, citing private disclosures from 
+AI companies about cryptography already in use. A joint US government statement 
+assessed that the advances pose no immediate, widespread threat. Neither statement 
+identified the algorithms involved or linked the warning to Anthropic’s papers. Eight 
+technology companies backed faster adoption of US post-quantum standards. UK, 
+Australian, and German authorities also urged organizations to proceed with migration. 
+November 30: Anthropic published results on how its AI models helped identify a new 
+quantum attack on certain lattice problems, mathematics used in some post-quantum 
+standards. At the settings used in practice, independent cryptographers found that the 
+proposed attack requires far more computation than existing approaches. However, 
+Bitcoin uses different mathematics for its signatures and is not directly impacted. 
+How AI and Quantum are Converging
+AI can help discover a mathematical shortcut. Whether it needs a quantum computer 
+depends on the shortcut. Anthropic’s November result would require one. However, AI 
+can also help researchers find weaknesses in algorithms or software running on ordinary 
+computers. 
+For Bitcoin, the established quantum threat is more specific: a sufficiently powerful 
+machine could use a known method, Shor’s algorithm, to derive a private signing key 
+from its public counterpart. Someone with that key could authorize a payment the 
+network would accept. Bitcoin mining relies on different mathematics.
+How far off is that capability? Google estimated in March that a future superconducting 
+quantum computer could recover a Bitcoin key in minutes using fewer than 500,000 
+physical qubits under specified assumptions. That was roughly a 20-fold reduction in the 
+estimated hardware required. Morgan Stanley’s semiconductor team finds that vendor 
+roadmaps cluster around 2029-30 for early fault-tolerant machines (see Global 
+Technology: Hardware Quantum Security – Building Defenses for Q-Day and Beyond (17 
+Aug 2026)). Recovering a Bitcoin key at useful speed is a more demanding milestone with 
+no reliable date.
+
+M
+ Global Idea
+4
+Why Bitcoin and Crypto is Exposed
+Bitcoin's signatures use elliptic-curve cryptography (secp256k1), which a large 
+quantum computer could break; its mining does not depend on it. About 7M BTC sit in 
+addresses whose public keys are already visible, including ~1.7M in early-era outputs, many 
+presumed lost. No capable quantum machine exists, but AI adds a less predictable 
+channel: better mathematics that may not need quantum hardware at all.
+If the cryptography behind Bitcoin and other blockchains fails, much larger markets 
+than digital assets are at risk; the NSA announcement did not even mention crypto. 
+Banks, payment networks and many online accounts rely on the same math. However, the 
+difference is what happens after a failure. In crypto, control of the private key is the 
+asset. If someone derives the key and moves the coins, there is no mechanism to reverse 
+the transaction or restore the holder. In intermediated finance, the holder has a legal claim 
+against an institution, backed by regulation, insurance and the ability to reverse or reissue. 
+Cryptography was long assumed to be the safe part of decentralized systems, so this goes 
+to the core of the trust proposition.
+Governance of Decentralized Systems Is the Real Risk
+A bank can mandate an upgrade. Bitcoin has no central authority that can mandate 
+migration. A rule change requires broad adoption, and protecting existing balances may 
+still require holders to move their coins. That process is slow by design: Taproot, an 
+uncontroversial upgrade, took nearly four years from proposal to activation and remains 
+Bitcoin's most recent rule change. 
+Bitcoin has three decisions to make: 
+1. Which post-quantum signature to adopt (all are far larger than today's)
+2. How to activate the change without splitting the chain
+3. What to do with coins that never move (the most difficult)
+The leading quantum proposal, draft BIP-360, would reduce exposure for coins moved to 
+a new payment format by hiding public keys until coins are spent. However, it does not 
+itself add a post-quantum signature, so it leaves pending transactions exposed and 
+depends on a separate signature proposal that has not yet been written. A second draft, 
+BIP-361, envisages tightening the rules for spending older coins roughly five years after 
+activation, with owners able to recover restricted coins by proving they hold the wallet's 
+seed phrase. No such recovery path is known for the ~1.7M BTC in early-era outputs, 
+including coins attributed to Satoshi Nakamoto. BIP-361's lead author has said it is not 
+ready for adoption until a post-quantum signature scheme achieves consensus, and critics 
+argue that freezing unmigrated coins would breach Bitcoin's property-rights guarantee.
+Why it matters to holders. A contested change could split the chain, forcing exchanges, 
+custodians and ETF issuers to choose which to support. Ethereum is better placed: it 
+upgrades on a regular schedule and plans to let accounts switch individually once 
+supporting protocol upgrades are in place.. 
+Other networks offer a sense of the lead time. Ethereum is testing changes across 
+wallets, validators, and data verification, with a 2029 internal deadline. Stellar already lets 
+
+M
+ Global Idea
+Morgan Stanley Research
+5
+smart-contract wallets verify post-quantum signatures and targets 2027 for traditional 
+accounts to opt in. Solana has demonstrated post-quantum approvals in a shared wallet, 
+Canton partners are testing them, and Ripple targets 2028 to propose a native 
+amendment and begin transitioning the XRP Ledger. In each case, protecting a wallet is 
+one step toward protecting the network as a whole.
+How Does this Impact Tokenized Assets?
+A forged signature could disrupt transfers of a tokenized security without 
+permanently depriving the investor of ownership. Many tokenized fund shares are 
+registered to identified investors, so possession of a wallet key alone does not establish 
+legal ownership. BlackRock’s BUIDL restricts transfers to approved investors, and 
+Franklin’s OnChain U.S. Government Money Fund gives its transfer agent authority to 
+correct unauthorized transactions. For institutions, the immediate risks include delayed 
+settlement and time spent reconciling ownership records. Recovery also depends on the 
+issuer or transfer agent retaining control of the keys it uses to restrict transfers and make 
+corrections.
+The key distinction from Bitcoin is that, for tokenized funds and securities, the wallet 
+key is an access credential, not the asset itself.
+Market Impact and Outlook
+Bitcoin fell as much as ~14% on December 3 to about $50,900, its lowest since August 
+2024, with >$2B of leveraged positions liquidated over the last 24 hours. The move hit a 
+market already weakened by record ETF outflows in November and a near-certain Fed 
+hike. 
+The most immediate technical catalyst would be greater specificity about the private 
+disclosures. Clarification from the agencies or the labs about which systems are affected, 
+followed by independent expert assessment, would help investors judge the implications 
+for Bitcoin.
+Scenarios from here:
+• Benign: Independent experts establish that the findings have no practical bearing 
+on Bitcoin signatures. 
+° The immediate security concern eases, prices could bounce back, and leaves 
+ETF flows and macro conditions, including the pace of Fed rate hikes, as the 
+more important near-term drivers. See Digital Assets: Crypto Market Outlook 
+2027: Bruised, Not Broken (30 Nov 2026).
+• Base: Ambiguity: The affected systems remain undisclosed, but no practical attack 
+on Bitcoin emerges. 
+° Uncertainty persists and could weigh on prices. A tested migration plan with 
+visible wallet and custodian support could help restore confidence.
+• Adverse: Independent work shows that recovering a Bitcoin key is feasible with 
+attainable resources and within a relevant timeframe. 
+° An even sharper repricing becomes more likely. Developers and holders face 
+pressure to accelerate migration and decide how to treat unmoved coins.
+
+M
+ Global Idea
+6
+Implications for Stocks  
+Michael Cyprys, Kade O'Reilly, Barron Thomas - US Brokers, Asset Managers & Exchanges
+For HOOD (OW), we think the selloff is overdone given limited direct exposure to self-
+custody. The headlines have the clearest read-through to Robinhood Wallet (self-custody) 
+and activity on Robinhood Chain. Robinhood Wallet is a small part of HOOD’s crypto 
+footprint and self-custodied balances are excluded from reported crypto AUC. We see 
+limited direct impact on how customers trade crypto on the platform. The bigger risk is a 
+sustained decline in crypto prices and retail engagement. The stock has traded closely 
+with crypto at times, given crypto was a larger part of the revenue mix in the past but 
+that's no longer the case today. Crypto trading now accounts for ~5-7% of total revenues, 
+down from 20% in 2025 as the platform continues to diversify. We forecast crypto 
+contributing just 2%-points to our 28% ’26–’28 revenue CAGR, or ~6% of our overall 
+$3.3b in forecast revenue growth. We see the crypto-driven selloff as an attractive entry 
+point for an innovative platform disrupting retail brokerage.
+Even if the initial selloff looks overdone, quantum headlines could remain an overhang 
+for GEMI and COIN. Banks face similar cryptographic risks, but holders of self-custodied 
+BTC have fewer avenues for recovery if an attacker gains control of their private keys and 
+transfers their assets. A near-term volatility spike could lift trading volumes, but a 
+sustained loss of confidence could weigh on crypto prices and retail activity. A weaker 
+trading recovery would put estimates at risk, with our 2026-28 revenue CAGR at 22% vs 
+16% cons for GEMI and MSe 14% vs 22% cons for COIN. That would also weigh on HOOD’s 
+crypto trading volumes, even with limited direct exposure through its self-custody wallet.
+For GEMI, weaker volumes could widen losses and push out profitability. GEMI's 
+founders have supported the platform through loans and a $100m equity investment in 
+May, funded in BTC, giving GEMI a potential source of additional capital. For COIN, the 
+primary risk is to retail transaction revenue, with lower crypto prices also weighing on 
+asset-linked custody fees. COIN ended 3Q26 with an $8.6b cash position, giving it room to 
+absorb a period of cash burn if a downturn persists. For HOOD, we see the impact 
+primarily through lower crypto transaction revenue, with a more diversified revenue 
+base limiting the effect at the firm level.
+James Faucette - US Fintech and Payments
+For CRCL (UW), we see any adverse impact to crypto trading and confidence in crypto 
+currencies generally as an incremental negative. We estimate that approximately 95% of 
+all USDC activity is crypto-trading related. Our UW thesis is primarily predicated on our 
+view that the take up of USDC stablecoins for uses outside of crypto trading will be more 
+limited than the market is currently forecasting, with our current forecasts for 15.6% 
+USDC capitalization growth in ‘27, and 13.5% growth in ‘28 (compared to USDC 
+capitalization down ~9.3% YTD in ‘26). This compares to the company’s target of 40% 
+CAGR growth in USDC capitalization. If crypto trading were to take a meaningful step 
+down, we could see downside to our $34 PT, and our $14 Bear case could come into play.
+For GLXY, we see adverse impact to valuation as being limited by a slowdown in 
+crypto trading activity and digital assets generally. In our $27 Base Case using a sum-of-
+
+M
+ Global Idea
+Morgan Stanley Research
+7
+the-parts methodology, we only assign approximately $3.73 per share to the digital assets 
+portion of the business, with the remaining value associated with the company’s assets 
+associated with the AI data center build out opportunities.  
+Share prices for stocks mentioned: HOOD.O $75.42, GLXY.O $12.44, CRCL.N $50.39, 
+GEMI.O $1.50, COIN.O $108.10
+
+M
+ Global Idea
+8
+  
+Digital assets, sometimes known as cryptocurrency, are a digital representation of a value 
+that function as a medium of exchange, a unit of account, or a store of value, but generally 
+do not have legal tender status. Digital assets have no intrinsic value and there is no 
+investment underlying digital assets. The value of digital assets is derived by market forces 
+of supply and demand, and is therefore more volatile than traditional currencies’ value. 
+Investing in digital assets is risky, and transacting in digital assets carries various risks, 
+including but not limited to fraud, theft, market volatility, market manipulation, and 
+cybersecurity failures—such as the risk of hacking, theft, programming bugs, and 
+accidental loss. Additionally, there is no guarantee that any entity that currently accepts 
+digital assets as payment will do so in the future. The volatility and unpredictability of the 
+price of digital assets may lead to significant and immediate losses. It may not be possible 
+to liquidate a digital assets position in a timely manner at a reasonable price.
+Regulation of digital assets continues to develop globally and, as such, federal, state, or 
+foreign governments may restrict the use and exchange of any or all digital assets, further 
+contributing to their volatility. Digital assets stored online are not insured and do not have 
+the same protections or safeguards of bank deposits in the US or other jurisdictions. Digital 
+assets can be exchanged for US dollars or other currencies, but are not generally backed 
+nor supported by any government or central bank.
+Before purchasing, investors should note that risks applicable to one digital asset may not 
+be the same risks applicable to other forms of digital assets. Markets and exchanges for 
+digital assets are not currently regulated in the same manner and do not provide the 
+customer protections available in equities, fixed income, options, futures, commodities or 
+foreign exchange markets.
+Morgan Stanley and its affiliates do business that may relate to some of the digital assets or other related products discussed in Morgan 
+Stanley Research. These could include market making, providing liquidity, fund management, commercial banking, extension of credit, 
+investment services and investment banking.
+ 
+
+M
+ Global Idea
+Morgan Stanley Research
+9
+Valuation Methodology and Risks
+ Coinbase Global Inc (COIN.O)  
+Derived from 12.0x target EV/EBITDA on 2028E adj. EBITDA. We anchor on 2028 rather than 
+the sharper 2027 recovery as a better measure of normalized mid-cycle earnings. The target 
+multiple is below historical of ~17x over the past year and 20x past 3-5 yrs reflecting lower 
+confidence in the recovery, weaker crypto sentiment and limited evidence that diversification 
+has meaningfully reduced earnings cyclicality.
+ Risks to Upside  
+n Stronger crypto activity
+n Resilient retail take rates
+n Operating leverage
+n Regulatory clarity
+n Faster Everything Exchange, stablecoin and Base monetization
+n Flight to quality share gains
+ Risks to Downside  
+n Prolonged trading softness or security incidents hurt confidence and adoption
+n Retail pricing pressure
+n Market share loss
+n Shift to less supportive regulatory backdrop
+n Weaker USDC economics 
+n Limited cost flex hurts margins
+ Circle Internet Group Inc. (CRCL.N)  
+Our $34 PT is derived from applying a 20x multiple to our Base Case CY28E GAAP diluted EPS 
+estimate of $1.72, with our target multiple still broadly in-line with peers on a growth-adjusted 
+basis.
+ Risks to Upside  
+n Passage of CLARITY Act, positive interpretation of GENIUS
+n Strong crypto markets
+n Incremental other revenue momentum (Arc & CPN)
+n Rates increase
+ Risks to Downside  
+n CLARITY Act doesn't pass, negative interpretation of GENIUS
+n Rate cut impact outpaces growth in USDC outstanding
+n Weak crypto markets
+ Gemini Space Station, Inc (GEMI.O)  
+Derived from 4.7x target EV/Sales multiple on 2028 Revenue. Our target multiple reflects a 
+warranted discount to where peers (HOOD, COIN) are trading on ‘28 due to lack of scale and 
+unprofitability, but we see scope for multiple expansion if the company grows prediction mkts 
+
+M
+ Global Idea
+10
+and develops a track record in growing the card business and translating those users into 
+active exchange members, while a supportive regulatory backdrop supports growth.
+ Risks to Upside  
+n Stronger crypto activity and share retention
+n Card customer acquisition and exchange conversion reaccelerate
+n New products scale faster than expected
+n Profitability inflects sooner than expected
+ Risks to Downside  
+n Continued share loss despite stronger crypto mkts
+n Card acquisition and engagement remain weak
+n Newer products fail to achieve meaningful scale
+n Investment needs extend losses and require dilutive capital raise
+ Galaxy Digital Inc. (GLXY.O)  
+$27 PT & $17-42 Base Case Range
+ 
+ 
+$27 PT: 
+ 
+ 
+Digital Assets - $3.73/sh: Represents 1.5x book value
+ 
+ 
+Helios I - $5.3/sh: CoreWeave lease proceeds as planned
+ 
+ 
+Helios II + Merlin I - $10.7/sh: 904 MW of capacity with 75% probability of energization
+ 
+ 
+Caspian + Helios III + Selene (10%) - $4.3/sh: 2.6GW Batch Zero Eligible with varying probabili-
+ties
+ 
+ 
+Net cash: $3.3/sh
+ Risks to Upside  
+n Incremental power approvals and lease announcements
+n Strong crypto market performance drives higher fee revenue and associated trading 
+
+M
+ Global Idea
+Morgan Stanley Research
+11
+business performance
+ Risks to Downside  
+n Construction- or regulatory-related delays in data center business
+n Crypto winter drives lower fee revenue and associated trading business performance
+ Robinhood Markets, Inc. (HOOD.O)  
+Valuation based on discounting 2031e EPS from existing business and probability weighted 
+new business lines, to which we ascribe a 25x P/E multiple reflecting a more mature business 
+profile in 2031 and discount back to arrive at our PT. The largest contributors to new business 
+EPS include crypto, European brokerage, credit card, and banking / advisory.
+ Risks to Upside  
+n Animal spirits sustain higher retail trading
+n Favorable regulatory backdrop, including for crypto and prediction mkts., enhance rev 
+opportunity
+n Faster adoption of new initiatives
+n Higher-for-longer rates
+ Risks to Downside  
+n Intense competition for Gen Y/Z customers
+n Regulatory change that curtails order flow or interchange revenues
+n Rapid rate cuts
+n Tech glitch that dents customer confidence and invites regulatory scrutiny
