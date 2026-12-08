@@ -1,0 +1,326 @@
+{
+ "brief": "NVIDIA CEO Jensen Huang testified under oath before the Senate Banking Committee Thursday on advanced AI chip export controls, following closed-door House questioning Tuesday, amid unresolved allegations he was targeted by Chinese intelligence over offshore AI chip access. The hearing puts geopolitics back at the center of the AI infrastructure debate. UBS argues Western bottlenecks (TSMC >90% of leading-edge foundry, ASML's EUV monopoly) are offset by Chinese leverage over rare earths and magnets, and because full self-sufficiency on either side would take years, UBS believes these mutual dependencies favor targeted restrictions over comprehensive decoupling. UBS stays selective in tech (established, well-funded platforms plus compute/foundry/equipment leaders) and expects tighter restrictions to boost Chinese domestic semiconductor equipment demand. UBS keeps a Neutral stance on global/US equities despite the rebound from November's AI-driven selloff, seeing the bounce as a chance to trim concentration, while rating Eurozone Attractive. Separately, an NSA warning that AI could threaten encryption hit Bitcoin (-9%) and lifted CrowdStrike/Palo Alto (+13%) and gold (+2%). UBS sees the immediate risk as contained but forecasts cybersecurity spending rising from $240bn to $323bn by 2029, favoring both gold and quality cybersecurity names.",
+ "cards": [
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "NVIDIA CEO Jensen Huang testified publicly under oath before the Senate Banking Committee on Thursday at an open hearing on advanced AI chip export controls.",
+   "anchor": "testified publicly under oath before the Senate Banking Committee in the US on Thursday at an open hearing focused on advanced AI chip export controls",
+   "topic": "AI chip export controls",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "The Senate hearing followed several hours of closed-door questioning of Huang by members of the US House of Representatives on Tuesday.",
+   "anchor": "followed several hours of closed-door questioning by members of the US House of Representatives on Tuesday",
+   "topic": "AI chip export controls",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "TSMC accounts for more than 90% of leading-edge semiconductor foundry volumes globally.",
+   "anchor": "TSMC accounts for more than 90% of leading-edge foundry volumes",
+   "topic": "AI chip export controls",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "ASML is the sole global supplier of extreme ultraviolet lithography equipment used in advanced chipmaking.",
+   "anchor": "ASML is the sole supplier of extreme ultraviolet lithography equipment",
+   "topic": "AI chip export controls",
+   "status": "level",
+   "instruments": [
+    "ASML"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "China accounts for an estimated 60% of rare earth mining, 90% of refining, and 95% of permanent magnet production, according to the IEA.",
+   "anchor": "China accounts for an estimated 60% of rare earth mining, 90% of refining, and 95% of permanent magnet production, according to the International Energy Agency",
+   "topic": "AI chip export controls",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS believes mutual US-China technological dependencies favor targeted restrictions over comprehensive decoupling.",
+   "anchor": "these mutual dependencies should favor targeted restrictions over comprehensive decoupling",
+   "topic": "AI chip export controls",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS remains selective within technology, favoring established platforms with visible monetization, strong balance sheets, and internally funded investment.",
+   "anchor": "favoring established platforms with visible monetization, strong balance sheets, and the capacity to fund investment internally",
+   "topic": "AI chip export controls",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS expects tighter chip export restrictions to reinforce Beijing's drive for semiconductor self-sufficiency, boosting demand for domestic semiconductor equipment and foundry capacity.",
+   "anchor": "tighter restrictions should reinforce Beijing's drive for technological self-sufficiency, supporting demand for domestic semiconductor equipment and foundry capacity",
+   "topic": "AI chip export controls",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "The Nasdaq and S&P 500 gained 6.5% and 5.5% respectively last week, limiting their November declines to 3-4%.",
+   "anchor": "The Nasdaq and S&P 500 gained 6.5% and 5.5%, respectively, last week, limiting their November declines to 3-4%",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "The Nasdaq narrowly avoided entering a bear market during the mid-November correction.",
+   "anchor": "the Nasdaq narrowly avoided entering a bear market",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "Dip buying in Asia's tech-heavy Nikkei 225, Kospi, and Taiex eased their monthly declines to 5-9%.",
+   "anchor": "Dip buying in Asia\u2019s tech-heavy Nikkei 225, Kospi, and Taiex, meanwhile, helped ease their monthly declines to 5-9%",
+   "topic": "equity bounce positioning and vol tailwinds",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS maintains a Neutral stance on both global and US equities.",
+   "anchor": "we think a Neutral stance on both global and US equities remains appropriate",
+   "topic": "UBS global equity stance",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS sees the rebound in technology shares from their November lows as an opportunity to reduce excessive single stock and tech sector concentration.",
+   "anchor": "the rebound in technology shares from their November lows may provide an opportunity to reduce excessive single stock and tech sector concentration",
+   "topic": "UBS global equity stance",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS rates the Eurozone as Attractive within global equities, citing earnings drivers beyond AI including manufacturing, defense, and infrastructure investment.",
+   "anchor": "we rate the Eurozone as Attractive, as the region offers a broader range of earnings drivers beyond AI, including manufacturing and investment in defense, infrastructure",
+   "topic": "UBS global equity stance",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "The NSA warned that discoveries by leading AI developers could threaten widely used encryption technologies.",
+   "anchor": "the National Security Agency (NSA) in the US warned that discoveries by leading AI developers could threaten widely used encryption technologies",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "OpenAI, Anthropic, Google, and Apple are among the companies backing the NSA's call for accelerated post-quantum cryptography adoption.",
+   "anchor": "with OpenAI, Anthropic, Google, and Apple among the companies backing the call",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [
+    "AAPL",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "Bitcoin fell around 9% to a two-year low on Thursday after the NSA encryption warning.",
+   "anchor": "Bitcoin fell around 9% to a two-year low",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "Cybersecurity companies CrowdStrike and Palo Alto Networks each gained more than 13% on Thursday after the NSA encryption warning.",
+   "anchor": "cybersecurity companies CrowdStrike and Palo Alto Networks gained more than 13% each",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [
+    "CRWD",
+    "PANW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "Gold rose around 2% on Thursday after the NSA encryption warning, though it gave back some of that gain on Friday.",
+   "anchor": "Gold rose around 2%, though it has given back some of that on Friday",
+   "topic": "AI encryption risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GOLD",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS forecasts global cybersecurity spending will rise from USD 240 billion in 2026 to USD 323 billion by 2029.",
+   "anchor": "which we forecast will rise from USD 240 billion in 2026 to USD 323 billion by 2029",
+   "topic": "AI encryption risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "by 2029"
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS sees attractive long-term opportunities in high-quality cybersecurity leaders with durable competitive advantages.",
+   "anchor": "we see attractive long-term opportunities in high-quality cybersecurity leaders with durable competitive advantages",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "UBS",
+   "document": "Washington AI hearings may test the limits of decoupling",
+   "claim": "UBS continues to favor gold as a portfolio diversifier.",
+   "anchor": "we continue to favor gold as a portfolio diversifier",
+   "topic": "AI encryption risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GOLD",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-08/31560__washington-ai-hearings-may-test-the-limits-of-decoupling-eng.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 22,
+  "matched": 22,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
