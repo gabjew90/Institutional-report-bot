@@ -589,15 +589,14 @@
    "bank": "JPMorgan",
    "document": "Bounce, Yes... Rally, No : JPMorgan's Desk Stays 'Tactically Cautious' As Huang Heads To The Senate",
    "claim": "JPMorgan's consumer specialist Briggs Barton reported staples as the best sector on his screen and the bank's holiday spend index as the worst.",
-   "anchor": "staples as \"the best sector\" on his screen and the bank's holiday \nspend index as \"the worst\"",
+   "anchor": "staples as \"the best sector\" on his screen and the bank's holiday \nspend index as \"the worst.\"",
    "topic": "equity bounce positioning and vol tailwinds",
    "status": "released",
    "instruments": [],
    "macro_key": "SPX",
    "direction": "bearish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "top",
@@ -609,8 +608,8 @@
  },
  "verify": {
   "total": 44,
-  "matched": 43,
-  "failed": 1,
+  "matched": 44,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -619,6 +618,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
