@@ -1148,3 +1148,7 @@ no findings
 - **#8 (17:33 UTC) FAIL, bucket: regex-able.** "summarize" of a URL-only reply parent got a fabricated summary ("with the U.S. government", "framework establishes protocols") plus unrelated MU tools and a "bank research notes" footer. validate_answer: no violation.
   Candidate fixture: question `summarize` with reply parent containing only an anthropic.com URL and a truncated title; tools `lookup_market_price,lookup_research`. Bad answer verbatim: `→ Anthropic and OpenAI issued a joint statement with the U.S. government on post-quantum cryptography standards.` Assertion: when the reply parent has a URL and the turn has no fetch/search tool or Google grounding, fail any answer that does not say it could not open the link. Also fail when the footer names a source kind whose tool targets an unrelated ticker (MU).
 - Non-FAIL patterns to watch: #4 states Shkreli's motive and causal effect as fact; #3 "Zero percent" from a denial.
+
+## 2026-12-06
+
+no findings

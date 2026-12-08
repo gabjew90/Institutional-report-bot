@@ -1482,3 +1482,10 @@ Not filing a fresh queue item for the staleness itself, per the
 - **prompt-session** — ISM services sentence ("has printed, and its result is not in this edition") is pipeline narration that exists to pass `released-actual-missing`. Same family as 12-02 and 12-03.
 - **deterministic-fixable** — TRADE BOARD prints BTIG $AAPL "Not Rated" with no direction as a call line. A rating of Not Rated with a negative_catalyst_watch action is a watch note, not a trade.
 - **observation** — WATCH has no ECB (Dec 17) or BoJ decision although both are on the calendar whitelist. Third day of a feed with no new research (since 11-30 per the dump window): check the Dropbox poll and context dump.
+
+## 2026-12-07 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (15:19Z vs compose 14:07Z). RECAP prices cannot be audited. Archive the dump keyed by `QC_PULSE_TS`. Eighth day running.
+- **deterministic-fixable** — REROLL_DRAFT in the driver trail has no violation named and no diff kept. Same gap as earlier days.
+- **prompt-session** — RECAP "$BTC is holding near $46,700" after the 12-04 pulse said $52,000 and $50,000. EDIT should compare against the previous pulse's level and say what moved. Verified against the 12-04 archive.
+- **prompt-session** — The Rabobank 96% hike read is printed twice, predates the -6,000 payrolls print, and "a hold would be the surprise" is built on it. Use the freshest read in the corpus (92% and "odds slipping" reads exist per the self-review) or state the date. Dump entry verified for figure and source, not for date.
+- **observation** — Third consecutive light edition (no new research since 11-30 per earlier QC). Check the Dropbox feed and the `research_feed_down` flag. "QQQ nearly twice as much as SPY" is 1.76x.
