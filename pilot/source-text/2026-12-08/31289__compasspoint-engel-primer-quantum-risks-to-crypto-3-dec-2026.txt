@@ -1,0 +1,201 @@
+December 3, 2026
+Ed Engel
+202.548.8352
+eengel@compasspointllc.com
+Michael Donovan
+202.540.7306
+mdonovan@compasspointllc.com
+Digital Assets & Infrastructure
+Flash Note
+Primer: Quantum Risks to Crypto
+On 12/2, the NSA  announced  that AI had discovered a vulnerability in a cryptographic scheme.
+Without revealing the exact vulnerability, Cloudflare's CEO posted "Assume anything that uses RSA
+or Elliptic Curve cryptography." Public blockchains such as Bitcoin and Ethereum use Elliptic Curve
+cryptography which sparked concerns of vulnerabilities for the largest blockchains.
+The Financial Times subsequently reported that Anthropic and OpenAI had disclosed the
+vulnerability to the NSA while revealing RSA-2048 encryption was not compromised. It's unclear
+whether Cloudflare CEO's comments were based his own personal views or whether the NSA
+briefed him on Elliptic Curve vulnerabilities.
+The NSA announcement urges companies to expedite their transition to quantum-resistant
+cryptography. While the NSA affirmed that recent discoveries "impact the security of some
+cryptography currently in use," the risks "do not present an immediate and widespread threat to
+that cryptography." This lack of clarity from the NSA makes it hard to determine whether Bitcoin
+or Ethereum's cryptography is under threat.
+Quantum resistance was already a major priority for the crypto industry, where most blockchains
+have plans for quantum readiness between 2027-2028. Bitcoin's quantum readiness is the
+industry's biggest concern, where Bitcoin's decentralized governance make it harder to reach
+consensus. That said, developers have already proposed solutions to make BTC more quantum
+secure.
+We don't believe investors appreciate that most BTC is already held in quantum-resistant wallets
+and that developers can already make quantum-secure transactions. We believe BTC's biggest
+threat is that quantum hackers exploit the 1.7 million lost coins owned by Satoshi and pre-2012
+wallets. The NSA announcement has also accelerated the urgency to make Bitcoin quantum
+resistant, where several solutions have already been proposed.
+In April 2026, we hosted a call with Isabel Duke Fox @  MARA  to discuss BTC's quantum risks and
+MARA's BIP-360 proposal. The replay/transcript can be found  here .
+Quantum Overhang
+Until the NSA discloses which cryptographic schemes are at risk (if ever), it's difficult to disprove
+Bitcoin's near-term vulnerability to quantum threats. Even if the NSA's announcement is unrelated
+to Bitcoin's cryptographic scheme, the threat of new AI breakthroughs remains an overhang for
+crypto assets.
+Yesterday's announcements could be a catalyst that accelerates Bitcoin's quantum readiness.
+Technology to solve BTC's quantum security has already been proposed, while most major
+blockchains already have plans to implement quantum upgrades within the coming quarters. On
+12/3, 9 prominent Bitcoin Core developers announced plans to make post-quantum signatures a
+top priority:
+"We intend to draft a set of proposals by the end of January 2027 for transacting safely on Bitcoin
+without relying solely on Elliptic Curve cryptography. They will include a post-quantum signature
+scheme, its integration into Bitcoin Script, and at least one new output type. These proposed
+changes will be reviewed in public and their adoption will depend on Bitcoin’s users like any other
+proposal." ( link )
+See Important Disclosures on page 5 of this report.
+
+Compass Point Research & Trading, LLC
+2
+secp256k1 Elliptic Curve
+Elliptic Curves are mathematical structures used to generate public keys and verify digital
+signatures. Blockchain transactions include a public key (i.e. an address) and a private key (i.e.
+password). Quantum computers could theoretically determine a blockchain wallet's private key
+using the wallet's public key.
+secp256k1 is an encryption method that determines the difficulty of an Elliptic Curve. A computer
+could theoretically determine the private key of a public key; however, it would take 10^19 years
+to brute force attack a Bitcoin address. A quantum computer could theoretically accelerate this
+encryption; however, this technology does not exist today.
+The announcement by the Cloudflare CEO suggests that AI advancements have found
+vulnerabilities in Elliptic Curves; however, we believe the practical approach to hacking a
+blockchain is more complex. Breaking secp256k1 likely requires an extremely powerful computer
+that doesn't exist today, even if it is less powerful than a quantum computer.
+Quantum Readiness of Major Blockchains
+Blockchains are programmable software that are frequently upgraded. Upgrading a decentralized
+network requires coordination by a community of developers that are focused on a specific
+blockchain. Several blockchains are already quantum resistant today, while others have scheduled
+timelines for prepared quantum readiness.
+•
+Zcash (ZEC ) has already implemented an interim solution that creates a recovery method
+following a quantum attack. Developers also plan to begin implementing a quantum resistant
+upgrade by YE2027.
+•
+Hyperliquid (HYPE) is a relatively centralized blockchain with just 27 active validators.
+Centralized governance makes it easier for Hyperliquid to implement upgrades or reverse
+actions from quantum attackers.
+•
+NEAR (NEAR) users can already opt in to quantum-resistant transactions (since July); however,
+existing accounts aren't protected automatically.
+•
+Sui (SUI) began testing quantum-resistant transactions on 11/26, with protection targeted for
+regular accounts (opt-in) in 1Q27.
+•
+Solana (SOL) targets a March 2027 timeline to implement quantum-resistant backup keys.
+Developers plan to implement quantum resistant validators by YE2027.
+•
+Ethereum (ETH) is targeting a quantum resistant upgrade in 2029 but is considering
+accelerated the timeline to 2028.
+Most blockchains have a nonprofit foundation or core developer team that governs the developer
+community and coordinates network upgrades. Centralized governance helps accelerate
+blockchain upgrades; however, more decentralized ecosystems like Ethereum and Bitcoin typically
+have less frequent upgrade schedules. With quantum-secure solutions already in existence,
+blockchain upgrades are more of a social problem than technological issue.
+Bitcoin's Quantum Risk
+Hacking a Bitcoin wallet requires knowing both the public key and private key. 66% of BTC supply
+is held by wallets where public keys are hidden; therefore, most BTC is already quantum resistant.
+Of the remaining supply with vulnerable public keys, most is held by businesses (i.e. custodians
+and exchanges) that can move BTC to more secure addresses.
+Ed Engel | 202.548.8352 | eengel@compasspointllc.com
+Michael Donovan | 202.540.7306 | mdonovan@compasspointllc.com
+
+Compass Point Research & Trading, LLC
+3
+Quantum Risks between BTC Wallets
+•
+Satoshi Era P2PK : 1.7m BTC (8%) at risk of quantum attacks.
+•
+Re-used Addresses: 5.0m BTC (24%) vulnerable but more likely to be secured.
+•
+Taproot P2TR: 0.2m BTC (1%) vulnerable but spread across 4.3m addresses which makes them
+inefficient targets.
+•
+Modern Format: 13.6m BTC (66%) already quantum resistant.
+Public keys for Bitcoin wallets have been hidden by default since quantum-secure addresses were
+implemented in 2012. When a new Bitcoin wallet is created and receives BTC, the public key
+remains hidden to the broader public. Public keys are only revealed when a wallet initiates a new
+transaction (i.e. sends BTC to another wallet). Wallet developers, like Ledger, keep public keys
+secure by sending unspent coins to a new Bitcoin address within the same the wallet.
+Re-used wallet addresses (i.e., single addresses that frequently send/receive BTC) expose their
+public keys which renders them vulnerable to quantum attacks. While ~5m BTC is held by re-
+used addresses, a vast majority is held by crypto exchanges and custodians. On 12/3,  Coinbase 's
+CEO disclosed: "Today the majority of the Bitcoin we custody is already quantum resistant, held
+on addresses with undisclosed public keys." Other crypto exchanges have announced plans to
+improve security for their own wallet operations.
+BTC wallets created before 2012 used a legacy P2PK format that did not hide public keys by default.
+The 1.7m BTC (8%) held by P2PK addresses are most vulnerable to quantum attacks. The age of
+these wallets also increases the likelihood that most BTC is lost. This includes Satoshi's 1.1m BTC,
+which were likely abandoned by Bitcoin's creator.
+Emerging Quantum Solutions
+Leading Bitcoin developers have proposed several solutions to improve Bitcoin's quantum
+resistance. Some solutions involve a software upgrade for a new transaction that does not reveal
+a wallet's public key. Other solutions enable quantum resistant transactions without a software
+upgrade.
+Available Solutions (no fork needed):
+•
+Quantum-Safe Bitcoin (QSB) is an available solution that was implemented by Starkware
+in August 2026 ( link ). QSB transactions use a complex puzzle to add an incremental layer
+of security that fits within Bitcoin's existing transaction format. The incremental layer of
+protection keeps a wallet address resistant to quantum attacks, even if public keys are
+revealed. The drawback of this solution is that it's computationally expensive and increases the
+cost to transact. Sending BTC in the QSB format costs ~$60 per transaction vs ~$0.20 currently.
+•
+Post-Quantum Bitcoin (PQB) is a more recent solution announced by Fireblocks on 12/1 ( link
+). PQB is a more efficient version of Starkware's QSB that reduces transaction costs by 20x.
+Users can send quantum-resistant transactions for as little as $3.
+Blockchain upgrades are referred to as soft forks, where a blockchain network collectively upgrades
+software to a newer version. Bitcoin forks require coordination across multiple stakeholders,
+including miners, wallet developers and exchanges. Bitcoin has completed 18 upgrades to date,
+with the most recent completed in 2021.
+Ed Engel | 202.548.8352 | eengel@compasspointllc.com
+Michael Donovan | 202.540.7306 | mdonovan@compasspointllc.com
+
+Compass Point Research & Trading, LLC
+4
+Proposed Soft Forks:
+•
+BIP-360 is a formal proposal for a new address type to replace Taproot P2TR formats. Taproot
+addresses are relatively niche (hold 1% of BTC) but are used by scaling solutions like Lightening
+Network. The proposal was authored by developers at MARA.
+•
+SHRINCS is a draft proposal to utilize SHA-256 signatures rather than secp256k1 Elliptic Curves.
+Unlike Elliptic Curves, SHA-256 encryption is already quantum resistant. The proposal was
+authored by developers at Blockstream.
+Satoshi's Coins
+The crypto industry has yet to reach consensus on how to deal with the 1.7m BTC held by Satoshi
+and abandoned P2PK wallets. These public keys have been revealed for 10+ years which makes
+them most vulnerable to a quantum attack. Assuming that holders of these coins are unreachable,
+one would expect a quantum hacker to prioritize these wallets.
+We believe the biggest risk to BTC is that a quantum attacker seizes these funds and sells them
+in the open market. This ~$60bn of vulnerable supply compares to Bitcoin's $11bn daily trading
+volume between BTC spot and ETFs ($71bn when including derivatives). That said, most coins are
+spread across thousands of addresses which would slow the attack, even for attackers with access
+to a quantum computer.
+Bitcoin soft forks cannot protect these wallets from quantum attacks without limiting access for
+the original owner.
+Proposed Solutions:
+•
+Burn. A Bitcoin upgrade could remove these coins from circulation. This is the most effective
+solution for protecting BTC from a quantum attacker; however, it counters Bitcoin's core
+principle of a self-custodial store of value.
+•
+Move. A Bitcoin upgrade could move vulnerable BTC into a quantum-resistant wallet that's
+controlled by a neutral entity. This entity could custody the BTC until rightful owners verify
+their ownership. This solution would place a significant amount of trust in a single party.
+•
+Leave. Developers could leave vulnerable BTC alone until a hacker repossesses the BTC. This
+would ensure Bitcoin's core principle but expose BTC to selling pressure. Once BTC supply is
+redistributed, the ownership overhang is removed.
+•
+Hourglass (our favorite). In addition to BIP-360, developers from MARA have proposed a
+soft fork that slows the pace of spending stolen coins. While Satoshi Era P2PK wallets would
+remain vulnerable to a quantum attack, Hourglass would limit spending from P2PK addresses.
+In aggregate, these addresses could only transfer 144 BTC per block to mitigate selling pressure
+following a quantum attack. Under this format, it would take 32 years to move all 1.7m BTC
+held by P2PK addresses.
+Ed Engel | 202.548.8352 | eengel@compasspointllc.com
+Michael Donovan | 202.540.7306 | mdonovan@compasspointllc.com
