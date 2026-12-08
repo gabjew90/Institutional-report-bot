@@ -45,7 +45,9 @@ def _run(name: str) -> tuple[str, int, str]:
 def _run_once(name: str) -> tuple[str, int, str, bool]:
     """(name, returncode, last 4 output lines, whether the full output
     carries the DLL-load signature anywhere, not only in the tail)."""
-    env = dict(os.environ, PYTHONPATH=str(REPO), PYTHONIOENCODING="utf-8")
+    # ASK_REQUEST_SHADOW: the shadow reading of every /ask question is one more
+    # model call, which the smokes neither stub nor count
+    env = dict(os.environ, PYTHONPATH=str(REPO), PYTHONIOENCODING="utf-8", ASK_REQUEST_SHADOW="false")
     try:
         # The child is told to write UTF-8 (PYTHONIOENCODING above), so
         # decode it as UTF-8. Without this the Windows default codepage

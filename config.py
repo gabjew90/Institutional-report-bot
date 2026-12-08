@@ -62,6 +62,11 @@ class Settings(BaseSettings):
     # (discord_bot/ask_reader.py, 2026-11-22). ASK_READER_ENABLED=false
     # returns /ask to the router alone.
     ask_reader_enabled: bool = True
+    # The structured reading of every question (who or what it is about and
+    # which fact is asked), recorded on the turn's ledger record and nothing
+    # else: no route and no answer reads it yet (discord_bot/ask_request.py,
+    # 2026-12-08). ASK_REQUEST_SHADOW=false stops the extra call.
+    ask_request_shadow: bool = True
     # gemini-3.1-flash-lite (GA). Previously defaulted to a non-existent
     # "gemini-3.1-lite" alias — that name 404s on the v1beta API; only
     # downstream paths that overrode via env var were working. Preview

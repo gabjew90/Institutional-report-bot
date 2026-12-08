@@ -384,6 +384,10 @@ def finalize(raw: str, text_path: str, meta_path: str, out: str, model: str) -> 
     data = _parse_json_response(answer)
     if isinstance(data, list):
         data = data[0] if data else {}
+    if isinstance(data, dict) and "key_insights" in data and not data.get("key_insights"):
+        # A well-formed analysis that found nothing to report. Asking again
+        # gets the same answer, so the run gives the note up at once.
+        raise EmptyAnalysis(f"the analysis has no insights: {answer[:160]!r}")
     if not isinstance(data, dict) or not data.get("key_insights"):
         raise ValueError(f"no analysis JSON in the answer: {answer[:160]!r}")
     text = Path(text_path).read_text(encoding="utf-8", errors="replace")
@@ -418,10 +422,19 @@ def finalize(raw: str, text_path: str, meta_path: str, out: str, model: str) -> 
     return record
 
 
-def fail(root: Path, date: str, doc_id: str, reason: str) -> int:
+class EmptyAnalysis(ValueError):
+    """The model answered in the right form and reported no insight (a
+    newsletter page, a cover sheet). On 2026-12-01 and 12-08 two such notes
+    ("dailyspark-...") were asked three times each, every answer the same
+    in 3 seconds, and each run they were alone in ended red."""
+
+
+def fail(root: Path, date: str, doc_id: str, reason: str, *, give_up: bool = False) -> int:
+    """Count a failed attempt. `give_up` sets the count to the cap at once,
+    so the worker hands the note to Gemini at its next pull."""
     f = _failures(root, date, doc_id)
     rec = json.loads(f.read_text()) if f.exists() else {"attempts": 0, "history": []}
-    rec["attempts"] += 1
+    rec["attempts"] = MAX_ATTEMPTS if give_up else rec["attempts"] + 1
     rec["history"].append({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                            "reason": reason[:200]})
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -500,7 +513,7 @@ def run(root: Path, *, workers: int = 4, budget_s: float = 1500, model: str = MO
     lock = threading.Lock()
     stop = threading.Event()
     claimed: set[tuple[str, str]] = set()
-    stats = {"analyzed": 0, "triaged": 0, "failed": 0, "limit": False, "seconds": [],
+    stats = {"analyzed": 0, "triaged": 0, "failed": 0, "empty": 0, "limit": False, "seconds": [],
              "input_tokens": []}
     last_sync = [0.0]
     dest_root = out_root or root
@@ -578,10 +591,13 @@ def run(root: Path, *, workers: int = 4, budget_s: float = 1500, model: str = MO
                 return
             raw.write_text(answer, encoding="utf-8")
             used = 0
+            empty = False
             try:
                 rec = finalize(str(raw), text, meta, str(made), model)
                 used = int((rec.get("analysis") or {}).get("input_tokens") or 0)
                 ok, why = True, ""
+            except EmptyAnalysis as e:
+                ok, why, empty = False, str(e), True
             except Exception as e:
                 ok, why = False, str(e)
             took = time.monotonic() - t0
@@ -592,12 +608,17 @@ def run(root: Path, *, workers: int = 4, budget_s: float = 1500, model: str = MO
                     shutil.move(str(made), str(dest))
                     stats["analyzed"] += 1
                     stats["input_tokens"].append(used)
+                elif empty:
+                    # an answer, not a fault of the run: given up at once and
+                    # not counted among the failures that turn a run red
+                    fail(dest_root, date, doc_id, " ".join(answer[:120].split()), give_up=True)
+                    stats["empty"] += 1
                 else:
                     fail(dest_root, date, doc_id, " ".join(answer[:120].split()))
                     stats["failed"] += 1
                 stats["seconds"].append(round(took))
                 persist(doc_id)
-            say(f"{doc_id}: {'ok' if ok else 'FAILED ' + why[:120]} in {took:.0f}s"
+            say(f"{doc_id}: {'ok' if ok else ('EMPTY, given up: ' if empty else 'FAILED ') + why[:120]} in {took:.0f}s"
                 + (f", {used:,} input tokens" if used else ""))
 
     def triage_one(row, tmp: Path) -> bool:
@@ -701,7 +722,8 @@ def main(argv: list[str]) -> int:
         toks = sorted(st.pop("input_tokens"))
         done = st["analyzed"] + st["failed"]
         print(f"triaged {st['triaged']}, analyzed {st['analyzed']} document(s), {st['failed']} failed, "
-              f"{a.workers} at a time, {st['wall_seconds']}s wall"
+              + (f"{st['empty']} with nothing to analyze (given up), " if st.get("empty") else "")
+              + f"{a.workers} at a time, {st['wall_seconds']}s wall"
               + (f", per document median {secs[len(secs) // 2]}s max {secs[-1]}s" if secs else "")
               + (f", {done * 3600 // max(st['wall_seconds'], 1)} an hour" if done else "")
               + (f", input tokens per document median {toks[len(toks) // 2]:,}" if toks else "")

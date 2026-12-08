@@ -642,3 +642,22 @@ def test_the_rehearsal_stages_recent_notes_outside_the_checkout(tmp_path, capsys
     # nothing was written into the checkout the notes came from
     assert not (root / PA.TRIAGE).exists() and not (root / "analyses").exists()
     assert len(list((root / "source-text" / date).glob("*.meta.json"))) == 2
+
+
+def test_an_analysis_with_no_insights_is_given_up_at_once(tmp_path):
+    # 2026-12-01 and 12-08: "dailyspark-..." notes came back as a well-formed
+    # analysis with an empty key_insights list. Each was asked three times
+    # and every run they were alone in ended red.
+    _doc(tmp_path)
+    root = tmp_path / "pilot"
+    doc_id, text, meta, _ = PA.pending(root, 25)[0]
+    empty = tmp_path / "empty.txt"
+    empty.write_text('{"source": "", "title": "dailyspark-2026-12-03", "report_type": '
+                     '"morning_briefing", "key_insights": []}', encoding="utf-8")
+    import pytest
+    with pytest.raises(PA.EmptyAnalysis):
+        PA.finalize(str(empty), text, meta, str(tmp_path / "x.json"), "m")
+    # an answer that is no analysis at all is still an ordinary failure
+    assert not issubclass(ValueError, PA.EmptyAnalysis)
+    assert PA.fail(tmp_path, "2026-12-03", "7", "empty", give_up=True) == PA.MAX_ATTEMPTS
+    assert PA.fail(tmp_path, "2026-12-03", "8", "bad") == 1

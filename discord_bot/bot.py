@@ -4243,6 +4243,17 @@ def _names_a_member(question: str) -> bool:
         return False
 
 
+def _member_names_in(question: str) -> list[str]:
+    """The names, as written, of the room members in the asker's own words
+    (the same in-memory alias map as `_names_a_member`). Total."""
+    try:
+        from discord_bot.ask_router import asker_text
+        named = db.members_named_in_text(asker_text(question))
+        return sorted({s for ss in named.values() for s in ss})
+    except Exception:
+        return []
+
+
 def _is_hostile_exchange(question: str) -> bool:
     """True when the asker actually came at the bot in THIS message.
     Gates the disengage line (2026-08-25): "you done?" is the right
@@ -4621,6 +4632,26 @@ async def _ask_00_setup_tools_and_context(
         asker_manager=_asker_manager,
         channel_id=channel_id,
         names_member=_names_a_member(_route_question))
+    # In shadow: one structured reading of the question (domain, tickers,
+    # members, the facts asked for), started here and stored on the turn's
+    # ledger record at the end. It decides nothing (discord_bot/ask_request.py,
+    # 2026-12-08, the first step of reading every question with a model).
+    _rq_shadow = None
+    if settings.ask_request_shadow:
+        try:
+            from discord_bot import ask_request as _ask_request
+            from discord_bot.ask_router import in_fantasy_channel as _rq_fb
+            _rq_shadow = asyncio.create_task(_ask_request.read(
+                _route_question, channel_name or "",
+                football_channel=_rq_fb(channel_name or "", channel_id),
+                members=_member_names_in(_route_question),
+                # what the replied-to answer was about: its stored record,
+                # else the symbols written in it
+                about=((_reply_turn or {}).get("tickers")
+                       or _ask_router.reply_parent_tickers(_route_question)),
+                safety_settings=safety_settings))
+        except Exception as e:
+            log.info(f"/ask: request reading not started (non-fatal): {e}")
     # Where the patterns placed nothing, or fell back to a view on the stock
     # because a ticker was named, a model reads the question: what kind it is
     # and which tickers it names. Code checks that reading and builds the
@@ -4656,6 +4687,9 @@ async def _ask_00_setup_tools_and_context(
             log.warning(f"/ask: reader step failed (non-fatal, the router's route stands): {e}")
             if _flags_task is not None:
                 _flags_task.cancel()
+    # on the route the turn ends up with: the reader above may have replaced it
+    if _rq_shadow is not None:
+        _ask_route.request_task = _rq_shadow
     # Replying "thoughts?" to your OWN earlier message hands over nothing:
     # it is still your question, and the handed-over note made the bot talk
     # about the asker in the third person (2026-10-06, 2Pale).
@@ -8914,6 +8948,7 @@ async def _ask_10_log_and_render(
             "id": _at_id, "asker_username": asker_username, "channel": channel_name,
             "question": question, "answer": answer, "posted": full, "prompt": user_content,
             "pre_retry_draft": _ask_meta.get("pre_retry_draft"),
+            "request": _ask_meta.get("request_reading"),
             "route": {k: _ask_meta.get(k) for k in ("route", "kind", "route_shape",
                                                       "route_reason", "guards")},
             "tool_trace": _ask_tool_trace, "tools": _at_tools, "blocks": _at_blocks,
@@ -9343,6 +9378,14 @@ async def _answer_with_gemini(
         if out_meta is not None:
             from discord_bot.ask_router import asker_text as _asker_text
             out_meta["turn"] = _follow_up.record(_asker_text(question), _ask_meta, _ask_tool_trace)
+        # The shadow reading started in phase 0: long finished by now. A
+        # plain dict (or None) goes on the meta, for the ledger record only.
+        _rq_task = getattr(_ask_route, "request_task", None)
+        if _rq_task is not None:
+            try:
+                _ask_meta["request_reading"] = await asyncio.wait_for(_rq_task, 1.0)
+            except Exception:
+                _ask_meta["request_reading"] = None
         return await _ask_10_log_and_render(
             _ask_actual_total=_ask_actual_total + _tally_retry_usage.total,
             _ask_est_total=_ask_est_total,
