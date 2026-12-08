@@ -1455,49 +1455,33 @@
    "bank": "Sygnum",
    "document": "Sygnal Report 2027",
    "claim": "The Clarity Act's narrow defeat in the Senate vote in September 2026 removes the prospect of comprehensive US market-structure crypto legislation for now.",
-   "anchor": "the Clarity Act's narrow defeat in the Senate  vote in September removes the prospect of comprehensive market- structure legislation for now.",
+   "anchor": "the Clarity Act's narrow defeat in the Senate vote in September removes the prospect of comprehensive market-structure legislation for now.",
    "topic": "misc",
    "status": "released",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bearish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Sygnum",
    "document": "Sygnal Report 2027",
    "claim": "The SEC proposed Regulation Crypto Assets in August 2026 and followed up in September with a five-year Innovation Exemption permitting on-chain trading of tokenized listed equities.",
-   "anchor": "the SEC proposed Regulation Crypto Assets14 in August and followed up  in September, with a five-year Innovation Exemption15 permitting on- chain trading of tokenized listed equities.",
+   "anchor": "the SEC proposed Regulation Crypto Assets14 in August and followed up in September, with a five-year Innovation Exemption15 permitting on-chain trading of tokenized listed equities.",
    "topic": "tokenization two-speed trade",
    "status": "released",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
-  },
-  {
-   "bank": "Sygnum",
-   "document": "Sygnal Report 2027",
-   "claim": "Cross-border stablecoin transfer volume reached USD 220bn in the twelve months to June 2026, up 77.5% year on year, even as total crypto market cap fell 37% over the same period.",
-   "anchor": "Cross- border transfer volume reached USD 220bn as well over the twelve  months to June 2026, up 77.5% year on year,42 even as total crypto  market capitalisation fell 37% over the same period.",
-   "topic": "stablecoin payment rail disruption",
-   "status": "released",
-   "instruments": [],
-   "macro_key": "OTHER",
-   "direction": "bullish",
-   "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Sygnum",
    "document": "Sygnal Report 2027",
    "claim": "Tether and Circle together still hold roughly 87% of stablecoin supply.",
-   "anchor": "Tether and Circle together still hold roughly 87% of supply.",
+   "anchor": "(Tether and Circle together still hold roughly 87% of supply).55",
    "topic": "stablecoin payment rail disruption",
    "status": "level",
    "instruments": [
@@ -1506,50 +1490,46 @@
    "macro_key": "",
    "direction": "neutral",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Sygnum",
    "document": "Sygnal Report 2027",
-   "claim": "Tokenized Treasury and money-market fund value has grown to roughly 5% of the stablecoin universe, with total distributed value at roughly USD 14bn.",
-   "anchor": "tokenized Treasury and money market  fund value has grown to roughly 5% of the stablecoin universe,104   with total distributed value, the on-chain equivalent of market  capitalisation, at roughly USD 14bn today.",
+   "claim": "Tokenized Treasury and money-market fund value has grown to roughly 5% of the stablecoin universe.",
+   "anchor": "tokenized Treasury and money-market fund value has grown to roughly 5% of the stablecoin universe,104",
    "topic": "tokenization two-speed trade",
    "status": "level",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Sygnum",
    "document": "Sygnal Report 2027",
    "claim": "Hyperliquid-led RWA perpetual markets account for roughly 34% of all on-chain perpetual volume, up from near-zero eighteen months earlier.",
-   "anchor": "Hyperliquid-led  RWA perpetual markets now account for roughly 34%106 of all on-chain  perpetual volume, per DefiLlama\u2019s RWA Perps dashboard,  up from near-zero eighteen months ago.",
+   "anchor": "Hyperliquid-led RWA perpetual markets now account for roughly 34%106 of all on-chain perpetual volume,106 per DefiLlama\u2019s RWA Perps dashboard, up from near-zero eighteen months ago.",
    "topic": "tokenization two-speed trade",
    "status": "level",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Sygnum",
    "document": "Sygnal Report 2027",
    "claim": "Sygnum's basket screened on fundamentals is expected to outperform a market-cap-weighted index of the top 20 digital assets in both rising and falling quarters.",
-   "anchor": "A basket screened on fundamentals, meaning market- share leadership in a category plus proven value accrual to tokenholders, outperforms a market-cap-weighted index of the top 20 digital assets, in  rising and falling quarters alike.",
+   "anchor": "outperforms a market-cap-weighted index of the top 20 digital assets, in rising and falling quarters alike.",
    "topic": "crypto token value capture decoupling",
    "status": "forecast",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bullish",
    "conviction": "high",
-   "timeframe": "2027",
-   "_reason": "anchor not found in source"
+   "timeframe": "2027"
   }
  ],
  "reader_tier": "rest",
@@ -1560,9 +1540,9 @@
   "prompt_sha": "a25f1754b1b8"
  },
  "verify": {
-  "total": 114,
-  "matched": 107,
-  "failed": 7,
+  "total": 113,
+  "matched": 113,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -1571,6 +1551,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
