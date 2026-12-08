@@ -1,0 +1,55 @@
+The Quantum Risk to BTC (Part 2)
+Christian Mendez  ·  Goldman Sachs  ·  Vice President, FICC & Equities, Digital Assets
+Fri 4 Dec 2026, 12:41am ET
+Over the past 48 hours, developments in AI and renewed government warnings have brought the long-
+term security of cryptography back into focus. To understand the implications for Bitcoin, it is important
+to recap how its underlying cryptography works.
+Continuing from Part 1 of the "Quantum Risk to BTC", Bitcoin relies on two key cryptographic
+mechanisms:
+1. SHA-256 (Hashing): A cryptographic hashing algorithm that converts data into a fixed-length 256-bit
+output (a digital fingerprint). The same input always produces the same output, but it is computationally
+infeasible to reverse the process and recover the original input. Bitcoin uses SHA-256 to secure
+transaction and block data and as part of its mining process (Proof of Work).
+2. Digital Signatures: Bitcoin uses public and private key cryptography to establish ownership and
+authorize transactions, relying on elliptic curve cryptography called secp256k1. A public key is
+mathematically derived from the private key using the secp256k1 elliptic curve. It can be shared publicly
+but deriving the private key from the public key is computationally infeasible for conventional computers.
+A digital signature proves that someone controls the relevant private key without revealing the private key
+itself.
+Bitcoin uses two signature methods - ECDSA and Schnorr - that both rely on the same secp256k1 elliptic-
+curve math. The concern is that a powerful enough quantum computer running Shor’s algorithm could
+reverse that math and uncover a private key from its public key.
+What happened?
+The US National Security Agency (NSA) is urging a faster transition to post-quantum cryptography after
+disclosures showed that recent AI models are making progress on complex math with potential
+implications for current encryption. While Bitcoin’s cryptography hasn't been broken, these advances have
+renewed focus on the long-term vulnerabilities of existing encryption systems.
+It’s also worth noting that not all Bitcoin holdings share the same level of exposure. As mentioned in Part
+1, older pay-to-public key (P2PK) outputs from Bitcoin's early years - including the roughly 1.7 million
+BTC believed to belong to “Satoshi” - reveal the full public key directly on-chain. This is significant
+because a sufficiently powerful quantum computer could in theory run Shor’s algorithm against secp256k1
+to derive the corresponding private keys.
+How are blockchain networks responding?
+Bitcoin (BTC): Developers are exploring quantum-resistant transaction formats, including BIP-360, which
+aims to reduce exposure to certain quantum attacks. In a joint statement published by Bitcoin developer
+
+Matt Corallo, a group of developers announced they are accelerating efforts to secure Bitcoin. They intend
+to draft proposals by the end of January 2027 that include: (i) a post-quantum signature scheme, (ii) the
+integration of post-quantum signatures into Bitcoin Script, and (iii) at least one new Bitcoin output type.
+This should enable users to transact securely without relying solely on elliptic curve cryptography.
+Ethereum (ETH): The Ethereum Foundation (EF) is developing a post-quantum roadmap covering wallet
+signatures, validator security and data infrastructure. The current target for core readiness has an
+accelerated goal of 2027.
+Solana (SOL): Developers are targeting March 31, 2027 for post-quantum asset security on mainnet,
+followed by broader post-quantum consensus upgrades targeted for end of 2027.
+Conclusion
+This week's quantum announcements were exacerbated by an already fragile macro backdrop. However,
+the panic does not reflect an active exploit, but rather an urgent call to pull forward long-contemplated
+post-quantum roadmaps. Major consensus upgrades in Bitcoin - such as SegWit and Taproot - have
+historically taken multiple months to achieve full network activation. A measured, consensus-driven
+upgrade remains Bitcoin's core strength, but recent developments have compressed the timeline for action.
+As mentioned by my colleague Jonathon, an interesting way to trade this theme is through our Crypto
+Trend systematic strategy (GSISCRT1), which has delivered resilient performance against a backdrop
+defined by sharp episodic moves and frequent shifts in market narratives. Please reach out to the desk for
+any further colour.
+Source: Goldman Sachs FICC & Equities, Crypto Content, as of 4 Dec 2026. Continuing from Part 1. Co-authored with Kenny Lee.
