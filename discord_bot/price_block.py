@@ -39,8 +39,36 @@ _FIELDS = (
                 re.I), "shares"),
     (re.compile(r"\bcash\b|\bdebts?\b|\bfcf\b|\bcapex\b|\bcapital\s+(?:spending|expenditures?)|\bbalance\s+sheet",
                 re.I), "balance sheet"),
+    (re.compile(r"\bprice\s+targets?\b|\btarget\s+price\b|\banalysts?\s+targets?\b", re.I),
+     "analyst price targets"),
 )
+_TARGET_RE = _FIELDS[-1][0]
+MAX_DESK_TARGETS = 3
+
+
+def asks_target(question: str) -> bool:
+    return bool(_TARGET_RE.search(question or ""))
+
+
+def desk_target_lines(notes: list[dict] | None) -> list[str]:
+    """The banks' own targets from the research notes, one posted line a
+    bank, in the notes' order (discord_bot/desk_line.py decides what a note
+    may be credited with). [] when no note carries a target."""
+    from discord_bot import desk_line
+    out, seen = [], set()
+    for note in notes or []:
+        f = desk_line.fields(note)
+        if not f.get("target") or f.get("holder") in seen:
+            continue
+        ln = desk_line.line(note)
+        if ln:
+            seen.add(f.get("holder"))
+            out.append(ln)
+        if len(out) >= MAX_DESK_TARGETS:
+            break
+    return out
 _FUNDAMENTALS_RE = re.compile(r"\bfundamentals?\b", re.I)
+_FORWARD_PE_RE = re.compile(r"\bforward\s+(?:p\s*/\s*e|pe|earnings\s+multiple)\b|\bfwd\s+p\s*/?\s*e\b", re.I)
 
 
 def _d(price: float) -> str:
@@ -129,6 +157,7 @@ _MISSING = {
     "shares": "Yahoo lists no share count, float or short interest for {sym}",
     "balance sheet": "Yahoo lists no cash, debt or cash flow for {sym}",
     "valuation": "Yahoo lists no valuation figures for {sym}",
+    "analyst price targets": "Yahoo lists no analyst price target for {sym}",
 }
 # "at 2 cents a share", "at $5 per share": a price the asker states
 _AT_PRICE_RE = re.compile(
@@ -153,6 +182,14 @@ def field_lines(snap: dict, asked: list[str], question: str = "") -> list[str]:
     at = stated_price(question)
     out = []
     for a in asked:
+        if a == "valuation" and _FORWARD_PE_RE.search(question or "") and snap.get("valuation"):
+            # the forward multiples asked for, not all five
+            from report.ticker_snapshot import render_valuation
+            fwd = {k: v for k, v in snap["valuation"].items() if k in ("pe_this_fiscal_year", "pe_next_fiscal_year")}
+            line = render_valuation(fwd) if fwd else None
+            if line:
+                out.append(_as_line("forward P/E", line.split(": ", 1)[1]))
+                continue
         if a == "market cap" and at:
             out.append(_as_line(f"market cap at {price_text(at)} a share",
                                 market_cap_text(snap, at_price=at)))
@@ -163,9 +200,63 @@ def field_lines(snap: dict, asked: list[str], question: str = "") -> list[str]:
     return out
 
 
-def block_lines(price: dict, snapshot: dict | None = None, question: str = "") -> list[str]:
+def several_lines(quotes: list[dict], session: str, snapshots: dict, asked: list[str],
+                  question: str = "") -> list[str]:
+    """A field asked of several stocks ("forward P/E of SPCX vs TSLA"):
+    each stock's quote, then its own line for every field asked. [] when a
+    quoted stock has no snapshot, so no stock is silently left out."""
+    out = []
+    for x in quotes:
+        sym = str(x.get("symbol") or "").upper()
+        snap = snapshots.get(sym)
+        if not snap or snap.get("status") != "ok":
+            return []
+        out.append(quote_line(x, session))
+        for ln in field_lines(snap, asked, question):
+            # "→ **Valuation:** ..." names its stock when there are several
+            out.append(ln.replace("→ **", f"→ **{sym} ", 1).replace(
+                f"**{sym} " + ln[4:5], f"**{sym} " + ln[4:5].lower(), 1))
+    return out
+
+
+def profile_lines(price: dict, snapshots: dict) -> list[str]:
+    """What each of several companies does, from the feed: one line a
+    company. [] when a quoted company has no description."""
+    out = []
+    for x in (price or {}).get("quotes") or []:
+        sym = str(x.get("symbol") or "").upper()
+        snap = snapshots.get(sym) or {}
+        if snap.get("status") != "ok" or not snap.get("business"):
+            return []
+        what = " / ".join(v for v in (snap.get("sector"), snap.get("industry")) if v)
+        name = snap.get("name") or sym
+        out.append(f"→ **{sym}** · {name}" + (f" ({what})" if what else "") + f": {_what_it_does(snap['business'])}")
+    return out if len(out) > 1 else []
+
+
+# Yahoo's description closes its first sentence with the list of regions the
+# company sells in ("... in the United States, Taiwan, Mainland China, other
+# Asia Pacific countries, Japan, Europe, and internationally.").
+_REGIONS_RE = re.compile(
+    r"\s+(?:in|across|throughout)\s+(?:the\s+)?(?:United\s+States|U\.S\.|Americas|North\s+America)\b[^.]*\."
+    r"|\s+(?:worldwide|internationally|globally)\.", re.I)
+
+
+def _what_it_does(business: str) -> str:
+    """The first sentence of the company's description, without its list
+    of regions."""
+    first = re.split(r"(?<=[a-z0-9)])\.\s+(?=[A-Z])", (business or "").strip(), maxsplit=1)[0]
+    if not first.endswith("."):
+        first += "."
+    return _REGIONS_RE.sub(".", first, count=1)
+
+
+def block_lines(price: dict, snapshot: dict | None = None, question: str = "",
+                snapshots: dict | None = None, notes: list[dict] | None = None) -> list[str]:
     """The lines for a price or company-data question, [] when the model
-    should answer it instead."""
+    should answer it instead. `snapshots`: every stock's snapshot by symbol,
+    when the route fetched more than one. `notes`: the stock's research
+    notes, when the question asks for a price target."""
     from discord_bot.earnings_block import _SECOND_ASK_RE
     q = question or ""
     if _SECOND_ASK_RE.search(q):
@@ -184,12 +275,17 @@ def block_lines(price: dict, snapshot: dict | None = None, question: str = "") -
     if _FUNDAMENTALS_RE.search(q):
         asked = ["market cap", "shares", "balance sheet", "valuation"]
     snap = snapshot if (snapshot or {}).get("status") == "ok" else None
+    if len(quotes) > 1 and asked and snapshots:
+        return several_lines(quotes, session, snapshots, asked, q)
     if len(quotes) != 1 or not snap:
-        # company data is fetched for one stock only: "SpaceX vs Tesla
-        # market cap" is the model's
+        # with no snapshot for each stock the comparison is the model's
         return [] if asked else lines
     if asked:
-        return lines + field_lines(snap, asked, q)
+        out = lines + field_lines(snap, asked, q)
+        if "analyst price targets" in asked:
+            # the desks' own targets from the research notes, after Yahoo's
+            out += desk_target_lines(notes)
+        return out
     # a plain price question: where it sits, beside what it is worth
     have = _snapshot_lines(snap)
     ctx = []

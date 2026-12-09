@@ -193,6 +193,16 @@ def build(symbol: str, info: dict, history: list[dict], filings: list[dict],
         "offering_filings_12m": offering_filings(filings, today),
     })
     snap.update(cashflow or {})
+    # Yahoo's analyst price targets (2026-12-09, audit run 16 A3: "what is its
+    # price target" was answered with the quote, and the model's own searched
+    # figure was thrown away by the posted lines).
+    target = _num(info.get("targetMeanPrice"))
+    if target:
+        analysts = _num(info.get("numberOfAnalystOpinions"))
+        snap.update({"analyst_target_mean": target,
+                     "analyst_target_low": _num(info.get("targetLowPrice")),
+                     "analyst_target_high": _num(info.get("targetHighPrice")),
+                     "analyst_count": int(analysts) if analysts else None})
     si = _num(info.get("dateShortInterest"))
     if si:
         snap["short_interest_as_of"] = datetime.fromtimestamp(si, timezone.utc).date().isoformat()
@@ -720,6 +730,23 @@ def price_text(price: float) -> str:
     return f"${price:.{digits}f}".rstrip("0")
 
 
+def render_targets(s: dict) -> str | None:
+    """Yahoo's analyst price targets as one labelled line, None when it
+    lists none. The distance from the price is computed here."""
+    mean = s.get("analyst_target_mean")
+    if not mean:
+        return None
+    out = f"mean {price_text(mean)}"
+    low, high = s.get("analyst_target_low"), s.get("analyst_target_high")
+    if low and high:
+        out += f", low {price_text(low)}, high {price_text(high)}"
+    n = s.get("analyst_count")
+    out += f" ({n} analysts, per Yahoo)" if n else " (per Yahoo)"
+    if s.get("price"):
+        out += f", the mean is {(mean / s['price'] - 1) * 100:+.1f}% from the price"
+    return "analyst price targets: " + out
+
+
 def render(snap: dict) -> str:
     """The snapshot as a few labelled lines for the model to read."""
     s = snap
@@ -794,6 +821,9 @@ def render(snap: dict) -> str:
     vline = render_valuation(s.get("valuation") or {})
     if vline:
         lines.append(vline)
+    tline = render_targets(s)
+    if tline:
+        lines.append(tline)
     offs = s.get("offering_filings_12m") or []
     if offs:
         lines.append("offering registrations filed in the last 12 months: "

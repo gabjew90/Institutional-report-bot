@@ -95,6 +95,10 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
         from discord_bot import league_lines
         lines = league_lines.trade_lines(result, question)
         whole = True
+    elif (tool == "lookup_market_price" and (context or {}).get("several_profiles")):
+        # what each of several companies does (2026-12-09, audit run 16 A14)
+        from discord_bot import price_block
+        lines = price_block.profile_lines(result, (context or {}).get("snapshots") or {})
     # A company's report date is no longer here: every turn about one stock
     # gets its lines from discord_bot/stock_body.py (2026-11-13). Several
     # companies in one question get a line each (2026-11-21).
@@ -102,10 +106,12 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
         from discord_bot import earnings_block
         lines = earnings_block.one_line(result)
     elif (tool == "lookup_market_price" and (context or {}).get("shape") == "price"
-          and not (context or {}).get("research")):
+          and (not (context or {}).get("research") or (context or {}).get("target_question"))):
         from discord_bot import price_block
         try:
-            lines = price_block.block_lines(result, (context or {}).get("snapshot"), question=question)
+            lines = price_block.block_lines(result, (context or {}).get("snapshot"), question=question,
+                                            snapshots=(context or {}).get("snapshots"),
+                                            notes=(context or {}).get("research_notes"))
         except Exception:
             return None
     else:

@@ -205,35 +205,40 @@ def test_ah_earnings_is_the_after_hours_slate():
     assert _route("TSLA ah earnings move").shape != R.EARNINGS_SLATE
 
 
-# ------------------------------------------------------------------- open
+# ---------------------------------------- fixed 2026-12-09, written as open
 
-@finding("audit16-A2-two-stocks-one-field", "room read 12-01 20:15; audit run 16 A2", status="open")
+@finding("audit16-A2-two-stocks-one-field", "room read 12-01 20:15; audit run 16 A2", fix="2026-12-09")
 def test_a_field_asked_of_two_stocks_fetches_both():
     r = _route("what is the forward p/E of SPCX vs TSLA")
     assert {a["symbol"] for a in _args(r, "lookup_ticker_snapshot")} == {"SPCX", "TSLA"}
 
 
-@finding("audit16-A2-reply-names-the-other-stock", "audit run 16 A2", status="open")
+@finding("audit16-A2-reply-names-the-other-stock", "audit run 16 A2", fix="2026-12-09")
 def test_a_reply_that_names_another_company_is_about_that_company():
     turn = {"shape": "price", "tickers": ["SPCX"], "asked": "what is the forward p/E of SPCX vs TSLA",
             "factual": True}
     assert _route("now what is teslas forward p/e", turn=turn).tickers == ["TSLA"]
 
 
-@finding("audit16-A3-price-target-is-no-quote", "audit run 16 A3", status="open")
+@finding("audit16-A3-price-target-is-no-quote", "audit run 16 A3", fix="2026-12-09")
 def test_a_price_target_question_is_not_answered_with_the_quote():
     turn = {"shape": "price", "tickers": ["LAES"], "asked": "laes", "factual": True}
     r = _route("what is its price target", turn=turn)
-    assert r.shape != R.PRICE, "the price shape posts the quote as the whole answer"
+    # a field of the snapshot, so the posted lines carry Yahoo's analyst
+    # targets (tests/test_stock_fields.py), not the quote alone
+    assert r.tickers == ["LAES"] and r.reason == R.TARGET_FIELD
+    assert not R._PRICE_RE.search("what is its price target")
 
 
-@finding("audit16-A14-every-named-stock", "room read 12-03 21:26; audit run 16 A14", status="open")
+@finding("audit16-A14-every-named-stock", "room read 12-03 21:26; audit run 16 A14", fix="2026-12-09")
 def test_a_question_about_three_companies_fetches_all_three():
     r = _route("explain memory and quantum and all of that to me like I'm 5. "
                "What does MU and NBIS and SNDK even do?")
     fetched = {a.get("symbol") for _, a in r.prefetch} | {s for _, a in r.prefetch for s in a.get("symbols") or []}
     assert {"MU", "NBIS", "SNDK"} <= fetched
 
+
+# ------------------------------------------------------------------- open
 
 @finding("audit16-A7-trading-hours", "room read 12-07 20:29; audit run 16 A7", status="open")
 def test_a_question_about_overnight_trading_carries_the_dated_hours():

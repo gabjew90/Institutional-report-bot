@@ -5536,10 +5536,21 @@ async def _ask_02_call_model_with_tools(
     import pytz as _ab_tz
     _ab_now = datetime.now(_ab_tz.timezone(settings.timezone))
     _ab_ctx = {"shape": _ask_route.shape, "snapshot": _snap_res, "fresh": _fresh,
+               # every stock's snapshot by symbol, for a field or a profile
+               # asked of several stocks (discord_bot/price_block.py)
+               "snapshots": {str(_r.get("symbol") or "").upper(): _r
+                             for (_t, _), _r in zip(_pf_plan, _pf_results)
+                             if _t == _ask_router.T_SNAPSHOT and isinstance(_r, dict)},
+               "several_profiles": _ask_route.reason == _ask_router.SEVERAL_PROFILES,
                "asked": _ask_route.asked, "about_asker": _ask_route.about_asker,
                "several": any(_t == _ask_router.T_EDATE and (_a or {}).get("several")
                               for _t, _a in _pf_plan),
                "research": any(_t == _ask_router.T_RESEARCH for _t, _ in _pf_plan),
+               # a price-target question posts the desks' own targets beside
+               # Yahoo's (discord_bot/price_block.py)
+               "target_question": _ask_route.reason == _ask_router.TARGET_FIELD,
+               "research_notes": next(((_r.get("notes") or []) for (_t, _), _r in zip(_pf_plan, _pf_results)
+                                       if _t == _ask_router.T_RESEARCH and isinstance(_r, dict)), []),
                "price": next((_r for (_t, _), _r in zip(_pf_plan, _pf_results)
                               if _t == _ask_router.T_PRICE and isinstance(_r, dict)), None)}
     for (_pf_tool, _pf_args), _pf_res in zip(_pf_plan, _pf_results):
@@ -5633,9 +5644,15 @@ async def _ask_02_call_model_with_tools(
             _pf_by_tool.setdefault(_ask_router.T_FACT, {"status": "timeout"})
         _so_symbol = _so.outline_symbol(_pf_plan)
         _so_asked = _ask_router.asker_text(question)
-        _body = _sb.build(_ask_route.shape, _so_symbol, _pf_by_tool, fresh=_fresh, asked=_so_asked)
-        _outline = _so.build_outline(_pf_by_tool, _ask_route.shape, _so_symbol, fresh=_fresh,
-                                     asked=_so_asked, posted=_body)
+        # A plan that fetched several stocks' snapshots is not a turn about
+        # one stock: its lines are price_block's, one set a stock. The body
+        # for the first of them was posted above "what do MU, NBIS and SNDK
+        # do" in the first harness run (2026-12-09).
+        _so_one = sum(_t == _ask_router.T_SNAPSHOT for _t, _ in _pf_plan) <= 1
+        _body = (_sb.build(_ask_route.shape, _so_symbol, _pf_by_tool, fresh=_fresh, asked=_so_asked)
+                 if _so_one else None)
+        _outline = (_so.build_outline(_pf_by_tool, _ask_route.shape, _so_symbol, fresh=_fresh,
+                                      asked=_so_asked, posted=_body) if _so_one else "")
         # "Why did it move / what happened to it", with no report out: the
         # price lines and the cause from the news lines, nothing else, for
         # one stock or several (discord_bot/move_cause.py, 2026-11-21).

@@ -707,7 +707,9 @@ _EDATE_RE = re.compile(
     r"|(?:expected|consensus|estimates?)\s+(?:for|on)\s+\S+\s+earnings"
     r"|what(?:'s| is)\s+expected\s+for)\b", re.I)
 _PRICE_RE = re.compile(
-    r"\b(?:what(?:'s| is|s)\s+(?:the\s+)?\S+\s+(?:at|trading\s+at|price|doing|going\s+for)"
+    # "price target" is another fact (2026-12-09): the quote was posted as the
+    # whole answer to "what is its price target"
+    r"\b(?:what(?:'s| is|s)\s+(?:the\s+)?\S+\s+(?:at|trading\s+at|price(?!\s+targets?\b)|doing|going\s+for)"
     r"|price\s+(?:of|on|for)\b|how(?:'s| is)\s+\S+\s+(?:doing|looking|trading)"
     r"|is\s+\S+\s+(?:green|red|up|down)\b|\b(?:after\s*hours?|premarket|pre-market)\s+(?:print|move|price)"
     r"|current\s+(?:price|level|quote)|where(?:'s| is)\s+\S+\s+(?:at|trading)"
@@ -738,6 +740,11 @@ _HISTORY_RE = re.compile(
     r"|(?:last|past)\s+(?:\d+\s+)?(?:days?|weeks?|months?|years?)\s+(?:chart|performance|return|move)"
     r"|ytd\b|year\s+to\s+date|(?:1|3|6|12)[- ]?month\s+(?:return|performance)|from\s+\$?\d+\s+to\s+\$?\d+"
     r"|" + _ATH + r")\b", re.I)
+SEVERAL_PROFILES = "several companies' profiles"
+TARGET_FIELD = "one snapshot field: price target"
+_PROFILE_SEVERAL_RE = re.compile(
+    r"\bwhat\s+(?:does|do|did)\b.{0,80}?\b(?:do|make|sell)\b(?!\s+(?:you|u|we|i)\b)"
+    r"|\bwhat\s+(?:are|is)\b.{0,60}?\b(?:compan(?:y|ies)|business(?:es)?)\b", re.I)
 _PROFILE_RE = re.compile(
     # The end-anchored forms use a lookahead: a closing \b cannot match
     # after "?", so "what is NVDA?" missed the shape until 2026-10-30.
@@ -1305,6 +1312,8 @@ _SNAPSHOT_FIELD_RE = re.compile(
     # rundown with no cash flow in it (2026-11-02, "AAPL free cash flow and
     # operating cash flow, trailing 12 months")
     r"|(?:free\s+|operating\s+)?cash\s*flows?|fcf|capex|capital\s+(?:spending|expenditures?)"
+    # Yahoo's analyst targets, in the snapshot since 2026-12-09
+    r"|price\s+targets?|target\s+price|analysts?\s+targets?"
     # valuation, computed in the snapshot (2026-10-26 audit A12)
     r"|" + _VALUATION + r")", re.I)
 # A fund's positions (2026-10-18 audit A10). The fund word may sit in the
@@ -1672,7 +1681,29 @@ def _named_in_reply(own: str) -> list[str]:
     guess ("what's the float" read as FLOAT), and the answer's own stock beats it."""
     capitals = set(extract_tickers(own, lowercase=False))
     words = _listed.english_words()
-    return [t for t in extract_tickers(own) if t in capitals or t.lower() not in words]
+    out = [t for t in extract_tickers(own) if t in capitals or t.lower() not in words]
+    # A company named in words right before the figure asked for, with the
+    # ending a reply gives it: "now what is teslas forward p/e" under an
+    # answer about another stock kept that stock (2026-12-01). Only in that
+    # place: any word of a reply would match too many listed names ("invest",
+    # "should").
+    low = (own or "").lower().replace("\u2019", "'")
+    for m in re.finditer(r"\b([a-z]{4,})(?:'s)?\s+", low):
+        if not (_SNAPSHOT_FIELD_RE.match(low, m.end())
+                or re.match(r"(?:stock|shares|earnings|price)\b", low[m.end():])):
+            continue
+        w = m.group(1)
+        if w in words:
+            continue
+        for cand in (w, w[:-1] if w.endswith("s") else ""):
+            sym = _listed.by_name(cand) if cand else None
+            # the whole first word of the listed name, not a prefix of it:
+            # "should" is not Shoulder Innovations
+            if sym and is_stock(sym) and _listed._first_word(_listed.name(sym)) == cand:
+                if sym not in out:
+                    out.append(sym)
+                break
+    return out
 
 
 def _follow_up_route(question: str, turn: dict, kw: dict) -> Route | None:
@@ -1683,6 +1714,9 @@ def _follow_up_route(question: str, turn: dict, kw: dict) -> Route | None:
     kind = _follow_up.kind(own, data_words=data_words)
     symbol = _follow_up.subject(turn)
     named = _named_in_reply(own)
+    if symbol and named and symbol not in named:
+        # the reply names another company: it is about that one
+        symbol = named[0]
     # Under a league answer, a complaint or a pushback ("I'm projected 90.25
     # right now", "what about" a manager) asks the original question again, so the
     # lines are computed again from every team (2026-12-09). Until then a
@@ -2318,6 +2352,27 @@ def _classify_shapes(question: str, *, fantasy_enabled: bool = False,
             and _SNAPSHOT_FIELD_RE.search(q)) and not re.search(
             r"\b(?:why|lost|lose|losing|gained?|added|shed|wiped|erased)\b", ql):
         r.shape, r.reason = PRICE, "one snapshot field"
+        # A field asked of two or three stocks is fetched for each: "forward
+        # P/E of SPCX vs TSLA" got SPCX's lines alone, twice (2026-12-01).
+        several = [t for t in tickers[:3] if is_stock(t)]
+        # "JPM price target on NVDA" names a bank and a stock, not two stocks
+        on = re.search(r"\btargets?\s+(?:on|for|of)\s+\$?([a-z.]{1,6})\b", ql)
+        if on and on.group(1).upper() in several:
+            tickers = [on.group(1).upper()]
+            several = list(tickers)
+            r.tickers = tickers
+        if len(several) > 1:
+            r.reason = "one snapshot field, several stocks"
+            r.prefetch = [(T_PRICE, {"symbols": [price_symbol(t) for t in several]})] + \
+                [(T_SNAPSHOT, {"symbol": t}) for t in several]
+            return r
+        if re.search(r"\bprice\s+targets?\b|\btarget\s+price\b|\banalysts?\s+targets?\b", ql):
+            # the desks' own targets are in the research notes: fetch them,
+            # and the posted lines carry them beside Yahoo's (price_block)
+            r.reason = TARGET_FIELD
+            r.prefetch = [(T_PRICE, {"symbols": [price_symbol(tickers[0])]})] + \
+                _stock_prefetch(tickers[0], research=True, news=False)
+            return r
         r.prefetch = [(T_PRICE, {"symbols": [price_symbol(tickers[0])]})] + \
             _stock_prefetch(tickers[0], research=False)
         return r
@@ -2403,6 +2458,15 @@ def _classify_shapes(question: str, *, fantasy_enabled: bool = False,
         r.prefetch = [(T_PRICE, {"symbols": [price_symbol(t) for t in tickers[:6]]})]
         if len(tickers) == 1:
             r.prefetch += _stock_prefetch(tickers[0], research=False)
+        return r
+    # What several companies do: each one's own description from the feed
+    # (2026-12-09: "What does MU and NBIS and SNDK even do?" got one stock's
+    # rundown and never named the second).
+    several = [t for t in tickers[:4] if is_stock(t)]
+    if len(several) > 1 and _PROFILE_SEVERAL_RE.search(q) and not names_member:
+        r.shape, r.reason, r.tickers = COMPANY_PROFILE, SEVERAL_PROFILES, several
+        r.prefetch = [(T_PRICE, {"symbols": [price_symbol(t) for t in several]})] + \
+            [(T_SNAPSHOT, {"symbol": t}) for t in several]
         return r
     if (_PROFILE_RE.search(q) and tickers and not names_member
             and not _SINGLE_TICKER_OPINION_RE.search(q)):
