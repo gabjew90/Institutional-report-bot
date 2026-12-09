@@ -4740,3 +4740,29 @@ the model from the news lines. That is a direct answer and it is the model's ari
 Open after this: the computed value of a dated purchase (A1), dollar premium across expiries (A8), and the same
 plan on the catch-all (156 stock requests, most of them replies the probe cannot see the stored turn of, so
 measure from the live ledger records first).
+
+
+## 2026-12-09, 2 PM ET: the FOMC alert did not post, fixed and posted at 2:13
+
+The planned check of the first projection-meeting alert. The watch armed at 1:59 PM ET. At 2:04 nothing had
+posted, the ledger had no entry, and the Fed's feed carried the statement with pubDate
+"Wed, 9 Dec 2026 19:00:00 GMT". `fetch_fomc_today` parsed `pub[:25]`, which for a one-digit day keeps a
+trailing space, `strptime` raised, the date became empty and the item was skipped on every poll. The October 28
+statement (two-digit day) had been read, and every test replaced the reader with a stub.
+
+Fix (e50847689): `feed_date_et` with the standard mail-date parser, two tests on the feed's real format, and a
+startup catch-up: a restart within 45 minutes of a slot's release time runs the watch once. The deploy landed
+at 2:12:52 PM ET, the catch-up ran at 2:13:45 and posted at 2:13:47: "Dec FOMC: Hike, mixed signals".
+
+Checked against the Fed's pages: raise of a quarter point to 4.00% to 4.25%, 12-0, the changed sentence, and
+the federal funds medians 4.1 / 4.6 / 4.1 / 3.6 / 3.4 against September's 4.1 / 4.1 / 3.9 / 3.6 / 3.2. All
+match. The Fed block after the decision reads "Last decision, Wed Dec 9, 2026: the Fed raised its target range
+to 4.00% to 4.25%" and gives Jan 27, 2027 as the next.
+
+For the owner to look at: the title "Hike, mixed signals". The verdict's three signals were decision 0 (as
+expected), projections +1 (next year's median up half a point) and dissents -1 (the net dissent count fell from the previous meeting's ledger value to 0 on a 12-0 vote). A
+hike with a higher rate path and a unanimous vote reads hawkish to a trader, and the dissent signal turned it
+into "mixed". The truth table is the owner's approved design, so it is not changed
+here.
+
+The same parser is used nowhere else. The BLS and BEA paths read JSON dates.

@@ -280,6 +280,8 @@ def test_a_question_about_option_premium_gets_the_chain_and_no_rundown():
 # ------------------------------------------- fixed, pinned by another test
 
 COVERED = [
+    ("print-2026-12-09-fomc-alert-not-posted", "live check of the 12-09 FOMC alert", "e50847689",
+     "tests.test_print_watch::test_todays_statement_is_found_in_the_feed_on_a_one_digit_day"),
     ("audit16-A4-slur-board", "audit run 16 A4", "2026-12-08 stopgap",
      "tests.test_room_rank::test_a_board_asked_for_by_the_word_itself_runs"),
     ("audit16-F3-total-points", "audit run 16 F3", "bc32e0d24",
