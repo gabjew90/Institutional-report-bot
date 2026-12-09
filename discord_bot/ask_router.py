@@ -164,6 +164,9 @@ class Route:
     # Set by the caller when the asker handed over another member's
     # question ("weigh in on this"): whose question the answer is about.
     deferred_author: str = ""
+    # That member's question, kept for the stored turn so a pushback under
+    # the answer can ask it again (follow_up.record).
+    deferred_question: str = ""
     # Set by the caller when a subjectless question ("what happened") took
     # its subject from the asker's own last messages.
     context_tickers: list[str] = field(default_factory=list)
@@ -1119,6 +1122,13 @@ def _as_fantasy(r: "Route", q: str, reason: str, *,
     # A start/sit question names players: their projections, wherever they
     # are rostered (2026-10-11 audit: Wilson vs Odunze for another manager
     # was answered from memory, since only the asker's own week was fetched).
+    # Which team has the lowest or highest score this week is a ranking of
+    # every team: all the week's games, whoever asks (2026-12-09, the
+    # answer of 12-08 that named one team and left the asker's lower one out).
+    from discord_bot import league_lines as _league_lines
+    if _league_lines.week_rank_wanted(q):
+        prefetch = [(t, a) for t, a in prefetch if not (t == T_FANTASY and a.get("topic") == "matchups")]
+        prefetch.append((T_FANTASY, {"topic": "matchups", **({"member": asker_manager} if asker_manager else {})}))
     if with_matchups and not any(t == T_FANTASY and a.get("topic") == "matchups" for t, a in prefetch):
         prefetch.append((T_FANTASY, {"topic": "matchups"}))
     if ((_START_SIT_RE.search(q) if from_words else with_players)
@@ -1673,6 +1683,26 @@ def _follow_up_route(question: str, turn: dict, kw: dict) -> Route | None:
     kind = _follow_up.kind(own, data_words=data_words)
     symbol = _follow_up.subject(turn)
     named = _named_in_reply(own)
+    # Under a league answer, a complaint or a pushback ("I'm projected 90.25
+    # right now", "what about" a manager) asks the original question again, so the
+    # lines are computed again from every team (2026-12-09). Until then a
+    # complaint there was routed on its own words, and the answer of 12-08
+    # that left a team out was not looked at again.
+    if turn.get("shape") == FANTASY and turn.get("factual"):
+        asked = turn.get("asked") or ""
+        if ((kind == _follow_up.COMPLAINT or _follow_up.league_pushback(own))
+                and asked and not _DEFERRAL_RE.match(asked)):
+            r = _classify(asked, carry=False, **kw)
+            if r.shape == FANTASY:
+                facts = [f for f in (turn.get("league_asked") or []) if f in LEAGUE_TOPIC]
+                if facts:
+                    # the plan the reading chose for the original question
+                    r = apply_league_reading(
+                        r, asked, {"request": True, "domain": "league", "asked": facts,
+                                   "members": ["ASKER"] if turn.get("about_asker") else []},
+                        asker_manager=kw.get("asker_manager") or "")
+                r.reask, r.follow_up, r.force_fact = asked, _follow_up.COMPLAINT, True
+                return r
     if kind == _follow_up.COMPLAINT and turn.get("factual"):
         asked = turn.get("asked") or ""
         # What the reply names decides, a shape its own words earned stands,

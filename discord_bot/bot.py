@@ -4714,6 +4714,8 @@ async def _ask_00_setup_tools_and_context(
     # Replying "thoughts?" to your OWN earlier message hands over nothing:
     # it is still your question, and the handed-over note made the bot talk
     # about the asker in the third person (2026-10-06, 2Pale).
+    if _deferred:
+        _ask_route.deferred_question = _deferred["question"]
     if _deferred and not (user_id and int(_deferred["user_id"]) == int(user_id)):
         _ask_route.deferred_author = _deferred["author"]
         _ask_route.reason = f"deferred to {_deferred['author']}'s question: {_ask_route.reason}"
@@ -5422,6 +5424,11 @@ async def _ask_02_call_model_with_tools(
     # audit P5: the log did not say when the reader changed a route)
     _ask_meta["route_reason"] = _ask_route.reason
     _ask_meta["route_reask"] = _ask_route.reask
+    # for the stored turn (follow_up.record): a pushback under this answer
+    # asks the same question again with the same plan
+    _ask_meta["league_asked"] = list(_ask_route.asked or [])
+    _ask_meta["about_asker"] = bool(_ask_route.about_asker)
+    _ask_meta["deferred_question"] = _ask_route.deferred_question
     # Read by the tool loop: a shape without chat search must not reach
     # chat through query_data either (2026-10-08 audit).
     _ask_meta["chat_allowed"] = _ask_router.T_CHAT in _ask_route.allowed_tools()

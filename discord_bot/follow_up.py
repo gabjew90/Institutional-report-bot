@@ -92,6 +92,24 @@ _TICKER_TOOLS = {"lookup_market_price", "lookup_ticker_snapshot", "lookup_earnin
 _SYMBOL_RE = re.compile(r"(?<![\^\w])[A-Z][A-Z.\-]{0,9}\b")
 
 
+# A pushback under a league answer that the complaint pattern does not
+# read: the asker states their own figure, names a team that was left out,
+# or says the order is wrong. Read only when the replied-to answer was a
+# league answer (ask_router._follow_up_route).
+_LEAGUE_PUSHBACK_RE = re.compile(
+    r"\bi'?m\s+(?:projected|at|on|sitting|only)\b.{0,24}?\d|\b(?:mine|my\s+(?:team|score|projection))\s+is\b"
+    # "what about" a manager, not "what about next week": that is a question of its own
+    r"|\bwhat\s+about\s+(?!next\b|this\b|last\b|week\b|the\b|tomorrow\b|tonight\b|today\b|playoffs?\b)"
+    r"(?:me|mine|my\s+team|\w{2,})\b|\b(?:left|leaving)\s+(?:me|\w+)\s+out\b"
+    r"|\bforgot\s+(?:me|about)\b|\bnot\s+(?:the\s+)?(?:lowest|highest|last|first|worst|best)\b"
+    r"|\b(?:is|am|are)\s+(?:lower|higher|behind|ahead)\b|\bcheck\s+(?:again|every|all)\b"
+    r"|\blook\s+again\b", re.I)
+
+
+def league_pushback(own: str) -> bool:
+    return bool(_LEAGUE_PUSHBACK_RE.search(own or ""))
+
+
 def is_correction(text: str) -> bool:
     return bool(_CORRECTION_RE.search(text or ""))
 
@@ -147,9 +165,14 @@ def record(own: str, meta: dict, trace: list | None) -> dict:
             if sym not in tickers:
                 tickers.append(sym)
     shape = meta.get("route_shape") or ""
-    return {"shape": shape,
+    out_league = ({"league_asked": list(meta.get("league_asked") or [])[:3],
+                   "about_asker": bool(meta.get("about_asker"))} if meta.get("league_asked") else {})
+    return {**out_league,
+            "shape": shape,
             "tickers": tickers[:6],
-            "asked": (meta.get("route_reask") or own or "").strip()[:_ASKED_MAX],
+            # the question the route was built on: the one asked again by a
+            # complaint, or the member's question a "weigh in on this" handed over
+            "asked": (meta.get("route_reask") or meta.get("deferred_question") or own or "").strip()[:_ASKED_MAX],
             # a stock view runs in the banter register and is still a data answer
             "factual": meta.get("kind") == "FACT" or shape not in ("", "unknown", "banter")}
 

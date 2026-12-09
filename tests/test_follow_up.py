@@ -222,7 +222,8 @@ def test_a_complaint_naming_a_stock_routes_on_that_stock():
 def test_a_complaint_under_a_league_answer_stays_in_the_league():
     r = R.classify(_reply("do analysis again"), turn=_turn((), asked="how's my team", shape="fantasy"),
                    fantasy_enabled=True, channel_name="fantasy-football-yapping")
-    assert not r.reask and r.force_fact
+    # and, since 2026-12-09, asks the league question again (tests/test_week_rank.py)
+    assert r.shape == R.FANTASY and r.reask == "how's my team" and r.force_fact
 
 
 def test_a_complaint_under_a_roast_is_not_treated_as_one():

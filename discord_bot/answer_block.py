@@ -79,6 +79,13 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
         lines = league_lines.block_lines(result, question,
                                          asked=(context or {}).get("asked") or None,
                                          about_asker=bool((context or {}).get("about_asker")))
+    elif tool == "lookup_fantasy_league" and result.get("topic") == "matchups" and result.get("matchups"):
+        # every team's score this week, ranked (2026-12-09)
+        from discord_bot import league_lines
+        lines = []                          # any other question: the model tells the games
+        if league_lines.week_rank_wanted(question):
+            lines = league_lines.week_rank_lines(result, question, complaint)
+            whole = True                    # its first line is the answer
     elif tool == "lookup_fantasy_league" and result.get("strength"):
         # how good each roster is (2026-11-26)
         from discord_bot import league_lines

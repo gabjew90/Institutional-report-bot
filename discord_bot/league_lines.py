@@ -517,3 +517,124 @@ def trade_lines(result: dict, question: str = "") -> list[str]:
                              f"**{buy['before']:.1f}**.")
         return [*lines, foot]
     return [values, foot]
+
+
+# ---- every team's score this week, ranked (2026-12-09) ---------------------
+#
+# On 2026-12-08 "who's projected to have the lowest scoring week this week"
+# was answered with one team at 90.4. The asker's own team stood at 90.25 on Sleeper,
+# he said so, and the next answer did not look again. The ranking had been
+# left to the model over whatever payload it had, and nothing compared all
+# twelve teams. Here code ranks every team of the week's games and posts the
+# lines, with the asker's row and any team the question or a pushback names.
+#
+# The figure for a team still playing is an estimate: points scored plus
+# Sleeper's projection for what is left. A player mid-game counts at his
+# unscored projection, because no feed here carries a game clock, so the
+# app's live figure can sit lower. Two teams closer than what their mid-game
+# players can still change are said to be unsettled, not ranked.
+
+_RANK_WORD = r"(?:lowest|highest|least|fewest|most|worst|best|biggest|smallest|bottom|top)"
+_WEEK_WORD = r"(?:this\s+week|tonight|today|so\s+far|right\s+now)"
+_WEEK_RANK_RE = re.compile(
+    rf"\b{_RANK_WORD}\b.{{0,40}}?\bproject\w*\b|\bproject\w*\b.{{0,40}}?\b{_RANK_WORD}\b"
+    rf"|\b{_RANK_WORD}\s+(?:\w+\s+){{0,3}}?(?:scor\w*|points?|totals?)\b.{{0,40}}?\b{_WEEK_WORD}\b"
+    rf"|\b{_WEEK_WORD}\b.{{0,40}}?\b{_RANK_WORD}\s+(?:\w+\s+){{0,3}}?(?:scor\w*|points?|totals?)\b", re.I)
+# A ranking of players is another question: "best projected RB this week".
+_PLAYER_WORD_RE = re.compile(
+    r"\b(?:players?|qbs?|rbs?|wrs?|tes?|quarterbacks?|running\s+backs?|receivers?|tight\s+ends?|kickers?"
+    r"|defen[cs]es?|dst|flex|waivers?|start|sit|bench)\b", re.I)
+_LOW_RE = re.compile(r"\b(?:lowest|least|fewest|worst|smallest|bottom)\b", re.I)
+
+
+def week_rank_wanted(question: str) -> bool:
+    """The asker wants the league's teams ranked by this week's score."""
+    q = question or ""
+    if not _WEEK_RANK_RE.search(q) or _PLAYER_WORD_RE.search(q) or _NOT_LEAGUE_RE.search(q):
+        return False
+    # "standings and projections for the week, what will the top 5 look like"
+    # asks for the table: the week's scores alone would not answer it
+    return view(q) is None
+
+
+def _week_rows(result: dict) -> list[dict] | None:
+    """One row per team in the week's games, None when a team still playing
+    has no projection (the unofficial endpoint was down)."""
+    rows = []
+    for game in result.get("matchups") or []:
+        for t in game.get("teams") or []:
+            live, yet = t.get("playing_now") or [], t.get("yet_to_play") or []
+            points = float(t.get("points") or 0.0)
+            est = t.get("projected_final")
+            if est is None:
+                if live or yet:
+                    return None
+                est = points
+            pre = sum(float(p.get("projected") or 0.0) for p in yet)
+            rows.append({"manager": t.get("name") or t.get("manager") or "?", "aliases": t.get("aliases") or [],
+                         "est": float(est), "points": points, "live": len(live), "yet": len(yet),
+                         # what the players mid-game add to the estimate
+                         "swing": max(0.0, round(float(est) - points - pre, 1))})
+    return rows
+
+
+def _week_detail(r: dict) -> str:
+    if not r["live"] and not r["yet"]:
+        return "final"
+    parts = [f"{r['points']:,.1f} scored"]
+    if r["live"]:
+        parts.append(f"{r['live']} playing now")
+    if r["yet"]:
+        parts.append(f"{r['yet']} still to play")
+    return ", ".join(parts)
+
+
+def week_rank_lines(result: dict, question: str = "", complaint: str = "") -> list[str]:
+    """The posted lines for a `matchups` payload when the question asks
+    which team has the lowest or the highest score this week. Every team
+    of the week is ranked. [] when the payload has no games."""
+    rows = _week_rows(result)
+    wk = result.get("week")
+    if rows is None:
+        return [f"→ Sleeper's projections are not available right now, so week {wk}'s projected scores "
+                "cannot be ranked."]
+    if len(rows) < 2:
+        return []
+    low = bool(_LOW_RE.search(question or ""))
+    rows.sort(key=lambda r: r["est"], reverse=not low)
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    n = len(rows)
+    word = "Lowest" if low else "Highest"
+    done = all(not r["live"] and not r["yet"] for r in rows)
+    first = rows[0]
+    if done:
+        lines = [f"→ {word} score in week {wk}, of {n} teams: **{first['manager']}** with "
+                 f"**{first['points']:,.2f}**."]
+        rest = [f"**{r['manager']}** with {r['points']:,.2f}" for r in rows[1:3]]
+    else:
+        lines = [f"→ {word} projected score for week {wk}, of {n} teams: **{first['manager']}** at about "
+                 f"**{first['est']:,.1f}** ({_week_detail(first)})."]
+        rest = [f"**{r['manager']}** at about {r['est']:,.1f} ({_week_detail(r)})" for r in rows[1:3]]
+    if rest:
+        lines.append("→ Then " + " and ".join(rest) + ".")
+    second = rows[1]
+    gap = abs(second["est"] - first["est"])
+    if not done and gap < max(first["swing"], second["swing"]):
+        lines.append(f"→ **{first['manager']}** and **{second['manager']}** are {gap:,.1f} apart, less than "
+                     "their players mid-game can still change, so the order between them is not settled.")
+    asker = result.get("asker") or ""
+    said = f"{question or ''} {complaint or ''}"
+    for r in rows[3:]:
+        if r["manager"] == asker or _named(r, said):
+            figure = f"{r['points']:,.2f}" if done else f"about {r['est']:,.1f} ({_week_detail(r)})"
+            lines.append(f"→ **{r['manager']}** is {_ordinal(r['rank'])} {word.lower()} at {figure}.")
+    if not done:
+        if any(r["live"] for r in rows):
+            lines.append("→ These are the bot's estimates: points scored plus Sleeper's projection for what is "
+                         "left. A player mid-game counts at his unscored projection, with no game clock, so "
+                         "the Sleeper app's live figure for his team can be lower.")
+        else:
+            lines.append("→ These are the bot's estimates: points scored plus Sleeper's projection for the "
+                         "players still to play.")
+    return lines

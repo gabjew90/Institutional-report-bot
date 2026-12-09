@@ -805,6 +805,11 @@ def build_topic_payload(
                 owner = roster_owner.get(side.get("roster_id"), "")
                 team = _matchup_side(side, stats, proj, names, states)
                 team["manager"] = _owner_label(owner, users_by_id)
+                # the short name and the names a question may use for the
+                # team, for the week's ranking (league_lines.week_rank_lines)
+                team["name"] = _table_name(owner, users_by_id)
+                team["aliases"] = [a for a in ((SLEEPER_TO_DISCORD.get(owner) or ("", "", ""))[1],
+                                               (users_by_id.get(owner) or {}).get("display_name")) if a]
                 for r in team.pop("_starters"):
                     if r["game_started"]:
                         performances.append({
@@ -817,6 +822,8 @@ def build_topic_payload(
                 team.pop("_remaining_each", None)
             games.append({"matchup": mid, "teams": sides, **story})
         out["matchups"] = games
+        _sid = _resolve_member(member or "", users_by_id) if member else None
+        out["asker"] = _table_name(_sid, users_by_id) if _sid else ""
         if not games:
             out["note"] = (
                 f"No matchups for week {wk} — the season may not have "

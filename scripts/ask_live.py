@@ -244,10 +244,6 @@ def main(argv: list[str]) -> int:
     if args.turn:
         CAPTURED["turn"] = json.loads(args.turn)
         channel_id = channel_id or 1      # the record is looked up by channel
-    if args.reply_to:
-        # the block on_message builds for a reply to the bot
-        question = (f"[MESSAGE BEING REPLIED TO \u2014 from omniwiz \u2014 user_id {bot_uid or 1}]\n"
-                    f'"{args.reply_to}"\n\n[{asker_display or "asker"}\'s message to you]\n{question}')
     # Same pre-processing as the slash command: fetch any URL the question
     # carries, load profiles for the asker, add other members' verbatim.
     async def go():
@@ -262,6 +258,13 @@ def main(argv: list[str]) -> int:
             sv = bot._format_subject_verbatim_block(mentioned, exclude_user_id=asker_id)
             if sv:
                 q = f"{sv}\n\n{q}"
+        if args.reply_to:
+            # the block on_message builds for a reply to the bot, put around
+            # the question and any quoted-member block as the live path does.
+            # Until 2026-12-09 the quoted block went first here, and a reply
+            # that named a member was not seen as a reply to the bot.
+            q = (f"[MESSAGE BEING REPLIED TO \u2014 from omniwiz \u2014 user_id {bot_uid or 1}]\n"
+                 f'"{args.reply_to}"\n\n[{asker_display or "asker"}\'s message to you]\n{q}')
         out_meta: dict = {}
         result = await bot._answer_with_gemini(
             q, asker_id, chat_context=chat_block, fetched_urls=fetched_urls,

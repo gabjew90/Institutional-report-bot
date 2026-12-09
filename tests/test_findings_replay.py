@@ -258,6 +258,10 @@ COVERED = [
      "tests.test_holdings::test_three_members_who_only_showed_their_position_all_hold_it"),
     ("room-2026-12-08-fed-question", "room read 12-08 19:42", "6a917cb28",
      "tests.test_dated_facts::test_the_block_is_for_questions_about_the_fed"),
+    ("audit16-F2-lowest-projected", "room read 12-08 02:25; audit run 16 F2", "2026-12-09",
+     "tests.test_week_rank::test_every_team_is_ranked_and_a_close_pair_is_not_called"),
+    ("audit16-F2-told-it-missed-a-team", "room read 12-08 02:25; audit run 16 F2", "2026-12-09",
+     "tests.test_week_rank::test_a_pushback_under_a_league_answer_asks_the_question_again"),
 ]
 
 # ------------------------------------------------- nothing to assert yet
@@ -314,8 +318,8 @@ NO_CHECK = [
      "a stored target cut 'from' a price posted as cut 'to' it: facts checked on entry"),
     ("audit16-A25-estimated-date-as-set", "audit run 16 A25", "open", "unbuilt",
      "a projected report date posted as announced: facts checked on entry"),
-    ("audit16-F2-lowest-projected", "room read 12-08 02:25; audit run 16 F2", "open", "unbuilt",
-     "a ranking by projection left a team out and was not rechecked when told so"),
+    ("audit16-F2-game-clock", "audit run 16 F2", "open", "owner",
+     "a team's live estimate has no game clock; a feed that carries one is the owner's call"),
     ("audit16-F4-two-lineups-as-one", "audit run 16 F4", "open", "model", "two teams' players written as one lineup"),
     ("audit16-F6-player-name", "audit run 16 F6", "open", "model", "a player's first name wrong"),
     ("audit16-M1-one-line-rejects-a-draft", "audit run 16 M1", "open", "owner",
