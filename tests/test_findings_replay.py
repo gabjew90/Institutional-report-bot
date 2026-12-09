@@ -1,0 +1,369 @@
+"""Every finding, replayed (2026-12-09, the second half of the loop in the
+owner's direction of 2026-12-08: "turn each room-outcome and QC finding into
+a replay test so a fixed miss can't come back").
+
+A finding is an answer the nightly room read says did not land
+(discord_bot/room_outcome.py) or a row of a quality audit. Each one is in
+exactly one of three lists here:
+
+- a function under `@finding(...)`: the question is run again through the
+  code that decides its answer (the router, the reading's plan, the lines
+  code posts, a dated-facts block) and the fixed behaviour is asserted. An
+  `open` finding is a strict expected failure: the test states what fixed
+  looks like, fails today, and the run goes red the day it passes until its
+  status is changed to fixed.
+- COVERED: fixed, and pinned by a test that already lives beside its module.
+- NO_CHECK: nothing code decides can be asserted yet, with the reason. The
+  model's own wording, a feed or an uploader, a decision that is the
+  owner's, or code that is not built.
+
+What a replay cannot show: the words the model writes. A finding whose
+cause was the model as the source of a fact stays in NO_CHECK until code
+owns that fact, which is the point of the plan.
+
+Scope when written: the 41 answers the room read flagged from 2026-11-09 to
+2026-12-09 and the rows of audit run 16 (2026-12-08). Earlier audits' fixes
+are pinned by the tests written with them. A new finding gets its entry
+here in the change that fixes it, or as `open` when it is only recorded.
+
+`py -3.12 tests/test_findings_replay.py` prints the counts.
+"""
+from __future__ import annotations
+
+import importlib
+import pathlib
+import sys
+from datetime import date
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))   # for the run by hand
+
+from discord_bot import ask_router as R
+
+FC = "fantasy-football"
+REGISTRY: list[dict] = []
+
+
+def finding(fid: str, source: str, status: str = "fixed", fix: str = ""):
+    assert status in ("fixed", "open"), status
+
+    def deco(fn):
+        REGISTRY.append({"id": fid, "source": source, "status": status, "fix": fix, "check": fn.__name__})
+        if status == "open":
+            return pytest.mark.xfail(strict=True, reason=f"open finding: {fid}")(fn)
+        return fn
+    return deco
+
+
+def _route(q: str, ch: str = "general", **kw):
+    return R.classify(q, fantasy_enabled=True, channel_name=ch, **kw)
+
+
+def _tools(r) -> list[str]:
+    return [t for t, _ in r.prefetch]
+
+
+def _args(r, tool: str) -> list[dict]:
+    return [a for t, a in r.prefetch if t == tool]
+
+
+def _league_topics(r) -> list[str]:
+    return [a.get("topic") for a in _args(r, R.T_FANTASY)]
+
+
+def _reading(*asked, members=("ASKER",)):
+    return {"v": 3, "request": True, "domain": "league", "tickers": [], "members": list(members),
+            "asked": list(asked), "note": ""}
+
+
+# ------------------------------------------------------------------ fixed
+
+@finding("room-2026-11-11-thursday-returns", "room read 11-11 21:27 and 21:28", fix="price_stats, 2026-11-21")
+def test_a_weekday_average_is_computed_in_code():
+    from discord_bot import price_stats as P
+    for q, tickers, symbol in (("what is the average qqq return on Thursdays for 2026", ["QQQ"], "QQQ"),
+                               ("What is the average return for the Nasdaq on Thursdays in 2026", [], "^IXIC")):
+        r = _route(q)
+        assert r.shape == R.PRICE_HISTORY and r.reason == "price statistic", q
+        assert _args(r, "price_stats")[0]["symbol"] == symbol
+        spec = P.parse(q, tickers, today=date(2026, 11, 11))
+        assert (spec["kind"], spec["weekday"], spec["start"]) == ("weekday", 3, "2026-01-01")
+
+
+@finding("room-2026-11-12-amat-result", "room read 11-12 21:19", fix="stock body, 2026-11-13")
+def test_a_result_question_fetches_the_report_and_the_news():
+    for q in ("did amat earnings drop", "did amat earnings droo"):
+        r = _route(q)
+        assert r.tickers == ["AMAT"], q
+        assert {"lookup_earnings_date", "ticker_news", "lookup_ticker_snapshot"} <= set(_tools(r))
+
+
+@finding("room-2026-11-16-standings", "room read 11-16 04:43 to 04:49; audit run 12 F1", fix="league_table, 2026-11-19")
+def test_standings_and_a_past_week_read_the_league_table():
+    from discord_bot import league_lines as L
+    from tests.test_league_table import _build
+    r = _route("Show me standings", FC, asker_manager="BK")
+    assert r.shape == R.FANTASY and "table" in _league_topics(r)
+    past = "Who were the top 6 at the end of week 6 and what were their scores"
+    r = _route(past, FC, asker_manager="BK")
+    assert [a.get("week") for a in _args(r, R.T_FANTASY) if a.get("topic") == "table"] == [6]
+    # the standings as of an earlier week are that week's, not today's
+    assert _build(through=2)["through_week"] == 2
+    assert L.view("No I meant the overall standings at the end of week 6") == "standings"
+
+
+@finding("room-2026-11-16-playoff-projection", "room read 11-16 04:55", fix="league_table, 2026-11-19")
+def test_who_makes_the_playoffs_is_the_tables_estimate():
+    from discord_bot import league_lines as L
+    q = "Who do you project will make playoffs"
+    r = _route(q, FC, asker_manager="BK")
+    assert r.shape == R.FANTASY and "table" in _league_topics(r)
+    assert L.view(q) == "playoffs"
+
+
+@finding("room-2026-11-17-earnings-clock", "room read 11-16 18:00, 11-17 21:04 and 21:26, 11-24 21:35",
+         fix="asked_fact, 2026-11-21")
+def test_a_clock_time_question_runs_the_search_for_exactly_that():
+    for q, symbol in (("clanker nvda earnings time", "NVDA"), ("what time are nvda earninfs released", "NVDA"),
+                      ("what time is Nvidia earnings call", "NVDA"), ("what time is Dell earnings call ?", "DELL")):
+        r = _route(q)
+        assert r.shape == R.EARNINGS_DATE, q
+        assert _args(r, "asked_fact") and _args(r, "asked_fact")[0]["symbol"] == symbol, q
+
+
+@finding("room-2026-11-20-two-stock-cause", "room read 11-20 21:38", fix="move_cause, 2026-11-21")
+def test_a_cause_question_searches_every_stock_it_names():
+    r = _route("what happened with CRWD and ZS stocks right now after hours")
+    assert r.shape == R.NEWS_EVENT and r.tickers == ["CRWD", "ZS"]
+    assert [a["symbol"] for a in _args(r, "ticker_news")] == ["CRWD", "ZS"]
+
+
+@finding("room-2026-11-25-what-the-room-said", "room read 11-25 23:58; audit run 14 A2", fix="room_lines, 2026-11-29")
+def test_what_was_said_in_chat_fetches_the_rooms_messages():
+    turn = {"shape": "price", "tickers": ["NBIS"], "asked": "nbis", "factual": True}
+    r = _route("Go deeper on what was said in chat, why should I invest here, give me the scoop", turn=turn)
+    assert r.tickers == ["NBIS"] and "room_said" in _tools(r)
+
+
+@finding("room-2026-11-26-cliff-notes", "room read 11-26 12:07", fix="2026-12-09")
+def test_cliff_notes_of_the_chat_is_a_recap():
+    r = R.classify("give me cliff notes for this chat the last 10 hours", channel_name="general", channel_id=42)
+    assert r.shape == R.CHAT_HISTORY and r.reason == "chat recap"
+    assert _args(r, R.T_RECAP) == [{"hours": 10.0, "channel_id": 42}]
+    # the words stay a recap word only beside the chat or a window
+    assert R.classify("cliff notes on NVDA earnings", channel_name="general", channel_id=42).shape != R.CHAT_HISTORY
+
+
+@finding("room-2026-11-30-top-5-football", "room read 11-30 01:08; audit run 15 A3", fix="dce1f1ec7")
+def test_the_top_five_in_the_football_channel_is_the_league():
+    r = _route("who is in the top 5", FC, asker_manager="BK")
+    assert r.shape == R.FANTASY and "table" in _league_topics(r)
+
+
+@finding("room-2026-11-30-who-holds-a-stock", "room read 11-30 22:51; audit run 15 A1 and A2", fix="holdings, 2026-12-02")
+def test_who_holds_a_stock_is_read_from_the_log():
+    from discord_bot import holdings_question as H
+    spec = H.parse("what ACCH positions do people have and how are they performing", {"ACCH", "NVDA"})
+    assert spec and spec["ticker"] == "ACCH"
+
+
+@finding("audit16-F1-avg-ppg", "room read 12-07 01:24; audit run 16 F1", fix="4787e3ffb, bc32e0d24")
+def test_points_per_game_in_the_football_channel_is_the_team_not_the_stock():
+    q = "what's my avg PPG"
+    old = _route(q, FC, asker_manager="BK")
+    assert old.shape == R.FANTASY, "never PPG Industries"
+    new = R.apply_league_reading(old, q, _reading("league_points"), asker_manager="BK")
+    assert "table" in _league_topics(new) and new.asked == ["league_points"] and new.tickers == []
+
+
+@finding("room-2026-12-08-mention-is-no-ticker", "room read 12-08 17:15 and 17:16", fix="4787e3ffb")
+def test_a_members_mention_is_never_a_stock():
+    r = _route("what are the odds of @BK (bankerkyle) missing the playoffs", FC, asker_manager="Ry")
+    assert r.shape == R.FANTASY and r.tickers == [] and "table" in _league_topics(r)
+    assert R.extract_tickers("what are the odds of @BK (bankerkyle) missing the playoffs") == []
+
+
+@finding("audit16-A5-fed-direction", "audit run 16 A5; room read 12-08 19:42", fix="6a917cb28 and 2026-12-09")
+def test_a_jobs_print_question_carries_where_the_fed_stands(monkeypatch):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from discord_bot import dated_facts as F
+    from tests.test_dated_facts import OCT, SCHEDULE, SEP
+    real = F.fed_lines
+    monkeypatch.setattr(F, "fed_lines", lambda today, *a, **k: real(today, [OCT, SEP], SCHEDULE))
+    now = datetime(2026, 12, 3, 17, 0, tzinfo=ZoneInfo("America/New_York"))
+    for q in ("what happens to market if nfp is good tomorrow", "fed only raising by 25bps?"):
+        assert "raising rates, not cutting" in F.fed_note(q, now), q
+
+
+@finding("audit16-A22-ah-earnings", "audit run 16 A22", fix="2026-12-09")
+def test_ah_earnings_is_the_after_hours_slate():
+    r = _route("full list of ah earnings")
+    assert r.shape == R.EARNINGS_SLATE and R.T_SLATE in _tools(r)
+    # a named company keeps the question about the company
+    assert _route("TSLA ah earnings move").shape != R.EARNINGS_SLATE
+
+
+# ------------------------------------------------------------------- open
+
+@finding("audit16-A2-two-stocks-one-field", "room read 12-01 20:15; audit run 16 A2", status="open")
+def test_a_field_asked_of_two_stocks_fetches_both():
+    r = _route("what is the forward p/E of SPCX vs TSLA")
+    assert {a["symbol"] for a in _args(r, "lookup_ticker_snapshot")} == {"SPCX", "TSLA"}
+
+
+@finding("audit16-A2-reply-names-the-other-stock", "audit run 16 A2", status="open")
+def test_a_reply_that_names_another_company_is_about_that_company():
+    turn = {"shape": "price", "tickers": ["SPCX"], "asked": "what is the forward p/E of SPCX vs TSLA",
+            "factual": True}
+    assert _route("now what is teslas forward p/e", turn=turn).tickers == ["TSLA"]
+
+
+@finding("audit16-A3-price-target-is-no-quote", "audit run 16 A3", status="open")
+def test_a_price_target_question_is_not_answered_with_the_quote():
+    turn = {"shape": "price", "tickers": ["LAES"], "asked": "laes", "factual": True}
+    r = _route("what is its price target", turn=turn)
+    assert r.shape != R.PRICE, "the price shape posts the quote as the whole answer"
+
+
+@finding("audit16-A14-every-named-stock", "room read 12-03 21:26; audit run 16 A14", status="open")
+def test_a_question_about_three_companies_fetches_all_three():
+    r = _route("explain memory and quantum and all of that to me like I'm 5. "
+               "What does MU and NBIS and SNDK even do?")
+    fetched = {a.get("symbol") for _, a in r.prefetch} | {s for _, a in r.prefetch for s in a.get("symbols") or []}
+    assert {"MU", "NBIS", "SNDK"} <= fetched
+
+
+@finding("audit16-A7-trading-hours", "room read 12-07 20:29; audit run 16 A7", status="open")
+def test_a_question_about_overnight_trading_carries_the_dated_hours():
+    from discord_bot import dated_facts as F
+    assert "overnight" in F.hours_note("After tonight can I short ?").lower()
+
+
+# ------------------------------------------- fixed, pinned by another test
+
+COVERED = [
+    ("audit16-A4-slur-board", "audit run 16 A4", "2026-12-08 stopgap",
+     "tests.test_room_rank::test_a_board_asked_for_by_the_word_itself_runs"),
+    ("audit16-F3-total-points", "audit run 16 F3", "bc32e0d24",
+     "tests.test_league_plan::test_a_teams_points_are_its_total_rank_average_high_and_low"),
+    ("audit16-F5-last-result", "audit run 16 F5", "bc32e0d24",
+     "tests.test_league_plan::test_the_last_result_is_posted_when_no_week_is_in_progress"),
+    ("audit16-P3-profile-bundle", "audit run 16 P3", "c152eb808",
+     "tests.test_profile_lane::test_a_line_separator_in_a_message_does_not_split_a_row"),
+    ("room-2026-11-30-pdf-attachments", "room read 11-30 23:04 to 23:06; audit run 15 A2", "dce1f1ec7",
+     "tests.test_ask_pdf_attachment::test_a_pdf_becomes_its_text"),
+    ("audit15-A1-screens-of-held-positions", "room read 11-30 22:51; audit run 15 A1", "c9d31b191",
+     "tests.test_holdings::test_three_members_who_only_showed_their_position_all_hold_it"),
+    ("room-2026-12-08-fed-question", "room read 12-08 19:42", "6a917cb28",
+     "tests.test_dated_facts::test_the_block_is_for_questions_about_the_fed"),
+]
+
+# ------------------------------------------------- nothing to assert yet
+# kind: model (the model's own words or judgment), process (a feed, a job,
+# the uploader), owner (waits on a decision), unbuilt (code will decide it,
+# and the code is not written).
+
+NO_CHECK = [
+    # the room read, 2026-11-09 to 2026-12-09
+    ("room-2026-11-09-net-worth-ranks", "room read 11-09 22:46", "open", "model",
+     "figures from web pages, called inaccurate by a member; not verified either way"),
+    ("room-2026-11-11-dollar-return", "room read 11-11 14:22", "open", "model",
+     "arithmetic over a caller's trades; the tally lists dollars per contract since 2026-11-11"),
+    ("room-2026-11-12-adding-down", "room read 11-12 15:50", "open", "model", "a reaction to a stock view; cause not found"),
+    ("room-2026-11-13-why-it-shut-down", "room read 11-13 21:10", "open", "model",
+     "the asker asked for the reason again after a web answer"),
+    ("room-2026-11-16-odds-as-a-percentage", "room read 11-16 17:27", "open", "owner",
+     "whether the bot states a probability as a percentage is the owner's call"),
+    ("room-2026-11-23-positions-list", "room read 11-23 21:51", "open", "model",
+     "a view on several positions left one out"),
+    ("room-2026-11-24-denied-a-real-article", "room read 11-24 19:12 and 19:15", "open", "model",
+     "a denial in the room's register that a published article contradicted"),
+    ("room-2026-12-01-same-news-asked-twice", "room read 12-01 14:46", "open", "model",
+     "another member asked for the same news a minute later; no fault found in the answer"),
+    ("audit16-A1-position-value", "room read 12-01 16:40 and 16:41; audit run 16 A1", "open", "unbuilt",
+     "what a dated purchase is worth now: no code computes it, and the kept-draft rule cut the line that did"),
+    ("audit16-A8-call-premium", "room read 12-02 20:25; audit run 16 A8", "open", "unbuilt",
+     "the options summary carries no dollar premium"),
+    ("room-2026-12-05-guess-the-coin", "room read 12-05 16:19", "open", "model", "a guessing game"),
+    ("room-2026-12-09-term-defined-wrong", "room read 12-09 15:00", "open", "model", "a trading term defined wrongly"),
+    # audit run 16 rows not listed above
+    ("audit16-A6-link-summary", "audit run 16 A6", "open", "unbuilt",
+     "a link in the question is neither read by code nor refused, outside one site"),
+    ("audit16-A9-unsourced-name", "audit run 16 A9", "open", "model", "a company named with no source in the turn"),
+    ("audit16-A10-carried-figure", "audit run 16 A10", "open", "unbuilt",
+     "a percentage carried from the bot's earlier answer where its own two numbers give another"),
+    ("audit16-A11-no-news-cause", "audit run 16 A11", "open", "model", "an invented cause beside a true no-news line"),
+    ("audit16-A12-price-levels", "audit run 16 A12", "open", "model", "support levels with no source"),
+    ("audit16-A13-own-sql", "audit run 16 A13", "open", "unbuilt",
+     "a member's current positions built from the model's own SQL: the room domain of the plan"),
+    ("audit16-A15-picked-contracts", "audit run 16 A15", "open", "owner", "whether the bot names option contracts"),
+    ("audit16-A16-wrong-trader", "audit run 16 A16", "open", "model", "a jab about a trade that was another member's"),
+    ("audit16-A17-rundown-on-a-narrow-reply", "audit run 16 A17", "open", "unbuilt",
+     "the asked fact first on stock questions"),
+    ("audit16-A18-acronym-as-ticker", "audit run 16 A18", "open", "unbuilt",
+     "a bracketed acronym the sentence explains is read as a dead ticker"),
+    ("audit16-A19-market-line-on-a-split", "audit run 16 A19", "open", "unbuilt",
+     "the index line posted above an answer about one company's split"),
+    ("audit16-A20-literal-asterisks", "audit run 16 A20", "open", "unbuilt", "a rendering slip"),
+    ("audit16-A21-zero-revenue-consensus", "audit run 16 A21", "open", "unbuilt",
+     "a zero estimate from a feed posted as the consensus: facts checked on entry"),
+    ("audit16-A23-small-model-errors", "audit run 16 A23", "open", "model", "five small errors of the model's own"),
+    ("audit16-A24-target-with-no-new-value", "audit run 16 A24", "open", "unbuilt",
+     "a stored target cut 'from' a price posted as cut 'to' it: facts checked on entry"),
+    ("audit16-A25-estimated-date-as-set", "audit run 16 A25", "open", "unbuilt",
+     "a projected report date posted as announced: facts checked on entry"),
+    ("audit16-F2-lowest-projected", "room read 12-08 02:25; audit run 16 F2", "open", "unbuilt",
+     "a ranking by projection left a team out and was not rechecked when told so"),
+    ("audit16-F4-two-lineups-as-one", "audit run 16 F4", "open", "model", "two teams' players written as one lineup"),
+    ("audit16-F6-player-name", "audit run 16 F6", "open", "model", "a player's first name wrong"),
+    ("audit16-M1-one-line-rejects-a-draft", "audit run 16 M1", "open", "owner",
+     "dropping only the offending line of a profile draft"),
+    ("audit16-M2-chart-commands-as-voice", "audit run 16 M2", "open", "unbuilt", "chart commands quoted as Voice lines"),
+    ("audit16-M3-sweep-log", "audit run 16 M3", "open", "unbuilt", "the sweep logs code-written lines as dropped"),
+    ("audit16-M4-rank-paragraphs", "audit run 16 M4", "open", "owner", "rank paragraphs still written by a model"),
+    ("audit16-R1-payroll-wording", "audit run 16 R1", "open", "owner", "the alert's wording for a negative print"),
+    ("audit16-C1-econ-unavailable", "audit run 16 C1", "open", "process", "the econ feed was down for one sheet"),
+    ("audit16-C2-unpriced-moves", "audit run 16 C2", "open", "process", "two names with no priced straddle at 3 PM"),
+    ("audit16-P1-dropbox-a-week-late", "audit run 16 P1", "open", "process", "the uploader delivered nothing for a week"),
+    ("audit16-P2-feeds-failed-in-answers", "audit run 16 P2", "open", "process", "three feed failures inside answers"),
+]
+
+
+# ------------------------------------------------------------ the registry
+
+def _all_ids() -> list[str]:
+    return [r["id"] for r in REGISTRY] + [c[0] for c in COVERED] + [n[0] for n in NO_CHECK]
+
+
+def test_every_finding_is_listed_once():
+    ids = _all_ids()
+    assert len(ids) == len(set(ids)), sorted(i for i in ids if ids.count(i) > 1)
+
+
+def test_a_covering_test_exists():
+    for fid, _, _, where in COVERED:
+        module, name = where.split("::")
+        assert callable(getattr(importlib.import_module(module), name, None)), (fid, where)
+
+
+def test_no_check_entries_say_why():
+    for fid, source, status, kind, why in NO_CHECK:
+        assert status in ("open", "fixed") and kind in ("model", "process", "owner", "unbuilt"), fid
+        assert source and len(why) > 10, fid
+
+
+def counts() -> dict:
+    out = {"fixed, replayed here": sum(r["status"] == "fixed" for r in REGISTRY),
+           "fixed, pinned elsewhere": len(COVERED),
+           "open, failing test written": sum(r["status"] == "open" for r in REGISTRY)}
+    for kind in ("unbuilt", "model", "owner", "process"):
+        out[f"open, no check: {kind}"] = sum(n[3] == kind for n in NO_CHECK)
+    return out
+
+
+if __name__ == "__main__":
+    for k, v in counts().items():
+        print(f"{v:3}  {k}")
+    print(f"{len(_all_ids()):3}  findings")

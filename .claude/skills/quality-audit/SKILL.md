@@ -238,7 +238,16 @@ and nothing else; every area appears; every false-fact row cites the source
 that shows it false; every finding has its question-and-response block. Then walk the owner through the rows one at a time when
 they want that. Do not fix anything until the owner picks what to fix.
 
-## 5. Record the run
+## 5. Record the findings as replay tests
+
+Before the run is reported done, every row of the tables and every answer the nightly room read
+flagged in the window gets one entry in `tests/test_findings_replay.py` (its docstring has the
+rules): an `@finding(..., status="open")` test that states what fixed looks like when code decides
+the answer, or a `NO_CHECK` line with the kind (`model`, `process`, `owner`, `unbuilt`). Use the
+question as asked and invented payloads, never a member's messages. The entries are committed with
+the audit's notes. A later fix changes the entry to `fixed` in the same change.
+
+## 6. Record the run
 
 Write `project_quality_audit_state.md` in the auto-memory directory (create
 it the first time, with the memory frontmatter, type `project`):

@@ -202,6 +202,27 @@ def test_the_report_reads_the_table_read_only(tmp_path):
     text = REP.render(rows, examples=5)
     assert "Did not land: 1 (33.3%)" in text and "wrong, by the asker: contrary fact" in text
     assert "| price | 2 | 0 | 0.0% |" in text
+    assert "Latest answers that did not land" not in REP.render(rows, examples=0)
+
+
+def test_the_finish_line_is_the_owners_three_targets():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "scripts"))
+    import room_outcome_report as REP
+
+    def rows(shape, n, bad):
+        return [{"shape": shape, "did_not_land": i < bad} for i in range(n)]
+
+    data = rows("ticker_opinion", 18, 7) + rows("fantasy", 47, 6) + rows("price", 100, 0) + rows(None, 135, 11)
+    by = {f["label"]: f for f in REP.finish_line(data)}
+    assert (by["overall"]["answers"], by["overall"]["did_not_land"], by["overall"]["met"]) == (300, 24, False)
+    assert round(by["overall"]["share"], 1) == 8.0, "8.0% is not under 8%"
+    assert by["a view on one stock"]["met"] is False and by["the league"]["met"] is False
+    good = rows("ticker_opinion", 20, 3) + rows("fantasy", 50, 3) + rows(None, 130, 5)
+    assert [f["met"] for f in REP.finish_line(good)] == [True, True, True]
+    assert REP.finish_line(rows(None, 10, 0))[1]["met"] is None, "no stock view asked: neither met nor missed"
+    text = "\n".join(REP.finish_text(data))
+    assert "- a view on one stock: 7 of 18 did not land, 38.9% (target under 20%): not met" in text
+    assert "- the league: 6 of 47 did not land, 12.8% (target under 8%): not met" in text
 
 
 class _OneModelDown(_Client):

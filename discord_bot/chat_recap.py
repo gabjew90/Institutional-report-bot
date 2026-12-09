@@ -34,7 +34,9 @@ CONCURRENCY = 4
 MAX_LINE_CHARS = 300
 TOP_TICKERS = 8
 
-_RECAP_WORD_RE = re.compile(r"\b(?:summar(?:y|ize|ise)|recap|tl;?dr)\b", re.I)
+# "cliff notes" since 2026-12-09: "give me cliff notes for this chat the last
+# 10 hours" went to the catch-all on 11-26 and the asker called the answer dumb.
+_RECAP_WORD_RE = re.compile(r"\b(?:summar(?:y|ize|ise)|recap|tl;?dr|cliff\s*notes?)\b", re.I)
 _CATCH_UP_RE = re.compile(r"\b(?:catch\s+me\s+up|what(?:'?d|\s+did)\s+i\s+miss)\b", re.I)
 _CHAT_WORD_RE = re.compile(r"\b(?:chat|convo|conversation|room|channel|discussion|in\s+here|y'?all)\b", re.I)
 _WINDOW_RE = re.compile(

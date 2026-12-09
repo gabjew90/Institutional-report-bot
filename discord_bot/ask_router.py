@@ -683,9 +683,11 @@ _WHO_REPORTS_RE = re.compile(
 # earnings we have after 4pm", "was this morning earnings decent") is the
 # slate only when no ticker is named: "TSLA earnings after hours move" is
 # about TSLA (2026-10-28 scoreboard).
+# "ah" since 2026-12-09 (audit run 16 A22: "full list of ah earnings" went to
+# the catch-all). Not "amc": "how were amc earnings" may be the company.
 _SLATE_SESSION_RE = re.compile(
-    r"\bearnings?\b.{0,40}?\b(?:after\s*hours?|after\s+\d{1,2}\s*(?:pm|p\.m\.)|pre-?market)"
-    r"|\b(?:this\s+morning|tonight|today|tomorrow|after\s*hours?|pre-?market)(?:'?s)?\s+earnings?\b", re.I)
+    r"\bearnings?\b.{0,40}?\b(?:after\s*hours?|after\s+\d{1,2}\s*(?:pm|p\.m\.)|pre-?market|ah)\b"
+    r"|\b(?:this\s+morning|tonight|today|tomorrow|after\s*hours?|pre-?market|ah)(?:'?s)?\s+earnings?\b", re.I)
 _EDATE_RE = re.compile(
     # "when are MU earnings", "when MP earnings", "what specific time does
     # lennar report" and "nvda earnings time" took the view shape until

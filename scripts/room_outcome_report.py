@@ -10,6 +10,10 @@ is for the terminal and never for this repository.
 `did not land` is a room verdict of wrong, missed, asked_again or mocked,
 or an answer that was one of the bot's own no-answer lines (counted apart
 as `no answer`, since the room often says nothing to those).
+
+The finish line (owner, 2026-12-09) is printed first, always over the last
+four weeks whatever `--days` says: the share that did not land under 8%
+overall, under 20% for a view on one stock and under 8% for the league.
 """
 from __future__ import annotations
 
@@ -26,6 +30,9 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "scripts"))
 
 DNL = ("wrong", "missed", "asked_again", "mocked")
+FINISH_DAYS = 28
+# (label, the stored shape or None for every answer, the share to be under)
+TARGETS = (("overall", None, 8.0), ("a view on one stock", "ticker_opinion", 20.0), ("the league", "fantasy", 8.0))
 
 
 def _gave_up(answer: str) -> bool:
@@ -93,13 +100,39 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
-def render(rows: list[dict], examples: int) -> str:
+def finish_line(rows: list[dict]) -> list[dict]:
+    """Each target against the rows given (the last four weeks): answers,
+    how many did not land, the share, and whether it is under the target.
+    A group with no answer is not met and not missed: `met` is None."""
+    out = []
+    for label, shape, under in TARGETS:
+        rs = [r for r in rows if shape is None or r["shape"] == shape]
+        bad = sum(r["did_not_land"] for r in rs)
+        share = 100 * bad / len(rs) if rs else None
+        out.append({"label": label, "answers": len(rs), "did_not_land": bad, "share": share, "under": under,
+                    "met": None if share is None else share < under})
+    return out
+
+
+def finish_text(rows: list[dict]) -> list[str]:
+    lines = [f"## Finish line, last {FINISH_DAYS} days", ""]
+    for f in finish_line(rows):
+        if f["met"] is None:
+            lines.append(f"- {f['label']}: no answers (target under {f['under']:g}%)")
+            continue
+        lines.append(f"- {f['label']}: {f['did_not_land']} of {f['answers']} did not land, {f['share']:.1f}% "
+                     f"(target under {f['under']:g}%): {'met' if f['met'] else 'not met'}")
+    return lines + [""]
+
+
+def render(rows: list[dict], examples: int, finish_rows: list[dict] | None = None) -> str:
     if not rows:
         return "No room readings in the window."
     s = summarize(rows)
     n = s["answers"]
     v = s["verdicts"]
     lines = [f"# /ask room outcomes: {rows[0]['answered_at']} to {rows[-1]['answered_at']} UTC", "",
+             *(finish_text(finish_rows) if finish_rows is not None else []),
              f"- Answers read: {n} ({s['with_chat_after']} with chat in the next 15 minutes)",
              f"- Did not land: {s['did_not_land']} ({_pct(s['did_not_land'], n)})",
              f"- By the room's reaction: wrong {v['wrong']}, missed {v['missed']}, asked again "
@@ -115,7 +148,7 @@ def render(rows: list[dict], examples: int) -> str:
     lines += [f"| {x['shape']} | {x['answers']} | {x['did_not_land']} | "
               f"{_pct(x['did_not_land'], x['answers'])} | {x['wrong']} | {x['missed']} | {x['asked_again']} "
               f"| {x['mocked']} |" for x in s["shapes"]]
-    bad = [r for r in rows if r["did_not_land"]][-examples:]
+    bad = [r for r in rows if r["did_not_land"]][-examples:] if examples > 0 else []
     if bad:
         lines += ["", "## Latest answers that did not land", ""]
         for r in bad:
@@ -135,10 +168,11 @@ def main() -> None:
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     rows = load(a.db, a.days)
+    finish_rows = load(a.db, FINISH_DAYS)
     if a.json:
-        print(json.dumps(summarize(rows), indent=1))
+        print(json.dumps({**summarize(rows), "finish_line": finish_line(finish_rows)}, indent=1))
     else:
-        print(render(rows, a.examples))
+        print(render(rows, a.examples, finish_rows))
 
 
 if __name__ == "__main__":

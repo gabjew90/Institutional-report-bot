@@ -24,9 +24,13 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 # A question about the Fed or its rate. "fed" as an ordinary word ("fed
-# up") gets the block too, which costs a few lines of true facts.
+# up") gets the block too, which costs a few lines of true facts. So does a
+# question about a jobs or inflation print (2026-12-09): "what happens to
+# market if nfp is good tomorrow" names no Fed word, and its answer was the
+# one that spoke of rate-cut pricing in a hiking cycle.
 _FED_RE = re.compile(
     r"\b(?:fed|fomc|federal\s+reserve|fed\s*funds|warsh|powell|dot\s*plot"
+    r"|nfp|non-?farm|payrolls?|jobs\s+(?:report|number|data|print)|cpi|pce|ppi|inflation"
     r"|rate\s+(?:cuts?|hikes?|decisions?|path|increases?)|interest\s+rates?"
     r"|(?:cut|cuts|cutting|hike|hikes|hiking|raise|raises|raising|lower|lowers|lowering)\s+(?:interest\s+)?rates?"
     r"|\d{2,3}\s*(?:bps?|basis\s+points?))\b", re.I)
