@@ -83,7 +83,11 @@ For every entry:
   punchline twice is a finding.
 - **Room feedback.** Read `room_after`. Corrections ("I said gay not racist"),
   complaints, "wrong person", "that's not true", or the question asked again
-  point at a failure. Praise and laughter count as signal too.
+  point at a failure. Praise and laughter count as signal too. Each ask also
+  carries `room_read`, the nightly job's reading of that reaction (wrong,
+  missed, asked_again, mocked, landed, no_signal): start with the answers it
+  says did not land, and report any it got wrong, since it is the number the
+  finish line is measured by (`scripts/room_outcome_report.py`).
 
 ### Fantasy answers (a separate pass, its own table)
 

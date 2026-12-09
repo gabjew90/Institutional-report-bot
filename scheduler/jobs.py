@@ -524,6 +524,32 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
         coalesce=True,
         misfire_grace_time=3600,
     )
+    # How each /ask answer of the day was received, read from the room's
+    # next 15 minutes (discord_bot/room_outcome.py, 2026-12-09). 4:20 AM
+    # ET, a quiet hour. Batch process: Gemini and SQLite only.
+    if settings.room_outcome_enabled:
+        scheduler.add_job(
+            _ask_outcome_read_job,
+            trigger=CronTrigger(hour=4, minute=20, timezone=tz),
+            id="ask_outcome_read",
+            name="/ask: read how the room took each answer",
+            max_instances=1,
+            coalesce=True,
+            misfire_grace_time=3600,
+        )
+        # And once after each start of the batch process: the first one
+        # stores the month's baseline, later ones pick up what a missed
+        # night left unread. It reads only answers with no reading.
+        from datetime import datetime as _dt3, timedelta as _td3
+        scheduler.add_job(
+            _ask_outcome_read_job,
+            trigger="date",
+            run_date=_dt3.now(tz) + _td3(minutes=4),
+            id="ask_outcome_read_startup",
+            name="/ask: read the answers with no reading yet (after start)",
+            max_instances=1,
+            misfire_grace_time=600,
+        )
     # Daily Omnibeta calendar graphic. Posts at 3:00 PM ET Mon-Fri for
     # the NEXT trading day (owner call 2026-09-02; was 4:20 PM, before
     # that 00:00 UTC). An hour before the close so the BEFORE OPEN
@@ -1875,6 +1901,28 @@ def _keep_calendar_png(date_iso: str, png: bytes) -> None:
                 os.remove(path)
     except Exception as e:
         log.warning(f"Calendar {date_iso}: could not keep the posted PNG: {e}")
+
+
+async def _ask_outcome_read_job():
+    """Read the room's reaction to every /ask answer not yet read. A run
+    whose every call failed pings ops, because a silent gap here would read
+    as a day with no complaints."""
+    from discord_bot import room_outcome
+    try:
+        out = await room_outcome.run()
+    except Exception as e:
+        log.error(f"ask outcome read failed: {e}", exc_info=True)
+        out = {"error": str(e)}
+    log.info(f"ask outcome read: {out}")
+    if out.get("error") or (out.get("failed") and not out.get("judged")):
+        try:
+            from discord_bot.ops_alert import ops_alert
+            await ops_alert("The nightly read of how /ask answers were received failed "
+                            f"({str(out.get('error') or 'every call failed')[:120]}). The outcome "
+                            "measure has no row for those answers until the next run.",
+                            dedupe_key="ask-outcome-read")
+        except Exception as e:
+            log.warning(f"ask outcome read: ops alert failed ({e})")
 
 
 async def _report_consensus_job():

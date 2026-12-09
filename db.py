@@ -517,6 +517,25 @@ def _init_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_ask_bot_answers_asker_channel_ts
             ON ask_bot_answers(asker_user_id, channel_id, answered_at DESC);
 
+        -- How each /ask answer was received, read from the channel's next
+        -- 15 minutes by the nightly job (discord_bot/room_outcome.py,
+        -- 2026-12-09). One row per answer. evidence_json holds
+        -- chat_messages ids, never message text.
+        CREATE TABLE IF NOT EXISTS ask_outcome_reads (
+            answer_id INTEGER PRIMARY KEY,
+            answered_at TEXT NOT NULL,
+            channel_id INTEGER NOT NULL,
+            shape TEXT,
+            verdict TEXT NOT NULL,
+            by_asker INTEGER NOT NULL DEFAULT 0,
+            messages INTEGER NOT NULL DEFAULT 0,
+            evidence_json TEXT,
+            note TEXT,
+            version INTEGER NOT NULL,
+            read_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_ask_outcome_reads_ts ON ask_outcome_reads(answered_at);
+
         -- Company logos for the calendar's earnings rows (2026-08-26).
         -- Stores the RENDER-READY PNG bytes, already downscaled to the
         -- row height, not the original artwork: the renderer must never
@@ -1771,8 +1790,10 @@ from db_parts.ask import (  # noqa: E402,F401
     get_recent_bot_answers_to_asker,
     get_report_consensus,
     get_ticker_primer,
+    outcome_reads,
     record_ask_bot_answer,
     record_ask_query,
+    record_outcome_read,
     upsert_report_consensus,
     upsert_ticker_primer,
 )

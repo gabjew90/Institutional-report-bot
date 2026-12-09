@@ -51,6 +51,8 @@ BATCH_JOB_IDS = frozenset({
     "user_profile_refresh",
     "profile_sweep_startup",
     "report_consensus_capture",
+    "ask_outcome_read",
+    "ask_outcome_read_startup",
 })
 # Per-process housekeeping both processes run.
 SHARED_JOB_IDS = frozenset({"malloc_trim"})

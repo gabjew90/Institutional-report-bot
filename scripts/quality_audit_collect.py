@@ -9,6 +9,7 @@ audit needs since a given UTC time:
              shown, its own earlier answers to that asker ("YOU said
              earlier"), the asker's real trades for the last 21 days, and
              the channel's next 15 minutes of chat (the room's reaction)
+             and `room_read`, the nightly job's reading of it
   profiles   user_profiles rows updated since then, full text
   prints     economic print alerts posted since then (/data/print-alerts),
              with the exact posted lines and the post time
@@ -143,6 +144,19 @@ def enrich_asks(asks: list[dict]) -> None:
                 "and author_id!=? order by posted_at limit 15",
                 (a["channel"], _iso(t0), _iso(t0 + timedelta(minutes=15)), BOT_ID))
         ]
+        # The nightly reading of that reaction (discord_bot/room_outcome.py):
+        # the stored answer closest in time, within a minute of the log entry.
+        a["room_read"] = None
+        try:
+            r = c.execute(
+                "select r.verdict, r.by_asker, r.note from ask_outcome_reads r "
+                "where r.answered_at between ? and ? order by abs(julianday(r.answered_at) - "
+                "julianday(?)) limit 1",
+                (_sp(t0 - timedelta(seconds=60)), _sp(t0 + timedelta(seconds=60)), _sp(t0))).fetchone()
+            if r:
+                a["room_read"] = {"verdict": r[0], "by_asker": bool(r[1]), "note": r[2]}
+        except sqlite3.OperationalError:
+            pass
 
 
 # -------------------------------------------------------------- profiles

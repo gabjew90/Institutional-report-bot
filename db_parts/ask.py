@@ -251,3 +251,32 @@ def asker_of_bot_answer(channel_id: int, text: str, hours: int = 48) -> int | No
         if probe in norm(answer):
             return int(uid)
     return None
+
+
+def record_outcome_read(answer: dict, reading: dict, messages: int) -> None:
+    """Store how one /ask answer was received (discord_bot/room_outcome.py).
+    `answer` is a row of room_outcome.answers, `reading` a checked reading.
+    A second read of the same answer replaces the first."""
+    conn = _db.get_connection()
+    conn.execute(
+        "INSERT OR REPLACE INTO ask_outcome_reads (answer_id, answered_at, channel_id, shape, verdict, "
+        "by_asker, messages, evidence_json, note, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (int(answer["id"]), answer["answered_at"], int(answer["channel_id"]), answer.get("shape"),
+         reading["verdict"], int(bool(reading.get("by_asker"))), int(messages),
+         json.dumps({"ids": reading.get("evidence") or [], "unbacked": bool(reading.get("unbacked")),
+                     "said": reading.get("said"), "model": reading.get("model")}),
+         (reading.get("note") or "")[:160], int(reading.get("v") or 0)))
+    conn.commit()
+
+
+def outcome_reads(days: float = 30.0) -> list[dict]:
+    """The stored readings of the last `days`, oldest first, each with the
+    answer's question and text for the report."""
+    rows = _db.get_connection().execute(
+        "SELECT r.answer_id, r.answered_at, r.channel_id, r.shape, r.verdict, r.by_asker, r.messages, "
+        "r.evidence_json, r.note, r.version, a.question, a.answer FROM ask_outcome_reads r "
+        "LEFT JOIN ask_bot_answers a ON a.id = r.answer_id WHERE r.answered_at >= datetime('now', ?) "
+        "ORDER BY r.answered_at", (f"-{float(days)} days",)).fetchall()
+    keys = ("answer_id", "answered_at", "channel_id", "shape", "verdict", "by_asker", "messages",
+            "evidence_json", "note", "version", "question", "answer")
+    return [dict(zip(keys, r)) for r in rows]

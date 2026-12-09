@@ -71,6 +71,15 @@ class Settings(BaseSettings):
     # and code builds its data plan (ask_router.apply_league_reading,
     # 2026-12-08). False returns the league plan to the patterns.
     ask_league_plan_enabled: bool = True
+    # The nightly read of how each /ask answer was received
+    # (discord_bot/room_outcome.py). false stops the job.
+    room_outcome_enabled: bool = True
+    # Its judge. Measured 2026-12-09 against two blind reviewers on 123
+    # answers: this model caught 33 of 39 that did not land with 2 false
+    # alarms, the /ask model 29 with 7. About 11 calls a day. An empty
+    # value uses the /ask model.
+    room_outcome_model: str = "gemini-3.8-flash"
+    room_outcome_thinking: str = "MEDIUM"
     # gemini-3.1-flash-lite (GA). Previously defaulted to a non-existent
     # "gemini-3.1-lite" alias — that name 404s on the v1beta API; only
     # downstream paths that overrode via env var were working. Preview
