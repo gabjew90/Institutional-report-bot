@@ -248,6 +248,35 @@ def test_a_question_about_overnight_trading_carries_the_dated_hours():
     assert "overnight" in note.lower() and "9:00 PM to 4:00 AM ET" in note
 
 
+# ---- the stock plan chosen by the reading (2026-12-09) ----------------------
+
+def _stock_reading(sym, *asked, tickers=None):
+    return {"v": 3, "request": True, "domain": "stock", "tickers": tickers or [sym], "members": [],
+            "asked": list(asked)}
+
+
+@finding("room-2026-12-01-asked-fact-under-a-rundown", "room read 12-01 16:40 and 16:41; audit run 16 A1",
+         fix="the stock plan, 2026-12-09")
+def test_a_narrow_question_about_a_stock_gets_no_rundown():
+    q = "what is Thiel's $122m PLTR purchase worth now"
+    r = R.classify(q)
+    assert r.shape == R.TICKER_OPINION and r.reason == "ticker with no other shape"
+    new = R.apply_stock_reading(r, q, _stock_reading("PLTR", "stake"))
+    # the stock's data, no outline and no rundown: the model answers the one question
+    assert new.shape == R.FOLLOW_UP and new.reason.startswith("reading: stake")
+    assert [t for t, _ in new.prefetch] == [t for t, _ in r.prefetch]
+
+
+@finding("room-2026-12-02-call-premium-under-a-rundown", "room read 12-02 20:25; audit run 16 A8",
+         fix="the stock plan, 2026-12-09")
+def test_a_question_about_option_premium_gets_the_chain_and_no_rundown():
+    q = "how much call premium on FRMI today"
+    r = R.classify(q)
+    new = R.apply_stock_reading(r, q, _stock_reading("FRMI", "options_flow"))
+    # the chain is in the turn and the rundown is not posted
+    assert new.shape == R.FOLLOW_UP and new.prefetch[0][0] == R.T_CHAIN
+
+
 # ------------------------------------------- fixed, pinned by another test
 
 COVERED = [

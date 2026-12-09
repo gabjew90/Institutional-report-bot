@@ -71,6 +71,13 @@ class Settings(BaseSettings):
     # and code builds its data plan (ask_router.apply_league_reading,
     # 2026-12-08). False returns the league plan to the patterns.
     ask_league_plan_enabled: bool = True
+    # On a question that names a stock and matches no pattern, the same
+    # reading names the fact asked for and code picks the plan: a view keeps
+    # the rundown, a fact with a route of its own gets that route, any other
+    # fact gets the stock's data with no rundown
+    # (ask_router.apply_stock_reading, 2026-12-09). False returns every such
+    # question to the rundown.
+    ask_stock_plan_enabled: bool = True
     # The nightly read of how each /ask answer was received
     # (discord_bot/room_outcome.py). false stops the job.
     room_outcome_enabled: bool = True

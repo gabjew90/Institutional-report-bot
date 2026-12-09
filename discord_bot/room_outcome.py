@@ -131,7 +131,10 @@ def answers(conn, since: datetime, until: datetime, *, unread_only: bool = False
         except ValueError:
             turn = {}
         out.append({"id": r[0], "asker_id": r[1], "channel_id": r[2], "question": r[3] or "",
-                    "answer": r[4] or "", "answered_at": r[5], "shape": (turn or {}).get("shape")})
+                    "answer": r[4] or "", "answered_at": r[5],
+                    # under the shape the patterns chose when a reading
+                    # replaced it, so the per-shape share stays comparable
+                    "shape": (turn or {}).get("pattern_shape") or (turn or {}).get("shape")})
     return out
 
 

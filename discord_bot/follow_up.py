@@ -167,6 +167,10 @@ def record(own: str, meta: dict, trace: list | None) -> dict:
     shape = meta.get("route_shape") or ""
     out_league = ({"league_asked": list(meta.get("league_asked") or [])[:3],
                    "about_asker": bool(meta.get("about_asker"))} if meta.get("league_asked") else {})
+    # the shape the patterns chose, when the reading replaced it: the room
+    # measure counts the answer under that shape (room_outcome.answers)
+    if meta.get("pattern_shape"):
+        out_league["pattern_shape"] = str(meta["pattern_shape"])
     return {**out_league,
             "shape": shape,
             "tickers": tickers[:6],

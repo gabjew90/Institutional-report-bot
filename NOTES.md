@@ -4701,3 +4701,42 @@ option hours), because the member's question was about shorting, which is the br
 Replay over 1,136 logged questions: 7 get the block (extended hours, the two overnight questions, pre-market
 start times). The first pattern gave it to 17, ten of them "earnings after hours" and one "what happened ...
 after hours". Registry after this change: no open finding with a failing test.
+
+
+## 2026-12-09, evening: the stock plan chosen by the reading
+
+Third in the owner's order of 12-09 ("then stock questions"), and the second domain of the 12-08 direction.
+
+What was measured first. The structured reading was run again over the 1,155 logged questions (169 s, no
+failed call) and saved outside the repository. 370 are requests about a stock. By the shape that answered them
+live: 156 the catch-all, 73 the view on a stock, 38 the report date, 36 the news. Of the 73 views, 14 ask for a
+view. The rest ask for the news (8), a company figure (8), a corporate event (7), a move's cause (7) and
+smaller groups. The view shape is also where the room measure is worst: 7 of 18 did not land over 11-09 to
+12-08, and of those seven, three are fixed since (a typo of earnings, a report time, a league question read as
+PPG Industries), two are the Thiel purchase and one the call premium.
+
+What was built: `ask_router.apply_stock_reading`, on the fallback view only. The plan per fact is in CLAUDE.md.
+The route a pattern chose is never changed, and a replay of the router alone over 1,136 questions changes none.
+
+What the replay and the review showed. First version: 49 of 77 fallback views changed. Reading them, four rules
+were wrong: a company missing from a slate went to the narrow shape, "what was the implied move" went to the
+chain against the router's own rule, a bare "what about vst" was read as a price, and "what about aaoi and
+iren" used one of the two tickers. After those, 47 changes went to two blind reviewers with the two plans
+shuffled per item: both preferred the new plan on 40, both the old on 4, split on 3. The four: two bare
+mentions ("what about nutex", "what about aaoi and iren"), a slate complaint ("you forgot spcx again") and one
+structural why question that the short news shape serves worse than the rundown. The first three are back on
+the rundown (`_BARE_MENTION_RE`, `earnings_slate` in `_NOT_STOCK_FACTS`), which leaves 43 changes. The reviewers
+are Claude models and saw the question without the message it replied to, so the two context-dependent groups
+were judged with less than the bot has.
+
+Harness, on a temporary copy on the worker: the lock-up question was answered from a search in three lines (the
+plan applied on one run, and on another the reading was not a request about the stock and the model reader
+sent it to the catch-all, which answered the same thing). The news question got the price and the no-news
+line. The call-premium question got the options route's rundown and nothing about premium, with two model
+figures stripped, so option volume and premium now get the chain with no rundown: call volume and open interest
+on the nearest expiry, every figure from the chain. The Thiel question got "$159.2 million, +30.3%", worked by
+the model from the news lines. That is a direct answer and it is the model's arithmetic, so A1 stays open.
+
+Open after this: the computed value of a dated purchase (A1), dollar premium across expiries (A8), and the same
+plan on the catch-all (156 stock requests, most of them replies the probe cannot see the stored turn of, so
+measure from the live ledger records first).

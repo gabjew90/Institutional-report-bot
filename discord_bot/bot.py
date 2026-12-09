@@ -4673,6 +4673,23 @@ async def _ask_00_setup_tools_and_context(
                 _ask_route = _lg_route
         except Exception as e:
             log.info(f"/ask: league reading not used (non-fatal, the patterns' route stands): {e!r}")
+    # A question that names a stock and matched no pattern: the structured
+    # reading names the fact asked for, and code picks the plan
+    # (ask_router.apply_stock_reading, 2026-12-09: of 73 logged stock
+    # requests answered with the rundown, 14 asked for a view). A view, a
+    # reading that is no request about the stock, a failed or slow call:
+    # the route stands and the reader below reads it as before.
+    if (_rq_shadow is not None and settings.ask_stock_plan_enabled
+            and _ask_router.stock_reading_wanted(_ask_route)):
+        try:
+            _st_reading = await asyncio.wait_for(asyncio.shield(_rq_shadow), 2.5)
+            _st_route = _ask_router.apply_stock_reading(_ask_route, _route_question, _st_reading)
+            if _st_route is not _ask_route:
+                log.info(f"/ask: stock plan from the reading {_st_route.asked} "
+                         f"({_st_route.shape}: {_st_route.reason}), the patterns had the fallback view")
+                _ask_route = _st_route
+        except Exception as e:
+            log.info(f"/ask: stock reading not used (non-fatal, the fallback view stands): {e!r}")
     # Where the patterns placed nothing, or fell back to a view on the stock
     # because a ticker was named, a model reads the question: what kind it is
     # and which tickers it names. Code checks that reading and builds the
@@ -5426,8 +5443,9 @@ async def _ask_02_call_model_with_tools(
     _ask_meta["route_reask"] = _ask_route.reask
     # for the stored turn (follow_up.record): a pushback under this answer
     # asks the same question again with the same plan
-    _ask_meta["league_asked"] = list(_ask_route.asked or [])
+    _ask_meta["league_asked"] = [a for a in (_ask_route.asked or []) if a in _ask_router.LEAGUE_TOPIC]
     _ask_meta["about_asker"] = bool(_ask_route.about_asker)
+    _ask_meta["pattern_shape"] = _ask_route.pattern_shape
     _ask_meta["deferred_question"] = _ask_route.deferred_question
     # Read by the tool loop: a shape without chat search must not reach
     # chat through query_data either (2026-10-08 audit).

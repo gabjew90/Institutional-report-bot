@@ -191,6 +191,11 @@ class Route:
     asked: list[str] = field(default_factory=list)
     # The same reading says the question is about the asker's own team.
     about_asker: bool = False
+    # The shape the patterns chose, when the reading replaced it
+    # (apply_stock_reading). The room measure keeps counting the answer
+    # under it, so a target set on a shape is not met by moving questions
+    # out of the shape.
+    pattern_shape: str = ""
 
     @property
     def deterministic(self) -> bool:
@@ -1785,17 +1790,9 @@ def classify(question: str, *, fantasy_enabled: bool = False,
     # banter).
     if r.shape == TICKER_OPINION:
         r.factual = is_fact_question(_last_line(question), r.tickers)
-    # The clock time of a report or its call: no feed carries one, so one
-    # search for exactly that runs in code (discord_bot/asked_fact.py). Only
-    # on a turn that already fetches the stock's own data.
-    if r.shape in (EARNINGS_DATE, TICKER_OPINION, FOLLOW_UP) and any(
-            t == T_SNAPSHOT for t, _ in r.prefetch):
-        from discord_bot import asked_fact as _af
-        sym = next((str(a.get("symbol") or "") for t, a in r.prefetch if t == T_SNAPSHOT), "")
-        # a complaint asks the earlier question again: its words decide
-        fact = _af.parse(r.reask or _last_line(question), r.shape, sym)
-        if fact:
-            r.prefetch.append((T_FACT, fact))
+    # The clock time of a report or its call (a complaint asks the earlier
+    # question again: its words decide)
+    r = _with_clock_time(r, r.reask or _last_line(question))
     # What the room said about the stock: the conversation is read from the
     # chat log in code, and the messages the model picks are posted as written
     # (discord_bot/room_lines.py, 2026-11-29 audit A2). Any shape, a reply
@@ -1872,9 +1869,41 @@ def reading_tickers(tickers: list[str], question: str) -> list[str]:
     return out
 
 
-def _route_for_kind(kind: str, tickers: list[str], q: str) -> Route | None:
+_PAST_MOVE_RE = re.compile(r"\b(?:was|were|had)\b.{0,30}\b(?:implied|expected)\s+move", re.I)
+
+
+def _options_prefetch(sym: str, ql: str) -> list[tuple[str, dict]]:
+    """The options route's data: the chain, the stock's data, and the report
+    date when the question is about a print."""
+    earnings = is_stock(sym) and bool(re.search(r"\b(?:earnings|print|report|er)\b", ql))
+    # About a print: the chain must be the first expiry that covers it
+    # (2026-10-06: GS's earnings move was priced on the Oct 9 expiry
+    # for an Oct 13 report).
+    chain_args = {"symbol": sym, "through_earnings": True} if earnings else {"symbol": sym}
+    out = [(T_CHAIN, chain_args)] + _stock_prefetch(sym)
+    if earnings:
+        out.append((T_EDATE, {"symbol": sym}))
+    return out
+
+
+def _with_clock_time(r: Route, text: str) -> Route:
+    """The clock time of a report or its call: no feed carries one, so one
+    search for exactly that runs in code (discord_bot/asked_fact.py). Only
+    on a turn that already fetches the stock's own data."""
+    if r.shape in (EARNINGS_DATE, TICKER_OPINION, FOLLOW_UP) and any(
+            t == T_SNAPSHOT for t, _ in r.prefetch) and not any(t == T_FACT for t, _ in r.prefetch):
+        from discord_bot import asked_fact as _af
+        sym = next((str(a.get("symbol") or "") for t, a in r.prefetch if t == T_SNAPSHOT), "")
+        fact = _af.parse(text, r.shape, sym)
+        if fact:
+            r.prefetch.append((T_FACT, fact))
+    return r
+
+
+def _route_for_kind(kind: str, tickers: list[str], q: str, *, result: bool = False) -> Route | None:
     """The route this router builds for `kind`, from tickers already
-    checked. None when the kind needs a ticker and there is none."""
+    checked. None when the kind needs a ticker and there is none. `result`:
+    the question is about a report that is out, whatever its wording."""
     stocks = [t for t in tickers if is_stock(t)]
     r = Route(shape=UNKNOWN, tickers=list(tickers))
     if kind == EARNINGS_DATE:
@@ -1888,7 +1917,13 @@ def _route_for_kind(kind: str, tickers: list[str], q: str) -> Route | None:
         r.shape, r.reason, r.tickers = EARNINGS_DATE, "one company's report", stocks[:1]
         r.prefetch = [(T_EDATE, {"symbol": stocks[0]}),
                       (T_PRICE, {"symbols": [price_symbol(stocks[0])]})] + _stock_prefetch(
-            stocks[0], research=False, news=bool(_RESULT_Q_RE.search(q)))
+            stocks[0], research=False, news=bool(result or _RESULT_Q_RE.search(q)))
+        return r
+    if kind == OPTIONS_CHAIN:
+        if not tickers:
+            return None
+        r.shape, r.reason, r.tickers = OPTIONS_CHAIN, "options words + ticker", tickers[:1]
+        r.prefetch = _options_prefetch(tickers[0], q.lower())
         return r
     if kind == PRICE:
         if not tickers:
@@ -2080,6 +2115,116 @@ def apply_league_reading(r: Route, question: str, reading: dict | None, *,
     # "Is Mahomes gonna f me?"), and this is a league question.
     out.deferred_author, out.flags = r.deferred_author, r.flags
     return out
+
+
+# ---- the stock plan chosen by the structured reading (2026-12-09) ------------
+#
+# A question that names a stock and matches no pattern falls back to a view
+# on the stock: the whole rundown (price, report, news, business line,
+# desks). Of the 73 logged stock requests answered that way, the structured
+# reading (discord_bot/ask_request.py) finds a view asked for in 14. The
+# others ask one thing: when the lock-up ends, how much debt, what a named
+# purchase is worth now, the news, how much call premium traded. The
+# rundown buried or left out the thing asked, and stock views were the shape
+# that landed worst in the room (7 of 18 did not land, 11-09 to 12-08).
+#
+# So on the fallback view the reading's first asked fact picks the plan: a
+# fact with a route of its own gets that route (the news, the report, what
+# the company does, the chain, a price statistic), a view keeps the rundown,
+# and any other fact gets the stock's data with no rundown, which is the
+# follow-up shape: code posts only the lines the words ask for and the model
+# answers the one question.
+STOCK_FACT_KIND: dict[str, str] = {
+    "news": NEWS_EVENT, "move_cause": NEWS_EVENT,
+    "what_it_does": COMPANY_PROFILE,
+    "earnings_date": EARNINGS_DATE, "earnings_time": EARNINGS_DATE,
+    "earnings_expectation": EARNINGS_DATE, "earnings_result": EARNINGS_DATE,
+    "price_stat": PRICE_HISTORY,
+    "implied_move": OPTIONS_CHAIN, "options_contract": OPTIONS_CHAIN,
+}
+# Option volume, premium or open interest: the chain beside the stock's
+# data, and no rundown. The options route posts the report date, the implied
+# move and the news, and in the harness "how much call premium on FRMI
+# today" got those and nothing about premium.
+_CHAIN_NO_RUNDOWN = {"options_flow"}
+# Facts that are no question about the stock itself: the reader's own
+# handling of the fallback view stands for those. A company said to be
+# missing from a slate ("you forgot spcx again") keeps the rundown, which
+# carries its report: two blind reviewers preferred it.
+_NOT_STOCK_FACTS = {"none", "member_talk", "member_record", "member_positions", "chat_recap",
+                    "chat_count", "chat_quote", "room_rank", "earnings_slate"}
+# "What about nutex", "how about NBIS", "what about aaoi and iren": the
+# words ask nothing of their own, and the fact the reading names is a guess
+# from what came before. The fallback view stands.
+_BARE_MENTION_RE = re.compile(
+    r"^\s*(?:and\s+)?(?:(?:what|how)\s+about|what\s+of|and)\s+\$?[\w.&'-]+(?:\s*(?:,|and|&)\s*\$?[\w.&'-]+){0,2}"
+    r"\s*\??\s*$", re.I)
+
+
+def stock_reading_wanted(r: Route) -> bool:
+    """Whether phase 0 waits for the structured reading to choose the stock
+    plan: the fallback view on a stock, with no reply logic at work."""
+    return reading_wanted(r) and r.shape == TICKER_OPINION
+
+
+def stock_fact(r: Route, reading: dict | None) -> str:
+    """The first fact a reading asks of the route's stock, or '' when the
+    reading is no request about that stock."""
+    if not reading or not reading.get("request") or reading.get("domain") != "stock":
+        return ""
+    asked = [a for a in (reading.get("asked") or []) if isinstance(a, str)]
+    named = {str(t).upper().lstrip("$") for t in (reading.get("tickers") or [])}
+    if not asked or not r.tickers or r.tickers[0].upper() not in named:
+        return ""
+    return "" if asked[0] in _NOT_STOCK_FACTS else asked[0]
+
+
+def apply_stock_reading(r: Route, question: str, reading: dict | None) -> Route:
+    """The route for the fact the reading says is asked of the stock, or `r`
+    itself when the fallback view stands: a view is asked for, the reading
+    is no request about this stock, the call failed, or the symbol is a fund
+    or a coin."""
+    if not stock_reading_wanted(r):
+        return r
+    fact = stock_fact(r, reading)
+    sym = r.tickers[0] if r.tickers else ""
+    if not fact or fact == "view" or not is_stock(sym):
+        return r
+    q = _EARN_TYPO_RE.sub("earnings", _last_line(question))
+    if _BARE_MENTION_RE.match(q):
+        return r
+    kind = STOCK_FACT_KIND.get(fact)
+    if fact == "price":
+        # The price kind posts the quote as the answer, so the words must
+        # ask for one, as in apply_reading. A bare "what about vst" is read
+        # as a price for want of anything else: the fallback view stands.
+        if not _PRICE_RE.search(q) or _FIGURE_CHANGE_RE.search(q):
+            return r
+        kind = PRICE
+    # "What WAS the implied move" is asked after the print: the chain now
+    # prices the next expiry (the router's own rule), so no chain route.
+    if kind == OPTIONS_CHAIN and _PAST_MOVE_RE.search(q):
+        kind = None
+    # Other companies the reading names, when the message names them too:
+    # the report and the news routes answer for several.
+    tickers = [sym]
+    if kind in (EARNINGS_DATE, NEWS_EVENT):
+        tickers += [t for t in reading_tickers(reading.get("tickers") or [], question)
+                    if t != sym and is_stock(t)]
+    out = _route_for_kind(kind, tickers, q, result=fact == "earnings_result") if kind else None
+    if out is None:
+        # The stock's data and no rundown.
+        chain = [(T_CHAIN, {"symbol": sym})] if fact in _CHAIN_NO_RUNDOWN else []
+        out = Route(shape=FOLLOW_UP, tickers=[sym], prefetch=chain + list(r.prefetch),
+                    reason=f"reading: {fact}, the stock's data and no rundown")
+    else:
+        out.reason = f"reading: {fact}, {out.reason}"
+    out.asked = [a for a in (reading.get("asked") or []) if isinstance(a, str)]
+    out.pattern_shape = r.shape
+    out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
+    out.context_tickers, out.flags = list(r.context_tickers), r.flags
+    out = _with_clock_time(out, q)
+    return with_market_quotes(out, question)
 
 
 # "earn" and three to six letters that is not a word of its own
@@ -2286,18 +2431,11 @@ def _classify_shapes(question: str, *, fantasy_enabled: bool = False,
     # "what WAS the implied move" is a post-print question: the chain now
     # prices the next expiry, so the answer lives in chat or the web and
     # the shape must keep those tools (2026-09-03 ask log, LULU).
-    _past_move = re.search(r"\b(?:was|were|had)\b.{0,30}\b(?:implied|expected)\s+move", ql)
+    _past_move = _PAST_MOVE_RE.search(ql)
     if _CHAIN_RE.search(q) and not _past_move and (tickers or re.search(r"\b(spy|qqq|iwm)\b", ql)):
         r.shape, r.reason = OPTIONS_CHAIN, "options words + ticker"
         sym = tickers[0] if tickers else re.search(r"\b(spy|qqq|iwm)\b", ql).group(1).upper()
-        earnings = is_stock(sym) and bool(re.search(r"\b(?:earnings|print|report|er)\b", ql))
-        # About a print: the chain must be the first expiry that covers it
-        # (2026-10-06: GS's earnings move was priced on the Oct 9 expiry
-        # for an Oct 13 report).
-        chain_args = {"symbol": sym, "through_earnings": True} if earnings else {"symbol": sym}
-        r.prefetch = [(T_CHAIN, chain_args)] + _stock_prefetch(sym)
-        if earnings:
-            r.prefetch.append((T_EDATE, {"symbol": sym}))
+        r.prefetch = _options_prefetch(sym, ql)
         return r
     trailing = _trailing_view(q, tickers) if tickers else None
     if tickers and (_OPINION_RE.search(q) or trailing):
