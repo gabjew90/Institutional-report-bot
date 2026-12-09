@@ -4652,6 +4652,27 @@ async def _ask_00_setup_tools_and_context(
                 safety_settings=safety_settings))
         except Exception as e:
             log.info(f"/ask: request reading not started (non-fatal): {e}")
+    # In the football channel the structured reading names the league fact
+    # asked for, and code builds that fact's data plan and picks the lines
+    # it posts (ask_router.apply_league_reading, 2026-12-08: the first
+    # domain where the reading chooses the plan). The patterns' route
+    # stands when the reading names no league fact, fails, or takes longer
+    # than 2.5 s. The task is shielded: the reading is still recorded.
+    if (_rq_shadow is not None and settings.ask_league_plan_enabled
+            and _ask_router.league_reading_wanted(
+                _ask_route, fantasy_enabled=bool((settings.sleeper_league_id or "").strip()),
+                channel_name=channel_name or "", channel_id=channel_id)):
+        try:
+            _lg_reading = await asyncio.wait_for(asyncio.shield(_rq_shadow), 2.5)
+            _lg_route = _ask_router.apply_league_reading(
+                _ask_route, _route_question, _lg_reading, asker_manager=_asker_manager)
+            if _lg_route is not _ask_route:
+                log.info(f"/ask: league plan from the reading {_lg_route.asked} "
+                         f"({_lg_route.reason}), the patterns had {_ask_route.shape} "
+                         f"({_ask_route.reason or 'nothing recognised'})")
+                _ask_route = _lg_route
+        except Exception as e:
+            log.info(f"/ask: league reading not used (non-fatal, the patterns' route stands): {e!r}")
     # Where the patterns placed nothing, or fell back to a view on the stock
     # because a ticker was named, a model reads the question: what kind it is
     # and which tickers it names. Code checks that reading and builds the
@@ -5508,6 +5529,7 @@ async def _ask_02_call_model_with_tools(
     import pytz as _ab_tz
     _ab_now = datetime.now(_ab_tz.timezone(settings.timezone))
     _ab_ctx = {"shape": _ask_route.shape, "snapshot": _snap_res, "fresh": _fresh,
+               "asked": _ask_route.asked, "about_asker": _ask_route.about_asker,
                "several": any(_t == _ask_router.T_EDATE and (_a or {}).get("several")
                               for _t, _a in _pf_plan),
                "research": any(_t == _ask_router.T_RESEARCH for _t, _ in _pf_plan),

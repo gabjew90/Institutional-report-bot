@@ -390,9 +390,11 @@ def test_the_six_common_league_questions():
     expected = {
         "who's gonna win the matchup": [sit],
         # a league-table question gets the table beside it (2026-11-19)
-        "whos gonna win the league": [sit, (R.T_FANTASY, {"topic": "table"})],
-        "who has the toughest remaining schedule over the next 5 weeks": [sit, (R.T_FANTASY, {"topic": "table"})],
-        "top 6 at the end of week 6": [sit, (R.T_FANTASY, {"topic": "table", "week": 6})],
+        # with the asker, whose row the posted lines lead with (2026-12-08)
+        "whos gonna win the league": [sit, (R.T_FANTASY, {"topic": "table", "member": "BK"})],
+        "who has the toughest remaining schedule over the next 5 weeks": [
+            sit, (R.T_FANTASY, {"topic": "table", "member": "BK"})],
+        "top 6 at the end of week 6": [sit, (R.T_FANTASY, {"topic": "table", "week": 6, "member": "BK"})],
         "hows my matchup": [sit],
         "hows my outlook": [sit],
         # two rosters against each other (report/roster_strength.py, 2026-11-26)
@@ -1196,7 +1198,7 @@ def test_the_league_outranks_a_stock_shape_in_the_football_channel():
         assert not any(t in (R.T_PRICE, R.T_SNAPSHOT) for t, _ in r.prefetch), (q, r.prefetch)
     r = R.classify("what are the odds of BK missing the playoffs?", fantasy_enabled=True,
                    channel_name=_FC, asker_manager="Arxfic")
-    assert (R.T_FANTASY, {"topic": "table"}) in r.prefetch, r.prefetch
+    assert (R.T_FANTASY, {"topic": "table", "member": "Arxfic"}) in r.prefetch, r.prefetch
     # A cashtag or a market word keeps the stock question a stock question,
     # and so does a price question with no league word.
     for q, shape in (("what's the price of $PPG", R.PRICE), ("whats nvda at", R.PRICE),

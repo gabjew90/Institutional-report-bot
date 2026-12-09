@@ -38,7 +38,7 @@ log = logging.getLogger(__name__)
 READ_TIMEOUT_S = 4.0
 # Raised when the instruction or the list of facts changes, so readings
 # recorded under different wordings are not compared as one set.
-VERSION = 2
+VERSION = 3
 
 DOMAINS = ["stock", "crypto", "market", "macro", "league", "room", "general", "banter"]
 
@@ -76,15 +76,18 @@ ASKED_FACTS: list[tuple[str, str]] = [
     ("scenario", "what would happen to markets if something occurs"),
     # the fantasy league
     ("league_standings", "standings, rank, records"),
-    ("league_points", "a team's points: totals, averages, highs"),
-    ("league_matchup", "the score or state of a game this week, or how a team did"),
+    ("league_points", "a league team's points: totals, averages, highs"),
+    ("league_matchup", "the score or state of a league game this week, or how a league team did"),
     ("league_projection", "projected scores"),
     ("league_playoffs", "playoff odds, clinching, seeding, reaching a place"),
-    ("league_schedule", "remaining opponents"),
-    ("league_roster", "who has a player, or how good a roster is"),
+    ("league_schedule", "a league team's remaining opponents"),
+    ("league_roster", "who has a player, or who is on a roster"),
+    ("league_strength", "how good a roster or team is, which team is best"),
     ("league_trade", "whether a trade is fair or worth making"),
-    ("league_lineup", "start or sit, waivers, pickups"),
+    ("league_lineup", "start or sit, who to play"),
+    ("league_moves", "waivers, pickups, drops, trades already made, the draft"),
     ("nfl", "NFL players, teams, injuries or games"),
+    ("sports", "another sport, a college game, a sports bet or parlay"),
     # the room
     ("member_record", "a member's or the room's trade results or win rate"),
     ("member_positions", "what a member or the room holds now"),

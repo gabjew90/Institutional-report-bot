@@ -76,21 +76,25 @@ def played(week_rows: list[dict]) -> bool:
 
 
 def table_through(weeks: dict[int, list[dict]], through: int) -> dict[int, dict]:
-    """roster_id -> {wins, losses, ties, pf, pa, scores} over weeks 1..through."""
+    """roster_id -> {wins, losses, ties, pf, pa, scores, games} over weeks
+    1..through. `games` is one (week, opponent, points, opponent's points)
+    per game, in week order."""
     rows: dict[int, dict] = {}
 
     def row(rid: int) -> dict:
-        return rows.setdefault(rid, {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0, "scores": []})
+        return rows.setdefault(rid, {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0,
+                                     "scores": [], "games": []})
 
     for w in sorted(weeks):
         if w > through:
             break
         for a, pa, b, pb in games_of(weeks[w]):
-            for me, mine, theirs in ((a, pa, pb), (b, pb, pa)):
+            for me, mine, them, theirs in ((a, pa, b, pb), (b, pb, a, pa)):
                 r = row(me)
                 r["pf"] += mine
                 r["pa"] += theirs
                 r["scores"].append(mine)
+                r["games"].append((w, them, mine, theirs))
                 r["wins" if mine > theirs else "losses" if mine < theirs else "ties"] += 1
     for r in rows.values():
         r["pf"], r["pa"] = round(r["pf"], 2), round(r["pa"], 2)
@@ -148,8 +152,15 @@ def simulate(rows: dict[int, dict], weeks: dict[int, list[dict]], after: int, la
     return {rid: {"odds": made[rid] / n, "wins": total_wins[rid] / n} for rid in ids}
 
 
+def _game(g: tuple, names: dict[int, str]) -> dict:
+    w, opp, mine, theirs = g
+    return {"week": w, "opponent": names.get(opp) or f"roster {opp}",
+            "points": round(mine, 2), "opponent_points": round(theirs, 2)}
+
+
 def build(weeks: dict[int, list[dict]], names: dict[int, str], *, playoff_start: int, spots: int,
-          season: str = "", through: int | None = None, final_week: int | None = None) -> dict:
+          season: str = "", through: int | None = None, final_week: int | None = None,
+          current_week: int | None = None) -> dict:
     """The whole table as plain data.
 
     `weeks` maps a week to Sleeper's matchup rows for it, `names` a roster
@@ -168,7 +179,8 @@ def build(weeks: dict[int, list[dict]], names: dict[int, str], *, playoff_start:
     through = max(0, int(through))
     rows = table_through(weeks, through)
     for rid in names:                      # a team with no game yet still has a row
-        rows.setdefault(rid, {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0, "scores": []})
+        rows.setdefault(rid, {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0,
+                              "scores": [], "games": []})
     order = seed_order(rows)
     current = through == last_played
     left = remaining_games(weeks, through, last_regular) if current else {}
@@ -176,6 +188,9 @@ def build(weeks: dict[int, list[dict]], names: dict[int, str], *, playoff_start:
     sim = (simulate(rows, weeks, through, last_regular, spots, f"{season}:{through}")
            if current and through else {})
     pf_rank = {rid: i for i, rid in enumerate(sorted(rows, key=lambda r: (-rows[r]["pf"], r)), 1)}
+    ppg_rank = {rid: i for i, rid in enumerate(sorted(rows, key=lambda r: (-ppg[r], r)), 1)}
+    # a week with scores that Sleeper has not closed: its games are in progress
+    in_progress = next((w for w in sorted(weeks) if w > last_played and played(weeks[w])), None)
     teams = []
     for seed, rid in enumerate(order, 1):
         r = rows[rid]
@@ -185,6 +200,14 @@ def build(weeks: dict[int, list[dict]], names: dict[int, str], *, playoff_start:
             "wins": r["wins"], "losses": r["losses"], "ties": r["ties"],
             "points_for": r["pf"], "points_against": r["pa"], "points_for_rank": pf_rank[rid],
             "points_per_game": round(ppg[rid], 1),
+            "points_per_game_rank": ppg_rank[rid],
+            # the last game counted, the highest score and the lowest
+            # (discord_bot/league_lines.py posts them)
+            "last_game": _game(r["games"][-1], names) if r.get("games") else None,
+            "high_game": (_game(max(r["games"], key=lambda g: (g[2], -g[0])), names)
+                          if r.get("games") else None),
+            "low_game": (_game(min(r["games"], key=lambda g: (g[2], g[0])), names)
+                         if r.get("games") else None),
             "remaining": [{"week": w, "opponent": names.get(o) or f"roster {o}"} for w, o in opps],
             "remaining_opponents_ppg": (round(statistics.fmean(ppg[o] for _, o in opps), 1) if opps else None),
             "playoff_odds": (round(sim[rid]["odds"], 4) if sim else None),
@@ -198,6 +221,10 @@ def build(weeks: dict[int, list[dict]], names: dict[int, str], *, playoff_start:
             "through_week": through, "asked_week": asked, "last_played_week": last_played,
             "regular_season_weeks": last_regular, "playoff_spots": spots,
             "weeks_left": max(0, last_regular - through) if current else None,
+            "week_in_progress": in_progress,
+            # Sleeper's own week. Past the regular season the table holds no
+            # later game, so "the last game" is not the last one played.
+            "current_week": int(current_week) if current_week else None,
             "is_current": current, "teams": teams}
 
 

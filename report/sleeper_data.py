@@ -685,10 +685,19 @@ def build_topic_payload(
         table = _lt.build(weeks, names, playoff_start=playoff_start,
                           spots=int(ls.get("playoff_teams") or 6), season=season,
                           through=int(week) if week else None,
-                          final_week=ls.get("last_scored_leg"))
+                          final_week=ls.get("last_scored_leg"), current_week=current_week)
         out["week"] = table["through_week"] or wk
         out["records_through_week"] = table["through_week"]
         if topic == "table":
+            # whose row the posted lines lead with, and the names a question
+            # may use for a team (discord_bot/league_lines.py)
+            sid = _resolve_member(member or "", users_by_id) if member else None
+            table["asker"] = _table_name(sid, users_by_id) if sid else ""
+            owner = {r.get("roster_id"): str(r.get("owner_id")) for r in rosters}
+            for t in table["teams"]:
+                oid = owner.get(t["roster_id"], "")
+                t["aliases"] = [a for a in ((SLEEPER_TO_DISCORD.get(oid) or ("", "", ""))[1],
+                                            (users_by_id.get(oid) or {}).get("display_name")) if a]
             out["table"] = table
         else:
             out["standings"] = [

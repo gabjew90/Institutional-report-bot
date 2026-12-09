@@ -182,6 +182,12 @@ class Route:
     # ran it beside the reader (discord_bot/ask_reader.py): phase 1 reads it
     # here and does not call the classifier a second time.
     flags: tuple | None = None
+    # The facts the structured reading says the question asks for, when that
+    # reading chose this route's data plan (apply_league_reading). The line
+    # renderers pick their view from it instead of from the asker's wording.
+    asked: list[str] = field(default_factory=list)
+    # The same reading says the question is about the asker's own team.
+    about_asker: bool = False
 
     @property
     def deterministic(self) -> bool:
@@ -1042,9 +1048,14 @@ def in_fantasy_channel(channel_name: str | None, channel_id: int | None = None) 
     return bool(_FANTASY_CHANNEL_RE.search(channel_name or ""))
 
 
+_TOPIC_FROM_WORDS = object()
+
+
 def _as_fantasy(r: "Route", q: str, reason: str, *,
                 default_topic: str | None = "standings",
-                asker_manager: str = "") -> "Route":
+                asker_manager: str = "", topic=_TOPIC_FROM_WORDS,
+                with_table: bool = False, with_players: bool = False,
+                with_matchups: bool = False) -> "Route":
     """Set the fantasy shape and the prefetch its topic calls for.
 
     `default_topic=None` for the channel fallback: a question that landed
@@ -1055,8 +1066,17 @@ def _as_fantasy(r: "Route", q: str, reason: str, *,
 
     topic='roster' is never prefetched: it needs a manager the router
     cannot resolve, and prefetching injected 'could not match a manager'
-    as the authoritative block."""
-    topic = fantasy_topic(q, default=default_topic)
+    as the authoritative block.
+
+    `topic` given: the structured reading named the fact asked for and the
+    wording is not consulted (apply_league_reading). `with_table` adds the
+    league table beside a manager's week, `with_players` the projections
+    of the players the words name, wherever they are rostered, and
+    `with_matchups` every game of the week (a question about another
+    manager's game: the asker's own week does not hold it)."""
+    from_words = topic is _TOPIC_FROM_WORDS
+    if from_words:
+        topic = fantasy_topic(q, default=default_topic)
     r.shape, r.reason = FANTASY, f"{reason} -> topic {topic or 'none'}"
     if topic == "strength":
         # Every roster against every other. The asker's own week is not
@@ -1085,18 +1105,22 @@ def _as_fantasy(r: "Route", q: str, reason: str, *,
         prefetch.append((T_FANTASY, {"topic": "situation", "member": asker_manager}))
         if topic in ("draft", "transactions", "trending", "league"):
             prefetch.append((T_FANTASY, {"topic": topic}))
-        elif topic == "table":
+        elif topic == "table" or with_table:
             # a manager asking about the league gets the table as well
-            prefetch.append((T_FANTASY, table_args))
+            prefetch.append((T_FANTASY, {**table_args, "member": asker_manager}))
     else:
         args: dict = table_args if topic == "table" else {"topic": topic}
         if topic and (topic != "roster"):
             prefetch.append((T_FANTASY, args))
+        if with_table and topic != "table":
+            prefetch.append((T_FANTASY, table_args))
     # A start/sit question names players: their projections, wherever they
     # are rostered (2026-10-11 audit: Wilson vs Odunze for another manager
     # was answered from memory, since only the asker's own week was fetched).
-    if _START_SIT_RE.search(q) and not any(
-            t == T_FANTASY and a.get("topic") == "projections" for t, a in prefetch):
+    if with_matchups and not any(t == T_FANTASY and a.get("topic") == "matchups" for t, a in prefetch):
+        prefetch.append((T_FANTASY, {"topic": "matchups"}))
+    if ((_START_SIT_RE.search(q) if from_words else with_players)
+            and not any(t == T_FANTASY and a.get("topic") == "projections" for t, a in prefetch)):
         prefetch.append((T_FANTASY, {"topic": "projections", "players": q}))
     r.prefetch = prefetch
     return r
@@ -1898,6 +1922,98 @@ def apply_reading(r: Route, question: str, reading: dict | None, *, names_member
         return r
     out.reason = "reader: " + out.reason
     return with_market_quotes(out, question)
+
+
+# ---- the league plan chosen by the structured reading (2026-12-08) ----------
+#
+# In the football channel the patterns above pick the league topic from the
+# asker's wording, and got it wrong or found none on half the logged league
+# questions: "how many points do i have", "what's my score" and "who has
+# Parker Washington" matched no topic, and "where does my team rank" went to
+# projections on the word "rank". The structured reading of the question
+# (discord_bot/ask_request.py) names the fact asked for from a closed list.
+# Each league fact maps to one data plan here, and the same fact picks the
+# lines code posts (discord_bot/league_lines.py). This is the first domain
+# where the reading chooses the plan (owner, 2026-12-08).
+
+# asked fact -> the league tool's topic
+LEAGUE_TOPIC: dict[str, str] = {
+    "league_standings": "table", "league_points": "table",
+    "league_playoffs": "table", "league_schedule": "table",
+    "league_matchup": "matchups", "league_projection": "projections",
+    "league_strength": "strength", "league_trade": "trade",
+    "league_lineup": "projections", "league_roster": "roster",
+    "league_moves": "transactions",
+}
+# Facts answered from the finished weeks: the table rides beside the
+# asker's week, so last week's result and a team's totals are in the turn.
+_LEAGUE_WITH_TABLE = {"league_matchup", "league_points", "league_standings",
+                      "league_playoffs", "league_schedule"}
+# Facts about named players: their projections and who rosters them.
+_LEAGUE_WITH_PLAYERS = {"league_lineup", "league_roster"}
+
+
+def league_reading_wanted(r: Route, *, fantasy_enabled: bool, channel_name: str = "",
+                          channel_id: int | None = None) -> bool:
+    """Whether phase 0 waits for the structured reading to choose the league
+    plan: a question in the football channel that the patterns placed as a
+    league question or did not place at all. Any other shape the patterns
+    recognised there (a price, a chat count, a trade record) keeps its route."""
+    if not fantasy_enabled or not in_fantasy_channel(channel_name, channel_id):
+        return False
+    if r.reask:
+        return False
+    return r.shape in (FANTASY, UNKNOWN)
+
+
+def league_facts(reading: dict | None) -> list[str]:
+    """The league facts a reading asks for, in its order. [] when the
+    reading is no request about the league or its first fact is not a
+    league fact ("is AJ Brown ok" is about the NFL first, whatever follows)."""
+    if not reading or not reading.get("request") or reading.get("domain") != "league":
+        return []
+    asked = reading.get("asked") or []
+    if not asked or asked[0] not in LEAGUE_TOPIC:
+        return []
+    return [a for a in asked if a in LEAGUE_TOPIC]
+
+
+def apply_league_reading(r: Route, question: str, reading: dict | None, *,
+                         asker_manager: str = "") -> Route:
+    """The league route for the fact the reading names, or `r` itself when
+    the reading names no league fact (a reaction, an NFL or other-sport
+    question, a failed call): the patterns' route stands then."""
+    facts = league_facts(reading)
+    if not facts:
+        return r
+    first = facts[0]
+    topic = LEAGUE_TOPIC[first]
+    q = _last_line(question)
+    # "how good is my roster this week" is one week's lineups, as the
+    # patterns read it (fantasy_topic)
+    if topic == "strength" and _ONE_WEEK_RE.search(q):
+        topic = "projections"
+    # The roster ranking and the trade measure are posted as the whole
+    # reply, so the wording has to say so as well: "how knowledgeable are
+    # you at fantasy football" and "rate my team in another league" were
+    # read as roster strength. Without it the manager's week is the data.
+    if topic in ("strength", "trade") and fantasy_topic(q, default=None) != topic:
+        topic = None
+    about_asker = any(str(m).strip().upper() == "ASKER" for m in (reading.get("members") or []))
+    out = Route(shape=UNKNOWN, tickers=[])
+    out = _as_fantasy(out, q, f"reading: {first}", asker_manager=asker_manager, topic=topic,
+                      with_table=first in _LEAGUE_WITH_TABLE,
+                      with_players=first in _LEAGUE_WITH_PLAYERS,
+                      with_matchups=(first in ("league_matchup", "league_projection")
+                                     and not about_asker))
+    out.asked = facts
+    out.about_asker = about_asker
+    # Whose question a handed-over turn is about carries over. The reply
+    # logic's reading of the turn does not: it inherited a stock from the
+    # answer above ("reaction to a message about a ticker: price only" on
+    # "Is Mahomes gonna f me?"), and this is a league question.
+    out.deferred_author, out.flags = r.deferred_author, r.flags
+    return out
 
 
 # "earn" and three to six letters that is not a word of its own

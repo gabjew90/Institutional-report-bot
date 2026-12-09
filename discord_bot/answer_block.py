@@ -76,7 +76,9 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
     elif tool == "lookup_fantasy_league" and result.get("table"):
         # standings, remaining schedules and playoff odds (2026-11-19)
         from discord_bot import league_lines
-        lines = league_lines.block_lines(result, question)
+        lines = league_lines.block_lines(result, question,
+                                         asked=(context or {}).get("asked") or None,
+                                         about_asker=bool((context or {}).get("about_asker")))
     elif tool == "lookup_fantasy_league" and result.get("strength"):
         # how good each roster is (2026-11-26)
         from discord_bot import league_lines

@@ -24,6 +24,23 @@ Views, from the asker's words:
 A question with none of these words gets no lines: the payload is still
 shown to the model, and nothing is posted for it.
 
+Since 2026-12-08 the view comes from the fact the structured reading says
+is asked (`asked`, discord_bot/ask_router.py :: apply_league_reading) when
+that reading chose the turn's data plan, and from the wording only when the
+patterns placed the question. Two views exist only by fact:
+
+- points: a team's season total with its rank, its average a game, its
+  highest and lowest week. With no team picked out, every team by points.
+  "what's my avg PPG" had been answered about PPG Industries, and "leads
+  the league in total points" was said of a team that did not.
+- result: the last game counted for the team asked about, both scores and
+  the margin. Posted when no week is in progress or the words say "last
+  week". A week in progress is the model's to word from the live payload.
+
+Standings, and both views above, lead with the row of the team the
+question is about: the asker's own (the reading's ASKER, or "my" in the
+words) and any team the words name.
+
 A fourth view has its own payload (`strength`, report/roster_strength.py,
 2026-11-26): how good each roster is. "Who has the best team if everyone is
 healthy" was answered with the three highest season point totals, because
@@ -145,15 +162,100 @@ def _playoffs(table: dict, question: str) -> list[str]:
     return lines
 
 
-def block_lines(result: dict, question: str = "") -> list[str]:
+# asked fact -> view, when the structured reading chose the plan
+FACT_VIEW = {"league_standings": "standings", "league_points": "points",
+             "league_playoffs": "playoffs", "league_schedule": "schedule",
+             "league_matchup": "result"}
+_LAST_RE = re.compile(r"\blast\s+(?:week|game|matchup|time)\b|\blast\s*[?.!]*$", re.I)
+_THIS_WEEK_RE = re.compile(r"\b(?:this|next)\s+week\b|\btonight\b|\btoday\b|\btomorrow\b"
+                           r"|\b(?:sunday|monday|thursday|saturday)\b", re.I)
+
+
+def _focus(table: dict, question: str, about_asker: bool = False) -> list[dict]:
+    """The teams the question is about, in table order: the asker's own
+    when the reading or the words say so, and any team the words name."""
+    asker = table.get("asker") or ""
+    mine = bool(asker) and (about_asker or bool(_MINE_RE.search(question or "")))
+    return [t for t in table["teams"]
+            if (mine and t["manager"] == asker) or _named(t, question)]
+
+
+def _team_row(t: dict, table: dict) -> str:
+    n = len(table["teams"])
+    return (f"→ **{t['manager']}** is {_ordinal(t['seed'])} of {n} at {_record(t)} through week "
+            f"{table['through_week']}, with **{t['points_for']:,.1f}** points for "
+            f"({_ordinal(t['points_for_rank'])}).")
+
+
+def _points(table: dict, question: str, focus: list[dict]) -> list[str]:
+    n = len(table["teams"])
+    wk = table["through_week"]
+    lines: list[str] = []
+    for t in focus:
+        lines.append(f"→ **{t['manager']}** has **{t['points_for']:,.1f}** points through week {wk}, "
+                     f"{_ordinal(t['points_for_rank'])} of {n}. That is **{t['points_per_game']:,.1f}** a game.")
+        hi, lo = t.get("high_game"), t.get("low_game")
+        if hi and lo and hi["week"] != lo["week"]:
+            lines.append(f"→ High **{hi['points']:,.2f}** in week {hi['week']} against {hi['opponent']}, "
+                         f"low **{lo['points']:,.2f}** in week {lo['week']} against {lo['opponent']}.")
+    if not focus:
+        top = _TOP_RE.search(question or "")
+        keep = min(n, int(top.group(1))) if top else n
+        lines.append(f"→ Points for through week {wk}:")
+        for t in sorted(table["teams"], key=lambda t: t["points_for_rank"])[:keep]:
+            lines.append(f"→ {t['points_for_rank']}. **{t['manager']}** **{t['points_for']:,.1f}** "
+                         f"({t['points_per_game']:,.1f} a game)")
+    if lines and table.get("week_in_progress"):
+        lines.append(f"→ Week {table['week_in_progress']} is in progress and is not counted.")
+    return lines
+
+
+def _result(table: dict, question: str, focus: list[dict]) -> list[str]:
+    q = question or ""
+    said_last = bool(_LAST_RE.search(q)) or bool(table.get("asked_week"))
+    if not focus or (not said_last and (table.get("week_in_progress") or _THIS_WEEK_RE.search(q))):
+        return []
+    # In the playoffs the table's last game is the last regular-season one,
+    # which is not the last game played: only a week asked for by number.
+    if (not table.get("asked_week") and table.get("current_week")
+            and int(table["current_week"]) > int(table.get("regular_season_weeks") or 99)):
+        return []
+    lines, seen = [], set()
+    for t in focus:
+        g = t.get("last_game")
+        if not g:
+            continue
+        key = (g["week"], frozenset((t["manager"], g["opponent"])))
+        if key in seen:
+            continue
+        seen.add(key)
+        gap = round(g["points"] - g["opponent_points"], 2)
+        end = (f"{t['manager']} won by {gap:,.2f}." if gap > 0 else
+               f"{t['manager']} lost by {-gap:,.2f}." if gap < 0 else "A tie.")
+        label = (f"Week {g['week']}" if table.get("asked_week") == g["week"]
+                 else f"Week {g['week']}, the last week scored")
+        lines.append(f"→ {label}: **{t['manager']}** **{g['points']:,.2f}**, "
+                     f"**{g['opponent']}** **{g['opponent_points']:,.2f}**. {end}")
+    return lines
+
+
+def block_lines(result: dict, question: str = "", asked: list | None = None,
+                about_asker: bool = False) -> list[str]:
     """The posted lines for a `table` payload, [] when the question asks
-    for none of the views or the table has no week played."""
+    for none of the views or the table has no week played. `asked` is the
+    structured reading's facts when it chose the plan: its first fact picks
+    the view and the wording is not consulted."""
     table = (result or {}).get("table") or {}
     if table.get("status") != "ok" or not table.get("teams"):
         return []
-    which = view(question)
+    which = FACT_VIEW.get(asked[0]) if asked else view(question)
     if not which:
         return []
+    focus = _focus(table, question, about_asker)
+    if which == "points":
+        return _points(table, question, focus)
+    if which == "result":
+        return _result(table, question, focus)
     asked = table.get("asked_week")
     note = []
     if asked and int(asked) > int(table.get("last_played_week") or 0):
@@ -166,7 +268,9 @@ def block_lines(result: dict, question: str = "") -> list[str]:
         lines = _standings(table, question)
     if not lines and which != "standings":
         # a past week has no schedule and no odds: its standings answer it
-        lines = _standings(table, question)
+        which, lines = "standings", _standings(table, question)
+    if lines and which == "standings":
+        lines = [*[_team_row(t, table) for t in focus], *lines]
     return [*note, *lines] if lines else []
 
 
