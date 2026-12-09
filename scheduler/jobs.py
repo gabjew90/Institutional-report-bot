@@ -8,6 +8,10 @@ from apscheduler.triggers.interval import IntervalTrigger
 
 from config import settings
 
+# A restart this many minutes or fewer after a release time runs the print
+# watch once more (see the catch-up beside the print watch jobs).
+PRINT_CATCHUP_MIN = 45
+
 log = logging.getLogger(__name__)
 
 
@@ -469,6 +473,26 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
                 max_instances=1,
                 misfire_grace_time=300,
             )
+        # Startup catch-up (2026-12-09): a restart inside a release's polling
+        # window drops the armed watch with the in-memory scheduler. When a
+        # slot's release time passed less than PRINT_CATCHUP_MIN minutes ago,
+        # the watch runs once a minute after boot. It exits at once when
+        # nothing is scheduled today or the release was already posted.
+        from datetime import datetime as _dt, timedelta as _td
+        _now = _dt.now(tz)
+        for _slot, _h, _m in (("08:30", 8, 30), ("14:00", 14, 0)):
+            _since = (_now - _now.replace(hour=_h, minute=_m, second=0, microsecond=0)).total_seconds()
+            if _now.weekday() < 5 and 0 <= _since <= PRINT_CATCHUP_MIN * 60:
+                scheduler.add_job(
+                    print_watch_job,
+                    trigger="date",
+                    run_date=_now + _td(seconds=60),
+                    id=f"print_watch_catchup_{_slot.replace(':', '')}",
+                    name=f"Economic prints: catch-up after a restart ({_slot} ET slot)",
+                    kwargs={"bot": bot, "release_et": _slot},
+                    max_instances=1,
+                    misfire_grace_time=300,
+                )
         log.info("Print watch active — CPI, jobs report and FOMC posted at release")
 
     # Channel reminder system — daily 3:45 PM ET, posts due calendar

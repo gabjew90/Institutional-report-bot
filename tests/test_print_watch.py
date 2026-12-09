@@ -602,3 +602,43 @@ def test_projection_meeting_posts_without_the_table_after_the_grace():
     assert not any("projection" in ln.lower() for ln in sent[0][1].description.split("\n"))
     assert len(alerts) == 1 and "projection table" in alerts[0]
     assert calls > 1
+
+
+# ---- the feed's date (2026-12-09: a one-digit day was never read) ----------
+
+def test_the_feed_date_is_read_with_a_one_digit_day():
+    from report.print_watch import feed_date_et
+    assert feed_date_et("Wed, 9 Dec 2026 19:00:00 GMT") == "2026-12-09"
+    assert feed_date_et("Wed, 28 Oct 2026 18:00:00 GMT") == "2026-10-28"
+    assert feed_date_et("Wed, 09 Dec 2026 19:00:00 +0000") == "2026-12-09"
+    # the New York date: 03:00 GMT is the evening before
+    assert feed_date_et("Thu, 10 Dec 2026 03:00:00 GMT") == "2026-12-09"
+    assert feed_date_et("") == "" and feed_date_et("not a date") == ""
+
+
+def test_todays_statement_is_found_in_the_feed_on_a_one_digit_day():
+    import report.print_watch as PW
+    feed = ("<rss><channel><item><title>Federal Reserve issues FOMC statement</title>"
+            "<link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm]]></link>"
+            "<pubDate><![CDATA[Wed, 9 Dec 2026 19:00:00 GMT]]></pubDate></item>"
+            "<item><title>Federal Reserve issues FOMC statement</title>"
+            "<link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm]]></link>"
+            "<pubDate><![CDATA[Wed, 28 Oct 2026 18:00:00 GMT]]></pubDate></item></channel></rss>")
+    fetched = []
+
+    def http(url):
+        fetched.append(url)
+        return feed if url == PW.FED_FEED_URL else "<html>statement</html>"
+    with patch("report.print_watch._http_text", side_effect=http), \
+         patch("report.print_watch.parse_fomc_statement", return_value={"action": "hold"}):
+        out = PW.fetch_fomc_today("2026-12-09")
+    assert out and out.get("action") == "hold"
+    assert fetched[-1].endswith("monetary20261209a.htm")
+
+
+def test_a_restart_inside_the_polling_window_runs_the_watch_again():
+    import inspect
+    from scheduler import jobs
+    src = inspect.getsource(jobs)
+    assert 'id=f"print_watch_catchup_{_slot.replace(\':\', \'\')}"' in src
+    assert "0 <= _since <= PRINT_CATCHUP_MIN * 60" in src and jobs.PRINT_CATCHUP_MIN == 45

@@ -565,6 +565,24 @@ def _http_text(url: str, timeout: int = 20) -> str:
         return raw.decode("cp1252", "replace")
 
 
+def feed_date_et(pub: str) -> str:
+    """The New York date of a feed item's pubDate ("Wed, 9 Dec 2026 19:00:00
+    GMT"), or '' when it cannot be read. Until 2026-12-09 the date was cut
+    at 25 characters, which is one too many when the day of the month has
+    one digit: the December 9 statement was never recognised and the alert
+    of the first projection meeting did not post."""
+    from email.utils import parsedate_to_datetime
+    try:
+        dt = parsedate_to_datetime((pub or "").strip())
+    except (TypeError, ValueError):
+        return ""
+    if dt is None:
+        return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+    return dt.astimezone(_ET).date().isoformat()
+
+
 def fetch_fomc_today(today_iso: str) -> dict | None:
     """Today's FOMC statement from the Fed's monetary press feed, parsed,
     or None when it has not been published yet."""
@@ -579,11 +597,7 @@ def fetch_fomc_today(today_iso: str) -> dict | None:
             continue
         pub = re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(r"<pubDate>(.*?)</pubDate>", item, re.S) or [None, ""])[1]).strip()
         link = re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(r"<link>(.*?)</link>", item, re.S) or [None, ""])[1]).strip()
-        try:
-            pub_dt = datetime.strptime(pub[:25], "%a, %d %b %Y %H:%M:%S").replace(tzinfo=ZoneInfo("UTC"))
-            pub_et_date = pub_dt.astimezone(_ET).date().isoformat()
-        except ValueError:
-            pub_et_date = ""
+        pub_et_date = feed_date_et(pub)
         if pub_et_date != today_iso or not link:
             continue
         try:
