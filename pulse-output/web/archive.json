@@ -1,7 +1,26 @@
 {
-  "updated_at": "2026-12-08T14:09:10.178762Z",
+  "updated_at": "2026-12-09T14:11:46.782019Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-09T14-04-15Z",
+      "filename": "2026-12-09T14-04-15Z.md",
+      "title": "The Squeeze Hits A Wall",
+      "date_utc": "2026-12-09",
+      "pdf_count": 551,
+      "themes": [
+        "The buying power nobody wants to use",
+        "The projection, not the hike",
+        "The funding, not the chips",
+        "Half of 2028 has no shovel in the ground",
+        "Years of security budget priced in a week",
+        "Bitcoin took the encryption news, gold did not"
+      ],
+      "archive_sha": "703c6212749d9f2c76c1f0cd6a364843e563b184",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-09T14-04-15Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-09T14-04-15Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-08T14-04-14Z",
       "filename": "2026-12-08T14-04-14Z.md",
@@ -481,14 +500,6 @@
       "target_channels": "",
       "archive_sha": "f256c18b8d7969eed70592f898edf78d991bae0a",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-11T14-06-54Z.html"
-    },
-    {
-      "ts": "2026-09-10T14-06-50Z",
-      "filename": "2026-09-10T14-06-50Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-10T14-06-50Z.md",
-      "target_channels": "",
-      "archive_sha": "9f84fb1541469564ff91048e99f2188f163bcced",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-10T14-06-50Z.html"
     }
   ]
 }
