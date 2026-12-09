@@ -45,6 +45,7 @@ Model grading was retired on 2026-11-23. Grades through 2026-11-20 are under `pi
 | 2026-11-26 | 92 | 0 | 0 | 95 | 36% | no |  |
 | 2026-11-27 | 98 | 0 | 0 | 95 | 46% | no |  |
 | 2026-12-02 | 125 | 1 | 0 | 95 | 30% | no |  |
+| 2026-12-09 | 117 | 2 | 0 | 95 | 44% | yes |  |
 
-Last 30 editions: 104 failed sentences against 3198 citations, 7 void, 0 flagged for edge citing, 12 with reader failures.
+Last 30 editions: 104 failed sentences against 3204 citations, 7 void, 0 flagged for edge citing, 12 with reader failures.
 
