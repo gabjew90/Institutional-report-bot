@@ -632,18 +632,84 @@ def test_a_note_that_cannot_be_published_is_triaged_by_gemini(tmp_path, triage_o
     assert db.get_bridge_state(pid) is None
 
 
-def test_a_refused_write_is_tried_once_more(tmp_path, triage_on, fake_gh, monkeypatch):
-    real, calls = gh.put_file, []
+def test_a_refused_write_is_tried_again_until_the_branch_is_still(tmp_path, triage_on, fake_gh, monkeypatch):
+    # 2026-12-08: 27 notes went to Gemini on a second 409 in a row, "is at X
+    # but expected Y", while the lane's run was committing records
+    real, calls, waits = gh.put_file, [], []
 
     def flaky(path, content, message, ref=None):
         calls.append(path)
-        if len(calls) == 1:
-            raise gh.GitHubError(409, "branch moved")
+        if len(calls) <= 4:
+            raise gh.GitHubError(409, "is at fd8ac0d but expected 8b5ca10")
         return real(path, content, message, ref=ref)
     monkeypatch.setattr(gh, "put_file", flaky)
-    monkeypatch.setattr("time.sleep", lambda s: None)
+    monkeypatch.setattr("time.sleep", waits.append)
+    from github_bridge import pilot_publish as PP
+    monkeypatch.setattr(PP, "_fail_fast_until", 0.0)
     pid, _ = _hand_untriaged(tmp_path, "tr-retry.pdf")
-    assert len(calls) == 2 and db.get_bridge_state(pid)["status"] == "committed"
+    assert len(calls) == 5 and db.get_bridge_state(pid)["status"] == "committed"
+    assert len(waits) == 4 and [round(w) for w in waits] in ([2, 3, 6, 12], [2, 3, 6, 13], [1, 3, 6, 12],
+                                                              [2, 4, 6, 12], [2, 4, 6, 13], [2, 3, 7, 12],
+                                                              [2, 3, 7, 13], [2, 4, 7, 12], [2, 4, 7, 13],
+                                                              [1, 3, 6, 13], [1, 4, 6, 12], [1, 3, 7, 12])
+    assert 22 <= sum(waits) <= 25
+
+
+def test_a_branch_that_never_settles_still_ends_with_gemini(tmp_path, triage_on, fake_gh, monkeypatch):
+    calls = []
+
+    def refused(path, content, message, ref=None):
+        calls.append(path)
+        raise gh.GitHubError(409, "is at a but expected b")
+    monkeypatch.setattr(gh, "put_file", refused)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    from github_bridge import pilot_publish as PP
+    monkeypatch.setattr(PP, "_fail_fast_until", 0.0)
+    pid, _ = _pdf(tmp_path, "tr-never.pdf")
+    assert L.hand_off_untriaged(pdf_file_id=pid, file_name="tr-never.pdf", full_text="t",
+                                total_pages=1) is False
+    assert len(calls) == 5 and db.get_bridge_state(pid) is None
+
+
+def test_after_a_write_fails_through_every_wait_the_next_ones_do_not_wait(tmp_path, triage_on, fake_gh,
+                                                                           monkeypatch):
+    from github_bridge import pilot_publish as PP
+    real, calls, waits = gh.put_file, [], []
+    state = {"down": True}
+
+    def put(path, content, message, ref=None):
+        calls.append(path)
+        if state["down"]:
+            raise gh.GitHubError(503, "unavailable")
+        return real(path, content, message, ref=ref)
+    monkeypatch.setattr(gh, "put_file", put)
+    monkeypatch.setattr("time.sleep", waits.append)
+    monkeypatch.setattr(PP, "_fail_fast_until", 0.0)
+    first, _ = _pdf(tmp_path, "tr-out1.pdf")
+    assert L.hand_off_untriaged(pdf_file_id=first, file_name="tr-out1.pdf", full_text="t", total_pages=1) is False
+    assert (len(calls), len(waits)) == (5, 4)
+    # GitHub is down: the next note gets one short second try, as before, then Gemini
+    second, _ = _pdf(tmp_path, "tr-out2.pdf")
+    assert L.hand_off_untriaged(pdf_file_id=second, file_name="tr-out2.pdf", full_text="t", total_pages=1) is False
+    assert (len(calls), len(waits)) == (7, 5) and waits[-1] < 2.1
+    # and the first write that succeeds ends the fail-fast stretch
+    state["down"] = False
+    third, _ = _hand_untriaged(tmp_path, "tr-out3.pdf")
+    assert db.get_bridge_state(third)["status"] == "committed" and PP._fail_fast_until == 0.0
+
+
+def test_an_error_that_waiting_cannot_fix_is_not_retried(tmp_path, triage_on, fake_gh, monkeypatch):
+    calls = []
+
+    def denied(path, content, message, ref=None):
+        calls.append(path)
+        raise gh.GitHubError(422, "content too large")
+    monkeypatch.setattr(gh, "put_file", denied)
+    monkeypatch.setattr("time.sleep", lambda s: (_ for _ in ()).throw(AssertionError("waited")))
+    pid, _ = _pdf(tmp_path, "tr-422.pdf")
+    assert L.hand_off_untriaged(pdf_file_id=pid, file_name="tr-422.pdf", full_text="t",
+                                total_pages=1) is False
+    assert len(calls) == 1
 
 
 def test_the_list_marks_untriaged_notes_between_high_and_medium(tmp_path, triage_on, fake_gh):

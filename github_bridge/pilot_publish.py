@@ -100,10 +100,8 @@ def publish_high_document(*, pdf_file_id: int, file_name: str,
         # not read. Readers were unaffected; they read the file whole.
         text, truncated = clean_text(full_text)
 
-        gh.put_file(text_path, text,
-                    f"pilot: source text {pdf_file_id} ({source})",
-                    ref=PILOT_BRANCH)
-        gh.put_file(meta_path, json.dumps({
+        _put(text_path, text, f"pilot: source text {pdf_file_id} ({source})")
+        _put(meta_path, json.dumps({
             "pdf_file_id": pdf_file_id,
             "file_name": file_name,
             "source": source,
@@ -121,7 +119,7 @@ def publish_high_document(*, pdf_file_id: int, file_name: str,
             # handed to the Claude analysis lane (github_bridge/claude_lane.py)
             **({"lane": True} if lane else {}),
         }, indent=1),
-            f"pilot: meta {pdf_file_id}", ref=PILOT_BRANCH)
+            f"pilot: meta {pdf_file_id}")
         log.info(f"pilot: published {pdf_file_id} ({source}) "
                  f"{len(text)} chars{' [truncated]' if truncated else ''}")
         return True
@@ -170,6 +168,48 @@ def clean_text(full_text: str) -> tuple[str, bool]:
     return text, truncated
 
 
+# A write to pilot-data is refused while another commit lands on the branch:
+# GitHub answers 409, "is at X but expected Y". The lane's run commits a
+# record every few seconds while the worker hands it the day's notes, so the
+# two collide. Until 2026-12-09 a refused write was tried once more after
+# 1.5 s and a second refusal sent the note to Gemini: 27 times on 2026-12-08,
+# 26 of them a 409, 23 notes triaged and analysed by Gemini with the lane up
+# and returning notes in minutes. Now a refusal is tried again over about 25
+# seconds, which outlasts a burst of the run's commits.
+_RETRY_WAITS_S = (1.5, 3.0, 6.0, 12.0)
+_RETRY_STATUS = (409, 500, 502, 503)
+# When a write has failed through every wait, GitHub is down and not busy:
+# for this long the next writes get the one short second try they had
+# before 2026-12-09, so a day's upload is not held 25 seconds a note
+# before Gemini takes it.
+_FAIL_FAST_S = 300.0
+_fail_fast_until = 0.0
+
+
+def _put(path: str, body: str, message: str):
+    """gh.put_file on the pilot branch, tried again when the write is
+    refused because the branch moved or GitHub had a moment. Raises the
+    last error."""
+    global _fail_fast_until
+    import random
+    import time
+    from github_bridge import client as gh
+    from scripts.pilot_config import PILOT_BRANCH
+    waits = _RETRY_WAITS_S[:1] if time.monotonic() < _fail_fast_until else _RETRY_WAITS_S
+    for wait in (*waits, None):
+        try:
+            out = gh.put_file(path, body, message, ref=PILOT_BRANCH)
+            _fail_fast_until = 0.0
+            return out
+        except gh.GitHubError as e:
+            if e.status not in _RETRY_STATUS:
+                raise
+            if wait is None:
+                _fail_fast_until = time.monotonic() + _FAIL_FAST_S
+                raise
+            time.sleep(wait + random.uniform(0.0, 0.5))
+
+
 def publish_lane_note(*, pdf_file_id: int, file_name: str, full_text: str,
                       total_pages: int, date: str, dropbox_path: str = "",
                       folder_path: str = "") -> bool:
@@ -186,9 +226,6 @@ def publish_lane_note(*, pdf_file_id: int, file_name: str, full_text: str,
     if not getattr(settings, "pilot_publish_enabled", False):
         return False
     try:
-        import time
-        from github_bridge import client as gh
-        from scripts.pilot_config import PILOT_BRANCH
         path = lane_note_path(pdf_file_id, date)
         text, truncated = clean_text(full_text)
         body = json.dumps({
@@ -201,16 +238,8 @@ def publish_lane_note(*, pdf_file_id: int, file_name: str, full_text: str,
             "text": text,
         }, ensure_ascii=False)
         # put_file overwrites a file that is there (a retried note), so no
-        # look-up first. The lane's run pushes to the same branch, and a
-        # write that lands between its commits can be refused: once more.
-        for attempt in (1, 2):
-            try:
-                gh.put_file(path, body, f"lane: note {pdf_file_id} to triage", ref=PILOT_BRANCH)
-                break
-            except gh.GitHubError as e:
-                if attempt == 2 or e.status not in (409, 500, 502, 503):
-                    raise
-                time.sleep(1.5)
+        # look-up first.
+        _put(path, body, f"lane: note {pdf_file_id} to triage")
         log.info(f"lane: published {pdf_file_id} for triage, {len(text)} chars"
                  f"{' [truncated]' if truncated else ''}")
         return True
