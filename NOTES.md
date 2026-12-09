@@ -4678,3 +4678,26 @@ Fourth in the owner's order. The two red pilot-analysis runs of 12-08 (and the f
 The fallbacks are something else. Counting `pdf_analyses` by model against `bridge_ingestion_state`: 12-01, 716 notes finished by the lane, 3 the lane gave up on, 309 analysed by Gemini with no lane row. 12-08, 1,055 by the lane, 3 given up, 23 with no lane row. A note with no lane row never left the worker, and `hand_off_untriaged` has two ways to say so: the pulse window, or the note could not be put on the branch. Gemini's triage calls by hour show the first on 12-01 (100 in the 14:00 hour, 205 in the 15:00 hour, the day the routine's pulse was never published and the backup posted at 15:45). The worker's log of 12-08 shows the second, 27 times, 26 of them "GitHub API 409: is at ... but expected ..." and one a 500, each followed by "not on the branch; Gemini triages", in clusters while the lane's run was committing its records.
 
 Changed: a refused write is tried again over about 25 seconds instead of once after 1.5. Not changed: the pulse window. Its cost is one morning's notes on a day the upload lands between 13:30 UTC and the pulse, and it is what lets the pulse read them. Whether the window should close when the routine has taken its context, and not when the pulse posts, is the owner's call.
+
+
+## 2026-12-09, evening: trading hours as a dated fact
+
+The last open finding with a failing test in `tests/test_findings_replay.py` (audit run 16 A7). On 12-07 at
+8:29 PM ET a member asked "After tonight can I short ?" and then "can you short overnight", and the answer gave
+the hours as they were before 12-06. The model was the source of a fact that had changed the day before.
+
+`discord_bot/dated_facts.py` now holds `TRADING_HOURS`, and phase 2 adds the block beside the Fed block. The
+source is Nasdaq's filing SR-NASDAQ-2026-108 as published by the SEC (Release No. 34-107074, Dec 7, 2026), read
+page by page in the browser: a day session from 4:00 AM to 8:00 PM ET on business days comprising the
+pre-market, regular and post-market hours, and a night session from 9:00 PM to 4:00 AM ET, Sunday through
+Thursday, when the next day is a business day. The filing gives Dec 6, 2026 as the first night session, subject
+to a final confirmation by the data plans on Dec 5; press reports of Dec 7 and 8 say it opened.
+
+Two things worth keeping. The page at nasdaq.com/press-release/... that a search summary called "Nasdaq's own
+release" is a third party's market commentary distributed by a wire, with a disclaimer that it is not Nasdaq's
+view. It was not used. And the block says what the filing does not state (what a broker allows overnight,
+option hours), because the member's question was about shorting, which is the broker's rule.
+
+Replay over 1,136 logged questions: 7 get the block (extended hours, the two overnight questions, pre-market
+start times). The first pattern gave it to 17, ten of them "earnings after hours" and one "what happened ...
+after hours". Registry after this change: no open finding with a failing test.

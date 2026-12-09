@@ -13,9 +13,16 @@ two and nothing else: the last decision, the last change in rates and the
 next decision. What is expected or priced for a meeting is not in it: that
 is the economic calendar tool's or a search's to supply.
 
-A second kind of fact belongs here and is not built: trading hours that
-changed (the audit of 2026-12-08, row A7). It needs the exchange's own
-notice as its source before a line is written.
+Second fact, 2026-12-09: US trading hours. On 2026-12-07 "can you short
+overnight" was answered with the hours as they were ("equities locked until
+pre-market") the day after Nasdaq began its night session, and a member
+pasted another chatbot's correct answer. TRADING_HOURS is a dated list: each
+entry says since when, what the source states and where it is from. The
+source is the exchange's own rule filing as the SEC published it, read on
+2026-12-09. A page on nasdaq.com that looked like Nasdaq's release was a
+third party's commentary carried by a wire and was not used. What the filing
+does not state (a broker's rules for the night session) the block says it
+does not know.
 """
 from __future__ import annotations
 
@@ -121,3 +128,82 @@ def fed_note(question: str, now: datetime | None = None) -> str:
             "here).\n" + "\n".join(lines)
             + "\nWhat is expected or priced for the next decision is not in this block: take it from the "
             "economic calendar tool or a search, never from memory.")
+
+
+# ---- US trading hours ------------------------------------------------------
+
+# Newest last. `since` is the first day the lines are true. Every line is
+# what the source states: the hours are the filing's own, and the start date
+# is the one the filing gives for the first night session.
+TRADING_HOURS = [
+    {"since": "2026-12-06",
+     "source": ("Nasdaq's rule filing, published by the SEC on Dec 7, 2026 (Release No. 34-107074, "
+                "File No. SR-NASDAQ-2026-108)"),
+     "lines": [
+         "Since Sunday Dec 6, 2026, Nasdaq trades US-listed stocks and exchange-traded products 23 hours a "
+         "day, five days a week.",
+         "Night (overnight) session: 9:00 PM to 4:00 AM ET, Sunday night through Thursday night, when the "
+         "next day is a business day.",
+         "Day session: 4:00 AM to 8:00 PM ET on business days. It comprises the pre-market, the regular "
+         "session and the post-market.",
+         "No session from 8:00 PM to 9:00 PM ET, and none from 8:00 PM Friday to 9:00 PM Sunday.",
+     ],
+     "not_stated": ("whether a given broker offers the night session and what that broker allows in it "
+                    "(opening a short, order types), and option trading hours (the record covers stocks and "
+                    "exchange-traded products only)")},
+]
+
+# Words that are about trading hours by themselves.
+_HOURS_TERM_RE = re.compile(
+    r"\b(?:night\s+session|overnight\s+(?:trading|session|market)|2[34]\s*/\s*[57]|2[34]\s*x\s*[57]"
+    r"|extended(?:[\s-]+trading)?[\s-]+hours?|trading\s+hours|market\s+hours"
+    r"|(?:pre-?market|post-?market|after[\s-]*hours?|overnight)\s+(?:hours|times?|sessions?)"
+    r"|(?:trade|trading|market\s+open)\s+(?:on|over)\s+(?:the\s+)?(?:sunday|saturday|weekends?))\b", re.I)
+# A time outside the regular session, which makes a question about hours
+# only beside a trading verb and a can-I or when. So "earnings after hours"
+# and "who reports tonight" are not hours questions.
+_SESSION_RE = re.compile(
+    r"\b(?:overnight|after[\s-]*hours?|pre-?market|post-?market|at\s+night|tonight)\b", re.I)
+_TRADE_VERB_RE = re.compile(r"\b(?:trade|trading|short|shorting|buy|sell)\b", re.I)
+_CAN_RE = re.compile(r"\b(?:can|could|able\s+to|allowed\s+to|when|what\s+time)\b", re.I)
+_OPEN_CLOSE_RE = re.compile(
+    r"\b(?:when|what\s+time)\s+(?:does|do|did|will|is)\s+(?:the\s+)?(?:stock\s+)?(?:market|markets|trading)\s+"
+    r"(?:open|close|start|stop|end)\b", re.I)
+# "What happened in overnight trading" and "why is X down overnight" name a
+# session and ask about a move.
+_NOT_HOURS_RE = re.compile(
+    r"\b(?:what\s+happened"
+    r"|why\s+(?:is|are|did|does|do)\b.{0,60}?\b(?:down|up|drop\w*|fall\w*|fell|red|green|mov\w+|tank\w*|pump\w*"
+    r"|dump\w*|dying))\b", re.I)
+
+
+def asks_hours(question: str) -> bool:
+    """True for a question about when US stocks can be traded."""
+    q = question or ""
+    if _NOT_HOURS_RE.search(q):
+        return False
+    if _HOURS_TERM_RE.search(q) or _OPEN_CLOSE_RE.search(q):
+        return True
+    return bool(_SESSION_RE.search(q) and _TRADE_VERB_RE.search(q) and _CAN_RE.search(q))
+
+
+def trading_hours(today: date) -> dict | None:
+    """The newest entry already in force on `today`, None before the first."""
+    live = [e for e in TRADING_HOURS if e["since"] <= today.isoformat()]
+    return live[-1] if live else None
+
+
+def hours_note(question: str, now: datetime | None = None) -> str:
+    """The TRADING HOURS FACTS block for a question about when US stocks
+    trade, or '' when the question is about something else."""
+    if not asks_hours(question):
+        return ""
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    entry = trading_hours(now.astimezone(ZoneInfo("America/New_York")).date())
+    if not entry:
+        return ""
+    return ("TRADING HOURS FACTS, from " + entry["source"] + " (authoritative; they outrank anything you "
+            "remember about US trading hours).\n" + "\n".join("- " + ln for ln in entry["lines"])
+            + "\nNot stated there: " + entry["not_stated"] + ". Say what depends on the broker, and do not "
+            "give a broker's rule from memory. Bring up options only when the question asks about them, and "
+            "then say this record does not cover option hours.")

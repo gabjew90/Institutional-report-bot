@@ -238,12 +238,14 @@ def test_a_question_about_three_companies_fetches_all_three():
     assert {"MU", "NBIS", "SNDK"} <= fetched
 
 
-# ------------------------------------------------------------------- open
-
-@finding("audit16-A7-trading-hours", "room read 12-07 20:29; audit run 16 A7", status="open")
+@finding("audit16-A7-trading-hours", "room read 12-07 20:29; audit run 16 A7", fix="2026-12-09")
 def test_a_question_about_overnight_trading_carries_the_dated_hours():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
     from discord_bot import dated_facts as F
-    assert "overnight" in F.hours_note("After tonight can I short ?").lower()
+    now = datetime(2026, 12, 7, 20, 29, tzinfo=ZoneInfo("America/New_York"))
+    note = F.hours_note("After tonight can I short ?", now)
+    assert "overnight" in note.lower() and "9:00 PM to 4:00 AM ET" in note
 
 
 # ------------------------------------------- fixed, pinned by another test

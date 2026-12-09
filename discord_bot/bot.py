@@ -5744,6 +5744,15 @@ async def _ask_02_call_model_with_tools(
     if _fed:
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_fed)]))
         _ask_meta["guards"].append("fed-facts")
+    # US trading hours from the exchange's own filing, dated (2026-12-09:
+    # "can you short overnight" got the hours as they were before Dec 6)
+    # (not on a league question: "can I trade for him tonight" is no stock trade)
+    from discord_bot.dated_facts import hours_note as _hours_note
+    _hours = ("" if _ask_route.shape == _ask_router.FANTASY else
+              _hours_note(_ask_route.reask or _ask_router.asker_text(question) or question))
+    if _hours:
+        contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_hours)]))
+        _ask_meta["guards"].append("hours-facts")
     # A bare @-tag under a message: pass that message on (2026-10-18 audit A19)
     _tagged = _ask_router.mention_only(question)
     if _tagged:
