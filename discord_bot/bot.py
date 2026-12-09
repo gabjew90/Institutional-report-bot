@@ -5713,6 +5713,13 @@ async def _ask_02_call_model_with_tools(
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_clock)]))
         _ask_meta["guards"].append("world-clock")
         _ask_meta["world_clock"] = True
+    # Where the Fed stands, from the bot's own FOMC record (2026-12-08: the
+    # direction of policy had come from the model's memory)
+    from discord_bot.dated_facts import fed_note as _fed_note
+    _fed = _fed_note(_ask_route.reask or _ask_router.asker_text(question) or question)
+    if _fed:
+        contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_fed)]))
+        _ask_meta["guards"].append("fed-facts")
     # A bare @-tag under a message: pass that message on (2026-10-18 audit A19)
     _tagged = _ask_router.mention_only(question)
     if _tagged:
