@@ -1,0 +1,189 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-09T14-04-15Z",
+   "at": "2026-12-09T14:04:16.161374Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-09T14:04:18.451628Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=551; anchors 4276/4340 matched, 0 empty, 19 too_short (rate=0.985)",
+   "at": "2026-12-09T14:04:22.463384Z"
+  },
+  "omnipulse": {
+   "decision": "OMNIPULSE",
+   "detail": "omnipulse: 2026-12-09 ok, 6 themes -> omnipulse pulse",
+   "at": "2026-12-09T14:04:23.084938Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "soft violations only (advisory)",
+   "at": "2026-12-09T14:05:22.942989Z"
+  },
+  "lint": {
+   "decision": "DISPATCH_SCRUB",
+   "detail": "3 hard issue(s)",
+   "at": "2026-12-09T14:06:49.356851Z"
+  },
+  "scrub_relint": {
+   "decision": "CONTINUE",
+   "detail": "2 residual hard issue(s) after 2 SCRUB passes -- shipping with residual lint report (budget spent)",
+   "at": "2026-12-09T14:07:31.316918Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-09T14:07:31.755969Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-09T14:07:31.866173Z"
+  },
+  "adversarial": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-09T14:09:33.647365Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-09T14:09:33.721160Z",
+   "final_sha256": "9618c3a48e6f8b895739256c96e15c7655bacab9f813c7309bdab5a23a9312bc"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal e583ca36e5a1b72d, target all configured channels",
+   "at": "2026-12-09T14:09:35.650675Z",
+   "file_sha256": "6364b52cff9acf7f2e26cefd6f560f373acb97241cf1b8054d076e8e7671e085"
+  }
+ },
+ "budgets": {
+  "scrub_iters": 2
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-09T14:04:16.160919Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:04:16.161374Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-09T14:04:18.402501Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:04:18.451628Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-09T14:04:22.396440Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:04:22.463384Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "OMNIPULSE",
+   "at": "2026-12-09T14:04:23.084938Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-09T14:04:23.214663Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:05:22.942989Z"
+  },
+  {
+   "record": "omnipulse_body_voice",
+   "detail": "'BofA says' -> 'In BofA's view,'",
+   "at": "2026-12-09T14:06:49.240685Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "DISPATCH_SCRUB",
+   "at": "2026-12-09T14:06:49.356851Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-09T14:06:49.483931Z"
+  },
+  {
+   "gate": "scrub_relint",
+   "decision": "REDISPATCH_SCRUB",
+   "at": "2026-12-09T14:07:11.696494Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:07:12.297883Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:07:12.419846Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-09T14:07:20.662372Z"
+  },
+  {
+   "gate": "scrub_relint",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:07:31.316918Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:07:31.755969Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:07:31.866173Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "CONTINUE",
+   "at": "2026-12-09T14:09:33.647365Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-09T14:09:33.721160Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-09T14:09:35.650675Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "10 file(s)",
+   "at": "2026-12-09T14:09:38.488756Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 2
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "violations": [
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "hard",
+   "message": "-4.25% stated for Unemployment MATCHES THE CONSENSUS ESTIMATE on the calendar row, not the ACTUAL \u2014 near-certain estimate-shipped-as-print (the 2026-07-15 CPI failure). Replace with the ACTUAL= value or label it as the expectation.",
+   "figure": "-4.25",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": true,
+   "sentence": "The Fed decides Wednesday and the quarter-point move is not the question. Markets have the target range going to 4-4.25% from 3.75-4%, and UBS expects a 25 basis point hike with broad support. The new"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "4.38% is stated for Unemployment but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [1.1, 4.0, 4.03, 4.1, 4.14, 4.6, 4.9, 6.4, 6.5, 6.6, 6.7]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "4.38",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": false,
+   "sentence": "The Fed decides Wednesday and the quarter-point move is not the question. Markets have the target range going to 4-4.25% from 3.75-4%, and UBS expects a 25 basis point hike with broad support. The new"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "61.8% is stated for Unemployment but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [1.1, 4.0, 4.03, 4.1, 4.14, 4.6, 4.9, 6.4, 6.5, 6.6, 6.7]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "61.8",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": false,
+   "sentence": "The Fed decides Wednesday and the quarter-point move is not the question. Markets have the target range going to 4-4.25% from 3.75-4%, and UBS expects a 25 basis point hike with broad support. The new"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "25% is stated for Unemployment but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [1.1, 4.0, 4.03, 4.1, 4.14, 4.6, 4.9, 6.4, 6.5, 6.6, 6.7]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "25",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": false,
+   "sentence": "The Fed decides Wednesday and the quarter-point move is not the question. Markets have the target range going to 4-4.25% from 3.75-4%, and UBS expects a 25 basis point hike with broad support. The new"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "-4.75% is stated for Unemployment but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [1.1, 4.0, 4.03, 4.1, 4.14, 4.6, 4.9, 6.4, 6.5, 6.6, 6.7]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "-4.75",
+   "event": "UNEMPLOYMENT",
+   "matches_estimate": false,
+   "sentence": "The Fed decides Wednesday and the quarter-point move is not the question. Markets have the target range going to 4-4.25% from 3.75-4%, and UBS expects a 25 basis point hike with broad support. The new"
+  }
+ ],
+ "hard_count": 0,
+ "soft_count": 5,
+ "exit_code": 4
+}
