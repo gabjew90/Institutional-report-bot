@@ -23,7 +23,9 @@ import re
 import threading
 
 # Index option roots and the crypto and futures roots the room trades
-# options on (analyst_log.strike_check carries the same list for pricing).
+# options on. analyst_log.strike_check prices the index roots (_INDEX) and
+# leaves the crypto and futures roots unpriced (_UNPRICED): a root added
+# here goes into one of those two, and a test holds the lists together.
 _OPTION_ROOTS = {"SPX", "SPXW", "XSP", "NDX", "NDXP", "RUT", "RUTW", "MRUT", "VIX", "VIXW", "DJX",
                  "BTC", "ETH", "SOL", "XRP", "DOGE", "ES", "NQ", "MES", "MNQ", "YM",
                  "RTY", "CL", "GC", "SI", "ZB", "ZN", "NG", "IBIT", "ETHA"}

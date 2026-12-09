@@ -20,11 +20,26 @@ stock split, because the price feed restates old closes and a stored strike
 is never restated. For the same reason a close far from the strike (outside
 strike_check.BAND) is not stored: it is more likely a restated price or a
 misread strike than a result.
+
+The volatility index is the exception to "the close" (2026-12-09). Its
+options stop trading the day before expiry and settle on a quotation taken
+at the open of expiry day, a Wednesday, which no feed here carries. The
+figure stored for them is the index's open that morning, and only when the
+strike is at least SETTLE_MARGIN away from it, so a contract near the money
+stays unknown. A stored expiry that is not a Wednesday is not a real
+volatility-index expiry (the one such row in the log carries its post date)
+and is not priced.
 """
 from __future__ import annotations
 
+from datetime import date
+
 WORTHLESS = "worthless"
 IN_MONEY = "in_money"
+# How far a volatility-index strike must sit from the expiry morning's open
+# before the open decides the result. The settlement quotation has printed
+# more than a point away from the open on a level in the teens.
+SETTLE_MARGIN = 0.15
 
 
 def intrinsic(contract_type, strike, close) -> float | None:
@@ -48,15 +63,31 @@ def state(contract_type, strike, close) -> str | None:
     return IN_MONEY if v > 0 else WORTHLESS
 
 
-def closes_for(rows: list[dict], price_on=None) -> dict[int, float]:
+def _open_settled(tk: str, day: str, strike: float, open_on) -> float | None:
+    """The figure a morning-settled contract is judged against, or None
+    when it cannot be judged (see the module docstring)."""
+    try:
+        if date.fromisoformat(day).weekday() != 2:
+            return None
+        px = open_on(tk, day)
+    except Exception:
+        return None
+    if not px or abs(strike - px) < SETTLE_MARGIN * px:
+        return None
+    return px
+
+
+def closes_for(rows: list[dict], price_on=None, open_on=None) -> dict[int, float]:
     """row id -> the underlying's close on the row's expiry day, for rows
     with a ticker, a strike, an expiry and a call or put. Blocking (the
     price feed): call it from a worker thread.
 
     A row whose close cannot be found, or sits outside the plausible band
-    around the strike, is left out and stays unknown."""
+    around the strike, is left out and stays unknown. A morning-settled
+    root gets the expiry morning's open under `_open_settled`'s limits."""
     from analyst_log import strike_check
     price_on = price_on or strike_check.price_on
+    open_on = open_on or strike_check.open_on
     out: dict[int, float] = {}
     for r in rows:
         tk = (r.get("ticker") or "").strip().upper()
@@ -67,10 +98,17 @@ def closes_for(rows: list[dict], price_on=None) -> dict[int, float]:
             strike = float(r.get("strike"))
         except (TypeError, ValueError):
             continue
+        if strike <= 0:
+            continue
+        if tk in strike_check.OPEN_SETTLED:
+            px = _open_settled(tk, day, strike, open_on)
+            if px:
+                out[int(r["id"])] = round(float(px), 4)
+            continue
         try:
             px = price_on(tk, day)
         except Exception:
             px = None
-        if px and strike > 0 and strike_check.fits(strike, px):
+        if px and strike_check.fits(strike, px, strike_check.band_for(tk)):
             out[int(r["id"])] = round(float(px), 4)
     return out
