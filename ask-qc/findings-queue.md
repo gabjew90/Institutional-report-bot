@@ -1152,3 +1152,11 @@ no findings
 ## 2026-12-06
 
 no findings
+
+## 2026-12-07
+
+- **#10 (01:24 UTC) FAIL, bucket: predates-class.** "what's my avg PPG" in the football channel was answered as the stock PPG (ticker_opinion). The league-over-stock routing shipped 2026-12-08 (after this turn). Recheck after 12-08 logs.
+- **#4 (01:11 UTC) FAIL, bucket: judgment.** "Leads the league in total points for at 9-3" while the table has Arxfic at points_for_rank 2 (BK 1,705 vs 1,684). Predates the 12-08 code-posted points lines. Candidate for a regex-able check: a "leads the league" claim against the table's rank, but not drafted.
+- **#3 (01:08 UTC) FAIL, bucket: judgment.** "2Pale's highest total this year" was answered from the live week-13 score, with no per-week season high in any payload. The turn also hit filter-retry and empty-generation (37 s). It should have said the high is not available.
+- **judgment (CONCERN)** #24/#26 shorting overnight: unsourced or overbroad broker-rule claims, with #26 contradicting itself on pre-market.
+- **judgment (CONCERN)** #19 a joke continuation delivered as sourced fact in arrow form.

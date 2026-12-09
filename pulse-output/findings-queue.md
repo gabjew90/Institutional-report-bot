@@ -1489,3 +1489,11 @@ Not filing a fresh queue item for the staleness itself, per the
 - **prompt-session** — RECAP "$BTC is holding near $46,700" after the 12-04 pulse said $52,000 and $50,000. EDIT should compare against the previous pulse's level and say what moved. Verified against the 12-04 archive.
 - **prompt-session** — The Rabobank 96% hike read is printed twice, predates the -6,000 payrolls print, and "a hold would be the surprise" is built on it. Use the freshest read in the corpus (92% and "odds slipping" reads exist per the self-review) or state the date. Dump entry verified for figure and source, not for date.
 - **observation** — Third consecutive light edition (no new research since 11-30 per earlier QC). Check the Dropbox feed and the `research_feed_down` flag. "QQQ nearly twice as much as SPY" is 1.76x.
+
+## 2026-12-08 (headless QC)
+- **deterministic-fixable** — The adversarial soft finding `imprecise-timing` ("one session before the Fed decision" for a Monday move before a Wednesday decision) was recorded and shipped. A sequence, date or weekday finding should be applied before compose, even when soft. The trail also keeps no pre-repair text.
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (00:54Z 12-09, 551 PDFs vs 479 in the frontmatter). RECAP prices, the IATA claim and the funding-bill claim cannot be audited. Archive the dump keyed by `QC_PULSE_TS`. Ninth day running.
+- **prompt-session** — The Rabobank 96% Fed hike read (a note written before December) is printed twice for the fourth run, with "a hold would be the surprise" built on it. Use the freshest read or state its date.
+- **observation** — Light-day reason "no new bank research" with a frontmatter `pdf_count` of 479 unchanged since 12-04. The rebuilt dump shows HIGH notes published 12-08 (BTIG, Goldman AMZN). Check whether the light-day gate reads the right window.
+- **observation** — "Standard Chartered expected a stopgap" and "House and Senate split" could not be found in the dump. The dump's later Reuters headline says the House tees up a Wednesday vote.
+- **observation** — TRADE BOARD BTIG $AAPL "Not Rated" with no direction. Same as 12-04.
