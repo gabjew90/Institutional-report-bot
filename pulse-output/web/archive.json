@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-09T14:11:46.782019Z",
+  "updated_at": "2026-12-10T14:12:52.164935Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-10T14-04-19Z",
+      "filename": "2026-12-10T14-04-19Z.md",
+      "title": "Inflation lands on forecast",
+      "date_utc": "2026-12-10",
+      "pdf_count": 551,
+      "themes": [],
+      "archive_sha": "425debcca371ea9cc710c0e191231c3bf674fb04",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-10T14-04-19Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-10T14-04-19Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-09T14-04-15Z",
       "filename": "2026-12-09T14-04-15Z.md",
@@ -492,14 +504,6 @@
       "target_channels": "",
       "archive_sha": "e6a2c8b0a3898d6b422d246aa2b734098d74ddeb",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-14T14-06-29Z.html"
-    },
-    {
-      "ts": "2026-09-11T14-06-54Z",
-      "filename": "2026-09-11T14-06-54Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-11T14-06-54Z.md",
-      "target_channels": "",
-      "archive_sha": "f256c18b8d7969eed70592f898edf78d991bae0a",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-11T14-06-54Z.html"
     }
   ]
 }
