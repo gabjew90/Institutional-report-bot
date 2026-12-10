@@ -1,0 +1,170 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-10T14-04-19Z",
+   "at": "2026-12-10T14:04:20.959188Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-10T14:04:22.754860Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=551",
+   "at": "2026-12-10T14:04:25.381989Z"
+  },
+  "omnipulse": {
+   "decision": "LIGHT",
+   "detail": "no new bank research since the last pulse",
+   "at": "2026-12-10T14:04:25.549520Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "clean",
+   "at": "2026-12-10T14:05:48.342558Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "15 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-10T14:06:48.721462Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-10T14:06:52.786552Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-10T14:06:52.903815Z"
+  },
+  "adversarial": {
+   "decision": "DISPATCH_REPAIR",
+   "detail": "2 hard finding(s); repair 1/2; items at adversarial_repair_items.json; after the repair agent, RE-DISPATCH the checker fresh, then run: gate adversarial --recheck",
+   "at": "2026-12-10T14:09:35.599965Z"
+  },
+  "adversarial_recheck": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-10T14:10:42.122268Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-10T14:10:42.207619Z",
+   "final_sha256": "1ad64fd26f9bbad3ba0f2ebb63d4c8b799ad4966f0e38914bf6892df05735c79"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 352b82ceeb87cb4b, target all configured channels",
+   "at": "2026-12-10T14:10:45.736774Z",
+   "file_sha256": "a109a09d3f953cbea297d8ed6d8dc35e6a17a6e236b369b66d48c24ba3e69d49"
+  }
+ },
+ "budgets": {
+  "draft_rerolls": 1,
+  "adversarial_repairs": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-10T14:04:20.958327Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:04:20.959188Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-10T14:04:22.706982Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:04:22.754860Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-10T14:04:25.298569Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:04:25.381989Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "LIGHT",
+   "at": "2026-12-10T14:04:25.549520Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-10T14:04:29.829750Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "REROLL_DRAFT",
+   "at": "2026-12-10T14:05:40.429136Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:05:48.342558Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-10T14:06:48.721462Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-10T14:06:48.848446Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:06:52.786552Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:06:52.903815Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "DISPATCH_REPAIR",
+   "at": "2026-12-10T14:09:35.599965Z"
+  },
+  {
+   "gate": "adversarial_recheck",
+   "decision": "CONTINUE",
+   "at": "2026-12-10T14:10:42.122268Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-10T14:10:42.207619Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-10T14:10:45.736774Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-10T14:10:45.786608Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
