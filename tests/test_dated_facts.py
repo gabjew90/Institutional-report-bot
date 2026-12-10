@@ -125,3 +125,134 @@ def test_phase_2_adds_the_hours_block():
     assert '_ask_meta["guards"].append("hours-facts")' in src
     # a league question never gets it
     assert '_hours = ("" if _ask_route.shape == _ask_router.FANTASY else' in src
+
+
+# ---- the prints the system posted (2026-12-10) -----------------------------
+
+# the two entries the ledger held on the morning of 2026-12-10, as stored
+CPI_DEC = {"day": "2026-12-10", "at": "2026-12-10T13:31:06Z", "content": "Nov CPI: In line with expectations",
+           "lines": ["Core CPI +0.2% on the month vs +0.2% expected",
+                     "Core CPI 2.9% over the year vs 2.9% expected",
+                     "Headline CPI -0.1% on the month vs -0.1% expected",
+                     "Headline CPI 3.7% over the year vs 3.7% expected",
+                     "", "Energy -4.6% on the month", "",
+                     "Takeaway: Core and headline inflation matched expectations."]}
+FOMC_DEC = {"day": "2026-12-09", "at": "2026-12-09T19:13:47Z", "content": "Dec FOMC: Hike, mixed signals",
+            "lines": ["Decision: Hike, as expected", "Target range: 4.00% to 4.25%", "Vote: 12-0"],
+            "statement": "Today's policy action will help support a timely return of inflation to the "
+                         "Committee's 2 percent goal."}
+POSTS = {"cpi": CPI_DEC, "fomc": FOMC_DEC}
+AT_833 = datetime(2026, 12, 10, 8, 33, tzinfo=ZoneInfo("America/New_York"))
+REPLY = ('[MESSAGE BEING REPLIED TO — from omniwiz — user_id 1]\n"@everyone Nov CPI: In line with expectations'
+         '\n\nCore CPI +0.2% on the month vs +0.2% expected"\n\n[Alex\'s message to you]\n')
+
+
+def test_a_question_about_a_posted_print_gets_its_figures():
+    block = F.print_note("Is the 2% cpi target in the room with us warsh", "", AT_833, POSTS)
+    assert block.startswith("PRINT FACTS")
+    assert "Nov CPI: In line with expectations (released Thu Dec 10, 2026)" in block
+    assert "- Core CPI 2.9% over the year vs 2.9% expected" in block
+    assert "- Headline CPI 3.7% over the year vs 3.7% expected" in block
+    # the next release is on the agencies' schedule, and the goal is the Fed's own wording
+    assert "- Next CPI: Wed Jan 13, 2027, 8:30 AM ET." in block
+    assert "- The Fed's inflation goal, in its statement of Wed Dec 9, 2026: 2%." in block
+    assert "FOMC" not in block
+
+
+def test_a_reply_to_an_alert_gets_that_print_whatever_its_words():
+    block = F.print_note("what does this mean", REPLY + "what does this mean", AT_833, POSTS)
+    assert "Nov CPI: In line with expectations" in block and "Core CPI 2.9%" in block
+    assert F.print_keys("so are they done", "x Dec FOMC: Hike, mixed signals y", POSTS) == ["fomc"]
+
+
+def test_no_print_named_means_no_block_and_a_print_not_on_record_is_not_made_up():
+    assert F.print_note("how is nvda doing", "how is nvda doing", AT_833, POSTS) == ""
+    assert F.print_note("what was the jobs report", "", AT_833, POSTS) == ""
+    assert F.print_note("what was cpi", "", AT_833, {}) == ""
+
+
+def test_a_record_older_than_the_next_release_says_so():
+    # the morning of the January release, before it is posted
+    jan = datetime(2027, 1, 13, 9, 0, tzinfo=ZoneInfo("America/New_York"))
+    lines = F.print_lines("cpi", CPI_DEC, jan.date(), {"2026-12-10": ("cpi",), "2027-01-13": ("cpi",)})
+    assert lines[-1].startswith("- A newer CPI was due Wed Jan 13, 2027 at 8:30 AM ET and is not in this record")
+
+
+def test_the_response_check_accepts_a_figure_the_block_carries():
+    sys_path_scripts()
+    import ask_response_validate as V
+    block = F.print_note("Is the 2% cpi target in the room with us warsh", "", AT_833, POSTS)
+    draft = ("→ No. Core CPI is 2.9% over the year and headline 3.7%, against the Fed's 2% goal. "
+             "Headline fell 0.1% on the month.")
+    # with no calendar call and no block, the draft is what was thrown away on 2026-12-10
+    assert [v.rule for v in V.check_macro_unsourced(draft, [])] == ["macro-unsourced"]
+    assert V.check_macro_unsourced(draft, [], sourced_text=block) == []
+    # a figure the block does not carry is still flagged
+    assert V.check_macro_unsourced("→ Core CPI is running at 3.4%.", [], sourced_text=block)
+
+
+def sys_path_scripts():
+    import sys
+    if "scripts" not in sys.path:
+        sys.path.insert(0, "scripts")
+
+
+def test_phase_2_adds_the_print_block_and_hands_it_to_the_response_check():
+    from discord_bot import bot
+    src = inspect.getsource(bot)
+    assert "from discord_bot.dated_facts import print_note as _print_note" in src
+    assert '_ask_meta["guards"].append("print-facts")' in src
+    assert '"sourced_text": _ask_meta.get("dated_facts") or ""' in src
+
+
+# ---- the market's reaction to a print posted today -------------------------
+
+def test_a_print_is_todays_only_on_the_day_it_was_posted():
+    assert F.print_today("what did cpi come in at", "", AT_833, POSTS)
+    assert F.print_today("thoughts", REPLY + "thoughts", AT_833, POSTS)
+    next_day = datetime(2026, 12, 11, 10, 0, tzinfo=ZoneInfo("America/New_York"))
+    assert not F.print_today("what did cpi come in at", "", next_day, POSTS)
+    # the FOMC decision was the day before, and a stock question names no print
+    assert not F.print_today("how hawkish was the fomc", "", AT_833, POSTS)
+    assert not F.print_today("how is nvda", "", AT_833, POSTS)
+
+
+def test_a_question_about_todays_print_fetches_the_index_quotes_once():
+    from discord_bot import ask_router as R
+    r = R.classify("what did CPI come in at?")
+    assert r.shape == R.ECON_CALENDAR and not any(t == R.T_PRICE for t, _ in r.prefetch)
+    r = R.with_reaction_quotes(r)
+    args = [a for t, a in r.prefetch if t == R.T_PRICE]
+    assert len(args) == 1 and args[0]["market_context"] and args[0]["today_only"]
+    assert args[0]["symbols"] == [R.price_symbol(s) for s in R.MARKET_SYMBOLS]
+    assert len([1 for t, _ in R.with_reaction_quotes(r).prefetch if t == R.T_PRICE]) == 1
+    # another shape is left as it was
+    other = R.classify("what do you think of MU into earnings")
+    before = list(other.prefetch)
+    assert R.with_reaction_quotes(other).prefetch == before
+
+
+def test_the_reaction_line_is_posted_for_todays_session_only():
+    from discord_bot import bot, ask_prompt
+    src = inspect.getsource(bot)
+    assert "_ask_route = _ask_router.with_reaction_quotes(_ask_route)" in src
+    assert '(_pf_args or {}).get("today_only")' in src and '("OPEN", "AFTER-HOURS")' in src
+    # the prompt no longer asks the model to name asset moves no tool supplied
+    text = inspect.getsource(ask_prompt)
+    assert "**Reaction**" not in text and "three arrows" in text
+
+
+def test_the_reaction_is_fetched_only_once_the_session_has_opened():
+    at = lambda h, m: datetime(2026, 12, 10, h, m, tzinfo=ZoneInfo("America/New_York"))
+    q = "what did cpi come in at"
+    # three minutes after the release the indices still show yesterday
+    assert not F.reaction_due(q, "", at(8, 33), POSTS)
+    assert F.reaction_due(q, "", at(9, 30), POSTS) and F.reaction_due(q, "", at(16, 7), POSTS)
+    assert not F.reaction_due(q, "", at(20, 0), POSTS)
+    assert not F.reaction_due("how is nvda", "", at(11, 0), POSTS)
+
+
+def test_a_statement_with_no_date_gives_no_goal_line_and_keeps_the_block():
+    posts = {"cpi": CPI_DEC, "fomc": {"statement": "the Committee's 2 percent goal"}}
+    assert F.inflation_goal(posts) == ""
+    assert F.print_note("what did cpi come in at", "", AT_833, posts).startswith("PRINT FACTS")

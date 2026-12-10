@@ -4690,6 +4690,16 @@ async def _ask_00_setup_tools_and_context(
                 _ask_route = _st_route
         except Exception as e:
             log.info(f"/ask: stock reading not used (non-fatal, the fallback view stands): {e!r}")
+    # A question about a print the system posted today: the index quotes
+    # are fetched so the market's reaction is the feed's, posted by code
+    # (2026-12-10, ask_router.with_reaction_quotes)
+    if _ask_route.shape == _ask_router.ECON_CALENDAR:
+        try:
+            from discord_bot.dated_facts import reaction_due as _reaction_due
+            if _reaction_due(_ask_router.asker_text(_route_question) or _route_question, _route_question):
+                _ask_route = _ask_router.with_reaction_quotes(_ask_route)
+        except Exception as e:
+            log.info(f"/ask: print reaction quotes not added (non-fatal): {e!r}")
     # Where the patterns placed nothing, or fell back to a view on the stock
     # because a ticker was named, a model reads the question: what kind it is
     # and which tickers it names. Code checks that reading and builds the
@@ -5577,8 +5587,14 @@ async def _ask_02_call_model_with_tools(
         if _pf_tool == _ask_router.T_PRICE:
             # read by the market-direction check in phase 9
             from discord_bot import market_direction as _mdir
-            _mdir.record(_ask_meta.setdefault("index_moves", {}), _pf_res)
-            if (_pf_args or {}).get("market_context"):
+            # a print's reaction is today's session: on a day with no session
+            # the indices show an earlier day's move, which is no reaction and
+            # nothing to check the answer's direction against
+            _md_old = bool((_pf_args or {}).get("today_only")) and \
+                str(_pf_res.get("session") or "") not in ("OPEN", "AFTER-HOURS")
+            if not _md_old:
+                _mdir.record(_ask_meta.setdefault("index_moves", {}), _pf_res)
+            if (_pf_args or {}).get("market_context") and not _md_old:
                 # a news turn about a coin, fund or index: code posts where the
                 # market stands, the model judges the news (2026-12-01 run 15 A4)
                 _md_line = _mdir.market_line(_pf_res)
@@ -5762,6 +5778,17 @@ async def _ask_02_call_model_with_tools(
     if _fed:
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_fed)]))
         _ask_meta["guards"].append("fed-facts")
+    # The prints the system posted, from its own record (2026-12-10: a reply
+    # to the CPI alert got the canned no-answer line while the calendar
+    # lookup waited on a slow feed)
+    from discord_bot.dated_facts import print_note as _print_note
+    _prints = ("" if _ask_route.shape == _ask_router.FANTASY else
+               _print_note(_ask_route.reask or _ask_router.asker_text(question) or question, question))
+    if _prints:
+        contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_prints)]))
+        _ask_meta["guards"].append("print-facts")
+    # what the response check may treat as sourced (scripts/ask_response_validate.py)
+    _ask_meta["dated_facts"] = "\n".join(b for b in (_fed, _prints) if b)
     # US trading hours from the exchange's own filing, dated (2026-12-09:
     # "can you short overnight" got the hours as they were before Dec 6)
     # (not on a league question: "can I trade for him tonight" is no stock trade)
@@ -6207,7 +6234,8 @@ async def _ask_03_assemble_response(
     _v_grounded = bool(_round_gm_chunks) or _grounding_has_sources(
         grounding_metadata)
     _vctx = {"question": question, "fetched": fetched_urls,
-             "tool_status": _v_tool_status, "grounded": _v_grounded}
+             "tool_status": _v_tool_status, "grounded": _v_grounded,
+             "sourced_text": _ask_meta.get("dated_facts") or ""}
     _plumb = (_validate_response(answer, _ask_tool_log, **_vctx)
               if answer else [])
     if _plumb:

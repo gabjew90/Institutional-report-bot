@@ -280,6 +280,12 @@ def test_a_question_about_option_premium_gets_the_chain_and_no_rundown():
 # ------------------------------------------- fixed, pinned by another test
 
 COVERED = [
+    ("room-2026-12-10-reply-to-the-cpi-alert", "room read 12-10 13:33", "2026-12-10",
+     "tests.test_dated_facts::test_the_response_check_accepts_a_figure_the_block_carries"),
+    ("harness-2026-12-10-reaction-from-articles", "harness run 12-10 21:07", "2026-12-10",
+     "tests.test_dated_facts::test_the_reaction_line_is_posted_for_todays_session_only"),
+    ("process-2026-12-10-calendar-waited-on-fred", "worker log 12-10 13:33", "2026-12-10",
+     "tests.test_fred_actuals::test_one_timeout_skips_fred_instead_of_waiting_once_per_series"),
     ("print-2026-12-09-fomc-title-mixed-signals", "the 12-09 FOMC alert, owner", "2026-12-09 night",
      "tests.test_print_alerts::test_fomc_truth_table"),
     ("trades-2026-12-stale-expiry-closes", "check of stored closes against the feed", "2026-12-09 night",
@@ -329,11 +335,16 @@ NO_CHECK = [
     ("room-2026-12-01-same-news-asked-twice", "room read 12-01 14:46", "open", "model",
      "another member asked for the same news a minute later; no fault found in the answer"),
     ("audit16-A1-position-value", "room read 12-01 16:40 and 16:41; audit run 16 A1", "open", "unbuilt",
-     "what a dated purchase is worth now: no code computes it, and the kept-draft rule cut the line that did"),
+     "what a dated purchase is worth now: no code computes it, and the kept-draft rule cut the line that did. "
+     "Measured 2026-12-10: 2 of 1,155 logged questions, both this one incident, and the plan of 12-09 now "
+     "answers it directly with the model's multiplication, so a search and a computed line wait for a second case"),
     ("audit16-A8-call-premium", "room read 12-02 20:25; audit run 16 A8", "open", "unbuilt",
      "the options summary carries no dollar premium"),
     ("room-2026-12-05-guess-the-coin", "room read 12-05 16:19", "open", "model", "a guessing game"),
     ("room-2026-12-09-term-defined-wrong", "room read 12-09 15:00", "open", "model", "a trading term defined wrongly"),
+    ("room-2026-12-10-gamma-flip", "room read 12-10 14:57", "open", "model",
+     "no feed carries dealer gamma and the answer said so, then named an open-interest zone the chain summary "
+     "does not hold (it has totals, not strikes). No such question in 1,155 before it"),
     # audit run 16 rows not listed above
     ("audit16-A6-link-summary", "audit run 16 A6", "open", "unbuilt",
      "a link in the question is neither read by code nor refused, outside one site"),

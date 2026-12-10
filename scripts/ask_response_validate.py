@@ -275,7 +275,13 @@ _HISTORIC_RE = re.compile(
 _CALENDAR_TOOL = "lookup_economic_calendar"
 
 
-def check_macro_unsourced(answer: str, tool_calls=None,
+def _figure_key(s: str) -> str:
+    """A figure without its sign, percent mark or spacing: "fell 0.1%" is
+    the block's "-0.1%"."""
+    return re.sub(r"[\s,+%-]", "", s or "").lower()
+
+
+def check_macro_unsourced(answer: str, tool_calls=None, sourced_text: str = "",
                           **_) -> list[Violation]:
     """Flag a macro print FIGURE stated without the calendar tool firing.
 
@@ -284,9 +290,15 @@ def check_macro_unsourced(answer: str, tool_calls=None,
     both incident dates attached, and the model still answered from
     memory. Whether the tool fired is a fact about the turn, so it is
     checkable, so it belongs here rather than in prose.
+
+    `sourced_text` is the dated-facts blocks the turn was given (the prints
+    the system posted, the Fed record). A figure they carry is sourced with
+    no tool call (2026-12-10: a reply to the bot's own CPI alert was
+    replaced with the canned refusal for quoting it).
     """
     if _CALENDAR_TOOL in (tool_calls or []):
         return []
+    known = {_figure_key(f.group(0)) for f in _MACRO_FIGURE.finditer(sourced_text or "")}
     out: list[Violation] = []
     text = answer or ""
     for m in _MACRO_SERIES.finditer(text):
@@ -299,7 +311,8 @@ def check_macro_unsourced(answer: str, tool_calls=None,
             continue
         if _HISTORIC_RE.search(text[lo:hi]):
             continue
-        fig = _MACRO_FIGURE.search(text[lo:hi])
+        fig = next((f for f in _MACRO_FIGURE.finditer(text[lo:hi])
+                    if _figure_key(f.group(0)) not in known), None)
         if not fig:
             continue
         out.append(Violation(

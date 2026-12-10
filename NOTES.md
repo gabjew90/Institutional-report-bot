@@ -4791,3 +4791,64 @@ Found and not changed: `strike_check._bar` reads dividend-adjusted closes, so a 
 ex-dividend date is under the close that printed (GLW 10-02, AMAT 10-30, LLY 11-06, MSFT 11-11, by 0.1% to
 0.4%). A strike is never dividend-adjusted, so the helper should read unadjusted closes. Left as a separate
 task because every strike-check test fakes the feed's call.
+
+
+## 2026-12-10: the first nightly room read, and what it changed in the order of work
+
+The owner said "Continue". The plan on the table was the computed purchase value (audit run 16 A1), then dollar
+premium (A8), then the stock plan on the catch-all, then the room domain. I measured before building and the
+order changed.
+
+**The first nightly read.** `scripts/room_outcome_report.py --days 30` on the worker: over the last 28 days 38
+of 298 answers did not land (12.8%, target under 8%), a view on one stock 6 of 19 (31.6%, target under 20%),
+the league 6 of 37 (16.2%, target under 8%). By week: 12.2%, 10.5%, 12.8%, 13.6%, 14.3%. The fixes of 12-08
+and 12-09 are one to two days old, so these figures are still the baseline.
+
+**Where answers fail, by what was asked.** I joined the 351 verdicts (no message text) to the structured
+readings of the 1,155 logged questions by time: 339 matched. Stock questions 17 of 108 did not land, league 8
+of 51, market 4 of 25, room 4 of 24. By the asked fact, nothing repeats more than four times: league standings
+4 of 13 (three in one night, 11-16, before the league table), a report's clock time 4 of 9 (three before the
+code-run search of 11-21), a market statistic 3 of 7. The rest are single cases. By shape and domain, stock
+questions on the catch-all landed 47 of 50, and the fallback view on a stock 11 of 17.
+
+**So:** the stock plan is not extended to the catch-all (it would re-plan 50 answers that land 94% of the
+time). A1 is 2 of 1,155 logged questions, both the one incident of 12-01, and the plan of 12-09 already
+answers it directly with the model's multiplication. A search plus a computed line is deferred until a second
+case, and the registry entry says so. What is left is a long tail, and the loop is how it is worked: read the
+nightly list, find the cause, fix it in code, add the replay test.
+
+**The two new misses of 12-10, from that list.**
+
+1. 13:33 UTC, a reply to the bot's own November CPI alert ("Is the 2% cpi target in the room with us"), answered
+   "don't have that one, pull it from your broker" after 17.7 s. From the worker's log: Finnhub's calendar
+   answered 403 (known), the FRED schedule request timed out at 8 s, the calendar prefetch missed its 8 s
+   budget, the model drafted from the alert it was replying to, the response check flagged "Core CPI ... 2.9%"
+   because no calendar call had succeeded, and the retry ended in the canned refusal. Two causes. Process: FRED
+   is slow in the minutes after a release, and the tool waits on it once for the schedule and once per series.
+   Code: the alert's figures are the system's own record and nothing handed them to the turn as a source.
+   Fixed three ways: the PRINT FACTS block (`dated_facts.print_note`), the check reading the turn's dated
+   blocks, and the calendar rows of a posted print filled from the ledger with FRED limited to 5 s and skipped
+   for 90 s after a timeout. No reply to a print alert was in the 1,155 logged questions before this one. The
+   alerts have pinged the room only since 10-28.
+2. 14:57 UTC, "where is the gamma flip target". The answer said it has no dealer gamma model, which is true,
+   then named an open-interest zone the chain summary does not carry (it has totals, not strikes). Two bank
+   notes in the last two weeks state a flip level. One question of this kind in the log. Registered as open,
+   the model's own words.
+
+**Harness, twice, on a temporary copy on the worker.** First run with the block: the reply got the print's
+figures in 14 s, with FRED timing out again inside the run and the calendar still returning. It also wrote
+"Reaction: SPX -1.8%, DJI -2.2%" from two articles while Yahoo's close was -2.9% and -3.1%. The print template
+in the prompt asks for that arrow and no tool in the turn supplies the moves. Second run after the reaction
+change: 4.6 s, the index line posted by code ("S&P 500 -2.9%, Nasdaq-100 -3.2%, VIX 26.06"), then "Core CPI is
+printing at 2.9% year-over-year and headline at 3.7%, leaving the 2% target well out of reach", every figure
+from the block. No answer logged since 10-27 carries a Reaction line, so the stale move was a risk the harness
+showed, not one the room saw.
+
+**Prompt:** the print template loses the Reaction arrow and gains "A narrower question gets its answer first."
+Adds 338 chars, removes 420, net -82.
+
+**Review, fixed before the push:** the reaction quotes were fetched before the open, where the indices still
+show yesterday (now 9:30 AM to 8:00 PM ET only, and a stale session is not recorded for the direction check).
+A statement with no date dropped the whole block. A prompt sentence repeated the existing price rule. A test
+fixture carried a member's display name. **Left:** the check matches a figure, not its series. FRED's 5 s limit
+applies to the batch callers too. The word "inflation" brings both the CPI and the PCE block.

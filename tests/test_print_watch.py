@@ -642,3 +642,47 @@ def test_a_restart_inside_the_polling_window_runs_the_watch_again():
     src = inspect.getsource(jobs)
     assert 'id=f"print_watch_catchup_{_slot.replace(\':\', \'\')}"' in src
     assert "0 <= _since <= PRINT_CATCHUP_MIN * 60" in src and jobs.PRINT_CATCHUP_MIN == 45
+
+
+# ---- a posted print is read from the record, not the agency (2026-12-10) ----
+
+def _ledger(tmp_path, monkeypatch, days: dict):
+    base = tmp_path / "print-alerts"
+    base.mkdir()
+    for day, d in days.items():
+        (base / f"{day}.json").write_text(json.dumps(d), encoding="utf-8")
+    monkeypatch.setattr(PW, "_ledger_dir", lambda: base)
+
+
+def test_recent_posts_is_the_newest_entry_of_each_release(tmp_path, monkeypatch):
+    _ledger(tmp_path, monkeypatch, {
+        "2026-10-14": {"cpi": {"at": "2026-10-14T12:31:00Z", "content": "Sep CPI: Hotter than expected"}},
+        "2026-11-10": {"cpi": {"at": "2026-11-10T13:31:00Z", "content": "Oct CPI: Cooler than expected"}},
+        "2026-12-04": {"jobs": {"at": "2026-12-04T13:30:44Z", "content": "Nov Jobs: Mixed"}},
+        "2026-12-10": {"cpi": {"at": "2026-12-10T13:31:06Z", "content": "Nov CPI: In line with expectations"}},
+    })
+    posts = PW.recent_posts("2026-12-11", days=45)
+    assert posts["cpi"]["content"] == "Nov CPI: In line with expectations" and posts["cpi"]["day"] == "2026-12-10"
+    assert posts["jobs"]["day"] == "2026-12-04"
+    # before today's release the newest is last month's, and an old one is left out
+    assert PW.recent_posts("2026-12-10", days=45)["cpi"]["day"] == "2026-11-10"
+    assert "cpi" not in PW.recent_posts("2026-12-10", days=20)
+
+
+def test_a_calendar_row_is_filled_from_the_posted_print_with_no_request(tmp_path, monkeypatch):
+    _ledger(tmp_path, monkeypatch, {"2026-12-10": {"cpi": {
+        "at": "2026-12-10T13:31:06Z", "content": "Nov CPI: In line with expectations",
+        "rows": [{"label": "Core CPI y/y", "actual_value": 2.9, "period": "2026-11"},
+                 {"label": "CPI m/m", "actual_value": -0.1, "period": "2026-11"}]}}})
+    monkeypatch.setattr(PW, "fetch_observations", lambda *a, **k: 1 / 0)
+    rows = [{"event": "Core CPI y/y", "country": "US", "time": "2026-12-10T13:30:00", "actual": None},
+            {"event": "CPI m/m", "country": "US", "time": "2026-12-10T13:30:00", "actual": None}]
+    out = PW.enrich_rows_with_agency_actuals(rows)
+    assert [r["actual"] for r in out] == [2.9, -0.1]
+    assert out[0]["actual_period"] == "2026-11" and out[0]["actual_source"] == "print-alert:cpi"
+
+
+def test_a_posted_print_of_another_month_fills_nothing():
+    posts = {"cpi": {"rows": [{"label": "Core CPI y/y", "actual_value": 3.1, "period": "2026-10"}]}}
+    rows = [{"event": "Core CPI y/y", "country": "US", "time": "2026-12-10T13:30:00", "actual": None}]
+    assert PW.fill_posted_actuals(rows, posts) == 0 and rows[0]["actual"] is None

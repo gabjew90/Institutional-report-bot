@@ -1267,6 +1267,21 @@ def with_market_quotes(r: Route, question: str) -> Route:
     return r
 
 
+def with_reaction_quotes(r: Route) -> Route:
+    """A question about an economic print the system posted today also
+    fetches the index quotes: the market's reaction is then the feed's line,
+    posted by code, and not a move read out of an article (2026-12-10: a
+    harness answer gave "SPX -1.8%" on a day the index closed 2.9% lower).
+    bot.py decides the print is today's and the session has opened
+    (discord_bot/dated_facts.reaction_due), and posts the line only for a
+    session that is open or closed today."""
+    if r.shape != ECON_CALENDAR or any(t == T_PRICE for t, _ in r.prefetch):
+        return r
+    r.prefetch.append((T_PRICE, {"symbols": [price_symbol(s) for s in MARKET_SYMBOLS],
+                                 "market_context": True, "today_only": True}))
+    return r
+
+
 # Read only once the turn is already a news question with a quote fetched
 # (bot.py asks this after the route is set): any "why ..." and any plain
 # request for the news is then a cause question, whatever its move word.

@@ -118,3 +118,40 @@ def test_econ_injection_tells_the_model_what_past_no_data_means():
 
 if __name__ == "__main__":
     sys.exit("run via: py -3.12 tests/run_tests.py")
+
+
+# ---- a slow FRED is skipped for a while (2026-12-10) ------------------------
+
+def test_one_timeout_skips_fred_instead_of_waiting_once_per_series():
+    calls = []
+
+    def slow(req, timeout=None):
+        calls.append(timeout)
+        raise TimeoutError("The read operation timed out")
+
+    F._SLOW["until"] = None
+    try:
+        with patch("config.settings.fred_api_key", "k"), patch("urllib.request.urlopen", slow):
+            assert F._fred_get("releases/dates", {}) is None
+            assert F._fred_get("series/observations", {"series_id": "CPIAUCSL"}) is None
+            assert F._fred_get("series/observations", {"series_id": "PAYEMS"}) is None
+        # one request went out, under the /ask calendar lookup's 8-second budget
+        assert calls == [F._TIMEOUT_S] and F._TIMEOUT_S < 8
+        assert F._SLOW["until"] is not None
+    finally:
+        F._SLOW["until"] = None
+
+
+def test_an_error_that_comes_back_at_once_does_not_skip_fred():
+    import urllib.error
+    calls = []
+
+    def refused(req, timeout=None):
+        calls.append(1)
+        raise urllib.error.HTTPError("u", 400, "Bad Request", None, None)
+
+    F._SLOW["until"] = None
+    with patch("config.settings.fred_api_key", "k"), patch("urllib.request.urlopen", refused):
+        assert F._fred_get("series/observations", {"series_id": "X"}) is None
+        assert F._fred_get("series/observations", {"series_id": "Y"}) is None
+    assert len(calls) == 2 and F._SLOW["until"] is None

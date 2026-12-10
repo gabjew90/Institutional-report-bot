@@ -173,6 +173,7 @@ SPECS = (CPI, JOBS, FOMC, PCE, PPI)
 
 # The FEED side: which econ-calendar rows an agency series can fill.
 _ROW_TO_LINE = {ln.ff_event.lower(): ln for spec in (CPI, JOBS, PCE, PPI) for ln in spec.lines if ln.ff_event}
+_ROW_TO_KEY = {ln.ff_event.lower(): spec.key for spec in (CPI, JOBS, PCE, PPI) for ln in spec.lines if ln.ff_event}
 
 
 def source_available(source: str) -> bool:
@@ -834,6 +835,27 @@ def previous_post(key: str, before: str) -> dict | None:
     return next(_ledger_entries(key, before), None)
 
 
+def recent_posts(before: str, days: int = 45) -> dict[str, dict]:
+    """The newest ledger entry of each release posted on a day before
+    `before` and at most `days` back, each with the `day` it was posted."""
+    try:
+        floor = (datetime.strptime(before[:10], "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+    except ValueError:
+        return {}
+    out: dict[str, dict] = {}
+    for day in _ledger_days(before):
+        if day < floor:
+            break
+        try:
+            d = json.loads((_ledger_dir() / f"{day}.json").read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for key, entry in (d.items() if isinstance(d, dict) else ()):
+            if isinstance(entry, dict) and key not in out:
+                out[key] = {**entry, "day": day}
+    return out
+
+
 def fomc_history(before: str, n: int = 4) -> list[dict]:
     """The last `n` FOMC decisions in the ledger before `before`, newest first."""
     out = []
@@ -1087,6 +1109,35 @@ async def print_watch_job(bot=None, release_et: str = "08:30", catchup: bool = F
 
 # ------------------------------------------------------------ the feed
 
+def fill_posted_actuals(wanted: list[dict], posts: dict[str, dict] | None = None) -> int:
+    """Fill `actual` on calendar rows from the print-alert ledger: the
+    stored row with the line's label and the release's reference month.
+    Returns how many rows were filled. Never raises."""
+    filled = 0
+    try:
+        if posts is None:
+            posts = recent_posts((datetime.now(_ET) + timedelta(days=1)).strftime("%Y-%m-%d"))
+        for r in wanted:
+            name = str(r.get("event") or "").lower()
+            ln, entry = _ROW_TO_LINE.get(name), posts.get(_ROW_TO_KEY.get(name) or "")
+            if ln is None or not entry or r.get("actual") is not None:
+                continue
+            period = reference_period(r["time"])
+            for row in entry.get("rows") or []:
+                if row.get("label") == ln.label and row.get("period") == period \
+                        and row.get("actual_value") is not None:
+                    r["actual"] = row["actual_value"]
+                    r["actual_period"] = period
+                    r["actual_source"] = f"print-alert:{_ROW_TO_KEY[name]}"
+                    if not r.get("unit"):
+                        r["unit"] = ln.unit
+                    filled += 1
+                    break
+    except Exception as e:
+        log.warning(f"print-watch: reading posted prints failed (non-fatal): {e}")
+    return filled
+
+
 def enrich_rows_with_agency_actuals(rows: list[dict]) -> list[dict]:
     """Fill `actual` on past US econ rows straight from the BLS series,
     before the FRED layer runs. Same reference-month rule: the
@@ -1098,6 +1149,13 @@ def enrich_rows_with_agency_actuals(rows: list[dict]) -> list[dict]:
         wanted = [r for r in rows if r.get("country") == "US" and r.get("actual") is None
                   and (r.get("time") or "") and r["time"] <= now_iso
                   and str(r.get("event") or "").lower() in _ROW_TO_LINE]
+        if not wanted:
+            return rows
+        # A print the system already posted is read from its own record,
+        # with no request to the agency (2026-12-10: three minutes after
+        # the CPI alert the calendar tool was still waiting on feeds).
+        fill_posted_actuals(wanted)
+        wanted = [r for r in wanted if r.get("actual") is None]
         if not wanted:
             return rows
         obs_by = fetch_observations([_ROW_TO_LINE[str(r["event"]).lower()] for r in wanted])

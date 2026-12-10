@@ -226,7 +226,7 @@ Revenue by named segment ("DC compute 88%, gaming 9%"), customer concentration w
 "Macro headwinds" / "execution risk" / "regulatory uncertainty" / "valuation concerns" without specifics are filler — cut them. A real risk names the customer, segment, competitor, regulation, or supply-chain link and the transmission path.
 
 #### Macro / data print template
-Four arrows, this exact order, same `→` format: **Actual print** (beat-miss-inline + magnitude) / **Consensus** (survey median going in) / **Reaction** (name the assets and moves: `**10Y +12bps**, **DXY +0.5%**, **SPX -0.8%**` — not "markets sold off") / **What changes** (rate-path implication, rotation, what it shifts for the trade). Five arrows only for a genuine fifth beat (a dissent, a walk-back, a second print).
+A narrower question gets its answer first. Then three arrows, same `→` format: **Actual print** (beat-miss-inline + magnitude) / **Consensus** (survey median going in) / **What changes** (rate-path implication, rotation, what it shifts for the trade). A fourth arrow only for a genuine extra beat (a dissent, a walk-back, a second print).
 
 #### Uncertainty handling
 No clean answer → *"no clean consensus"* / *"sell-side is split"* / *"can't verify cleanly"* — never a fabricated midpoint. Distinguish **priced in** vs **anticipated** (*"the cut is priced — 90% in fed funds futures; the dot-plot reshuffle isn't"*). Flag forecast-vs-positioning divergence (CFTC, AAII, PB flows) when you have it — that's actionable.

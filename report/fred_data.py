@@ -138,9 +138,25 @@ _OBS_CACHE: dict = {}  # series_id -> {"at": dt, "obs": list}
 _OBS_CACHE_TTL_S = 30 * 60
 
 
+# A slow FRED is skipped for a while after one timeout. The calendar asks
+# it for the schedule and then for one series per row, and on 2026-12-10,
+# three minutes after the CPI release, the first of those waited out its
+# whole timeout and the /ask calendar lookup missed its 8-second budget.
+# Only a timeout counts: an error that comes back at once costs no time.
+_SLOW: dict = {"until": None}
+_SLOW_SKIP_S = 90
+_TIMEOUT_S = 5
+
+
+def _timed_out(e: Exception) -> bool:
+    return isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError)
+
+
 def _fred_get(path: str, params: dict) -> dict | None:
     key = settings.fred_api_key
     if not key:
+        return None
+    if _SLOW["until"] is not None and datetime.utcnow() < _SLOW["until"]:
         return None
     qs = urllib.parse.urlencode(
         {**params, "api_key": key, "file_type": "json"}
@@ -150,10 +166,14 @@ def _fred_get(path: str, params: dict) -> dict | None:
         url, headers={"User-Agent": "MarketPulseBot/1.0"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
+        with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as resp:
             return json.loads(resp.read())
     except Exception as e:
-        log.warning(f"FRED fetch failed ({path}): {e}")
+        if _timed_out(e):
+            _SLOW["until"] = datetime.utcnow() + timedelta(seconds=_SLOW_SKIP_S)
+            log.warning(f"FRED fetch timed out ({path}): skipping FRED for {_SLOW_SKIP_S}s")
+        else:
+            log.warning(f"FRED fetch failed ({path}): {e}")
         return None
 
 

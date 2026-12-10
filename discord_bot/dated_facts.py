@@ -23,6 +23,17 @@ source is the exchange's own rule filing as the SEC published it, read on
 third party's commentary carried by a wire and was not used. What the filing
 does not state (a broker's rules for the night session) the block says it
 does not know.
+
+Third fact, 2026-12-10: the prints the system posted. Three minutes after
+the November CPI alert a member replied to it ("Is the 2% cpi target in the
+room with us") and was told "don't have that one, pull it from your broker".
+The calendar lookup had missed its budget waiting on FRED, the draft quoted
+the alert it was replying to, and the check that wants a calendar call
+behind every print figure removed it. The alert's figures are the system's
+own record (the print-alert ledger, built from the agency's release), so
+`print_note` hands them to the model on a question that names a print or
+replies to one of the alerts, and that check accepts a figure the block
+carries.
 """
 from __future__ import annotations
 
@@ -207,3 +218,116 @@ def hours_note(question: str, now: datetime | None = None) -> str:
             + "\nNot stated there: " + entry["not_stated"] + ". Say what depends on the broker, and do not "
             "give a broker's rule from memory. Bring up options only when the question asks about them, and "
             "then say this record does not cover option hours.")
+
+
+# ---- the prints the system posted ------------------------------------------
+
+# Which stored print the asker's words name, by the print-alert ledger's key.
+_PRINT_RES = (
+    ("cpi", re.compile(r"\b(?:cpi|consumer\s+prices?|inflation)\b", re.I)),
+    ("pce", re.compile(r"\b(?:pce|personal\s+consumption|inflation)\b", re.I)),
+    ("ppi", re.compile(r"\b(?:ppi|producer\s+prices?)\b", re.I)),
+    ("jobs", re.compile(r"\b(?:nfp|non-?farm|payrolls?|jobs\s+(?:report|numbers?|data|print)"
+                        r"|unemployment(?:\s+rate)?|jobless\s+rate)\b", re.I)),
+    ("fomc", re.compile(r"\b(?:fomc|dot\s*plot|rate\s+projections?|dissent(?:s|ers?|ed)?)\b", re.I)),
+)
+PRINT_NAMES = {"cpi": "CPI", "pce": "PCE", "ppi": "PPI", "jobs": "jobs report", "fomc": "FOMC decision"}
+PRINT_TIMES = {"fomc": "2:00 PM ET"}
+PRINT_MAX_AGE_DAYS = 45
+PRINT_MAX_BLOCKS = 2
+PRINT_MAX_LINES = 16
+_GOAL_RE = re.compile(r"\b(\d(?:\.\d)?)\s+percent\s+(?:goal|objective)\b", re.I)
+
+
+def print_keys(asked: str, question: str = "", posts: dict | None = None) -> list[str]:
+    """The stored prints a turn is about: one the question replies to (the
+    alert's own headline is in the replied-to text) first, then the ones
+    the asker's words name. Only prints the record holds."""
+    posts = posts or {}
+    keys = [k for k, e in posts.items()
+            if len(str(e.get("content") or "")) >= 8 and str(e["content"]) in (question or "")]
+    keys += [k for k, rx in _PRINT_RES if k in posts and k not in keys and rx.search(asked or "")]
+    return keys[:PRINT_MAX_BLOCKS]
+
+
+def print_today(asked: str, question: str = "", now: datetime | None = None,
+                posts: dict | None = None) -> bool:
+    """The turn is about a print the system posted today (New York time)."""
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    today = now.astimezone(ZoneInfo("America/New_York")).date()
+    try:
+        if posts is None:
+            from report import print_watch as PW
+            posts = PW.recent_posts((today + timedelta(days=1)).isoformat(), 2)
+        return any(str(posts[k].get("day") or "") == today.isoformat()
+                   for k in print_keys(asked, question, posts))
+    except Exception:
+        return False
+
+
+def reaction_due(asked: str, question: str = "", now: datetime | None = None,
+                 posts: dict | None = None) -> bool:
+    """A print posted today, asked about once the cash session has opened
+    (9:30 AM to 8:00 PM New York time). Before the open the index quotes
+    still carry yesterday's move, which is no reaction to this morning."""
+    now = (now or datetime.now(ZoneInfo("America/New_York"))).astimezone(ZoneInfo("America/New_York"))
+    if not (9, 30) <= (now.hour, now.minute) < (20, 0):
+        return False
+    return print_today(asked, question, now, posts)
+
+
+def _next_release(key: str, after: str, schedule: dict) -> str | None:
+    return min((d for d, ks in (schedule or {}).items() if key in ks and d > after), default=None)
+
+
+def print_lines(key: str, entry: dict, today: date, schedule: dict | None = None) -> list[str]:
+    """One stored print as lines: its headline with the release day, the
+    alert's own lines, and when the next one is due."""
+    if schedule is None:
+        from world_context import OFFICIAL_RELEASES as schedule
+    day = str(entry.get("day") or str(entry.get("at") or "")[:10])
+    head = str(entry.get("content") or PRINT_NAMES.get(key, key)).strip()
+    out = [f"{head} (released {_day(day)})"]
+    out += [f"- {str(ln).strip()[:320]}" for ln in (entry.get("lines") or []) if str(ln).strip()][:PRINT_MAX_LINES]
+    nxt = _next_release(key, day, schedule)
+    if nxt:
+        when = PRINT_TIMES.get(key, "8:30 AM ET")
+        if nxt <= today.isoformat():
+            out.append(f"- A newer {PRINT_NAMES.get(key, key)} was due {_day(nxt)} at {when} and is not in "
+                       "this record: the figures above are the release before it.")
+        else:
+            out.append(f"- Next {PRINT_NAMES.get(key, key)}: {_day(nxt)}, {when}.")
+    return out
+
+
+def inflation_goal(posts: dict) -> str:
+    """The Fed's inflation goal as its last recorded statement words it, or ''."""
+    e = (posts or {}).get("fomc") or {}
+    m = _GOAL_RE.search(str(e.get("statement") or ""))
+    try:
+        when = _day(str(e.get("day") or e.get("at") or "")[:10])
+    except ValueError:
+        return ""
+    return f"- The Fed's inflation goal, in its statement of {when}: {m.group(1)}%." if m else ""
+
+
+def print_note(asked: str, question: str = "", now: datetime | None = None,
+               posts: dict | None = None) -> str:
+    """The PRINT FACTS block for a question that names a print the system
+    posted or replies to one of its alerts, or '' otherwise."""
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    today = now.astimezone(ZoneInfo("America/New_York")).date()
+    try:
+        if posts is None:
+            from report import print_watch as PW
+            posts = PW.recent_posts((today + timedelta(days=1)).isoformat(), PRINT_MAX_AGE_DAYS)
+        keys = print_keys(asked, question, posts)
+        if not keys:
+            return ""
+        parts = ["\n".join(print_lines(k, posts[k], today)) for k in keys]
+        goal = inflation_goal(posts) if any(k in ("cpi", "pce", "ppi") for k in keys) else ""
+    except Exception:
+        return ""
+    return ("PRINT FACTS, the figures the system posted from the agency's own release (authoritative: for "
+            "these releases quote these figures as they are, and no other figure).\n"
+            + "\n\n".join(parts) + ("\n" + goal if goal else ""))
