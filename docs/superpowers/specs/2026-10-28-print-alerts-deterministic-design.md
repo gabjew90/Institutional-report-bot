@@ -130,7 +130,7 @@ The action word is hike, hold or cut. The decision decides first, then the proje
 | -1 | any | Surprise {action}, dovish |
 | 0 | +1 | Hawkish {action} |
 | 0 | -1 | Dovish {action} |
-| 0 | projections and dissents point opposite ways | {Action}, mixed signals |
+| 0 | projections and dissents point opposite ways | the projections decide (owner, 2026-12-09; "{Action}, mixed signals" until then) |
 | 0 | 0 | {Action} as expected |
 | None (no forecast) | dissents +1 or -1 | Hawkish {action} or Dovish {action} |
 | None (no forecast) | dissents 0 | {Action} |

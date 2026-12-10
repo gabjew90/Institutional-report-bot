@@ -145,7 +145,11 @@ def _fomc(action="hold", high=4.0, expected=4.0, dissent_net=0, prev_net=0, proj
     (dict(dissent_net=2, prev_net=0), "Hawkish hold", PV.HAWKISH),
     (dict(dissent_net=-1, prev_net=0), "Dovish hold", PV.DOVISH),
     (dict(dissent_net=2, prev_net=2), "Hold as expected", None),
-    (dict(dissent_net=2, prev_net=0, projection=-1), "Hold, mixed signals", None),
+    # the projections outrank the dissents (owner, 2026-12-09)
+    (dict(dissent_net=2, prev_net=0, projection=-1), "Dovish hold", PV.DOVISH),
+    (dict(action="hike", high=4.25, expected=4.25, dissent_net=0, prev_net=1, projection=1),
+     "Hawkish hike", PV.HAWKISH),          # the 12-09 meeting, titled "Hike, mixed signals"
+    (dict(dissent_net=0, prev_net=1, projection=0), "Dovish hold", PV.DOVISH),   # medians unchanged
     (dict(projection=1), "Hawkish hold", PV.HAWKISH),
     (dict(expected=None, dissent_net=1, prev_net=0), "Hawkish hold", PV.HAWKISH),
     (dict(expected=None), "Hold", None),
@@ -633,6 +637,35 @@ def test_the_message_text_is_the_verdict_and_pings_everyone():
     assert ok and content == "@everyone Sep CPI: Hotter than expected"
     assert embed.title is None and embed.description == "Core CPI +0.4% on the month"
     assert embed.color.value == 0x228B22 and kw["allowed_mentions"].everyone is True
+
+
+def test_a_quiet_post_carries_no_ping():
+    sent = []
+
+    class _Chan:
+        async def send(self, content=None, embed=None, **kw):
+            sent.append((content, kw))
+            return object()
+
+    class _Bot:
+        def get_channel(self, cid):
+            return _Chan()
+
+    with patch("config.settings.print_alert_channel_id", "123"):
+        ok = asyncio.run(PW._post(_Bot(), "Dec FOMC: Hawkish hike", ["Decision: Hike"], "f", ping=False))
+    content, kw = sent[0]
+    assert ok and content == "Dec FOMC: Hawkish hike"
+    assert kw["allowed_mentions"].everyone is False
+
+
+def test_only_a_catch_up_run_long_after_the_release_is_quiet():
+    from datetime import datetime, timedelta
+    now = datetime.now(PW._ET)
+    late, fresh = now - timedelta(minutes=16), now - timedelta(minutes=14)
+    assert PW.quiet_post(late, catchup=True) is True
+    assert PW.quiet_post(fresh, catchup=True) is False
+    # the armed watch pings however late the agency is (BEA is given 30 minutes)
+    assert PW.quiet_post(now - timedelta(minutes=29), catchup=False) is False
 
 
 def test_fast_polling_for_the_first_two_minutes():

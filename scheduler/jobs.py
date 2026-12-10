@@ -489,7 +489,7 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
                     run_date=_now + _td(seconds=60),
                     id=f"print_watch_catchup_{_slot.replace(':', '')}",
                     name=f"Economic prints: catch-up after a restart ({_slot} ET slot)",
-                    kwargs={"bot": bot, "release_et": _slot},
+                    kwargs={"bot": bot, "release_et": _slot, "catchup": True},
                     max_instances=1,
                     misfire_grace_time=300,
                 )
@@ -1841,6 +1841,29 @@ async def _analyst_purge_job(bot=None):
         log.error(f"Analyst purge failed: {e}", exc_info=True)
 
 
+async def _recheck_expiry_closes() -> int | None:
+    """Correct the expiry-day closes stored from a stale price read, once
+    (owner, 2026-12-09; analyst_log/expiry_outcome.corrections has the
+    rule). Returns the rows corrected, None when the recheck is already
+    done or cannot run. A file beside the database marks it done, and it
+    is written only when every row's bars could be read."""
+    import asyncio
+    from pathlib import Path
+    import db
+    from analyst_log import expiry_outcome, strike_check
+    marker = Path(settings.db_path).parent / "expiry-close-recheck-2026-12.done"
+    if strike_check._offline() or marker.exists():
+        return None
+    rows = db.expiry_closes_stored(expiry_outcome.RECHECK_FROM, expiry_outcome.RECHECK_TO)
+    fixes, unread = await asyncio.to_thread(expiry_outcome.corrections, rows)
+    stored = db.correct_expiry_closes(fixes)
+    log.info(f"Analyst expire sweep: recheck of {len(rows)} stored expiry closes corrected "
+             f"{stored}, {unread} could not be read")
+    if not unread:
+        marker.write_text(f"{len(rows)} rows read, {stored} corrected\n", encoding="utf-8")
+    return stored
+
+
 async def _analyst_expire_sweep_job(bot=None):
     """Daily cron: mark any analyst-trade row whose expiry has passed as
     'expired_unknown'. Posts a summary to the announce channel if anything
@@ -1869,6 +1892,10 @@ async def _analyst_expire_sweep_job(bot=None):
                      f"{len(missing)} rows with no exit posted")
     except Exception as e:
         log.error(f"Analyst expire sweep: expiry closes failed: {e}", exc_info=True)
+    try:
+        await _recheck_expiry_closes()
+    except Exception as e:
+        log.error(f"Analyst expire sweep: expiry close recheck failed: {e}", exc_info=True)
     try:
         if not expired_rows:
             log.info("Analyst expire sweep: nothing to mark")

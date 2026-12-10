@@ -1442,6 +1442,34 @@ def set_expiry_closes(closes: dict[int, float]) -> int:
     return len(closes)
 
 
+def expiry_closes_stored(start: str, end: str) -> list[dict]:
+    """The rows with an expiry-day close stored, for expiries from `start`
+    to `end` (ISO dates, both included)."""
+    rows = _db.get_connection().execute(
+        """SELECT id, ticker, contract_type, strike, expiry, expiry_close
+           FROM analyst_trades
+           WHERE expiry_close IS NOT NULL
+             AND substr(expiry, 1, 10) >= ? AND substr(expiry, 1, 10) <= ?
+           ORDER BY id""", (start, end)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def correct_expiry_closes(fixes: dict[int, tuple[float, float]]) -> int:
+    """Replace a stored expiry-day close: {row id: (stored, corrected)}. A
+    row is written only while it still holds the stored figure. Returns the
+    rows changed."""
+    if not fixes:
+        return 0
+    conn = _db.get_connection()
+    n = 0
+    for i, (old, new) in fixes.items():
+        n += conn.execute(
+            "UPDATE analyst_trades SET expiry_close = ? WHERE id = ? AND ABS(expiry_close - ?) < 0.001",
+            (float(new), int(i), float(old))).rowcount
+    conn.commit()
+    return n
+
+
 _HOLDING_COLS = ("id, author_id, author, caller, tracking_mode, ticker, contract_type, strike, "
                  "expiry, action, gain_pct, price, posted_at")
 

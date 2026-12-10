@@ -882,13 +882,24 @@ EMBED_COLOR = 0x228B22
 # Every release the watch posts is a Tier-1 print (CPI, jobs, PCE, FOMC),
 # so each one pings the room (owner, 2026-09-30).
 MENTION_EVERYONE = True
+# A catch-up run after a restart posts without the ping once the release
+# is this many minutes old (owner, 2026-12-09): the room has the news by
+# then, and the post is still needed for the record the next alert and
+# /ask's Fed facts read. The armed watch always pings: when it posts late
+# the agency was late, and the figures are new.
+QUIET_AFTER_MIN = 15
 
 
-async def _post(bot, content: str, lines: list[str], footer: str) -> bool:
+def quiet_post(release_at: datetime, *, catchup: bool) -> bool:
+    """Whether a post made now goes out without the @everyone ping."""
+    return bool(catchup) and (datetime.now(_ET) - release_at).total_seconds() > QUIET_AFTER_MIN * 60
+
+
+async def _post(bot, content: str, lines: list[str], footer: str, *, ping: bool = True) -> bool:
     """Post the alert to every alert channel at once: `content` is the
     message text a phone notification shows, the embed carries the body.
     True when at least one channel took it; the ledger then marks the
-    print posted."""
+    print posted. `ping=False` leaves the @everyone out."""
     import discord
     from discord_bot.sender import _send_with_retry
     cids = alert_channel_ids()
@@ -896,8 +907,9 @@ async def _post(bot, content: str, lines: list[str], footer: str) -> bool:
         return False
     embed = discord.Embed(description="\n".join(lines), color=EMBED_COLOR)
     embed.set_footer(text=footer)
-    text = f"@everyone {content}" if MENTION_EVERYONE else content
-    mentions = discord.AllowedMentions(everyone=MENTION_EVERYONE)
+    everyone = MENTION_EVERYONE and ping
+    text = f"@everyone {content}" if everyone else content
+    mentions = discord.AllowedMentions(everyone=everyone)
 
     async def _one(cid: int) -> bool:
         try:
@@ -929,9 +941,9 @@ def compose_alert(spec: ReleaseSpec, rel, today_iso: str, release_et: str):
 
 
 async def _publish(bot, spec: ReleaseSpec, rel, today_iso: str, release_et: str,
-                   statement: str | None) -> bool:
+                   statement: str | None, *, ping: bool = True) -> bool:
     alert, v = compose_alert(spec, rel, today_iso, release_et)
-    if not await _post(bot, alert.content, alert.lines, alert.footer):
+    if not await _post(bot, alert.content, alert.lines, alert.footer, ping=ping):
         return False
     extra = {"content": alert.content,
              "verdict": {"label": v.label, "kind": v.kind, "direction": v.direction, "signals": v.signals}}
@@ -955,9 +967,10 @@ def _has_a_core_value(spec: ReleaseSpec, obs: dict | None, period: str) -> bool:
                              for ln in spec.lines if ln.series and not ln.optional)
 
 
-async def print_watch_job(bot=None, release_et: str = "08:30") -> None:
+async def print_watch_job(bot=None, release_et: str = "08:30", catchup: bool = False) -> None:
     """Armed a minute before `release_et` on every weekday; exits at
-    once when nothing supported is scheduled today."""
+    once when nothing supported is scheduled today. `catchup` marks the
+    run a restart starts after the release time (see QUIET_AFTER_MIN)."""
     if not (settings.print_alert_channel_id or settings.reminder_channel_id) or bot is None:
         return
     from discord_bot.ops_alert import ops_alert
@@ -1039,7 +1052,8 @@ async def print_watch_job(bot=None, release_et: str = "08:30") -> None:
                         continue
                     rel = print_data.data_release(spec, obs, period, ff_rows, prev, vintages.get(spec.key))
                     statement = None
-                if await _publish(bot, spec, rel, today, release_et, statement) and proj_missing:
+                if await _publish(bot, spec, rel, today, release_et, statement,
+                                  ping=not quiet_post(release_at, catchup=catchup)) and proj_missing:
                     await ops_alert(f"print-watch: the FOMC projection table for {today} was not "
                                     f"published {PROJECTION_GRACE_S} s after the statement; "
                                     f"posted the decision without it",
@@ -1057,7 +1071,8 @@ async def print_watch_job(bot=None, release_et: str = "08:30") -> None:
             try:
                 rel = print_data.data_release(spec, obs, period, ff_rows, prev_by_key.get(spec.key),
                                               vintages.get(spec.key), incomplete=True)
-                if await _publish(bot, spec, rel, today, release_et, None):
+                if await _publish(bot, spec, rel, today, release_et, None,
+                                  ping=not quiet_post(release_at, catchup=catchup)):
                     await ops_alert(f"print-watch: {spec.title} posted as incomplete data after "
                                     f"{wait_s // 60} min; a core series never published",
                                     dedupe_key=f"print-watch-partial-{today}-{spec.key}")

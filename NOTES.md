@@ -4766,3 +4766,28 @@ into "mixed". The truth table is the owner's approved design, so it is not chang
 here.
 
 The same parser is used nowhere else. The BLS and BEA paths read JSON dates.
+
+
+## 2026-12-09, night: three changes the owner approved after the FOMC alert
+
+He asked how the post went and for the tradeoffs in the open decisions, then said yes to three.
+
+1. **The FOMC title.** Projections outrank dissents. `fomc_verdict` took projections and the dissent change as
+   equals and titled a conflict "mixed signals". The dissent change now counts only when the meeting has no
+   projection signal. Replayed on the one alert stored under the deterministic design (12-09): "Hike, mixed
+   signals" becomes "Hawkish hike", and the takeaway's last sentence becomes the hawkish one. October's entry
+   is the older model-written format with no stored signals. It records a 10-2 vote with the dissenters
+   wanting a hike, which is why the dissent count falling to zero in December was no dovish sign.
+2. **A late catch-up post is quiet.** A catch-up run that posts more than 15 minutes after the release time
+   leaves out @everyone. The armed watch is unchanged (BEA is given 30 minutes and its figures are new when
+   they come).
+3. **The stale expiry closes.** I had told him eleven index rows. Against the feed it is 26 rows over 17
+   symbol-and-day pairs, stocks included (MU, AMD, GOOGL, RIOT, CRWD, SNDK, SOXL beside SPX, NDXP, XSP, QQQ,
+   IWM). The sweep corrects them once under the rule in `expiry_outcome.corrections`. Five change outcome:
+   MU 11-24 630 call, NDXP 11-24 26450 call and SOXL 12-04 39 call go from in the money to worthless, CRWD
+   12-03 240 call and XSP 12-04 734 put from worthless to in the money.
+
+Found and not changed: `strike_check._bar` reads dividend-adjusted closes, so a close stored after an
+ex-dividend date is under the close that printed (GLW 10-02, AMAT 10-30, LLY 11-06, MSFT 11-11, by 0.1% to
+0.4%). A strike is never dividend-adjusted, so the helper should read unadjusted closes. Left as a separate
+task because every strike-check test fakes the feed's call.

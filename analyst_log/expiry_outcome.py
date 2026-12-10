@@ -40,6 +40,19 @@ IN_MONEY = "in_money"
 # before the open decides the result. The settlement quotation has printed
 # more than a point away from the open on a level in the teens.
 SETTLE_MARGIN = 0.15
+# The expiries whose stored close can be a stale read (2026-12-09). Until
+# that day a bar read while its day was still running was kept under that
+# day's key for the life of the process, so the next morning's sweep stored
+# the close of the day before (a read before the open) or a price from the
+# middle of the session. Closes were first stored on 11-20 and the cache
+# was fixed on 12-09. Measured on 12-10 against the feed: of 260 stored
+# symbol-and-day closes, 13 were the day before's (18 rows) and 4 sat
+# inside the expiry day's range away from its close (8 rows), stocks as
+# well as indexes.
+RECHECK_FROM, RECHECK_TO = "2026-11-20", "2026-12-09"
+# Two prices are the same figure within this share (the stored value is
+# rounded to four places and an index's is scaled).
+_SAME = 0.0006
 
 
 def intrinsic(contract_type, strike, close) -> float | None:
@@ -112,3 +125,67 @@ def closes_for(rows: list[dict], price_on=None, open_on=None) -> dict[int, float
         if px and strike_check.fits(strike, px, strike_check.band_for(tk)):
             out[int(r["id"])] = round(float(px), 4)
     return out
+
+
+def _same(a: float, b: float | None) -> bool:
+    return bool(b) and abs(a - b) <= _SAME * abs(b)
+
+
+def _window_bars(sym: str) -> list[dict]:
+    from datetime import timedelta
+    from report.market_data import fetch_price_history
+    start = (date.fromisoformat(RECHECK_FROM) - timedelta(days=10)).isoformat()
+    end = (date.fromisoformat(RECHECK_TO) + timedelta(days=2)).isoformat()
+    # unadjusted: a dividend paid since would lower every earlier close
+    return fetch_price_history(sym, start, end, adjust=False) or []
+
+
+def corrections(rows: list[dict], bars_for=None) -> tuple[dict[int, tuple[float, float]], int]:
+    """({row id: (stored close, the expiry day's close)}, rows that could
+    not be read) for stored closes that are a stale read. Blocking (the
+    price feed): call it from a worker thread.
+
+    A stored close is corrected only when it carries the mark of the stale
+    read: it equals the close of the session before expiry day, or expiry
+    day traded and the stored figure sits inside that day's range. Any
+    other difference is left alone, because it is more likely a price the
+    feed has restated since (a split) than a stale read. The corrected
+    close must also fit the plausible band around the strike, as a first
+    store must. Morning-settled roots store an open and are not rechecked."""
+    from analyst_log import strike_check
+    bars_for = bars_for or _window_bars
+    fixes: dict[int, tuple[float, float]] = {}
+    unread = 0
+    hist: dict[str, list[dict]] = {}
+    for r in rows:
+        tk = (r.get("ticker") or "").strip().upper()
+        day = str(r.get("expiry") or "")[:10]
+        if tk in strike_check.OPEN_SETTLED or tk in strike_check._UNPRICED:
+            continue
+        try:
+            stored, strike = float(r.get("expiry_close")), float(r.get("strike"))
+        except (TypeError, ValueError):
+            continue
+        sym, scale = strike_check._INDEX.get(tk, (tk, 1.0))
+        if sym not in hist:
+            try:
+                hist[sym] = bars_for(sym)
+            except Exception:
+                hist[sym] = []
+        bars = [b for b in hist[sym] if b.get("date", "") <= day and b.get("close")]
+        if not bars:
+            unread += 1
+            continue
+        bar = bars[-1]
+        close = float(bar["close"]) * scale
+        if _same(stored, close):
+            continue
+        before = float(bars[-2]["close"]) * scale if len(bars) > 1 else None
+        in_range = (bar.get("date") == day and bar.get("low") and bar.get("high")
+                    and float(bar["low"]) * scale * (1 - _SAME) <= stored
+                    <= float(bar["high"]) * scale * (1 + _SAME))
+        if not (_same(stored, before) or in_range):
+            continue
+        if strike > 0 and strike_check.fits(strike, close, strike_check.band_for(tk)):
+            fixes[int(r["id"])] = (stored, round(close, 4))
+    return fixes, unread

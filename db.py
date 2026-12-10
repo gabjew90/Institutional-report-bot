@@ -1774,6 +1774,8 @@ from db_parts.analyst import (  # noqa: E402,F401
     recheck_exits,
     expired_rows_missing_close,
     set_expiry_closes,
+    expiry_closes_stored,
+    correct_expiry_closes,
     prune_bot_book_posts,
     purge_old_expired_analyst_trades,
     record_analyst_trade,

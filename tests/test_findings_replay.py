@@ -280,6 +280,10 @@ def test_a_question_about_option_premium_gets_the_chain_and_no_rundown():
 # ------------------------------------------- fixed, pinned by another test
 
 COVERED = [
+    ("print-2026-12-09-fomc-title-mixed-signals", "the 12-09 FOMC alert, owner", "2026-12-09 night",
+     "tests.test_print_alerts::test_fomc_truth_table"),
+    ("trades-2026-12-stale-expiry-closes", "check of stored closes against the feed", "2026-12-09 night",
+     "tests.test_expiry_recheck::test_a_close_that_is_the_day_befores_is_corrected"),
     ("print-2026-12-09-fomc-alert-not-posted", "live check of the 12-09 FOMC alert", "e50847689",
      "tests.test_print_watch::test_todays_statement_is_found_in_the_feed_on_a_one_digit_day"),
     ("audit16-A4-slur-board", "audit run 16 A4", "2026-12-08 stopgap",

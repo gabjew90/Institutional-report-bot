@@ -106,7 +106,14 @@ def jobs_verdict(rel: Release) -> Verdict:
 def fomc_verdict(rel: Release) -> Verdict:
     """Decision against what was expected first, then the officials'
     projections, then the change in dissents. The changed statement
-    wording is shown but never decides: code cannot judge its tone."""
+    wording is shown but never decides: code cannot judge its tone.
+
+    The projections outrank the dissents (owner, 2026-12-09): the change
+    in dissents counts only when the meeting has no projection signal.
+    Until then the two had equal weight and a conflict was titled "mixed
+    signals". The first projection meeting posted "Hike, mixed signals"
+    for an expected hike with next year's median rate up half a point and
+    a 12-0 vote, because the net dissent count had fallen to zero."""
     f = rel.fomc or {}
     action = f.get("action", "hold")
     expected = f.get("expected")
@@ -115,8 +122,7 @@ def fomc_verdict(rel: Release) -> Verdict:
     prev = f.get("prev_dissent_net")
     dissent = None if prev is None else _sign(f.get("dissent_net", 0) - prev)
     sig = {"decision": decision, "projections": proj, "dissents": dissent}
-    nonzero = [s for s in (proj, dissent) if s]
-    secondary = "mixed" if (1 in nonzero and -1 in nonzero) else (nonzero[0] if nonzero else 0)
+    secondary = proj if proj else (dissent or 0)
     word = action.capitalize()
     if decision == 1:
         return Verdict(f"Surprise {action}, hawkish", "surprise", HAWKISH, sig)
@@ -126,8 +132,6 @@ def fomc_verdict(rel: Release) -> Verdict:
         return Verdict(f"Hawkish {action}", HAWKISH, HAWKISH, sig)
     if secondary == -1:
         return Verdict(f"Dovish {action}", DOVISH, DOVISH, sig)
-    if secondary == "mixed":
-        return Verdict(f"{word}, mixed signals", "mixed", None, sig)
     if decision == 0:
         return Verdict(f"{word} as expected", "as_expected", None, sig)
     return Verdict(word, "no_forecast", None, sig)
