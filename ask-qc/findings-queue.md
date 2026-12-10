@@ -1160,3 +1160,12 @@ no findings
 - **#3 (01:08 UTC) FAIL, bucket: judgment.** "2Pale's highest total this year" was answered from the live week-13 score, with no per-week season high in any payload. The turn also hit filter-retry and empty-generation (37 s). It should have said the high is not available.
 - **judgment (CONCERN)** #24/#26 shorting overnight: unsourced or overbroad broker-rule claims, with #26 contradicting itself on pre-market.
 - **judgment (CONCERN)** #19 a joke continuation delivered as sourced fact in arrow form.
+
+## 2026-12-08
+
+- **02:25 lowest projected week (FAIL)** — bucket: predates-class. Ranked the week from a partial read and left BK (90.25) out. Fixed by `week_rank_lines` and the pushback re-ask of 12-09; the replay test exists.
+- **16:33 drone strike (FAIL, depth)** — bucket: judgment. A playoff-ceiling question got the 12-team remaining-schedule table because `table` posts every view. Candidate: map the asked fact `league_playoffs` to the answer line only and drop the schedule table unless schedule was asked.
+- **17:15 odds of BK missing playoffs (FAIL)** — bucket: regex-able / predates-class (deploy time of the member-mention rule not confirmable from git). Member BK read as ticker BK. Candidate fixture:
+  - question: `[MESSAGE BEING REPLIED TO — from BK] "I'm clinching playoffs no matter what" ... what are the odds of @BK (bankerkyle) missing the playoffs?` in the football channel
+  - bad answer: `→ **BK** last traded **Fri Dec 4** at **$146.14** (-1.3% that day), with no trade since.`
+  - assertion: in the football channel, with `@BK (bankerkyle)` in the text and a league word ("playoffs"), the route must be shape `fantasy` and the answer must not match `r"last traded .* at \$\d"`.

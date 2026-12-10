@@ -1497,3 +1497,11 @@ Not filing a fresh queue item for the staleness itself, per the
 - **observation** — Light-day reason "no new bank research" with a frontmatter `pdf_count` of 479 unchanged since 12-04. The rebuilt dump shows HIGH notes published 12-08 (BTIG, Goldman AMZN). Check whether the light-day gate reads the right window.
 - **observation** — "Standard Chartered expected a stopgap" and "House and Senate split" could not be found in the dump. The dump's later Reuters headline says the House tees up a Wednesday vote.
 - **observation** — TRADE BOARD BTIG $AAPL "Not Rated" with no direction. Same as 12-04.
+
+## 2026-12-09 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (17:26Z, 173 PDFs against 551 in the frontmatter). Goldman, Cembalest and gigawatt figures cannot be traced. Archive the dump keyed by `QC_PULSE_TS`. Tenth day running.
+- **deterministic-fixable** — scrub_relint shipped with 2 residual hard lint issues that sit in the locked Omnipulse body. SCRUB was dispatched twice for a 3-character change. Subtract locked-body issues before dispatching, and feed body defects back to the Omnipulse editor.
+- **prompt-session** — EDIT spliced a 10-year yield level onto a 2-year move in the RECAP ("10-year ... 4.97% ... nearly 135 basis points on the 2-year"), and added "Options are pricing a historically large move" to the Oracle bullet with no figure or source.
+- **observation** — Monday's S&P 500 is -1.47% in this body and the 12-08 pulse said $SPY -0.95%. Check which feed was right. "Leaving the week flat" is unchecked.
+- **observation** — The rsa-2048 rumor (7 banks) is never named in briefs 4 and 5, and the contrarian/rotate-out theme (28 banks / 44 PDFs) has no slot.
+- **observation** — Bank-count credit puts single-PDF themes ahead of "fed rate hike cycle" (42 banks / 83 PDFs) on FOMC day, as on 12-08.
