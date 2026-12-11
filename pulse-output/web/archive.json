@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-10T14:12:52.164935Z",
+  "updated_at": "2026-12-11T14:09:30.839681Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-11T14-04-22Z",
+      "filename": "2026-12-11T14-04-22Z.md",
+      "title": "Stocks sink, oil slides",
+      "date_utc": "2026-12-11",
+      "pdf_count": 551,
+      "themes": [],
+      "archive_sha": "00164df73e611e64f0b03294fd4638a9ded785c3",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-11T14-04-22Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-11T14-04-22Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-10T14-04-19Z",
       "filename": "2026-12-10T14-04-19Z.md",
@@ -496,14 +508,6 @@
       "target_channels": "",
       "archive_sha": "8f22b3f80f0aeed527e377baf5ec11e5aeee66e4",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-17T14-06-07Z.html"
-    },
-    {
-      "ts": "2026-09-14T14-06-29Z",
-      "filename": "2026-09-14T14-06-29Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-14T14-06-29Z.md",
-      "target_channels": "",
-      "archive_sha": "e6a2c8b0a3898d6b422d246aa2b734098d74ddeb",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-14T14-06-29Z.html"
     }
   ]
 }
