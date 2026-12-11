@@ -34,23 +34,48 @@ _caller_var: contextvars.ContextVar[str] = contextvars.ContextVar(
 # tokens bill as output. Prefix match so a dated or -preview variant
 # prices like its family; an unknown model prices at the 3.1 rates and
 # is reported with its own name so the gap is visible.
+# Source: Google's pricing page (ai.google.dev/gemini-api/docs/pricing),
+# Standard tab, paid tier, read 2026-12-10.
 PRICES_PER_M: dict[str, tuple[float, float]] = {
     "gemini-3.1-flash-lite": (0.25, 1.50),
     "gemini-3.5-flash-lite": (0.30, 2.50),
+    # the nightly room-outcome judge (config.room_outcome_model). An
+    # introductory rate: see PRICE_CHANGES for what replaces it.
+    "gemini-3.8-flash": (0.75, 3.75),
+}
+# A price that changes on a known day: model -> [(first day, input,
+# output)], oldest first. A call on or after a day is priced at that
+# day's rate. The page gives 3.8 Flash's rate "through December 31,
+# 2026" and the doubled one "starting January 1, 2027".
+PRICE_CHANGES: dict[str, list[tuple[str, float, float]]] = {
+    "gemini-3.8-flash": [("2027-01-01", 1.50, 7.50)],
 }
 _DEFAULT_PRICE = (0.25, 1.50)
 
 
-def price_per_m(model: str) -> tuple[float, float]:
+def _family(model: str) -> str | None:
+    """The table's key for a model: the longest key it starts with, so a
+    "-lite" model is never priced as the model it is the lite form of."""
     m = (model or "").lower()
-    for k, v in PRICES_PER_M.items():
-        if m.startswith(k):
-            return v
-    return _DEFAULT_PRICE
+    return max((k for k in PRICES_PER_M if m.startswith(k)), key=len, default=None)
 
 
-def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:
-    pi, po = price_per_m(model)
+def price_per_m(model: str, day: str | None = None) -> tuple[float, float]:
+    """(input, output) USD per million tokens for a call made on `day`
+    (YYYY-MM-DD, the ledger's UTC date). With no day, the first rate."""
+    k = _family(model)
+    if k is None:
+        return _DEFAULT_PRICE
+    price = PRICES_PER_M[k]
+    for start, pi, po in PRICE_CHANGES.get(k, ()):
+        if day and str(day)[:10] >= start:
+            price = (pi, po)
+    return price
+
+
+def cost_usd(model: str, input_tokens: int, output_tokens: int,
+             day: str | None = None) -> float:
+    pi, po = price_per_m(model, day)
     return (input_tokens or 0) / 1e6 * pi + (output_tokens or 0) / 1e6 * po
 
 

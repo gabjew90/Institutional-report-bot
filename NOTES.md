@@ -4852,3 +4852,25 @@ show yesterday (now 9:30 AM to 8:00 PM ET only, and a stale session is not recor
 A statement with no date dropped the whole block. A prompt sentence repeated the existing price rule. A test
 fixture carried a member's display name. **Left:** the check matches a figure, not its series. FRED's 5 s limit
 applies to the batch callers too. The word "inflation" brings both the CPI and the PCE block.
+
+
+## 2026-12-11: the judge model's price
+
+The owner, asked for the gemini-3.8-flash rate from the AI Studio spend page: "You find the pricing yourself".
+Google's pricing page (ai.google.dev/gemini-api/docs/pricing, Standard tab, paid tier, read 12-10) gives $0.75
+per million input tokens and $3.75 per million output tokens "through December 31, 2026", and $1.50 and $7.50
+"starting January 1, 2027". Third-party price trackers give the same pair. One (pricepertoken.com) lists half
+of it, which is the page's Batch rate.
+
+The table had one rate per model and no date. `usage_ledger.PRICE_CHANGES` now holds a rate that starts on a
+known day, `price_per_m` and `cost_usd` take the call's day, and `db.gemini_spend` groups by day so a week
+that crosses January 1 is priced on both sides. A model's key is the longest one it starts with, so a future
+"-lite" key cannot be priced as its larger sibling.
+
+What the judge has cost, from the ledger: 342 calls in the 7 days to 12-11 (the first run read 31 days back),
+516,816 tokens in and 133,617 out. `/status` showed that as $0.33 at the default rates. At the real rates it
+is $0.89. A normal night is about 11 calls: about $0.85 a month now, about $1.70 from January.
+
+Found and not changed: cached input tokens are recorded (`cached_tokens`) and priced as full input. Over the
+same week /ask had 2,551,364 cached of 4,149,013 input tokens and the profile refresh 222,300 of 387,546, so
+both figures in `/status` are too high. Fixing it needs each model's cached-input rate from the same page.

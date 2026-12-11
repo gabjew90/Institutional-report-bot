@@ -24,17 +24,17 @@ def record_gemini_call(*, caller: str, model: str, input_tokens: int = 0,
 
 def gemini_spend(days: int = 7) -> list[dict]:
     """Per caller over the last `days`: calls, tokens and estimated USD
-    (priced per model row, see usage_ledger.PRICES_PER_M). Sorted by USD,
-    largest first."""
+    (priced per model and day, see usage_ledger.PRICES_PER_M and
+    PRICE_CHANGES). Sorted by USD, largest first."""
     from ai_analysis.usage_ledger import cost_usd
     conn = _db.get_connection()
     rows = conn.execute(
-        """SELECT caller, model, COUNT(*) AS calls,
+        """SELECT caller, model, date(called_at) AS day, COUNT(*) AS calls,
                   COALESCE(SUM(input_tokens), 0) AS input_tokens,
                   COALESCE(SUM(output_tokens), 0) AS output_tokens
            FROM gemini_calls
            WHERE called_at >= datetime('now', ?)
-           GROUP BY caller, model""",
+           GROUP BY caller, model, date(called_at)""",
         (f"-{int(days)} days",),
     ).fetchall()
     by_caller: dict[str, dict] = {}
@@ -45,7 +45,7 @@ def gemini_spend(days: int = 7) -> list[dict]:
         d["calls"] += r["calls"]
         d["input_tokens"] += r["input_tokens"]
         d["output_tokens"] += r["output_tokens"]
-        d["usd"] += cost_usd(r["model"], r["input_tokens"], r["output_tokens"])
+        d["usd"] += cost_usd(r["model"], r["input_tokens"], r["output_tokens"], r["day"])
         d["models"].add(r["model"])
     out = []
     for d in by_caller.values():

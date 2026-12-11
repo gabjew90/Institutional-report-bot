@@ -110,6 +110,39 @@ def test_unknown_models_price_at_the_default():
     assert L.cost_usd("gemini-3.5-flash-lite", 1_000_000, 0) == 0.30
 
 
+def test_the_judge_model_is_priced_and_its_rate_doubles_in_2027():
+    # Google's pricing page, read 2026-12-10: $0.75 / $3.75 through
+    # 2026-12-31, $1.50 / $7.50 from 2027-01-01
+    assert L.price_per_m("gemini-3.8-flash") == (0.75, 3.75)
+    assert L.price_per_m("gemini-3.8-flash", "2026-12-31") == (0.75, 3.75)
+    assert L.price_per_m("gemini-3.8-flash", "2027-01-01") == (1.50, 7.50)
+    assert L.price_per_m("gemini-3.8-flash-preview", "2027-03-02 04:20:00") == (1.50, 7.50)
+    assert L.cost_usd("gemini-3.8-flash", 1_000_000, 1_000_000, "2027-01-05") == 9.0
+    # a model with no dated change keeps its rate, and the default has none
+    assert L.price_per_m("gemini-3.5-flash-lite", "2027-06-01") == (0.30, 2.50)
+    assert L.price_per_m("gemini-9-ultra", "2027-06-01") == L._DEFAULT_PRICE
+
+
+def test_a_lite_model_is_never_priced_as_its_larger_sibling(monkeypatch):
+    monkeypatch.setitem(L.PRICES_PER_M, "gemini-3.8-flash-lite", (0.10, 0.40))
+    assert L.price_per_m("gemini-3.8-flash-lite") == (0.10, 0.40)
+    assert L.price_per_m("gemini-3.8-flash-lite", "2027-02-01") == (0.10, 0.40)
+    assert L.price_per_m("gemini-3.8-flash") == (0.75, 3.75)
+
+
+def test_spend_prices_each_day_at_that_days_rate():
+    conn = _fresh()
+    for stamp in ("2026-12-31 23:30:00", "2027-01-01 00:30:00"):
+        rid = db.record_gemini_call(caller="ask_outcome", model="gemini-3.8-flash",
+                                    input_tokens=1_000_000, output_tokens=1_000_000)
+        conn.execute("UPDATE gemini_calls SET called_at = ? WHERE id = ?", (stamp, rid))
+    conn.commit()
+    (row,) = db.gemini_spend(days=100_000)
+    assert row["caller"] == "ask_outcome" and row["calls"] == 2
+    # the last day of the introductory rate, then the first day of the new one
+    assert abs(row["usd"] - ((0.75 + 3.75) + (1.50 + 7.50))) < 1e-9
+
+
 # ---- deprecated request parameters (Google notice, 2026-10-06) ----
 
 from google.genai import types as _t
