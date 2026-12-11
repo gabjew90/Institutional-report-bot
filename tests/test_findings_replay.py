@@ -277,9 +277,53 @@ def test_a_question_about_option_premium_gets_the_chain_and_no_rundown():
     assert new.shape == R.FOLLOW_UP and new.prefetch[0][0] == R.T_CHAIN
 
 
+@finding("room-2026-12-10-red-thursdays", "room read 12-10 16:50 and 16:51 (three answers)",
+         fix="price_stats streak and disputed-day closes, 2026-12-11")
+def test_a_streak_is_computed_in_code_and_a_disputed_day_gets_its_closes(monkeypatch):
+    from discord_bot import answer_block as A, price_stats as P
+    day = date(2026, 12, 10)
+    monkeypatch.setattr(P, "_today", lambda: day)
+    q = "how many red Thursdays in a row"
+    r = _route(q)
+    assert r.shape == R.PRICE_HISTORY and r.reason == "price statistic"
+    spec = _args(r, "price_stats")[0]
+    assert (spec["kind"], spec["colour"], spec["weekday"], spec["series"]) == ("streak", "red", 3, "^GSPC")
+    # the Thursdays the posted answer got wrong: Nov 12 closed lower, and Dec 3 higher by 0.06%
+    closes = [("2026-11-04", 7688.62), ("2026-11-05", 7353.73), ("2026-11-11", 7619.38), ("2026-11-12", 7592.40),
+              ("2026-11-18", 7323.63), ("2026-11-19", 7175.83), ("2026-12-02", 7401.26), ("2026-12-03", 7405.98),
+              ("2026-12-09", 7258.07), ("2026-12-10", 7109.10)]
+    bars = [{"date": d, "close": c} for d, c in closes]
+    res = {"status": "ok", **spec, **P.streak(bars, "red", 3, live=True)}
+    blk = A.build("price_stats", res, day)
+    assert blk["whole"] and "**0** Thursdays in a row" in blk["lines"][0] and "up **0.06%**" in blk["lines"][0]
+    assert "Nov 12 **-0.35%**" in blk["lines"][2]
+    # "Dec 3 was red" under that answer: the count again, with that day's closes
+    turn = {"shape": R.PRICE_HISTORY, "tickers": [], "asked": q, "factual": True}
+    reply = ("[MESSAGE BEING REPLIED TO \u2014 from omniwiz \u2014 user_id 1]\n\"zero\"\n\n"
+             "[Alex's message to you]\nDec 2, Spx closed 7393. Dec 3, Spx closed 7334")
+    again = _route(reply, turn=turn)
+    assert again.reason == "price statistic" and again.reask == q
+    assert _args(again, "price_stats")[0]["days"] == ["2026-12-02", "2026-12-03"]
+
+
+@finding("room-2026-12-11-airline-stocks", "room read 12-11 13:09", fix="ask_router.names_sector, 2026-12-11")
+def test_a_question_about_one_sector_is_not_answered_with_the_index_closes():
+    q = "why are airline stocks ripping this morning?"
+    r = _route(q)
+    assert r.reason != "the market today" and not _args(r, R.T_PRICE), (r.reason, r.prefetch)
+    assert R.names_sector(q) and R.names_sector("chip names are dumping today")
+    assert not R.names_sector("any reason stocks are tanking today")
+    # the market as a whole still gets its three quotes and the code-run search
+    for whole in ("why are stocks down today", "why are the markets dying today", "why are US stocks ripping"):
+        m = _route(whole)
+        assert m.reason == "the market today" and not R.names_sector(whole), whole
+
+
 # ------------------------------------------- fixed, pinned by another test
 
 COVERED = [
+    ("room-2026-12-10-denied-a-reported-debt-raise", "room read 12-10 18:50 (the answer of 18:50:57)", "2026-12-11",
+     "tests.test_absence_claims::test_a_denial_of_something_announced_is_read_whatever_the_thing_is"),
     ("room-2026-12-10-reply-to-the-cpi-alert", "room read 12-10 13:33", "2026-12-10",
      "tests.test_dated_facts::test_the_response_check_accepts_a_figure_the_block_carries"),
     ("harness-2026-12-10-reaction-from-articles", "harness run 12-10 21:07", "2026-12-10",
@@ -345,6 +389,10 @@ NO_CHECK = [
     ("room-2026-12-10-gamma-flip", "room read 12-10 14:57", "open", "model",
      "no feed carries dealer gamma and the answer said so, then named an open-interest zone the chain summary "
      "does not hold (it has totals, not strikes). No such question in 1,155 before it"),
+    ("room-2026-12-10-claim-in-the-replied-to-message", "room read 12-10 18:50", "open", "unbuilt",
+     "\"when was this announced\" under a member's post that a company is raising debt got the company's "
+     "earnings rundown: the code-run news search names the stock and never the claim in the message replied "
+     "to. With 11-24 it is the second reported story missed or denied. Not built: a search for the claim itself"),
     # audit run 16 rows not listed above
     ("audit16-A6-link-summary", "audit run 16 A6", "open", "unbuilt",
      "a link in the question is neither read by code nor refused, outside one site"),

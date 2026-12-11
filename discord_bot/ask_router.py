@@ -1221,13 +1221,27 @@ _MARKET_OTHER_RE = re.compile(
     # a view asked for is the model's to give ("what do you think of the market today")
     r"|think|thoughts?|opinion|view|take|feel|bullish|bearish|outlook)\b", re.I)
 MARKET_SYMBOLS = ["SPX", "NDX", "VIX"]
+# "airline stocks", "chip names": one part of the market, not the market.
+# "why are airline stocks ripping this morning?" was answered with the three
+# index closes and "the news lines give no reason for it" (2026-12-11).
+_SECTOR_OF_RE = re.compile(r"\b([a-z][a-z&.\-]{1,14})\s+(?:stocks|equities|names)\b", re.I)
+_NOT_A_SECTOR = frozenset(
+    "the us american all why are is do does did will have has r y how were was when most my our these those "
+    "global and but so of what which reason today now even just still like if that because cause yall guys "
+    "bro lol".split())
+
+
+def names_sector(asked: str) -> bool:
+    """A word in front of "stocks" that picks out a part of the market."""
+    return any(w.lower() not in _NOT_A_SECTOR for w in _SECTOR_OF_RE.findall(asked or ""))
 
 
 def asks_market(asked: str) -> bool:
     """The asker's words ask what the US market is doing now or why."""
     q = asked or ""
     return (bool(_MARKET_TODAY_RE.search(q)) and not _MARKET_OTHER_RE.search(q)
-            and not _CAUSE_MORE_RE.search(q) and not _CAUSE_PAST_RE.search(q) and not _STAT_RE.search(q))
+            and not _CAUSE_MORE_RE.search(q) and not _CAUSE_PAST_RE.search(q) and not _STAT_RE.search(q)
+            and not names_sector(q))
 
 
 def market_prefetch() -> list:
@@ -1755,6 +1769,29 @@ def _follow_up_route(question: str, turn: dict, kw: dict) -> Route | None:
                         r, asked, {"request": True, "domain": "league", "asked": facts,
                                    "members": ["ASKER"] if turn.get("about_asker") else []},
                         asker_manager=kw.get("asker_manager") or "")
+                r.reask, r.follow_up, r.force_fact = asked, _follow_up.COMPLAINT, True
+                return r
+    # Under a price-statistic answer, a reply that disputes a day
+    # ("Dec 3 was red", "Dec 2 closed 7393") computes the statistic again
+    # and posts the closes of the days it names (2026-12-11). On 12-10 the
+    # first such reply was read as a reaction and got a jab, and the next
+    # three answers argued one day's close from the model's reading of bars.
+    if turn.get("shape") == PRICE_HISTORY and turn.get("factual"):
+        from discord_bot import price_stats as _ps
+        asked = turn.get("asked") or ""
+        # (a complaint in other words is asked again by the branch below)
+        if asked and not _DEFERRAL_RE.match(asked) and _ps.pushback(own):
+            r = _classify(asked, carry=False, **kw)
+            if r.reason == "price statistic" and r.prefetch:
+                spec = dict(r.prefetch[0][1])
+                # the reply's own series when it names one ("SPY closed red")
+                other = _ps.symbol_of(own, named, lower=False)
+                if other and other[0] != spec.get("series"):
+                    spec.update(symbol=_ps._ROUTER_FORM.get(other[0], other[0]), series=other[0], name=other[1])
+                days = _ps.days_named(own)
+                if days:
+                    spec["days"] = days
+                r.prefetch = [(r.prefetch[0][0], spec)]
                 r.reask, r.follow_up, r.force_fact = asked, _follow_up.COMPLAINT, True
                 return r
     if kind == _follow_up.COMPLAINT and turn.get("factual"):

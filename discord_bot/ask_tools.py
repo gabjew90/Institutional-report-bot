@@ -1204,11 +1204,21 @@ async def _execute_price_history(args: dict) -> dict:
     if not start:
         from datetime import timedelta
         start = (datetime.utcnow() - timedelta(days=90)).strftime("%Y-%m-%d")
+    # Bars are fetched from a little before `start`, so the first bar asked
+    # for has a close before it to be measured against (bars_with_changes).
+    fetch_start = start
+    if not events and not ath:
+        from datetime import date as _date, timedelta
+        try:
+            fetch_start = (_date.fromisoformat(start[:10])
+                           - timedelta(days=_LEAD_DAYS.get(interval, 10))).isoformat()
+        except ValueError:
+            fetch_start = start
     try:
         # closes as printed: adjusted for splits, not for dividends, so a
         # level is the price of that day and a record high is the real one
         hist = await asyncio.to_thread(
-            _md.fetch_price_history, symbol, start, end, interval, False
+            _md.fetch_price_history, symbol, fetch_start, end, interval, False
         )
     except Exception as e:
         return {"status": "error",
@@ -1234,13 +1244,136 @@ async def _execute_price_history(args: dict) -> dict:
     if ath:
         return {"status": "ok", "symbol": symbol, **all_time_high(hist),
                 "as_of": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
+    points, window = bars_with_changes(hist, start[:10], interval)
+    if not points:
+        return {"status": "no_data", "symbol": symbol,
+                "error": f"no price history for {symbol} over that window: say so, never invent a series"}
+    from discord_bot import price_stats as _ps
+    # today's bar while its session runs: its close is a price, not a close
+    live = interval == "1d" and not end and _ps._in_session(symbol, str(points[-1]["date"]))
+    kept = newest_that_fit(points[-400:])
+    left_out = len(points) - len(kept)
+    # `points` is last: what describes the stretch must survive any clamp
     return {
         "status": "ok",
         "symbol": symbol,
         "interval": interval,
-        "points": hist[-400:],
-        "count": len(hist[-400:]),
+        "count": len(kept),
+        **({"window": window} if window else {}),
+        **({"last_bar_in_progress": True} if live else {}),
+        **({"points_left_out": (f"the {left_out} oldest bars, before {kept[0]['date']}, are not listed. "
+                                "`window` still covers the whole stretch. Ask again with a later `start` "
+                                "or a wider `interval` to see them")} if left_out else {}),
+        "computed_here": ("each point's change_pct is its close against the bar before it, and `window` "
+                          "is the stretch from the base close to the last close: quote these as they "
+                          "are, never work a change out from the bars"),
         "as_of": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "points": kept,
+    }
+
+
+# The bars a result may carry. The /ask loop cuts any tool result at 30,000
+# characters (bot._TOOL_RESULT_CHAR_CAP) from the end, and bars are oldest
+# first, so a long history reached the model without its newest bars: 10 of
+# the 50 logged price-history calls, 09-01 to 12-11. The newest bars that
+# fit are kept and the result says how many were left out.
+_POINTS_CHAR_BUDGET = 27_000
+
+
+def newest_that_fit(points: list[dict], budget: int = _POINTS_CHAR_BUDGET) -> list[dict]:
+    """The newest bars whose text fits `budget` characters, oldest first."""
+    used, n = 2, 0
+    for p in reversed(points):
+        size = len(str(p)) + 2
+        if used + size > budget and n:
+            break
+        used, n = used + size, n + 1
+    return points[len(points) - n:]
+
+
+# How far before `start` the bars are fetched, so the first bar asked for
+# has a close before it: a long weekend for daily bars, a few bars otherwise.
+_LEAD_DAYS = {"1d": 10, "1wk": 21, "1mo": 70}
+
+
+def _px(v):
+    """A price as it is quoted: cents, or six places under a dollar.
+    Yahoo's floats carry noise past that (7635.4702)."""
+    if v is None:
+        return None
+    v = float(v)
+    return round(v, 2) if abs(v) >= 1 else round(v, 6)
+
+
+def bars_with_changes(hist: list[dict], start: str, interval: str = "1d") -> tuple[list[dict], dict | None]:
+    """The bars from `start` on, each with its change against the bar
+    before it (and its weekday on daily bars), and the stretch as a whole:
+    the base close, the last close, the change between them, the high, the
+    low and how many bars closed up and down.
+
+    The model had been handed bare bars and did this arithmetic itself
+    (2026-12-10: a day's change given as +0.67%, its close against its own
+    open, where the close against the day before was +0.06%). A figure it
+    works out is in no payload, so 11 of the 29 logged answers built on raw
+    bars were then replaced by a web search (09-01 to 12-11). `hist` starts
+    a few bars before `start` (the executor's lead), which is where the
+    first bar's change and the base come from. On daily bars the base is
+    the last close on or before `start`, the rule of price_stats.change."""
+    from datetime import date as _date, timedelta
+    rows = [h for h in hist or [] if h.get("close") is not None and h.get("date")]
+    # A weekly or monthly bar is dated by its first day, so the bar that
+    # holds `start` is dated before it: the first bar kept is that one.
+    first = start
+    try:
+        if interval == "1wk":
+            first = (_date.fromisoformat(start) - timedelta(days=6)).isoformat()
+        elif interval == "1mo":
+            first = start[:8] + "01"
+    except ValueError:
+        pass
+    points, prev = [], None
+    for h in rows:
+        day = str(h["date"])[:10]
+        if day >= first:
+            p = {"date": day}
+            if interval == "1d":
+                try:
+                    p["weekday"] = _date.fromisoformat(day).strftime("%a")
+                except ValueError:
+                    pass
+            for k in ("open", "high", "low", "close"):
+                if h.get(k) is not None:
+                    p[k] = _px(h[k])
+            if h.get("volume") is not None:
+                p["volume"] = h["volume"]
+            if prev is not None and float(prev["close"]) > 0:
+                p["change_pct"] = round((float(h["close"]) / float(prev["close"]) - 1) * 100, 2)
+            points.append(p)
+        prev = h
+    if not points:
+        return [], None
+    # the base: on daily bars the last close on or before `start`, on weekly
+    # and monthly bars the period before the first one kept (the bar that
+    # holds `start` closes after it)
+    at = [h for h in rows if (str(h["date"])[:10] <= start if interval == "1d" else str(h["date"])[:10] < first)]
+    base = at[-1] if at else rows[0]
+    since = [h for h in rows if str(h["date"])[:10] > str(base["date"])[:10]]
+    if not since or float(base["close"]) <= 0:
+        return points, None
+    hi = max(since, key=lambda h: float(h.get("high") or h["close"]))
+    lo = min(since, key=lambda h: float(h.get("low") or h["close"]))
+    last = rows[-1]
+    # the bars after the base, each against the close before it
+    closes = [float(base["close"])] + [float(h["close"]) for h in since]
+    up = sum(1 for a, b in zip(closes, closes[1:]) if b > a)
+    down = sum(1 for a, b in zip(closes, closes[1:]) if b < a)
+    return points, {
+        "base_date": str(base["date"])[:10], "base_close": _px(base["close"]),
+        "last_date": str(last["date"])[:10], "last_close": _px(last["close"]),
+        "change_pct": round((float(last["close"]) / float(base["close"]) - 1) * 100, 2),
+        "high": _px(hi.get("high") or hi["close"]), "high_date": str(hi["date"])[:10],
+        "low": _px(lo.get("low") or lo["close"]), "low_date": str(lo["date"])[:10],
+        "bars": len(since), "bars_up": up, "bars_down": down,
     }
 
 
@@ -1305,7 +1438,15 @@ def _build_price_history_tool():
                     "time, or ANY correlation against another series. "
                     "Returns full OHLC — [{date, open, high, low, close, "
                     "volume}] oldest-first — so you can draw real "
-                    "candlesticks, not just a close line.\n\n"
+                    "candlesticks, not just a close line. Each point also "
+                    "carries `change_pct`, its close against the bar before "
+                    "it, and on daily bars its `weekday`. `window` is the "
+                    "stretch as a whole: the base close (the last one on or "
+                    "before `start`), the last close, the change between "
+                    "them, the high, the low and how many bars closed up and "
+                    "down. All of it is computed here: quote these figures "
+                    "and never work a change, a streak or a count out from "
+                    "the bars yourself.\n\n"
                     "Index tickers use the Yahoo caret form: ^GSPC "
                     "(S&P 500), ^NDX (Nasdaq 100), ^DJI, ^RUT, ^VIX. "
                     "Plain tickers for everything else (SPY, NVDA, BNO).\n\n"

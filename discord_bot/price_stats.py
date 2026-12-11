@@ -16,8 +16,8 @@ the model, which was handed raw bars or nothing.
 
 So the router reads the statistic and its window here (`parse`), the
 series is fetched once, the figure is computed here, and the lines are
-posted as written (discord_bot/answer_block.py). Three statistics, the
-ones the room has asked for:
+posted as written (discord_bot/answer_block.py). The statistics the
+room has asked for:
 
   average   an N-day or N-week moving average and where the price sits
             against it
@@ -25,6 +25,19 @@ ones the room has asked for:
             years, this year, this month, this week, since a date), with
             the window's high and low
   weekday   the average close-to-close move on one weekday over a period
+  streak    how many sessions, or how many of one weekday, in a row closed
+            red or green (2026-12-11)
+  count     how many of them closed red or green over a window
+
+On 2026-12-10 "how many red Thursdays in a row" was read off 70 raw daily
+bars by the model. Its draft gave Dec 3 as up 0.67% (the close against
+that day's open, where the close against the day before was +0.06%), the
+draft was replaced by a web search, and the posted answer called Nov 12
+green on a day the S&P 500 closed down 0.35%. The asker then said Dec 3
+had closed red, and three more answers argued it from the model's reading.
+A streak or a count is now computed here, the lines carry each session's
+change so the closes settle it, and a reply that disputes a day gets that
+day's closes posted (`days_named`, `pushback`, `day_closes`).
 
 Closes are split-adjusted and not dividend-adjusted, so a level is the
 price that printed and a return is the price return. Windows in days,
@@ -102,6 +115,35 @@ _NOT_PRICE_RE = re.compile(
     r"|my\s+(?:position|shares|account|port\w*|rank\w*)|rank(?:ing|ed|s)?)\b",
     re.I)
 _RANGE_RE = re.compile(r"\brange\b", re.I)
+# A streak or a count: a colour beside the kind of day ("red Thursdays"),
+# or after it behind a verb of closing ("days in a row has it closed red"),
+# and words that ask how many. "how many days until earnings, is it down
+# this week" names a day word and a colour and asks neither.
+_COLOURS = r"red|green|down|up|negative|positive|lower|higher|losing|winning"
+_RED_WORDS = frozenset(("red", "down", "negative", "lower", "losing"))
+_DAYS = r"days?|sessions?|closes?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?"
+_COLOUR_DAY_RE = re.compile(
+    rf"\b(?P<c1>{_COLOURS})\s+(?:\w+\s+)?(?P<d1>{_DAYS})\b"
+    rf"|\b(?P<d2>{_DAYS})\b.{{0,40}}?\b(?:clos(?:e|ed|es|ing)|been|finish(?:ed)?|end(?:ed)?|gone)\s+"
+    rf"(?:\w+\s+)?(?P<c2>{_COLOURS})\b", re.I | re.S)
+_ROW_RE = re.compile(r"\b(?:in\s+a\s+row|straight|consecutive(?:ly)?|back[\s-]*to[\s-]*back|streak)\b", re.I)
+_HOW_MANY_RE = re.compile(r"\bhow\s+(?:many|long)\b|\bstreak\b|\?", re.I)
+_COUNT_RE = re.compile(r"\bhow\s+many\b", re.I)
+# A day a reply names, and what makes the reply a dispute of the answer.
+_DAY_NAMED_RE = re.compile(
+    rf"\b{_MONTH_RE}\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?:,?\s*(20\d\d))?"
+    r"|\b(20\d\d)-(\d{2})-(\d{2})\b"
+    r"|(?<![\d/])(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?(?![\d/])"
+    r"|\b(yesterday)\b|\blast\s+(monday|tuesday|wednesday|thursday|friday)\b", re.I)
+# "was bright red", "closed green", "closed 7334". Not "is dec 16 a
+# holiday": a figure counts only as the close a day is said to have had.
+_DISPUTE_RE = re.compile(
+    rf"\b(?:was|is|were|closed|finished|ended)\b.{{0,24}}?\b(?:{_COLOURS}|flat)\b"
+    r"|\b(?:closed|finished|ended)\s+(?:the\s+day\s+)?(?:at\s+)?\$?\d", re.I | re.S)
+_RECOUNT_RE = re.compile(r"\b(?:check|look|count)\s+(?:it\s+|that\s+)?again\b|\brecount\b", re.I)
+MAX_DAYS = 3
+STREAK_LOOKBACK_DAYS = 400
+RECENT = 6
 
 _YTD_RE = re.compile(
     r"\b(?:ytd|year[\s-]*to[\s-]*date|this\s+year|on\s+the\s+year|for\s+the\s+year|so\s+far\s+this\s+year"
@@ -270,9 +312,10 @@ def _lower_symbol(q: str) -> str | None:
     return None
 
 
-def symbol_of(q: str, tickers: list[str] | None = None) -> tuple[str, str] | None:
+def symbol_of(q: str, tickers: list[str] | None = None, lower: bool = True) -> tuple[str, str] | None:
     """(Yahoo symbol, the name posted) for what the question is about: the
-    router's ticker, an index or coin by name, or a lowercase symbol."""
+    router's ticker, an index or coin by name, or a lowercase symbol
+    (`lower`: not in a reply's slang, where "bro" is a listed symbol)."""
     from discord_bot import ask_router as R
     for t in tickers or []:
         sym = _TICKER_SYMBOLS.get(t.upper(), t.upper())
@@ -283,7 +326,7 @@ def symbol_of(q: str, tickers: list[str] | None = None) -> tuple[str, str] | Non
     for rx, sym, name in _NAME_RES:
         if rx.search(q or ""):
             return sym, name
-    low = _lower_symbol(q)
+    low = _lower_symbol(q) if lower else None
     return (low, low) if low else None
 
 
@@ -296,6 +339,61 @@ def _average_asked(m: re.Match | None) -> bool:
     if m.group(2):
         return True
     return word not in ("moving", "ma") or (word == "ma" and int(m.group(1)) >= 5)
+
+
+def _streak_asked(q: str, today: date) -> dict | None:
+    """A streak ("how many red Thursdays in a row") or a count over a window
+    ("how many red days this month"), or None."""
+    m = _COLOUR_DAY_RE.search(q)
+    if not m or not _HOW_MANY_RE.search(q) or _NOT_PRICE_RE.search(q):
+        return None
+    colour = "red" if (m.group("c1") or m.group("c2")).lower() in _RED_WORDS else "green"
+    day = (m.group("d1") or m.group("d2")).lower().rstrip("s")
+    weekday = WEEKDAYS.index(day) if day in WEEKDAYS else None
+    if _ROW_RE.search(q):
+        return {"kind": "streak", "colour": colour, "weekday": weekday}
+    w = window(q, today)
+    if not w or not _COUNT_RE.search(q):
+        return None
+    return {"kind": "count", "colour": colour, "weekday": weekday, **w}
+
+
+def days_named(text: str, today: date | None = None) -> list[str]:
+    """The past days a reply names, as ISO dates, oldest first, at most
+    MAX_DAYS: "Dec 3", "12/3", "2026-12-03", "yesterday", "last Thursday"."""
+    today = today or _today()
+    out: list[str] = []
+    for m in _DAY_NAMED_RE.finditer(text or ""):
+        try:
+            if m.group(1):
+                d = date(int(m.group(3) or today.year), _month(m.group(1)), int(m.group(2)))
+                explicit = bool(m.group(3))
+            elif m.group(4):
+                d, explicit = date(int(m.group(4)), int(m.group(5)), int(m.group(6))), True
+            elif m.group(7):
+                yr = int(m.group(9) or today.year)
+                d = date(yr + 2000 if yr < 100 else yr, int(m.group(7)), int(m.group(8)))
+                explicit = bool(m.group(9))
+            elif m.group(10):
+                d, explicit = today - timedelta(days=1), True
+            else:
+                back = (today.weekday() - WEEKDAYS.index(m.group(11).lower())) % 7 or 7
+                d, explicit = today - timedelta(days=back), True
+        except ValueError:
+            continue
+        if d > today and not explicit:
+            d = d.replace(year=d.year - 1)
+        if d <= today and d.isoformat() not in out:
+            out.append(d.isoformat())
+    return sorted(out)[:MAX_DAYS]
+
+
+def pushback(own: str, today: date | None = None) -> bool:
+    """A reply under a price-statistic answer that disputes it: it names a
+    day beside a colour or a close, or asks for the count again. Read only
+    when the replied-to answer was one (ask_router._follow_up_route)."""
+    own = own or ""
+    return bool(_RECOUNT_RE.search(own) or (days_named(own, today) and _DISPUTE_RE.search(own)))
 
 
 def parse(q: str, tickers: list[str] | None = None, today: date | None = None) -> dict | None:
@@ -312,6 +410,11 @@ def parse(q: str, tickers: list[str] | None = None, today: date | None = None) -
         unit = "week" if (m.group(2) or "d").lower().startswith("w") else "day"
         ema = (m.group(3) or "").lower() == "exponential" or m.group(4).lower() == "ema"
         kind = {"kind": "average", "n": int(m.group(1)), "unit": unit, "ema": ema}
+    default = None
+    if kind is None:
+        kind = _streak_asked(q, today)
+        # a streak or a count with nothing named is the market's
+        default = ("^GSPC", "S&P 500") if kind else None
     if kind is None:
         wd = _WEEKDAY_RE.search(q)
         if wd and _AVG_WORD_RE.search(q) and _MOVE_WORD_RE.search(q):
@@ -331,7 +434,7 @@ def parse(q: str, tickers: list[str] | None = None, today: date | None = None) -
             kind ={"kind": "change", **w, "range_first": bool(_RANGE_RE.search(q))}
     if kind is None:
         return None
-    found = symbol_of(q, tickers)
+    found = symbol_of(q, tickers) or default
     if not found:
         return None
     # `series` is what Yahoo is asked for, `symbol` the router's ticker
@@ -417,9 +520,130 @@ def weekday_moves(bars: list[dict], weekday: int, start: str, end: str | None = 
             "first_day": moves[0][0], "last_day": moves[-1][0]}
 
 
+def sessions(bars: list[dict], weekday: int | None = None) -> list[dict]:
+    """Each session with its close against the session before it, oldest
+    first, kept to one weekday (0 = Monday) when given. `sign` is read
+    from the closes, not from the rounded percentage."""
+    out = []
+    for prev, cur in zip(bars, bars[1:]):
+        day = str(cur["date"])[:10]
+        if weekday is not None and date.fromisoformat(day).weekday() != weekday:
+            continue
+        before, close = float(prev["close"]), float(cur["close"])
+        if before <= 0:
+            continue
+        out.append({"date": day, "close": round(close, 2), "prev_date": str(prev["date"])[:10],
+                    "prev_close": round(before, 2), "pct": round((close / before - 1) * 100, 2),
+                    "sign": (close > before) - (close < before)})
+    return out
+
+
+def _run(rows: list[dict], sign: int) -> int:
+    """How many rows at the end carry `sign`."""
+    n = 0
+    for r in reversed(rows):
+        if r["sign"] != sign:
+            break
+        n += 1
+    return n
+
+
+def _span(rows: list[dict]) -> dict:
+    return {"count": len(rows), "from": rows[0]["date"], "to": rows[-1]["date"]} if rows else {"count": 0}
+
+
+def _skipped(rows: list[dict], weekday: int | None) -> list[str]:
+    """The weeks a weekday had no session between the first and last row."""
+    if weekday is None or len(rows) < 2:
+        return []
+    have = {r["date"] for r in rows}
+    d, last, out = date.fromisoformat(rows[0]["date"]), date.fromisoformat(rows[-1]["date"]), []
+    while d < last:
+        d += timedelta(days=7)
+        if d.isoformat() not in have and d < last:
+            out.append(d.isoformat())
+    return out
+
+
+def _split_live(bars: list[dict], rows: list[dict], live: bool) -> tuple[list[dict], dict | None]:
+    """The rows that have closed, and today's row when its session is open."""
+    if live and rows and rows[-1]["date"] == str(bars[-1]["date"])[:10]:
+        return rows[:-1], rows[-1]
+    return rows, None
+
+
+def streak(bars: list[dict], colour: str, weekday: int | None = None, live: bool = False) -> dict:
+    """How many sessions in a row (of one weekday when given) closed red or
+    green, ending at the last one that has closed. A session still open
+    (`live`) is reported apart and not counted. A flat close ends both."""
+    rows, today_row = _split_live(bars, sessions(bars, weekday), live)
+    if not rows:
+        return {"error": "no such session in the history"}
+    want = -1 if colour == "red" else 1
+    n = _run(rows, want)
+    out = {"count": n, "last_date": rows[-1]["date"], "last": rows[-1],
+           "recent": list(reversed(rows[-RECENT:])), "skipped": _skipped(rows[-RECENT:], weekday),
+           "today": today_row, "reaches_start": n == len(rows)}
+    if n:
+        out["run"] = _span(rows[-n:])
+    else:
+        # what ended it, and the run of the asked colour before that
+        k = _run(rows, rows[-1]["sign"])
+        out["other"] = {**_span(rows[-k:]), "sign": rows[-1]["sign"]}
+        earlier = rows[:-k]
+        m = _run(earlier, want)
+        if m:
+            out["before"] = _span(earlier[-m:])
+    return out
+
+
+def count(bars: list[dict], colour: str, weekday: int | None = None, *, start: str | None = None,
+          end: str | None = None, last: int | None = None, live: bool = False) -> dict:
+    """How many sessions (of one weekday when given) closed red or green in
+    a window: from `start` on, through `end`, or the last `last` of them."""
+    rows, today_row = _split_live(bars, sessions(bars, weekday), live and not end)
+    if end:
+        rows = [r for r in rows if r["date"] <= end]
+    if last:
+        rows = rows[-last:]
+    elif start:
+        rows = [r for r in rows if r["date"] >= start]
+    if not rows:
+        return {"error": "no such session in that window's history"}
+    red, green = sum(1 for r in rows if r["sign"] < 0), sum(1 for r in rows if r["sign"] > 0)
+    return {"count": red if colour == "red" else green, "total": len(rows), "red": red, "green": green,
+            "first_day": rows[0]["date"], "last_date": rows[-1]["date"],
+            "recent": list(reversed(rows[-RECENT:])), "skipped": _skipped(rows[-RECENT:], weekday),
+            "today": today_row}
+
+
+def day_closes(bars: list[dict], days: list[str], live: bool = False) -> list[dict]:
+    """One row per named day: its close against the session before it with
+    the day's open, low and high, or the last close before it when the day
+    had no session. A day before the history is left out."""
+    by_date = {r["date"]: r for r in sessions(bars)}
+    raw = {str(b["date"])[:10]: b for b in bars}
+    last = str(bars[-1]["date"])[:10] if bars else ""
+    out = []
+    for day in days or []:
+        row = by_date.get(day)
+        if row:
+            b = raw[day]
+            out.append({**row, **{k: round(float(b[k]), 2) for k in ("open", "high", "low") if b.get(k) is not None},
+                        "open_session": bool(live and day == last)})
+            continue
+        earlier = [r for r in by_date.values() if r["date"] < day]
+        if earlier and day <= last:
+            out.append({"date": day, "no_session": True, "prev_date": earlier[-1]["date"],
+                        "prev_close": earlier[-1]["close"]})
+    return out
+
+
 def _fetch_from(spec: dict, today: date) -> tuple[str, str]:
     """(start date, interval) that holds every bar the statistic needs."""
     kind = spec["kind"]
+    if kind == "streak":
+        return (today - timedelta(days=STREAK_LOOKBACK_DAYS)).isoformat(), "1d"
     if kind == "average":
         if spec["unit"] == "week":
             return (today - timedelta(days=int(spec["n"] * 7 * (4 if spec.get("ema") else 1.1)) + 21)).isoformat(), "1wk"
@@ -450,10 +674,17 @@ async def _execute_price_stats(args: dict) -> dict:
     from report import market_data as _md
     spec = dict(args or {})
     symbol = str(spec.get("series") or spec.get("symbol") or "").upper()
-    if not symbol or spec.get("kind") not in ("average", "change", "weekday"):
+    if not symbol or spec.get("kind") not in ("average", "change", "weekday", "streak", "count"):
         return {"status": "error", "error": "no statistic to compute"}
     today = _today()
     start, interval = _fetch_from(spec, today)
+    # the days a reply disputes: the history must reach the session before each
+    days = [d for d in (spec.get("days") or []) if re.match(r"^\d{4}-\d{2}-\d{2}$", str(d))][:MAX_DAYS]
+    try:
+        if days and interval == "1d":
+            start = min(start, (date.fromisoformat(min(days)) - timedelta(days=12)).isoformat())
+    except ValueError:
+        days = []
     try:
         hist = await asyncio.to_thread(_md.fetch_price_history, symbol, start, None, interval, False)
     except Exception as e:
@@ -462,8 +693,14 @@ async def _execute_price_stats(args: dict) -> dict:
     if not bars:
         return {"status": "no_data", "symbol": symbol,
                 "error": f"no price history for {symbol}: say so, never fill in a figure"}
+    live = interval == "1d" and not spec.get("end") and _in_session(symbol, str(bars[-1]["date"])[:10])
     if spec["kind"] == "average":
         stat = moving_average(bars, int(spec["n"]), bool(spec.get("ema")))
+    elif spec["kind"] == "streak":
+        stat = streak(bars, spec.get("colour") or "red", spec.get("weekday"), live)
+    elif spec["kind"] == "count":
+        stat = count(bars, spec.get("colour") or "red", spec.get("weekday"), start=spec.get("start"),
+                     end=spec.get("end"), last=spec.get("sessions"), live=live)
     elif spec["kind"] == "weekday":
         stat = weekday_moves(bars, int(spec["weekday"]), spec["start"], spec.get("end"))
     else:
@@ -472,7 +709,9 @@ async def _execute_price_stats(args: dict) -> dict:
     if stat.get("error"):
         return {"status": "no_data", "symbol": symbol, "error": stat["error"]}
     last_date = stat.get("last_date") or str(bars[-1]["date"])[:10]
+    closes = day_closes(bars, days, live) if days and interval == "1d" else []
     return {"status": "ok", **spec, "series": symbol, "name": spec.get("name") or symbol, **stat,
+            **({"day_closes": closes} if closes else {}),
             "in_session": interval == "1d" and not spec.get("end") and _in_session(symbol, last_date),
             "how_computed": ("computed by the system from Yahoo's daily closes, adjusted for splits and "
                              "not for dividends"),
@@ -497,11 +736,126 @@ def _vs(pct: float) -> str:
     return f"**{abs(pct):.1f}% {'above' if pct > 0 else 'below'}**"
 
 
+def _wday(iso: str, today: date) -> str:
+    return f"{date.fromisoformat(iso[:10]):%a} " + _day(iso, today)
+
+
+def _moved(pct: float, sign: int) -> str:
+    return "flat" if sign == 0 else f"{'up' if sign > 0 else 'down'} **{abs(pct):.2f}%**"
+
+
+def _kind_of_day(r: dict, n: int) -> str:
+    """"Thursdays", "sessions", or "days" for a coin, which has no session."""
+    wd = r.get("weekday")
+    coin = str(r.get("series") or r.get("symbol") or "").endswith("-USD")
+    word = WEEKDAYS[wd].capitalize() if wd is not None else "day" if coin else "session"
+    return word + ("" if n == 1 else "s")
+
+
+def whole(r: dict) -> bool:
+    """The lines are the whole reply: their first line is the answer, and
+    a disputed day is settled by its closes, not by a sentence above them."""
+    return r.get("kind") in ("streak", "count") or bool(r.get("day_closes"))
+
+
+def day_lines(r: dict, today: date) -> list[str]:
+    """The closes of the days a reply disputes."""
+    sym, name, out = r.get("series") or r["symbol"], r.get("name") or r.get("series") or r["symbol"], []
+    for d in r.get("day_closes") or []:
+        if d.get("no_session"):
+            out.append(f"→ **{name}** had no session on {_wday(d['date'], today)}. The close before it was "
+                       f"**{_money(d['prev_close'], sym)}** on {_day(d['prev_date'], today)}")
+            continue
+        verb = "is at" if d.get("open_session") else "closed at"
+        line = (f"→ **{name}** {verb} **{_money(d['close'], sym)}** on {_wday(d['date'], today)}, "
+                f"{_moved(d['pct'], d['sign'])} from **{_money(d['prev_close'], sym)}** at the "
+                f"{_day(d['prev_date'], today)} close")
+        if all(d.get(k) is not None for k in ("open", "low", "high")) and not d.get("open_session"):
+            line += (f". Open {_money(d['open'], sym)}, low {_money(d['low'], sym)}, "
+                     f"high {_money(d['high'], sym)}")
+        out.append(line)
+    return out
+
+
+def _recent_line(r: dict, today: date) -> list[str]:
+    rows = r.get("recent") or []
+    if len(rows) < 2:
+        return []
+    line = (f"→ Last {len(rows)} {_kind_of_day(r, len(rows))}, each close against the one "
+            "before it: " + ", ".join(f"{_day(x['date'], today)} **{x['pct']:+.2f}%**" for x in rows))
+    if r.get("skipped"):
+        line += ". No session on " + " or ".join(_wday(d, today) for d in r["skipped"])
+    return [line]
+
+
+def _today_line(r: dict, today: date) -> list[str]:
+    t = r.get("today")
+    if not t:
+        return []
+    coin = str(r.get("series") or r.get("symbol") or "").endswith("-USD")
+    return [f"→ Today, {_wday(t['date'], today)}, is {_moved(t['pct'], t['sign'])} "
+            + ("so far (the day closes at midnight UTC)" if coin else "with the session open")
+            + ", so it is not counted"]
+
+
+def streak_lines(r: dict, today: date) -> list[str]:
+    name, wd, n = r.get("name") or r["symbol"], r.get("weekday"), r["count"]
+    colour = r.get("colour") or "red"
+    if n:
+        run = r["run"]
+        at_least = "at least " if r.get("reaches_start") else ""
+        tail = (f", {_day(run['from'], today)} to {_day(run['to'], today)}" if n > 1
+                else f": {_day(run['to'], today)}, {_moved(r['last']['pct'], r['last']['sign'])}")
+        on = "on " if wd is not None else ""
+        lines = [f"→ **{name}** has closed {colour} {on}{at_least}**{n}** {_kind_of_day(r, n)} in a row{tail}"]
+    else:
+        last, other = r["last"], r.get("other") or {}
+        on = "on " if wd is not None else ""
+        head = f"→ **{name}** has closed {colour} {on}**0** {_kind_of_day(r, 2)} in a row: "
+        if other.get("count", 1) > 1:
+            word = "flat" if other.get("sign") == 0 else "green" if other.get("sign", 0) > 0 else "red"
+            lines = [head + f"the last **{other['count']}** closed {word}, {_day(other['from'], today)} to "
+                     f"{_day(other['to'], today)}"]
+        else:
+            sym = r.get("series") or r["symbol"]
+            lines = [head + f"the last one, {_day(last['date'], today)}, closed {_moved(last['pct'], last['sign'])} "
+                     f"(**{_money(last['prev_close'], sym)}** at the {_day(last['prev_date'], today)} close to "
+                     f"**{_money(last['close'], sym)}**)"]
+            b = r.get("before")
+            if b and b["count"] > 1:
+                lines.append(f"→ The **{b['count']}** {_kind_of_day(r, b['count'])} before it closed {colour}, "
+                             f"{_day(b['from'], today)} to {_day(b['to'], today)}")
+            elif b:
+                lines.append(f"→ The one before it, {_day(b['to'], today)}, closed {colour}")
+    return lines + _recent_line(r, today) + _today_line(r, today)
+
+
+def count_lines(r: dict, today: date) -> list[str]:
+    name, wd, colour = r.get("name") or r["symbol"], r.get("weekday"), r.get("colour") or "red"
+    other = "green" if colour == "red" else "red"
+    span = (f"{_day(r['first_day'], today)} to {_day(r['last_date'], today)}" if r["total"] > 1
+            else _day(r["last_date"], today))
+    flat = r["total"] - r["red"] - r["green"]
+    lines = [f"→ **{name}** closed {colour} on **{r['count']}** of {r['total']} {_kind_of_day(r, r['total'])} "
+             f"{r.get('label') or ''}".rstrip() + f" ({span}), {other} on {r[other]}"
+             + (f", flat on {flat}" if flat else "")]
+    return lines + _recent_line(r, today) + _today_line(r, today)
+
+
 def block_lines(r: dict, today: date | None = None) -> list[str]:
-    """The answer's lines (discord_bot/answer_block.py)."""
+    """The answer's lines (discord_bot/answer_block.py). The closes of a
+    disputed day lead: they are what the reply asked to see."""
     today = today or _today()
+    return day_lines(r, today) + _stat_lines(r, today)
+
+
+def _stat_lines(r: dict, today: date) -> list[str]:
     sym = r.get("series") or r["symbol"]
     name = r.get("name") or sym
+    if r["kind"] == "streak":
+        return streak_lines(r, today)
+    if r["kind"] == "count":
+        return count_lines(r, today)
     now = "now" if r.get("in_session") else f"at the {_day(r['last_date'], today)} close" if r.get("last_date") else ""
     if r["kind"] == "average":
         word = "exponential moving average" if r.get("ema") else "moving average"

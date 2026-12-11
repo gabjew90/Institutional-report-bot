@@ -74,3 +74,22 @@ def test_an_arrow_left_empty_goes():
 def test_a_denial_at_the_end_of_an_evidence_sentence_counts():
     assert A.supported("stake", "The filing says the fund holds no equity stake.")
     assert A.supported("deal", "The company hasn't signed a deal.")
+
+
+def test_a_denial_of_something_announced_is_read_whatever_the_thing_is():
+    """2026-12-10 18:50: a member posted that a company was raising $70B in
+    debt (CNBC had reported it was tapping the debt market for $70B to $80B),
+    the asker asked whether that was announced, and the answer denied it from
+    a news search that had returned only the company's earnings."""
+    s = "No $70 billion debt raise was announced, total debt sits at **$57.2 billion** on the balance sheet."
+    assert A.denials("→ " + s) == [(s, "announced")]
+    ev = "2026-12-09: the company beat on EPS and raised its AI revenue outlook (PR Newswire). debt $57.2B"
+    out, cut = A.check("→ **AVGO** reported Dec 9 after the close.\n\n→ " + s, ev)
+    assert cut == [s] and out == "→ **AVGO** reported Dec 9 after the close."
+    # evidence that says the same of the same verb backs it
+    assert A.check(s, "The company said no debt offering has been announced.")[1] == []
+    assert not A.supported("announced", "The $70 billion raise was announced on Thursday.")
+    assert A.denials("No new buyback has been officially confirmed.")[0][1] == "confirmed"
+    for ok in ("No changes were made to the outlook.", "No bank note covers the name.",
+               "The raise was announced on Dec 9."):
+        assert A.denials(ok) == [], ok

@@ -4897,3 +4897,43 @@ alarms, against 33 with 2). The stored verdicts through 12-11 are 3.8 Flash's an
 
 Recorded in the owner decisions: a dearer model for any feature, and any paid comparison run, is his call
 first. The comparison was not run.
+
+
+## 2026-12-11: the nightly list of 12-10 and 12-11 (owner: "Proceed")
+
+Three flagged answers, each with a cause in code, each fixed with a replay test. 81 findings in the registry.
+
+**Red Thursdays (12-10 16:50, three answers flagged wrong).** The asker was wrong about the day and the bot was
+wrong about another. Yahoo's S&P 500 closes: Dec 2 7,401.26, Dec 3 7,405.98 (+0.06%), so Dec 3 was green by a
+hair. The posted answer also said "Nov 12 green", and Nov 12 closed down 0.35%. The asker's sense was right in
+substance: five red Thursdays in a row to Nov 19, then +0.06%. How it went wrong: the model read 70 raw bars,
+gave Dec 3 as +0.67% (close against that day's open), that figure was in no payload, so the draft was replaced
+by a web search, and the search's list of Thursdays was wrong. The first "Dec 3 was red" reply was read as a
+reaction and got a jab.
+
+Built: a streak and a count in `price_stats` (posted by code, the whole reply), the closes of a day a reply
+disputes, and the reply route that asks the statistic again. The wording is rare: one question in 1,190. The
+part with reach is the price tool: 29 logged answers were built on raw bars, 11 of them replaced by a web
+search, and 10 of 50 price-history calls lost their newest bars to the 30,000-character cut. Each bar now
+carries its change and weekday, `window` sums up the stretch, and the newest bars are the ones kept.
+
+**Airline stocks (12-11 13:09, mocked).** "why are airline stocks ripping this morning?" matched the
+market-today route on "stocks ... ripping" and got the three index closes. One such question in 1,190. A word
+in front of "stocks" that is not filler now keeps it off that route. Harness after: oil down 6%, jet fuel,
+UAL, AAL and LUV, with sources and the index line above.
+
+**Broadcom's debt (12-10 18:50, asked again).** A member posted "Avgo raising 70b in debt", the asker replied
+"when was this announced" and got the earnings rundown. Asked again directly, the bot said "No $70 billion debt
+raise was announced". CNBC had reported Broadcom was tapping the debt market for $70 to $80 billion (Newsquawk's
+headline of that report, found by a web search on 12-11). The denial check did not read the sentence, because a
+debt raise is not in its list of things denied. It now reads "no ... was announced" whatever the thing is. Not
+built: searching for the claim in the message replied to, which is what would have answered the first question.
+That is the second reported story missed or denied (11-24 was the first) and is registered as unbuilt.
+
+Checks: 0 of 1,155 logged routes change. Full tests and fast smokes pass. Harness on the worker from a copy:
+the streak, two disputed-day replies, the airline question, and one answer where the model read the price
+tool (figures 2 of 2 sourced, no web retry).
+
+Not built, by choice: weeks and months in a row, "each day this week" as a list, and "the last time X closed
+above a level". None has been asked. The last one showed up in my own harness question and the model needed two
+calls for it.

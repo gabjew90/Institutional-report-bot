@@ -73,6 +73,9 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
     elif tool == "price_stats":
         from discord_bot import price_stats
         lines = price_stats.block_lines(result, today)
+        # a streak or a count leads with the answer, and a disputed day is
+        # settled by its closes (2026-12-11)
+        whole = price_stats.whole(result)
     elif tool == "lookup_fantasy_league" and result.get("table"):
         # standings, remaining schedules and playoff odds (2026-11-19)
         from discord_bot import league_lines

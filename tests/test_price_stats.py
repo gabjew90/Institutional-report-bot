@@ -236,3 +236,199 @@ def test_the_answer_block_posts_the_lines_and_drops_an_opening_with_its_own_figu
     out, _ = A.compose("→ QQQ averages **-1.9%** on Thursdays.", [blk], "average qqq return on Thursdays")
     assert "-1.9%" not in out and blk["lines"][1] in out
     assert A.build("price_stats", {"status": "no_data", "error": "x"}, TODAY) is None
+
+
+# ------------------------------------------- streaks, counts, disputed days
+# 2026-12-11. The closes are the S&P 500's as Yahoo had them that day.
+
+D10 = date(2026, 12, 10)
+SPX = [("2026-10-14", 7690.00), ("2026-10-15", 7712.00), ("2026-10-21", 7757.17), ("2026-10-22", 7663.43),
+       ("2026-10-28", 7743.98), ("2026-10-29", 7720.39), ("2026-11-04", 7688.62), ("2026-11-05", 7353.73),
+       ("2026-11-11", 7619.38), ("2026-11-12", 7592.40), ("2026-11-18", 7323.63), ("2026-11-19", 7175.83),
+       ("2026-11-25", 7182.78), ("2026-11-27", 7297.49), ("2026-12-01", 7404.20), ("2026-12-02", 7401.26),
+       ("2026-12-03", 7405.98), ("2026-12-04", 7297.07), ("2026-12-09", 7258.07), ("2026-12-10", 7109.10)]
+
+
+def _spx(rows=SPX):
+    return [{"date": d, "open": c - 10, "high": c + 20, "low": c - 30, "close": c} for d, c in rows]
+
+
+@pytest.mark.parametrize("q, tickers, want", [
+    ("how many red Thursdays in a row", [],
+     {"series": "^GSPC", "name": "S&P 500", "kind": "streak", "colour": "red", "weekday": 3}),
+    ("how many days in a row has SPY closed red", ["SPY"],
+     {"series": "SPY", "kind": "streak", "colour": "red", "weekday": None}),
+    ("is this the third green friday in a row?", [], {"kind": "streak", "colour": "green", "weekday": 4}),
+    ("what's the red day streak on qqq", [], {"series": "QQQ", "kind": "streak", "colour": "red"}),
+    ("how many red thursdays this year", [],
+     {"kind": "count", "colour": "red", "weekday": 3, "start": "2026-01-01", "label": "this year"}),
+    ("how many green days this month for NVDA", ["NVDA"],
+     {"series": "NVDA", "kind": "count", "colour": "green", "weekday": None, "start": "2026-12-01"}),
+])
+def test_a_streak_or_a_count_is_read_from_the_question(q, tickers, want):
+    spec = P.parse(q, tickers, D10)
+    assert spec and {k: spec.get(k) for k in want} == want, spec
+
+
+@pytest.mark.parametrize("q", [
+    "third red thursday in a row lol",                       # a remark asks nothing
+    "how many red days in a row have i had",                 # the asker's own record
+    "how many days until earnings, is it down this week",    # a day word and a colour, neither asked
+    "how many red days",                                     # a count with no window
+    "just to set the record straight I have not wiped them yet",
+])
+def test_what_is_not_a_streak_question(q):
+    spec = P.parse(q, [], D10)
+    assert not spec or spec["kind"] not in ("streak", "count"), spec
+
+
+def test_the_streak_ends_at_the_last_close_and_today_is_apart():
+    # Thursday Dec 10 with the session open: the day itself is not counted
+    s = P.streak(_spx(), "red", 3, live=True)
+    assert s["count"] == 0 and s["last"]["date"] == "2026-12-03" and s["last"]["pct"] == 0.06
+    assert s["other"] == {"count": 1, "from": "2026-12-03", "to": "2026-12-03", "sign": 1}
+    assert s["before"] == {"count": 5, "from": "2026-10-22", "to": "2026-11-19"}
+    assert s["today"]["date"] == "2026-12-10" and s["today"]["pct"] == -2.05
+    assert [r["date"] for r in s["recent"]][:3] == ["2026-12-03", "2026-11-19", "2026-11-12"]
+    assert s["skipped"] == ["2026-11-26"]                    # Thanksgiving had no session
+    # after the close the same day counts
+    closed = P.streak(_spx(), "red", 3)
+    assert closed["count"] == 1 and closed["run"]["to"] == "2026-12-10" and closed["today"] is None
+    # every session, not one weekday: Dec 4, Dec 9 and Dec 10 closed lower
+    assert P.streak(_spx(), "red")["count"] == 3
+    assert P.streak(_spx(), "green", 3)["count"] == 0
+    assert P.streak(_spx(SPX[:1]), "red", 3) == {"error": "no such session in the history"}
+    # a run that reaches the first bar is a floor, not the count
+    assert P.streak(_spx(SPX[2:12]), "red", 3)["reaches_start"] is True
+
+
+def test_a_count_over_a_window():
+    c = P.count(_spx(), "red", 3, start="2026-11-01", live=True)
+    assert (c["count"], c["total"], c["red"], c["green"]) == (3, 4, 3, 1)
+    assert (c["first_day"], c["last_date"]) == ("2026-11-05", "2026-12-03") and c["today"]["date"] == "2026-12-10"
+    assert P.count(_spx(), "green", None, last=3)["count"] == 0
+    assert P.count(_spx(), "red", 3, start="2027-01-01") == {"error": "no such session in that window's history"}
+    # a reply's slang is not a symbol: only a ticker the router read or an index by name
+    assert P.symbol_of("dec 3 was red bro", [], lower=False) is None
+    assert P.symbol_of("the nasdaq closed red dec 3", [], lower=False) == ("^IXIC", "Nasdaq Composite")
+
+
+def test_the_days_a_reply_names_and_whether_it_disputes_the_answer():
+    assert P.days_named("Dec 2, Spx closed 7393. Dec 3, Spx closed 7334", D10) == ["2026-12-02", "2026-12-03"]
+    assert P.days_named("December 3 was bright red", D10) == ["2026-12-03"]
+    assert P.days_named("12/3 and 2026-11-19, also yesterday and last thursday", D10) == [
+        "2026-11-19", "2026-12-03", "2026-12-09"]
+    assert P.days_named("dec 24 will be red", D10) == ["2025-12-24"]     # no year: the last such day
+    assert P.days_named("feb 31 was red", D10) == []
+    assert P.pushback("December 3 was bright red. Are you serious", D10)
+    assert P.pushback("Dec 2, Spx closed 7393. Dec 3, Spx closed 7334", D10)
+    assert P.pushback("count again", D10)
+    assert not P.pushback("lol ok", D10) and not P.pushback("what happens on dec 16", D10)
+    assert not P.pushback("is dec 16 a holiday", D10) and not P.pushback("was nov 26 a half day", D10)
+
+
+def test_the_closes_of_a_disputed_day():
+    rows = P.day_closes(_spx(), ["2026-12-02", "2026-12-03", "2026-11-26", "2026-01-05"])
+    assert [r["date"] for r in rows] == ["2026-12-02", "2026-12-03", "2026-11-26"]    # nothing before the history
+    assert rows[1] == {"date": "2026-12-03", "close": 7405.98, "prev_date": "2026-12-02", "prev_close": 7401.26,
+                       "pct": 0.06, "sign": 1, "open": 7395.98, "high": 7425.98, "low": 7375.98,
+                       "open_session": False}
+    assert rows[2] == {"date": "2026-11-26", "no_session": True, "prev_date": "2026-11-25", "prev_close": 7182.78}
+
+
+def test_the_lines_of_a_streak_a_count_and_a_disputed_day():
+    base = {"status": "ok", "symbol": "^GSPC", "series": "^GSPC", "name": "S&P 500", "kind": "streak",
+            "colour": "red", "weekday": 3}
+    live = {**base, **P.streak(_spx(), "red", 3, live=True)}
+    assert P.block_lines(live, D10) == [
+        "→ **S&P 500** has closed red on **0** Thursdays in a row: the last one, Dec 3, closed up **0.06%** "
+        "(**7,401.26** at the Dec 2 close to **7,405.98**)",
+        "→ The **5** Thursdays before it closed red, Oct 22 to Nov 19",
+        "→ Last 6 Thursdays, each close against the one before it: Dec 3 **+0.06%**, Nov 19 **-2.02%**, "
+        "Nov 12 **-0.35%**, Nov 5 **-4.36%**, Oct 29 **-0.30%**, Oct 22 **-1.21%**. No session on Thu Nov 26",
+        "→ Today, Thu Dec 10, is down **2.05%** with the session open, so it is not counted"]
+    every = {**base, "weekday": None, **P.streak(_spx(), "red")}
+    assert P.block_lines(every, D10)[0] == "→ **S&P 500** has closed red **3** sessions in a row, Dec 4 to Dec 10"
+    one = {**base, **P.streak(_spx(), "red", 3)}
+    assert P.block_lines(one, D10)[0] == "→ **S&P 500** has closed red on **1** Thursday in a row: Dec 10, down **2.05%**"
+    cnt = {**base, "kind": "count", "label": "since the start of November",
+           **P.count(_spx(), "red", 3, start="2026-11-01")}
+    assert P.block_lines(cnt, D10)[0] == ("→ **S&P 500** closed red on **4** of 5 Thursdays since the start of "
+                                          "November (Nov 5 to Dec 10), green on 1")
+    # the closes of the days a reply named lead, and the block is the whole reply
+    disputed = {**live, "day_closes": P.day_closes(_spx(), ["2026-12-03", "2026-11-26"])}
+    lines = P.block_lines(disputed, D10)
+    assert lines[0] == ("→ **S&P 500** closed at **7,405.98** on Thu Dec 3, up **0.06%** from **7,401.26** at the "
+                        "Dec 2 close. Open 7,395.98, low 7,375.98, high 7,425.98")
+    assert lines[1] == "→ **S&P 500** had no session on Thu Nov 26. The close before it was **7,182.78** on Nov 25"
+    assert lines[2:] == P.block_lines(live, D10)
+    for res in (live, cnt, disputed):
+        assert A.build("price_stats", res, D10)["whole"] is True
+    # a coin has days, not sessions
+    coin = {**every, "series": "BTC-USD", "symbol": "BTC", "name": "Bitcoin"}
+    assert P.block_lines(coin, D10)[0].startswith("→ **Bitcoin** has closed red **3** days in a row")
+    for line in lines + P.block_lines(cnt, D10):
+        assert "\u2014" not in line and ";" not in line
+
+
+def test_execute_computes_a_streak_and_the_days_a_reply_named(monkeypatch):
+    from report import market_data
+    seen = []
+
+    def fake(symbol, start, end=None, interval="1d", adjust=True):
+        seen.append((symbol, start, interval, adjust))
+        return _spx()
+
+    monkeypatch.setattr(market_data, "fetch_price_history", fake)
+    monkeypatch.setattr(P, "_today", lambda: D10)
+    monkeypatch.setattr(P, "_in_session", lambda symbol, last: True)
+    spec = P.parse("how many red Thursdays in a row", [], D10)
+    r = asyncio.run(P._execute_price_stats({**spec, "days": ["2026-12-03", "not a date"]}))
+    assert r["status"] == "ok" and r["count"] == 0 and r["today"]["date"] == "2026-12-10"
+    assert [d["date"] for d in r["day_closes"]] == ["2026-12-03"]
+    assert seen == [("^GSPC", "2025-11-05", "1d", False)]
+    # a named day older than the statistic's own history widens the fetch
+    asyncio.run(P._execute_price_stats({**spec, "days": ["2025-06-02"]}))
+    assert seen[-1][1] == "2025-05-21"
+
+
+# ------------------------------------- a pushback under a statistic's answer
+
+def _stat_turn(asked="how many red Thursdays in a row"):
+    return {"shape": R.PRICE_HISTORY, "tickers": [], "asked": asked, "factual": True}
+
+
+def _reply_to_bot(own):
+    return ("[MESSAGE BEING REPLIED TO — from omniwiz — user_id 1]\n\"→ **S&P 500** has closed red on **0** "
+            f"Thursdays in a row\"\n\n[Alex's message to you]\n{own}")
+
+
+@pytest.mark.parametrize("own, days", [
+    ("December 3 was bright red. Are you serious", ["2026-12-03"]),
+    ("Dec 2, Spx closed 7393. Dec 3, Spx closed 7334", ["2026-12-02", "2026-12-03"]),
+    ("Why don't you just admit you're wrong and that December 3 was red", ["2026-12-03"]),
+    ("count again", None),
+])
+def test_a_reply_that_disputes_a_statistic_computes_it_again_with_the_days_it_names(monkeypatch, own, days):
+    monkeypatch.setattr(P, "_today", lambda: D10)
+    r = R.classify(_reply_to_bot(own), turn=_stat_turn())
+    assert r.shape == R.PRICE_HISTORY and r.reason == "price statistic", (r.shape, r.reason)
+    spec = r.prefetch[0][1]
+    assert (spec["kind"], spec["series"], spec.get("days")) == ("streak", "^GSPC", days)
+    assert r.reask == "how many red Thursdays in a row" and r.follow_up == "complaint" and r.force_fact
+
+
+def test_a_dispute_that_names_another_series_is_computed_on_it(monkeypatch):
+    monkeypatch.setattr(P, "_today", lambda: D10)
+    r = R.classify(_reply_to_bot("QQQ closed red on Dec 3"), turn=_stat_turn())
+    assert r.prefetch[0][1]["series"] == "QQQ" and r.prefetch[0][1]["days"] == ["2026-12-03"]
+
+
+def test_a_reply_that_disputes_nothing_is_not_asked_again(monkeypatch):
+    monkeypatch.setattr(P, "_today", lambda: D10)
+    for own in ("lol ok", "what about nvda earnings"):
+        r = R.classify(_reply_to_bot(own), turn=_stat_turn())
+        assert not r.reask, (own, r.reason)
+    # under an answer that was not a statistic the branch stands down
+    turn = {"shape": R.PRICE_HISTORY, "tickers": ["NVDA"], "asked": "nvda chart since march", "factual": True}
+    assert R.classify(_reply_to_bot("Dec 3 was red"), turn=turn).reason != "price statistic"

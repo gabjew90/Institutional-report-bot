@@ -21,6 +21,15 @@ today's.
 
 Strip only, never a rewrite (2026-10-30, design note 2), and never past
 the shared floor (`guard_floor.gutted`). Pure functions, no I/O.
+
+2026-12-11: "No $70 billion debt raise was announced" (12-10 18:50) was
+not read as a denial, because a debt raise is not in the list of things
+denied. CNBC had reported the company was tapping the debt market for $70
+to $80 billion, and the turn's news search had returned only its earnings.
+A sentence of the form "no ... was announced" (or reported, filed, issued)
+is now a denial whatever the thing is, backed only by evidence that says
+the same of the same verb. It is the one such sentence in the 1,190 logged
+answers of 09-01 to 12-11.
 """
 from __future__ import annotations
 
@@ -44,6 +53,13 @@ _ANSWER_RE = re.compile(
     r"(?:announced|disclosed|reported|filed|signed|made|completed|confirmed)\b",
     re.I)
 _NOUN_RE = re.compile(r"\b" + _NOUN + r"\b", re.I)
+# "No <anything> was announced": the verb is what the evidence must deny.
+# Not "made" ("no changes were made" denies no event).
+_DONE = r"(?:announced|disclosed|reported|filed|signed|completed|confirmed|priced|issued)"
+_DONE_RE = re.compile(r"\b" + _DONE + r"\b", re.I)
+_NOTHING_DONE_RE = re.compile(
+    r"\b(?:no|zero)\s+" + _W + r"{1,6}(?:was|were|is|are|has\s+been|have\s+been|had\s+been)\s+"
+    r"(?:yet\s+|ever\s+|officially\s+|formally\s+|publicly\s+)?" + _DONE + r"\b", re.I)
 # Posted in place of an answer that was nothing but an unbacked denial
 # (2026-11-29 audit A1). The search is forced before this point, so the
 # line says what it gave.
@@ -71,6 +87,10 @@ def denials(text: str) -> list[tuple[str, str]]:
             if m:
                 noun = _NOUN_RE.findall(m.group(0))[-1]
                 out.append((sent[_LEAD_RE.match(sent).end():].strip(), _stem(noun)))
+                continue
+            m = _NOTHING_DONE_RE.search(sent)
+            if m:
+                out.append((sent[_LEAD_RE.match(sent).end():].strip(), _DONE_RE.findall(m.group(0))[-1].lower()))
     return out
 
 
@@ -79,7 +99,7 @@ def supported(noun: str, evidence: str) -> bool:
     before it ("no equity stake", "has not announced any deal")."""
     words = re.findall(r"[\w']+", evidence or "")       # "stake." is the word "stake"
     for i, w in enumerate(words):
-        if _NOUN_RE.fullmatch(w) and _stem(w) == noun:
+        if (_NOUN_RE.fullmatch(w) and _stem(w) == noun) or (_DONE_RE.fullmatch(w) and w.lower() == noun):
             window = " ".join(words[max(0, i - _SUPPORT_WINDOW):i])
             if _NEG_RE.search(window):
                 return True
