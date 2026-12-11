@@ -81,11 +81,12 @@ class Settings(BaseSettings):
     # The nightly read of how each /ask answer was received
     # (discord_bot/room_outcome.py). false stops the job.
     room_outcome_enabled: bool = True
-    # Its judge. Measured 2026-12-09 against two blind reviewers on 123
-    # answers: this model caught 33 of 39 that did not land with 2 false
-    # alarms, the /ask model 29 with 7. About 11 calls a day. An empty
-    # value uses the /ask model.
-    room_outcome_model: str = "gemini-3.8-flash"
+    # Its judge. An empty value uses the /ask model, which is the
+    # owner's choice since 2026-12-11 ("Stay on flash lite"). Measured
+    # 2026-12-09 against two blind reviewers on 123 answers: the /ask
+    # model caught 29 of 39 that did not land with 7 false alarms,
+    # gemini-3.8-flash 33 with 2 (the judge from 12-09 to 12-11).
+    room_outcome_model: str = ""
     room_outcome_thinking: str = "MEDIUM"
     # gemini-3.1-flash-lite (GA). Previously defaulted to a non-existent
     # "gemini-3.1-lite" alias — that name 404s on the v1beta API; only

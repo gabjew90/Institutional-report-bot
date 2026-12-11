@@ -29,7 +29,10 @@ reviewers labelled 123 of them (every answer any version of this reader
 flagged, and 56 drawn at random from the rest) and agreed with each other
 on 120. Against them `gemini-3.8-flash` caught 33 of the 39 answers that
 did not land with 2 false alarms among 81, and the /ask model
-(`gemini-3.5-flash-lite`) 29 with 7, so the judge is `room_outcome_model`.
+(`gemini-3.5-flash-lite`) 29 with 7. The judge was 3.8 Flash from 12-09
+to 12-11 and is the /ask model since (owner, 2026-12-11: "Stay on flash
+lite"; `room_outcome_model` empty), so verdicts stored before and after
+that day come from different judges.
 One of the 56 drawn at random did not land, so the readers together miss
 about 2% of what they pass. The log-only measure flagged 13 of the 328,
 this reader 41, and the reviewers' labels put the true count near 43.

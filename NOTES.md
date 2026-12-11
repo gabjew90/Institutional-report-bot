@@ -4874,3 +4874,26 @@ is $0.89. A normal night is about 11 calls: about $0.85 a month now, about $1.70
 Found and not changed: cached input tokens are recorded (`cached_tokens`) and priced as full input. Over the
 same week /ask had 2,551,364 cached of 4,149,013 input tokens and the profile refresh 222,300 of 387,546, so
 both figures in `/status` are too high. Fixing it needs each model's cached-input rate from the same page.
+
+
+## 2026-12-11: nothing runs on 3.8 Flash (owner)
+
+After the price was added he asked what the tradeoffs of "activating 3.8" were. I answered as if he had asked
+about moving /ask to it and offered a 150-run comparison at $3 to $4. He had proposed neither: "Why was 3.8
+brought up in the first place, I dont want to increase cost needlessly and expensive experiment", then "Stay on
+flash lite". My reading: no feature on 3.8 Flash, the judge included, since my message before it had offered to
+switch the judge on his word.
+
+How 3.8 got in: on 12-09 I measured two judges for the nightly room read and picked the more accurate one. He
+had approved building the measure. The model was my choice, and I had described it to him as approved.
+
+Changed: `room_outcome_model` defaults to empty, which uses the /ask model. The variable was never set on the
+worker, so no Railway setting changes. The price entry and `PRICE_CHANGES` stay, because 342 ledger rows were
+written by 3.8 Flash and should be priced as billed.
+
+What it does to the measure: in the 12-09 test Flash-Lite flagged 36 of 120 answers and 3.8 Flash 35, so the
+share that did not land should not step. Its flags are less reliable one by one (29 of 39 caught with 7 false
+alarms, against 33 with 2). The stored verdicts through 12-11 are 3.8 Flash's and are not re-read.
+
+Recorded in the owner decisions: a dearer model for any feature, and any paid comparison run, is his call
+first. The comparison was not run.

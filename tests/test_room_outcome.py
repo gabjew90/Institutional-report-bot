@@ -241,6 +241,9 @@ class _OneModelDown(_Client):
 
 def test_the_ask_model_stands_in_when_the_judge_cannot_be_called(monkeypatch):
     from config import settings
+    # the shipped default is the /ask model (owner, 2026-12-11)
+    from config import Settings
+    assert Settings.model_fields["room_outcome_model"].default == ""
     monkeypatch.setattr(settings, "room_outcome_model", "judge-x", raising=False)
     monkeypatch.setattr(settings, "ask_gemini_model", "ask-y", raising=False)
     conn = _seed()
