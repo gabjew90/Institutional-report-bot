@@ -1505,3 +1505,11 @@ Not filing a fresh queue item for the staleness itself, per the
 - **observation** — Monday's S&P 500 is -1.47% in this body and the 12-08 pulse said $SPY -0.95%. Check which feed was right. "Leaving the week flat" is unchecked.
 - **observation** — The rsa-2048 rumor (7 banks) is never named in briefs 4 and 5, and the contrarian/rotate-out theme (28 banks / 44 PDFs) has no slot.
 - **observation** — Bank-count credit puts single-PDF themes ahead of "fed rate hike cycle" (42 banks / 83 PDFs) on FOMC day, as on 12-08.
+
+## 2026-12-10 (headless QC)
+- **deterministic-fixable** — The pulse says the Fed decision "came out Wednesday afternoon" and gives only the forecast (4.25%), never the decision, vote or projections. The calendar row is "actual not ingested yet" while the worker's FOMC print-alert ledger already had them. Copy the ledger row (range, vote, medians) into the context dump, and have `released-actual-missing` hard-fail a RECAP that mentions the decision without the range (light days included).
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (15:19Z, market snapshot 10:19 EST). RECAP prices cannot be audited. Archive the dump keyed by `QC_PULSE_TS`. Eleventh day running.
+- **deterministic-fixable** — The 1 draft re-roll and 1 adversarial repair (2 hard findings) leave no record of what failed or what changed. Store the violation list and the pre-repair text in the driver trail.
+- **prompt-session** — RECAP: `$BTC` down 4.62% with no cause or "no cause reported", and no link to yesterday's "recovering from a two-year low". Nvidia bullet carries no filing content and no hearing date.
+- **observation** — Light reason "no new bank research" with `pdf_count` 551 (479 on 12-04 to 12-08). Check whether the light gate reads the right window.
+- **observation** — The consensus figures for AVGO and ADBE come only from the prior pulses' ledger and are not in the day's earnings calendar. Fine under the ledger rule, but note the dependence.

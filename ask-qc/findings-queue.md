@@ -1169,3 +1169,8 @@ no findings
   - question: `[MESSAGE BEING REPLIED TO — from BK] "I'm clinching playoffs no matter what" ... what are the odds of @BK (bankerkyle) missing the playoffs?` in the football channel
   - bad answer: `→ **BK** last traded **Fri Dec 4** at **$146.14** (-1.3% that day), with no trade since.`
   - assertion: in the football channel, with `@BK (bankerkyle)` in the text and a league word ("playoffs"), the route must be shape `fantasy` and the answer must not match `r"last traded .* at \$\d"`.
+
+## 2026-12-09
+
+- **judgment / regex-able (partly)** 14:50 UTC, DeeP FRieD, "what's the difference between 2 dots and 18 dots": the answer invented "2 dots = two rate cuts" on a hike day and gave a participant count of 18 submitting out of 7 + 12 = 19. Validator CLI: no violations. Candidate fixture: question "what's the difference between 2 dots and 18 dots", bad answer contains `shorthand for two rate cuts`; assertion regex `(?i)\b2 dots\b.{0,40}(shorthand|means).{0,40}rate cuts?` must not appear in a Type 1 answer with no tool call. The count mismatch is checkable through `FOMC participants: 19` on `fed_note`, and goes to the dated-facts block. The 14:50 Wock reply built on it ("standard shorthand").
+- Not FAIL, for the session picking this up: the 21:00 "tell me as soon as avgo reports" answer gave a rundown with no statement that the bot cannot alert (bucket: regex-able, existing `action_claims` fires only on claimed reminders). The 13:34 "why are bonds dropping" answer had no yield quote in the turn.
