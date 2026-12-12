@@ -1174,3 +1174,11 @@ no findings
 
 - **judgment / regex-able (partly)** 14:50 UTC, DeeP FRieD, "what's the difference between 2 dots and 18 dots": the answer invented "2 dots = two rate cuts" on a hike day and gave a participant count of 18 submitting out of 7 + 12 = 19. Validator CLI: no violations. Candidate fixture: question "what's the difference between 2 dots and 18 dots", bad answer contains `shorthand for two rate cuts`; assertion regex `(?i)\b2 dots\b.{0,40}(shorthand|means).{0,40}rate cuts?` must not appear in a Type 1 answer with no tool call. The count mismatch is checkable through `FOMC participants: 19` on `fed_note`, and goes to the dated-facts block. The 14:50 Wock reply built on it ("standard shorthand").
 - Not FAIL, for the session picking this up: the 21:00 "tell me as soon as avgo reports" answer gave a rundown with no statement that the bot cannot alert (bucket: regex-able, existing `action_claims` fires only on claimed reminders). The 13:34 "why are bonds dropping" answer had no yield quote in the turn.
+
+## 2026-12-10 (Claude judge)
+
+- **18:50 UTC "when was this announced" (FAIL, depth/decline)** - bucket: judgment (already registered as unbuilt). A claim in the replied-to message got the earnings rundown and no search for the claim. Not re-drafted.
+- **18:50 UTC "Did they announce raising $70b in debt" (FAIL, fabrication)** - bucket: predates-class. "No $70 billion debt raise was announced" shipped before the 12-11 08:51 PST `absence_claims` change. Validator CLI returned nothing. Recheck on 12-11 and later logs.
+- **16:50 UTC "how many red Thursdays in a row" (FAIL, fabrication)** - bucket: predates-class. The web answer called Nov 12 green and gave a streak of zero. The 12-11 `price_stats` streak computation covers it. Recheck on 12-11 and later logs.
+- **judgment (CONCERN)** 16:49 "will I ever get back to all time high": broken bold markup around the price and an unsourced universal claim. The markup is a candidate regex: `\*\*[^*\n]+\*\*[^*\n]*\*\*\*\*` or an odd count of `**` on one line.
+- **judgment (CONCERN)** 14:35 slur reply under a trade log got a factual META rundown on a banter route. 14:57 gamma flip: "massive open interest clusters" with no visible chain support.

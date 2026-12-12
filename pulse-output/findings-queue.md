@@ -1513,3 +1513,11 @@ Not filing a fresh queue item for the staleness itself, per the
 - **prompt-session** — RECAP: `$BTC` down 4.62% with no cause or "no cause reported", and no link to yesterday's "recovering from a two-year low". Nvidia bullet carries no filing content and no hearing date.
 - **observation** — Light reason "no new bank research" with `pdf_count` 551 (479 on 12-04 to 12-08). Check whether the light gate reads the right window.
 - **observation** — The consensus figures for AVGO and ADBE come only from the prior pulses' ledger and are not in the day's earnings calendar. Fine under the ledger rule, but note the dependence.
+
+## 2026-12-11 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (15:24Z, market snapshot 10:21 EST). The RECAP index, fund and BTC figures cannot be traced. Archive the dump keyed by `QC_PULSE_TS`. Twelfth day running.
+- **deterministic-fixable** — The Fed decision of 12-09 is again missing from RECAP (second run), while the Waller bullet refers to "the signal the Fed gave". Copy the print-alert ledger row into the context dump and hard-fail a RECAP that mentions the Fed or Waller without the decision.
+- **deterministic-fixable** — The draft re-roll leaves no record of what failed. Store the violation list in the driver trail.
+- **prompt-session** — WHAT TO WATCH uses a bank-sourced line for the funding deadline while a newer Reuters headline in the context ("Senate poised to pass spending bill") is not used. The quarterly options expiry on Dec 18 is not listed. "This Week" holds next week's dates.
+- **observation** — The lead gives SPY -2.93% while the CNBC line says the S&P 500 fell more than 3%. Check the feed's basis. "Seventh straight weekly gain" for the dollar has no trace in the dump.
+- **observation** — The Waller wording ("half-point hike needed unless January hike signaled") differs from the dump's GS line ("should be considered if core CPI 0.3% or higher"). Verify against the source note.
