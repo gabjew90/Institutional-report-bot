@@ -104,6 +104,9 @@ T_FACT = "asked_fact"
 # Prefetch only: the conversation that names a stock, read from the chat log
 # (discord_bot/room_lines.py)
 T_ROOM_SAID = "room_said"
+# Prefetch only: discord_bot/event_search.py, one search run in code for the
+# reported event or deal a question is about (2026-12-12).
+T_EVENT = "event_search"
 ALL_TOOLS = {T_GOOGLE, T_CHAT, T_PROFILE, T_TRADES, T_PRICE, T_CHAIN, T_ECON, T_EDATE,
              T_SLATE, T_QUERY, T_HISTORY, T_FANTASY, T_ROOM, T_RESEARCH, T_SNAPSHOT,
              T_AUCTION}
@@ -2279,6 +2282,83 @@ def apply_stock_reading(r: Route, question: str, reading: dict | None) -> Route:
     return with_market_quotes(out, question)
 
 
+# The shapes whose turn carries a stock's data: there the model does not
+# search for the event itself (discord_bot/event_search.py).
+_EVENT_SHAPES = (NEWS_EVENT, FOLLOW_UP, TICKER_OPINION, COMPANY_PROFILE)
+
+
+def _event_symbol(r: Route, turn: dict | None) -> str:
+    """The stock an event question is about: the route's, else the one the
+    replied-to answer about an event covered."""
+    for t in [*r.tickers, *((turn or {}).get("tickers") or [] if (turn or {}).get("event") else [])]:
+        if is_stock(str(t)):
+            return str(t).upper()
+    return ""
+
+
+def event_reading_wanted(r: Route, turn: dict | None = None) -> bool:
+    """Whether phase 0 waits for the structured reading to decide if the
+    question is about a reported event or deal: a turn about one stock that
+    carries the stock's data, or a reply under an answer about an event."""
+    if any(t == T_EVENT for t, _ in r.prefetch) or not _event_symbol(r, turn):
+        return False
+    if (turn or {}).get("event") and (r.follow_up or r.reask):
+        return True
+    return r.shape in _EVENT_SHAPES and r.follow_up != _follow_up.COMPLAINT
+
+
+def apply_event_reading(r: Route, question: str, reading: dict | None,
+                        turn: dict | None = None) -> Route:
+    """The route for a question about a reported event or deal on a stock:
+    code searches for that event and posts what it finds, and the stock's
+    rundown is not fetched (discord_bot/event_search.py). `r` itself when
+    the reading asks for something else, is no request, or failed.
+
+    Under an answer that was itself about an event, a reply that asks a
+    figure, the news or an explanation is still about the event, and a
+    complaint asks the event again."""
+    from discord_bot import event_search as E
+    if not event_reading_wanted(r, turn):
+        return r
+    sym = _event_symbol(r, turn)
+    under = bool((turn or {}).get("event"))
+    asked = [a for a in ((reading or {}).get("asked") or []) if isinstance(a, str)]
+    if under and r.follow_up == _follow_up.COMPLAINT:
+        fact = "deal"                     # the question complained about is asked again
+    else:
+        if not reading or not reading.get("request") or not asked:
+            return r
+        if reading.get("domain") not in ("stock", "general", "market"):
+            return r
+        named = {str(t).upper().lstrip("$") for t in (reading.get("tickers") or [])}
+        if named and sym not in named:
+            return r                      # about another company
+        if not named and not under:
+            return r
+        fact = asked[0]
+        if fact not in (E.FOLLOW_FACTS if under else E.EVENT_FACTS):
+            return r
+    args = E.args_for(sym, question, reading, turn)
+    if r.reask:
+        # a complaint: the question first asked, then what the reply says
+        args["ask"] = E._one_line(f"{r.reask} ({args['ask']})" if args["ask"] else r.reask, E.ASK_MAX)
+    # The stock's week of news stays in the turn: when the event search
+    # does not come back or nothing vouches for what it found, the model
+    # answers from that and from its own search, as it did before.
+    news = next((a for t, a in r.prefetch if t == T_NEWS and str((a or {}).get("symbol") or "").upper() == sym),
+                {"symbol": sym})
+    out = Route(shape=FOLLOW_UP, tickers=[sym],
+                prefetch=[(T_EVENT, args), (T_SNAPSHOT, {"symbol": sym}), (T_NEWS, dict(news))],
+                reason=f"reading: {fact}, the event searched in code")
+    out.asked = asked
+    out.pattern_shape = r.pattern_shape or r.shape
+    out.follow_up, out.follow_symbol, out.follow_asked = r.follow_up, r.follow_symbol, r.follow_asked
+    out.reask, out.force_fact = r.reask, True
+    out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
+    out.context_tickers, out.flags = list(r.context_tickers), r.flags
+    return out
+
+
 # "earn" and three to six letters that is not a word of its own
 _EARN_TYPO_RE = re.compile(r"\bearn(?!ings?\b|ed\b|est\b|ers?\b|outs?\b|estly\b)[a-z]{3,6}\b", re.I)
 
@@ -2922,6 +3002,12 @@ def inject_text(tool: str, result: dict, has_images: bool = False) -> str:
                  "time of the earnings release and of its call. The system posts what it found as a "
                  "line of the reply: do not restate it, and never give a usual or typical time. "
                  "status other than ok: no announced time was found, so state no clock time."),
+        T_EVENT: ("EVENT SEARCH, a web search the system ran just now for exactly the event asked "
+                  "about. The system posts what it found as lines of the reply: do not restate them, "
+                  "and state no term, price or date of the event that they do not carry. status "
+                  "no_data: the search found no report of it, and the system says so. Never confirm "
+                  "or deny the event from memory. Any other status: the search did not settle it, so "
+                  "search the web yourself and name the publisher."),
         T_STATS: ("PRICE STATISTIC, computed by the system from Yahoo's daily closes. Every level, "
                   "percentage and date comes from here. status other than ok: say the statistic could "
                   "not be computed and why, never fill it in."),

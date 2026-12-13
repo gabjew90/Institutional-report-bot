@@ -4937,3 +4937,49 @@ tool (figures 2 of 2 sourced, no web retry).
 Not built, by choice: weeks and months in a row, "each day this week" as a list, and "the last time X closed
 above a level". None has been asked. The last one showed up in my own harness question and the model needed two
 calls for it.
+
+## 2026-12-12: a reported event or deal is searched as the thing asked
+
+Owner's "Go" of 12-11 on the first open item: "one code-run search for the event itself, posting its terms
+with the source, or a plain not found".
+
+**The two incidents have one cause.** 12-10 18:50, "when was this announced" under a member's post that
+Broadcom was raising $70B in debt: the model reader made it a news turn on AVGO, the results were out, and
+code posted five lines of the earnings report. 12-11 15:30 to 15:38, three replies asking what a share cost in
+CoreWeave's $3B placement: each got the stock's data and "lower than the headline price". In both the turn
+carried prefetched stock data, the model did not search with a payload in the turn, and the code-run news
+search was for the stock's week.
+
+**Correction to the entry above.** The Broadcom reports date from Aug 20 (Bloomberg, "more than $60 billion")
+and Aug 21, 2026 (CNBC, $70 to $80 billion). They were not new on 12-10. A separate headline that week says a
+Broadcom-backed vehicle was tapping the debt market for $70bn, which is likely what the member posted about.
+The bot's answer now gives the August date and says the company did not announce it.
+
+**Measured before building.** The structured readings of 1,155 logged questions: 51 ask a stake, corporate
+event or deal first (22 corporate events on the catch-all, 13 on a stock view). Joined to the outcome month
+(11-09 to 12-08): stake 7 with 2 that did not land (both the purchase-value question), corporate event 9 with
+1, deal 5 with 0. All three failures were on stock shapes and none on the catch-all, where the model searches
+by itself. So the plan covers stock turns and the two facts `corporate_event` and `deal`.
+
+**Built.** `discord_bot/event_search.py` and `ask_router.apply_event_reading` (CLAUDE.md has the row). The
+finding that shaped it: Gemini's grounded call returns no grounding metadata, no search queries and no
+tool-use token count on most replies, including ones whose content could only come from a search (the Dec 7
+terms). Nothing in the API says a search ran. So a reading is kept only with links, or a date inside 90 days,
+or a second reading that agrees on the date. The first version without that rule returned "not found" for the
+Broadcom report, because its date was 113 days old and unlinked.
+
+**Checks.** Probe of nine cases on the worker with a bare client: both Broadcom questions, both CoreWeave
+questions, a made-up Microsoft and Nintendo deal (not found), AT&T's dividend cut (2022, kept by agreement),
+Netflix's split, CrowdStrike and Clear, Fermi and Amazon. Replay: 7 of 1,155 routes change. Harness from a
+copy of the app: six runs, the answers are in CLAUDE.md's row. A control ("why is nvda down today") kept its
+route. Full tests 2,464 passed, full smokes 156 of 156. Code review: nine findings, seven fixed (a blocked
+reply read as "not found", a second-attempt failure overwriting the first result, no fallback data when the
+search fails, and four smaller), two left and written down (the added wait, and two readings sharing one false
+memory).
+
+**Findings registry:** the 12-10 finding and the 12-11 deal-terms finding are fixed with replay tests. The
+warrant's value is registered as unbuilt. 83 findings, none open with a failing test.
+
+**Cost.** One or two Flash-Lite grounded calls on these questions, a fraction of a cent each, and Google's
+grounding pool (5,000 a month free). About 0.7 s more on news, follow-up and profile turns about a stock,
+which now wait for the reading.

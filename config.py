@@ -78,6 +78,10 @@ class Settings(BaseSettings):
     # (ask_router.apply_stock_reading, 2026-12-09). False returns every such
     # question to the rundown.
     ask_stock_plan_enabled: bool = True
+    # A question about a reported event or deal on a stock: code searches for
+    # the event and posts what it finds (discord_bot/event_search.py,
+    # 2026-12-12). Runs only while ask_request_shadow is on.
+    ask_event_plan_enabled: bool = True
     # The nightly read of how each /ask answer was received
     # (discord_bot/room_outcome.py). false stops the job.
     room_outcome_enabled: bool = True

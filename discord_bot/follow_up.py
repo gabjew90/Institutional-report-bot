@@ -87,7 +87,7 @@ _OTHER_SUBJECT_RE = re.compile(
     r"|dow|vix|futures|(?:the\s+|stock\s+)market(?!\s+cap))\b", re.I)
 _TICKER_TOOLS = {"lookup_market_price", "lookup_ticker_snapshot", "lookup_earnings_date",
                  "lookup_research", "lookup_options_chain", "lookup_price_history",
-                 "event_returns", "price_stats"}
+                 "event_returns", "price_stats", "event_search"}
 # not "^GSPC": an index is no stock to carry into the next question
 _SYMBOL_RE = re.compile(r"(?<![\^\w])[A-Z][A-Z.\-]{0,9}\b")
 
@@ -171,6 +171,10 @@ def record(own: str, meta: dict, trace: list | None) -> dict:
     # measure counts the answer under that shape (room_outcome.answers)
     if meta.get("pattern_shape"):
         out_league["pattern_shape"] = str(meta["pattern_shape"])
+    # the event the answer was about (event_search.py): a reply under it
+    # is about that event
+    if meta.get("event"):
+        out_league["event"] = str(meta["event"])[:320]
     return {**out_league,
             "shape": shape,
             "tickers": tickers[:6],

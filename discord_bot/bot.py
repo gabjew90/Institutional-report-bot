@@ -4735,6 +4735,33 @@ async def _ask_00_setup_tools_and_context(
             log.warning(f"/ask: reader step failed (non-fatal, the router's route stands): {e}")
             if _flags_task is not None:
                 _flags_task.cancel()
+    # A question about a reported event or deal on a stock ("when was this
+    # announced" under a member's post, "what price was the stock sold"):
+    # the turn carries the stock's data, the model does not search with a
+    # payload in the turn, and the news search is for the stock's week. So
+    # code searches for the event itself and posts what it finds
+    # (ask_router.apply_event_reading, discord_bot/event_search.py,
+    # 2026-12-12). After the reader, which may have made the turn a stock
+    # turn. A reading that asks something else, a failed or slow call: the
+    # route stands.
+    if (_rq_shadow is not None and settings.ask_event_plan_enabled
+            and _ask_router.event_reading_wanted(_ask_route, _reply_turn)):
+        try:
+            _ev_reading = await asyncio.wait_for(asyncio.shield(_rq_shadow), 2.5)
+        except Exception as e:
+            # a complaint under an answer about an event needs no reading
+            _ev_reading = None
+            log.info(f"/ask: event reading did not come back (non-fatal): {e!r}")
+        try:
+            _ev_route = _ask_router.apply_event_reading(
+                _ask_route, _route_question, _ev_reading, turn=_reply_turn)
+            if _ev_route is not _ask_route:
+                log.info(f"/ask: event plan from the reading {_ev_route.asked} "
+                         f"({_ev_route.reason}), the route was {_ask_route.shape} "
+                         f"({_ask_route.reason or 'nothing recognised'})")
+                _ask_route = _ev_route
+        except Exception as e:
+            log.info(f"/ask: event plan not used (non-fatal, the route stands): {e!r}")
     # on the route the turn ends up with: the reader above may have replaced it
     if _rq_shadow is not None:
         _ask_route.request_task = _rq_shadow
@@ -5423,6 +5450,7 @@ async def _ask_02_call_model_with_tools(
     from discord_bot.event_returns import _execute_event_returns
     from discord_bot.price_stats import _execute_price_stats
     from discord_bot.asked_fact import _execute_asked_fact
+    from discord_bot.event_search import _execute_event_search
     from discord_bot.room_lines import _execute_room_said
     _prefetch_exec = {
         _ask_router.T_SLATE: _execute_earnings_slate,
@@ -5443,6 +5471,7 @@ async def _ask_02_call_model_with_tools(
         _ask_router.T_EVENTS: _execute_event_returns,
         _ask_router.T_STATS: _execute_price_stats,
         _ask_router.T_FACT: _execute_asked_fact,
+        _ask_router.T_EVENT: _execute_event_search,
         _ask_router.T_RECAP: _execute_chat_recap,
         _ask_router.T_ROOM_SAID: _execute_room_said,
     }
@@ -5630,8 +5659,18 @@ async def _ask_02_call_model_with_tools(
         if _pf_tool == _ask_router.T_RECAP and _pf_res.get("status") == "ok":
             from discord_bot.chat_recap import coverage_line as _recap_line
             _ask_meta["recap_coverage"] = _recap_line(_pf_res)
-        if (_pf_tool in (_ask_router.T_NEWS, _ask_router.T_EVENTS, _ask_router.T_FACT)
-                and _pf_res.get("status") == "ok"):
+        if _pf_tool == _ask_router.T_EVENT and _pf_res.get("status") in ("ok", "no_data"):
+            # kept with the answered turn: a reply under it is about the
+            # event (follow_up.record, ask_router.apply_event_reading)
+            from discord_bot.event_search import stored as _ev_stored
+            _ask_meta["event"] = (_ev_stored(_pf_res) or (_pf_args or {}).get("about")
+                                  or (_pf_args or {}).get("ask") or "")
+            _ask_meta["event_found"] = _pf_res.get("status") == "ok"
+        if (_pf_tool in (_ask_router.T_NEWS, _ask_router.T_EVENTS, _ask_router.T_FACT, _ask_router.T_EVENT)
+                and _pf_res.get("status") == "ok"
+                # the event's own links are the ones cited under its lines,
+                # not the stock's week of news fetched beside it
+                and not (_pf_tool == _ask_router.T_NEWS and _ask_meta.get("event_found"))):
             # Cited in phase 10 when the answer uses a figure from it. A
             # question about two stocks runs two searches: both are kept.
             from discord_bot.move_cause import merge_news as _merge_news
@@ -5682,7 +5721,11 @@ async def _ask_02_call_model_with_tools(
         # one stock: its lines are price_block's, one set a stock. The body
         # for the first of them was posted above "what do MU, NBIS and SNDK
         # do" in the first harness run (2026-12-09).
-        _so_one = sum(_t == _ask_router.T_SNAPSHOT for _t, _ in _pf_plan) <= 1
+        # A turn about a reported event posts the event and no rundown
+        # (discord_bot/event_search.py): on 2026-12-10 "when was this
+        # announced" got five lines of the earnings report.
+        _so_one = (sum(_t == _ask_router.T_SNAPSHOT for _t, _ in _pf_plan) <= 1
+                   and not any(_t == _ask_router.T_EVENT for _t, _ in _pf_plan))
         _body = (_sb.build(_ask_route.shape, _so_symbol, _pf_by_tool, fresh=_fresh, asked=_so_asked)
                  if _so_one else None)
         _outline = (_so.build_outline(_pf_by_tool, _ask_route.shape, _so_symbol, fresh=_fresh,
@@ -8580,6 +8623,10 @@ async def _ask_09_rank_and_regen_guards(
         from discord_bot import answer_block as _ab
         from discord_bot.ask_router import asker_text as _ab_asker
         answer, _ab_lead = _ab.compose(answer, _ask_meta["answer_blocks"], _ab_asker(question))
+        if any(b["tool"] == "event_search" for b in _ask_meta["answer_blocks"]):
+            # the event's lines carry what the search read: its links are
+            # cited whenever the search returned any
+            _ask_meta["cite_news"] = True
         _ask_meta["guards"].append(
             "answer-block:" + ",".join(b["tool"] for b in _ask_meta["answer_blocks"])
             + ("" if _ab_lead else ":no-lead"))

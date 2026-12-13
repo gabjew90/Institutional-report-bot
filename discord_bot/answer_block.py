@@ -50,7 +50,10 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
     words of a reply complaining about the last answer. `context` carries
     the route's shape and the other prefetch results a block reads beside
     its own: {shape, snapshot, price, fresh, research}."""
-    if not isinstance(result, dict) or result.get("status") != "ok":
+    if not isinstance(result, dict):
+        return None
+    # an event the search did not find is an answer too (event_search.py)
+    if result.get("status") != "ok" and not (tool == "event_search" and result.get("status") == "no_data"):
         return None
     outline = None
     whole = False
@@ -76,6 +79,11 @@ def build(tool: str, result: dict, today: date, morning_reported: bool = False,
         # a streak or a count leads with the answer, and a disputed day is
         # settled by its closes (2026-12-11)
         whole = price_stats.whole(result)
+    elif tool == "event_search":
+        # the reported event or deal the question is about (2026-12-12)
+        from discord_bot import event_search
+        lines = event_search.block_lines(result, today)
+        whole = event_search.whole(result)
     elif tool == "lookup_fantasy_league" and result.get("table"):
         # standings, remaining schedules and playoff odds (2026-11-19)
         from discord_bot import league_lines

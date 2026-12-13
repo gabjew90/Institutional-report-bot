@@ -321,6 +321,64 @@ def test_a_question_about_one_sector_is_not_answered_with_the_index_closes():
 
 # ------------------------------------------- fixed, pinned by another test
 
+@finding("room-2026-12-10-claim-in-the-replied-to-message", "room read 12-10 18:50",
+         fix="code searches for the event a stock question is about and posts it, with no rundown "
+             "(discord_bot/event_search.py)")
+def test_a_question_about_a_reported_event_searches_the_event_and_posts_no_rundown():
+    """"when was this announced" under a member's post that Broadcom was
+    raising $70B in debt got five lines of the earnings report: the model
+    reader had made it a news turn on AVGO, the results were out, and the
+    news search was for the stock's week."""
+    q = ('[MESSAGE BEING REPLIED TO — from Alex — user_id 123]\n"Avgo raising 70b in debt"\n\n'
+         "[Jordan's message to you]\nwhen was this announced")
+    news = R._route_for_kind(R.NEWS_EVENT, ["AVGO"], "when was this announced")
+    assert R.T_NEWS in [t for t, _ in news.prefetch]
+    reading = {"request": True, "domain": "stock", "tickers": ["AVGO"],
+               "asked": ["corporate_event", "news"], "note": ""}        # the reading stored with the turn
+    r = R.apply_event_reading(news, q, reading)
+    assert [t for t, _ in r.prefetch] == [R.T_EVENT, R.T_SNAPSHOT, R.T_NEWS]
+    args = r.prefetch[0][1]
+    assert (args["ask"], args["about"]) == ("when was this announced", "Avgo raising 70b in debt")
+    # a press report is posted as one, and a search that finds nothing denies nothing
+    from discord_bot import event_search as E
+    found = {"status": "ok", "symbol": "AVGO", "whole": True, "ask": args["ask"], "reported": True,
+             "announced": False, "date": "2026-08-21", "first": "", "terms": [], "answer": "", "unstated": "",
+             "event": "Broadcom is in talks to raise $70 billion to $80 billion in debt", "source": "CNBC",
+             "sources": []}
+    assert E.block_lines(found, date(2026, 12, 10)) == [
+        "→ Broadcom is in talks to raise $70 billion to $80 billion in debt "
+        "(reported Aug 21, not announced by the company, CNBC)."]
+    assert "neither confirmed nor ruled out" in E.block_lines({"status": "no_data", "symbol": "AVGO"})[0]
+
+
+@finding("room-2026-12-11-deal-terms", "room read 12-11 15:30 to 15:38",
+         fix="a reply about a deal, and a reply under an answer about one, search the deal again "
+             "(ask_router.apply_event_reading)")
+def test_a_reply_about_a_deals_terms_searches_the_deal():
+    """"And what is the math? What price was stock sold" under an answer
+    about CoreWeave's $3B placement was answered three times with "lower
+    than the headline price": the turn carried the stock's data and nothing
+    searched the placement."""
+    bot = "→ CoreWeave (**$CRWV**) priced its **$3 billion** equity and warrant offering at **$60 per share**"
+    turn = {"shape": "unknown", "tickers": ["CRWV"], "asked": "explain this part", "factual": True}
+
+    def q(own):
+        return f'[MESSAGE BEING REPLIED TO — from omniwiz — user_id 1]\n"{bot}"\n\n[Jordan\'s message to you]\n{own}'
+    first = q("And what is the math? What price was stock sold")
+    r = R.classify(first, turn=turn)
+    assert r.shape == R.FOLLOW_UP and R.T_NEWS in [t for t, _ in r.prefetch]
+    deal = {"request": True, "domain": "stock", "tickers": ["CRWV"], "asked": ["deal", "valuation"], "note": ""}
+    out = R.apply_event_reading(r, first, deal, turn)
+    assert [t for t, _ in out.prefetch] == [R.T_EVENT, R.T_SNAPSHOT, R.T_NEWS]
+    assert "equity and warrant offering" in out.prefetch[0][1]["about"]
+    # the third ask was read as a company figure: under an answer about the event it is still the event
+    after = dict(turn, shape="follow_up", event="CoreWeave priced a $3 billion placement")
+    third = q("So with the math what price was the stock actually sold at, it's not 60")
+    figure = dict(deal, asked=["company_figure"])
+    out = R.apply_event_reading(R.classify(third, turn=after), third, figure, after)
+    assert out.prefetch[0][0] == R.T_EVENT and "CoreWeave priced a $3 billion placement" in out.prefetch[0][1]["about"]
+
+
 COVERED = [
     ("room-2026-12-10-denied-a-reported-debt-raise", "room read 12-10 18:50 (the answer of 18:50:57)", "2026-12-11",
      "tests.test_absence_claims::test_a_denial_of_something_announced_is_read_whatever_the_thing_is"),
@@ -389,10 +447,10 @@ NO_CHECK = [
     ("room-2026-12-10-gamma-flip", "room read 12-10 14:57", "open", "model",
      "no feed carries dealer gamma and the answer said so, then named an open-interest zone the chain summary "
      "does not hold (it has totals, not strikes). No such question in 1,155 before it"),
-    ("room-2026-12-10-claim-in-the-replied-to-message", "room read 12-10 18:50", "open", "unbuilt",
-     "\"when was this announced\" under a member's post that a company is raising debt got the company's "
-     "earnings rundown: the code-run news search names the stock and never the claim in the message replied "
-     "to. With 11-24 it is the second reported story missed or denied. Not built: a search for the claim itself"),
+    ("room-2026-12-11-warrant-value", "room read 12-11 15:30 to 15:38", "open", "unbuilt",
+     "what a share cost net of the warrants sold with it: the event search posts the terms and says no page "
+     "states a net price. An estimate of the warrant's value (an option model on the stock's own volatility) "
+     "is not built: one incident"),
     # audit run 16 rows not listed above
     ("audit16-A6-link-summary", "audit run 16 A6", "open", "unbuilt",
      "a link in the question is neither read by code nor refused, outside one site"),

@@ -39,6 +39,7 @@ FEEDS: dict[str, tuple[str, ...]] = {
     "event_returns": ("Google search", "Yahoo"),
     "price_stats": ("Yahoo",),
     "asked_fact": ("Google search",),
+    "event_search": ("Google search",),
     "spy_holdings": ("Yahoo",),
     "ticker_news": ("Google search",),
     "ticker_primer": ("Google search",),
