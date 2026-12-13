@@ -117,7 +117,14 @@ def market_line(result: dict) -> str:
     vix = by.get("^VIX") or {}
     if vix.get("price") is not None:
         chg = vix.get("change_pct")
-        parts.append(f"**VIX** {float(vix['price']):.2f}" + (f" ({float(chg):+.1f}%)" if chg is not None else ""))
+        if vix.get("data_freshness") == "live_outside_session":
+            # the VIX is computed overnight: before the open its print is
+            # this morning's, not the session the two index moves are from
+            parts.append(f"**VIX** {float(vix['price']):.2f} now"
+                         + (f" ({float(chg):+.1f}% from its last close)" if chg is not None else ""))
+        else:
+            parts.append(f"**VIX** {float(vix['price']):.2f}"
+                         + (f" ({float(chg):+.1f}%)" if chg is not None else ""))
     when = _WHEN.get(str(result.get("session") or ""), "in the last session")
     return f"→ US stocks {when}: " + ", ".join(parts) + "."
 

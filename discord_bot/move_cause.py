@@ -118,11 +118,13 @@ def fresh_lines(news: dict | None, asked: str = "", today: date | None = None) -
     search gave them, at most MAX_LINES."""
     if not isinstance(news, dict) or news.get("status") != "ok":
         return []
+    from discord_bot.news_tool import has_words
     cut = cutoff(asked, today).isoformat()
     out = []
     for ln in (news.get("digest") or "").splitlines():
         m = _DATED_RE.match(ln)
-        if m and m.group(1) >= cut:
+        # a date and a publisher with no words between them explains nothing
+        if m and m.group(1) >= cut and has_words(ln):
             out.append(_clean(ln))
     return out[:MAX_LINES]
 

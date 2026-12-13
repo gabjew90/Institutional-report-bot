@@ -379,17 +379,174 @@ def test_a_reply_about_a_deals_terms_searches_the_deal():
     assert out.prefetch[0][0] == R.T_EVENT and "CoreWeave priced a $3 billion placement" in out.prefetch[0][1]["about"]
 
 
-@finding("audit17-A2-reminder-request-not-recognised", "audit run 17 A2 (12-09 21:00)", status="open")
+@finding("audit17-A2-reminder-request-not-recognised", "audit run 17 A2 (12-09 21:00)",
+         fix="a request to be told when something happens keeps its answer under one line saying no "
+             "message will come (action_claims.notify_first)")
 def test_a_request_to_be_told_when_something_happens_is_a_reminder_request():
     """"tell me as soon as avgo reports" got the report's rundown and no
     line saying the bot cannot notify anyone: the detector reads "ping me
     when" and not these."""
     from discord_bot import action_claims as AC
+    rundown = "\u2192 **AVGO** reports Thu Dec 10 after the close."
     for q in ("tell me as soon as avgo reports", "remind me when avgo reports", "let me know when nvda drops"):
         assert AC.is_reminder_request(q), q
+        assert AC.notify_first(rundown, q) == (AC.NOTIFY_LINE + "\n\n" + rundown, True), q
+    # "tell me when X reports" asks for the date
+    assert AC.notify_first(rundown, "tell me when avgo reports") == (rundown, False)
+
+
+@finding("audit17-A1-vix-quote-before-the-open", "audit run 17 A1 (12-09 13:34, 12-11 13:09 and 13:10)",
+         fix="an index print from after the last session is a live print (ask_tools.mark_live_index)")
+def test_a_vix_print_before_the_open_is_not_called_its_last_close():
+    """8:09 AM ET on 12-11: "VIX last close 25.71 (-2.0% that session)". It
+    had closed at 26.23, up 26.5%. The VIX is computed overnight, and the
+    S&P 500 is not."""
+    from datetime import datetime, timezone
+    from discord_bot import ask_tools as T
+    from discord_bot import market_direction as MD
+    from discord_bot import price_block as PB
+    thu = date(2026, 12, 10)                                   # the last session before Friday's open
+
+    def at(day, hour_utc, minute=0):
+        return int(datetime(2026, 12, day, hour_utc, minute, tzinfo=timezone.utc).timestamp())
+    vix = T.mark_live_index({"symbol": "^VIX", "price": 25.71, "change_pct": -1.98, "prev_close": 26.23},
+                            at(11, 13, 8), "PRE-MARKET", thu)
+    assert vix["data_freshness"] == "live_outside_session" and "not the last session's move" in vix["note"]
+    assert PB.quote_line(vix, "PRE-MARKET") == "\u2192 **VIX** at **25.71** now, -2.0% from the last close."
+    # the S&P 500's last print is Thursday's close: nothing changes for it
+    spx = T.mark_live_index({"symbol": "^GSPC", "price": 7046.57, "change_pct": -2.91}, at(10, 21),
+                            "PRE-MARKET", thu)
+    assert "data_freshness" not in spx
+    assert PB.quote_line(spx, "PRE-MARKET") == "\u2192 **SPX** last close **7,046.57** (-2.9% that session)."
+    # a print from the evening session, the same day's date, is live too. The 4:15 PM close is not
+    assert T.mark_live_index({"symbol": "^VIX", "price": 26.0}, at(11, 1, 30), "AFTER-HOURS",
+                             thu)["data_freshness"] == "live_outside_session"
+    assert "data_freshness" not in T.mark_live_index({"symbol": "^VIX", "price": 26.23}, at(10, 21, 15),
+                                                     "AFTER-HOURS", thu)
+    assert "data_freshness" not in T.mark_live_index({"symbol": "^VIX", "price": 26.0}, at(11, 15), "OPEN", thu)
+    # the Nikkei's last print at 8 AM New York is its own close, hours old: not the level now
+    assert "data_freshness" not in T.mark_live_index({"symbol": "^N225", "price": 50100.0}, at(11, 6, 30),
+                                                     "PRE-MARKET", thu, now_ts=at(11, 13, 9))
+    assert T.mark_live_index({"symbol": "^VIX", "price": 25.71}, at(11, 13, 8), "PRE-MARKET", thu,
+                             now_ts=at(11, 13, 9))["data_freshness"] == "live_outside_session"
+    # the one-line market read says the same
+    ndx = {"symbol": "^NDX", "price": 25980.12, "change_pct": -3.25}
+    line = MD.market_line({"status": "ok", "session": "PRE-MARKET", "quotes": [spx, ndx, vix]})
+    assert line == ("\u2192 US stocks in the last session: **S&P 500** -2.9%, **Nasdaq-100** -3.2%, "
+                    "**VIX** 25.71 now (-2.0% from its last close).")
+
+
+@finding("audit17-A3-news-line-with-no-words", "audit run 17 A3 (12-11 13:10)",
+         fix="a dated line with no words is no news line (news_tool.dated_lines, move_cause.fresh_lines)")
+def test_a_date_and_a_publisher_with_nothing_between_them_is_not_posted():
+    """"Dec 11: (CNN Business)." was posted as the reason for a 2.9% drop:
+    the market search came back as four lines of a date and a publisher."""
+    from discord_bot import move_cause as M
+    from discord_bot import news_tool as N
+    fri = date(2026, 12, 11)
+    bare = "2026-12-11 (CNN Business)\n2026-12-11 (BNN Bloomberg)\n2026-12-11 (The Motley Fool)"
+    assert N.dated_lines(bare, today=fri) == []
+    # the words on the line below belong to the date above them
+    split = "2026-12-11 (CNN Business)\nStocks fell after hot inflation data lifted Treasury yields."
+    assert N.dated_lines(split, today=fri) == [
+        "2026-12-11: Stocks fell after hot inflation data lifted Treasury yields (CNN Business)"]
+    whole = "2026-12-11: Treasury yields rose after hot producer prices (Reuters)"
+    assert N.dated_lines(whole + "\n" + bare, today=fri) == [whole]
+    # a digest stored before the fix: the cause lines skip the empty ones
+    news = {"status": "ok", "symbol": "MARKET", "digest": bare + "\n" + whole, "sources": []}
+    assert M.fresh_lines(news, today=fri) == ["2026-12-11: Treasury yields rose after hot producer prices (Reuters)"]
+    quotes = {"status": "ok", "session": "PRE-MARKET", "quotes": [
+        {"symbol": "^GSPC", "price": 7046.57, "change_pct": -2.91},
+        {"symbol": "^NDX", "price": 25980.12, "change_pct": -3.25}]}
+    empty = {"status": "ok", "symbol": "MARKET", "digest": bare, "sources": []}
+    body = M.build(R.market_prefetch(), [quotes, empty], "why are markets down", today=fri)
+    out, _ = M.compose("\u2192 No reported cause.", body)
+    assert "(CNN Business)" not in out and "found nothing on the US market" in out
+
+
+def _league_week_13(asker: str) -> dict:
+    """The league through week 13 of 2026 with the managers' names replaced:
+    records and points for as Sleeper had them on 12-08 (the bottom two
+    teams' points are placeholders), one week left, top 6 in."""
+    rows = [("T01", 9, 4, 1807.88, "T04"), ("T02", 9, 4, 1777.94, "T07"), ("T03", 8, 5, 1780.50, "T06"),
+            ("T04", 7, 6, 1670.46, "T01"), ("T05", 7, 6, 1669.30, "T08"), ("T06", 7, 6, 1659.88, "T03"),
+            ("T07", 7, 6, 1602.62, "T02"), ("T08", 6, 7, 1656.66, "T05"), ("T09", 6, 7, 1654.60, "T10"),
+            ("T10", 6, 7, 1519.38, "T09"), ("T11", 5, 8, 1500.00, "T12"), ("T12", 1, 12, 1300.00, "T11")]
+    by_pf = sorted(rows, key=lambda r: -r[3])
+    odds = {"T04": 0.74, "T09": 0.29}
+    teams = [{"seed": i, "manager": m, "wins": w, "losses": l, "ties": 0, "points_for": pf,
+              "points_against": 1600.0, "points_for_rank": by_pf.index(row) + 1,
+              "points_per_game": round(pf / 13, 1), "remaining": [{"week": 14, "opponent": opp}],
+              "playoff_odds": odds.get(m, 0.5), "expected_wins": w + 0.5}
+             for i, (row) in enumerate(rows, 1) for (m, w, l, pf, opp) in [row]]
+    return {"status": "ok", "topic": "table", "table": {
+        "status": "ok", "through_week": 13, "regular_season_weeks": 14, "playoff_spots": 6, "weeks_left": 1,
+        "week_in_progress": None, "is_current": True, "asker": asker, "teams": teams}}
+
+
+@finding("audit17-F1-another-teams-margins", "audit run 17 F1 (12-08 19:21)",
+         fix="one team's path to first place and the playoffs is posted by code (league_lines._path)")
+def test_a_teams_path_is_computed_from_its_own_row():
+    """"How can I make sure I win this league" from the 9th-place team was
+    answered "you hold fragile margins of 67.84 ... and 1.16": the
+    4th-place team's margins, worked by the model from the table."""
+    from discord_bot import league_lines as L
+    q = "how can I make sure I win this league"
+    r = _route(q, FC, asker_manager="T09")
+    assert r.shape == R.FANTASY and "table" in _league_topics(r)
+    # the reading's plan carries the table whatever fact it put first
+    lineup = R.apply_league_reading(r, q, _reading("league_lineup"), asker_manager="T09")
+    assert "table" in _league_topics(lineup)
+    lines = L.block_lines(_league_week_13("T09"), q)
+    assert lines[0] == ("\u2192 **T09** is 9th of 12 at 6-7 through week 13, with **1,654.6** points for (8th). "
+                        "Top 6 make the playoffs and 1 week is left.")
+    assert lines[1] == ("\u2192 First place is out of reach: **T01** (9-4), **T02** (9-4) and **T03** (8-5) cannot "
+                        "be caught, because **T09** can finish at most 7-7.")
+    assert lines[2].startswith("\u2192 A playoff spot is not settled. My own estimate is **29%**")
+    # its own gaps on points for: 51.98 ahead of one rival, 14.70 behind another
+    assert "**T07** 7-6, 51.98 behind" in lines[3] and "**T05** 7-6, 14.70 ahead" in lines[3]
+    assert "67.84" not in lines[3] and "1.16 " not in lines[3]
+    assert lines[4] == "\u2192 Left to play: week 14 against **T10** (6-7, **116.9** a game)."
+    # what is certain is said as certain, and only then
+    top = L.block_lines(_league_week_13("T01"), "have I clinched the playoffs")
+    assert any("has clinched a playoff spot" in ln for ln in top)
+    last = L.block_lines(_league_week_13("T12"), "can I still make the playoffs")
+    assert any("**T12** is eliminated" in ln for ln in last)
+    # the league's odds are still the league's
+    everyone = L.block_lines(_league_week_13("T09"), "what are everyone's playoff odds")
+    assert everyone[0].startswith("\u2192 Playoff odds through week 13") and len(everyone) == 13
+    # a lineup question that mentions the playoffs keeps the model's answer
+    assert L.block_lines(_league_week_13("T09"), "who should I start to make the playoffs",
+                         asked=["league_lineup"], about_asker=True) == []
+
+
+@finding("audit17-F2-schedule-list-read-as-standings", "audit run 17 F2 (12-08 16:33)",
+         fix="a first-place question about one team gets that team's path, and a schedule asked about "
+             "one team gets its row (league_lines)")
+def test_will_i_get_to_first_place_is_not_a_list_of_every_teams_opponent():
+    """The reply got all twelve teams ranked by this week's opponent, and
+    the room read rank 12 as last place."""
+    from discord_bot import league_lines as L
+    q = "If I drone strike my remaining opponents, will I get to first place"
+    lines = L.block_lines(_league_week_13("T04"), q)
+    assert lines[1] == ("\u2192 First place is out of reach: **T01** (9-4) and **T02** (9-4) cannot be caught, "
+                        "because **T04** can finish at most 8-6.")
+    assert len(lines) == 5 and not any(ln.startswith("\u2192 12.") for ln in lines)
+    # the schedule asked about one team is that team's row
+    mine = L.block_lines(_league_week_13("T04"), "do I have the toughest remaining schedule")
+    assert mine == ["\u2192 **T04** (7-6) has week 14 left: T01. Those opponents have averaged **139.1** a week "
+                    "through week 13, the hardest of 12 remaining schedules."]
+    # asked of the league it is still the list, and the header says what the ranking is
+    every = L.block_lines(_league_week_13("T04"), "who has the toughest remaining schedule")
+    assert len(every) == 13 and "This ranks each team's opponents, not the standings." in every[0]
 
 
 COVERED = [
+    ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "2026-12-13",
+     "tests.test_calendar_data::test_with_no_feed_the_monday_sheet_reads_the_agencies_schedule"),
+    ("owner-2026-12-13-purge-report-channel", "owner, 2026-12-13 (the purge's count posted in the stocks room)",
+     "2026-12-13",
+     "tests.test_analyst_purge::test_the_report_goes_to_the_ops_channel_and_only_when_rows_were_deleted"),
     ("room-2026-12-10-denied-a-reported-debt-raise", "room read 12-10 18:50 (the answer of 18:50:57)", "2026-12-11",
      "tests.test_absence_claims::test_a_denial_of_something_announced_is_read_whatever_the_thing_is"),
     ("room-2026-12-10-reply-to-the-cpi-alert", "room read 12-10 13:33", "2026-12-10",
@@ -458,12 +615,6 @@ NO_CHECK = [
      "no feed carries dealer gamma and the answer said so, then named an open-interest zone the chain summary "
      "does not hold (it has totals, not strikes). No such question in 1,155 before it"),
     # audit run 17 (2026-12-08T16:29Z to 2026-12-13T03:25Z), recorded and not fixed: the owner picks
-    ("audit17-A1-vix-quote-before-the-open", "audit run 17 A1 (12-09 13:34, 12-11 13:09 and 13:10)", "open", "unbuilt",
-     "before the open the index lines call the VIX's live quote its last close: 'VIX last close 25.71 (-2.0% "
-     "that session)' on a morning after it closed at 26.23, up 26.5%. The VIX is quoted from 3:15 AM ET"),
-    ("audit17-A3-news-line-with-no-words", "audit run 17 A3 (12-11 13:10)", "open", "unbuilt",
-     "'Dec 11: (CNN Business).' was posted as the cause: a news line whose words were all cut as an article's "
-     "own index move is still posted"),
     ("audit17-A4-reaction-under-a-trade-log-post", "audit run 17 A4 (12-10 14:35)", "open", "unbuilt",
      "a one-word reaction under the bot's own 'Logged: OPEN ...' post got the stock's price and a research "
      "rundown: that post is no answer, and the price-only route still let the model fetch research"),
@@ -477,21 +628,9 @@ NO_CHECK = [
      "'a massive $66.2B in total debt against just $4.23B in cash', 'robust coverage', and 'Wait on both "
      "names' to a would-you-buy question: the grade check reads a grade word next to the metric's name, not "
      "one in front of its figure, and whether the bot gives a buy or wait is the owner's call"),
-    ("audit17-F1-another-teams-margins", "audit run 17 F1 (12-08 19:21)", "open", "unbuilt",
-     "'you hold fragile margins of 67.84 points over [one manager] and 1.16 points over [another]' are the 4th-place "
-     "team's margins. The asker's team was 51.98 ahead of one and 14.70 behind the other (Sleeper, weeks 1 "
-     "to 13). The model worked them from the table. Not built: the path to the playoffs posted by code"),
-    ("audit17-F2-schedule-list-read-as-standings", "audit run 17 F2 (12-08 16:33)", "open", "unbuilt",
-     "'will I get to first place' got all twelve teams ranked by this week's opponent, and the room read "
-     "rank 12 as last place. With one week left the remaining-schedule view is one game a team"),
     ("audit17-F3-broken-bold-around-a-projection", "audit run 17 F3 (12-08 19:21, 20:05)", "open", "unbuilt",
      "'**Zay Flowers (**16.7**)**': the model bolded a name and its figure together and the figure bolding "
      "split it"),
-    ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "open",
-     "process",
-     "the Friday sheet for Monday has only FRED behind its economic rows, and on three of the last five "
-     "Fridays FRED did not answer: the sheet read 'unavailable tonight'. The agencies' schedule in the "
-     "repository needs no feed"),
     ("room-2026-12-11-warrant-value", "room read 12-11 15:30 to 15:38", "open", "unbuilt",
      "what a share cost net of the warrants sold with it: the event search posts the terms and says no page "
      "states a net price. An estimate of the warrant's value (an option model on the stock's own volatility) "

@@ -892,6 +892,9 @@ _TOPIC_RES: list[tuple[str, "re.Pattern"]] = [
         r"\b(?:standings?|records?|first\s+place|last\s+place"
         r"|who(?:'s|s| is)\s+(?:winning|leading|best|worst)"
         r"|(?:gonna|going\s+to)\s+win\s+(?:the\s+)?(?:league|championship|it\s+all)"
+        # "how can I make sure I win this league" (2026-12-08) matched no
+        # topic and the model worked a rival's margins out of the standings
+        r"|win\s+(?:the|this|our|my)\s+(?:league|championship|title|chip|ship)"
         r"|playoffs?|post\s?season|clinch\w*|eliminated|seeds?|seeding"
         r"|strength\s+of\s+schedule|(?:remaining|toughest|hardest|easiest|softest)\s+schedules?"
         r"|schedule\s+(?:strength|difficulty)|(?:hardest|toughest|easiest)\s+(?:road|path|remaining)"
@@ -2157,8 +2160,11 @@ def apply_league_reading(r: Route, question: str, reading: dict | None, *,
         topic = None
     about_asker = any(str(m).strip().upper() == "ASKER" for m in (reading.get("members") or []))
     out = Route(shape=UNKNOWN, tickers=[])
+    from discord_bot import league_lines as _league_lines
     out = _as_fantasy(out, q, f"reading: {first}", asker_manager=asker_manager, topic=topic,
-                      with_table=first in _LEAGUE_WITH_TABLE,
+                      # words that name the playoffs, first place or the title
+                      # are answered from the table, whatever fact came first
+                      with_table=first in _LEAGUE_WITH_TABLE or _league_lines.reach(q),
                       with_players=first in _LEAGUE_WITH_PLAYERS,
                       with_matchups=(first in ("league_matchup", "league_projection")
                                      and not about_asker))

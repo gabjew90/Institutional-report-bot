@@ -6,6 +6,13 @@ reminder" it answered "consider wock officially pinged". Nothing was ever
 sent. The bot answers when asked and has no reminder, timer or messaging
 tool, so a request for one gets the honest answer in code, and an answer
 that claims such an action is replaced with it.
+
+A request to be told when something happens ("tell me as soon as avgo
+reports", 2026-12-09, audit run 17 A2) is the same missing tool with a
+question inside it: when the company reports. That answer is kept, and
+code puts one line in front saying no message will come (`notify_first`).
+Until then the bot gave the report's rundown and said nothing of the
+request.
 """
 from __future__ import annotations
 
@@ -13,6 +20,8 @@ import re
 
 HONEST_LINE = ("→ I can't set reminders, run timers or ping anyone later: I only answer "
                "when someone asks me. Set a reminder on your phone and tag them yourself.")
+
+NOTIFY_LINE = "→ I can't message you when that happens: I only answer when someone asks me."
 
 # The asker is talking about reminders, pings or timers at all.
 _TOPIC_RE = re.compile(
@@ -29,6 +38,19 @@ _REQUEST_RE = re.compile(
     r"|set\s+(?:a|an|the|up\s+a)?\s*(?:reminder|timer|alarm)"
     r"|(?:ping|tag|message|dm|notify|alert)\s+(?:me|us|him|her|them|<@!?\d+>|@?\w+)\s+"
     r"(?:in|at|when|tomorrow|tonight|later|after))\b", re.I)
+# A request to be told later, when an event happens. "tell me when NVDA
+# reports" is left out: it asks for the date. "as soon as", "once" and "the
+# second" ask for a message at the time, and so do "remind me when" and
+# "let me know when" (the date is still the answer under the line).
+_LEAD = (r"(?:^|[.!?,;\n])\s*(?:<@!?\d+>\s*)?(?:(?:hey\s+)?(?:bot|omniwiz)[,:]?\s+)?"
+         r"(?:(?:pls|please|yo)\s+)?(?:(?:can|could|will|would)\s+(?:you|u)\s+)?(?:pls\s+|please\s+)?")
+_WHO = r"(?:me|us|him|her|them|<@!?\d+>|@?\w+)"
+_AT_ONCE = r"(?:as\s+soon\s+as|once|the\s+(?:second|minute|moment|instant)|right\s+when|whenever)"
+_EVENT_RE = re.compile(
+    _LEAD + r"(?:(?:tell|update|text|warn)\s+" + _WHO + r"\s+" + _AT_ONCE
+    + r"|remind\s+" + _WHO + r"\s+(?:when|" + _AT_ONCE + r")"
+    + r"|let\s+" + _WHO + r"\s+know\s+(?:when|" + _AT_ONCE + r")"
+    + r"|give\s+(?:me|us)\s+a\s+(?:heads[\s-]*up|shout)\s+(?:when|" + _AT_ONCE + r"))\b", re.I)
 # First-person or bot-voice claims of having done, or being about to do, it.
 _CLAIM_RE = re.compile(
     r"\b(?:i(?:'ve|\s+have)?\s+(?:pinged|sent|set|scheduled|messaged|dm'?d|tagged|notified|reminded)"
@@ -38,17 +60,37 @@ _CLAIM_RE = re.compile(
     r"(?:'s|\s+is)\s+(?:running|set|ticking|started)|locked\s+in\s+for)\b", re.I)
 
 
-def is_reminder_request(asker_words: str) -> bool:
+def _timed(asker_words: str) -> bool:
+    """A reminder, timer or ping asked for at a time: nothing else is asked."""
     return bool(_REQUEST_RE.search(asker_words or ""))
+
+
+def asks_notice(asker_words: str) -> bool:
+    """A message asked for when an event happens: a question is inside it."""
+    return bool(_EVENT_RE.search(asker_words or ""))
+
+
+def is_reminder_request(asker_words: str) -> bool:
+    return _timed(asker_words) or asks_notice(asker_words)
 
 
 def guard(answer: str, asker_words: str) -> tuple[str, bool]:
     """(answer, replaced). Replaced when the asker asked for a reminder or
-    ping, or the conversation is about one and the answer claims to have
-    done it."""
+    ping at a time, or the conversation is about one and the answer claims
+    to have done it."""
     words = asker_words or ""
-    if not _TOPIC_RE.search(words):
+    if not (_TOPIC_RE.search(words) or asks_notice(words)):
         return answer, False
-    if is_reminder_request(words) or _CLAIM_RE.search(answer or ""):
+    if _timed(words) or _CLAIM_RE.search(answer or ""):
         return HONEST_LINE, True
     return answer, False
+
+
+def notify_first(answer: str, asker_words: str) -> tuple[str, bool]:
+    """(answer, added). A request to be told when something happens gets
+    NOTIFY_LINE in front of the answer to the question inside it."""
+    if not answer or not asks_notice(asker_words) or _timed(asker_words):
+        return answer, False
+    if HONEST_LINE in answer or NOTIFY_LINE in answer:
+        return answer, False
+    return NOTIFY_LINE + "\n\n" + answer.lstrip(), True

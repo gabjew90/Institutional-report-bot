@@ -8724,6 +8724,12 @@ async def _ask_09_rank_and_regen_guards(
         answer, _mg_words = _mg.strip(answer)
         if _mg_words:
             _ask_meta["guards"].append("metric-grade:" + ",".join(w.lower() for w in _mg_words))
+    # a request to be told when something happens: no message will come,
+    # said in front of the answer (action_claims.notify_first, audit run 17
+    # A2). After the posted lines are in place, so none of them drops it.
+    answer, _ac_note = _ac.notify_first(answer, _ac_last(question))
+    if _ac_note:
+        _ask_meta["guards"].append("action-claim:notify-line")
     # block labels and status tokens on every answer ("[LEAGUE STATE]",
     # "`past_no_data`"), 2026-10-18 audit F4/A27
     from discord_bot import internal_labels as _il

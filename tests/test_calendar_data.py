@@ -1114,3 +1114,48 @@ def test_keep_rule_uses_cap_before_home_currency_revenue_2026_10_26():
     assert not cd._too_big_to_drop(small_yen, {"ZZJP": {"cap": 3_000}})
     assert cd._too_big_to_drop({"symbol": "SPCX", "revenueEstimate": 4.2e9}, {})
     assert cd._too_big_to_drop({"symbol": "BIG"}, {"BIG": {"cap": 60_000}})
+
+
+# --- neither feed answers: the agencies' schedule (2026-12-13, audit run 17 C1)
+
+def _schedule_day(date_iso):
+    from unittest.mock import patch as _p
+    from report import calendar_data as cd
+    with _p.object(cd.news_data, "fetch_us_econ_events_for_date", return_value=None), \
+         _p.object(cd.news_data, "ff_feed_covers", return_value=False), \
+         _p.object(cd.news_data, "fetch_us_major_releases_from_fred", return_value=None), \
+         _p.object(cd.news_data, "fetch_earnings_calendar_all", return_value=[]), \
+         _p.object(cd.news_data, "fetch_nasdaq_earnings_rows", return_value=None), \
+         _p.object(cd.db, "conference_sessions_for_date", return_value=[]):
+        return cd.build_calendar_day(date_iso)
+
+
+def test_with_no_feed_the_monday_sheet_reads_the_agencies_schedule():
+    """The Friday sheets for 11-16, 12-07 and 12-14 read "Economic:
+    unavailable tonight": past the ForexFactory week FRED was the only
+    source, and FRED did not answer."""
+    from report import calendar_render as R
+    quiet = _schedule_day("2026-12-14")
+    assert quiet.econ_available and quiet.econ == [] and quiet.econ_partial_reason == "schedule_only"
+    assert R._econ_empty_text(quiet) == ("no CPI, jobs, PPI, PCE, FOMC or ISM release scheduled "
+                                         "\u00b7 others not checked")
+    assert R.render_calendar_png(quiet)[1:4] == b"PNG"
+    ppi = _schedule_day("2026-12-15")
+    assert [(r.time_et, r.event, r.important) for r in ppi.econ] == [("8:30", "PPI (Producer Price Index)", True)]
+    assert R._econ_partial_note(ppi) == R.ECON_SCHEDULE_NOTE
+    assert R.render_calendar_png(ppi)[1:4] == b"PNG"
+    assert [(r.time_et, r.event) for r in _schedule_day("2026-12-09").econ] == [("14:00", "FOMC Statement")]
+    # ISM's 2027 dates are not in the table, and the text does not claim them
+    assert R._econ_empty_text(_schedule_day("2027-01-11")) == (
+        "no CPI, jobs, PPI, PCE or FOMC release scheduled \u00b7 others not checked")
+
+
+def test_a_date_outside_the_agencies_schedule_is_still_unavailable():
+    """The table cannot say nothing is due on a date it does not reach."""
+    assert _schedule_day("2026-08-27").econ_available is False
+    assert _schedule_day("2029-01-08").econ_available is False
+
+
+def test_fred_still_comes_first_when_it_answers():
+    day = _build_with([], econ_rows=[], ff_covers=False, fred_rows=FRED_PCE)
+    assert day.econ_partial_reason == "next_week" and day.econ_schedule_names == []

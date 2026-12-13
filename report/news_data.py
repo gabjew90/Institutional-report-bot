@@ -1167,6 +1167,44 @@ def _official_releases_for(date_iso: str) -> list[dict]:
             if k in OFFICIAL_RELEASES_NOT_ON_FRED]
 
 
+# The agencies' schedule by key: the short name the sheet prints, and the
+# fred_data release whose calendar name and 8:30 time the row takes (None:
+# the key is in OFFICIAL_RELEASES_NOT_ON_FRED, with its own name and time).
+_OFFICIAL_KEYS = (("cpi", "CPI", "consumer price index"), ("jobs", "jobs", "employment situation"),
+                  ("ppi", "PPI", "producer price index"), ("pce", "PCE", "personal income and outlays"),
+                  ("fomc", "FOMC", None), ("ism_manufacturing", "ISM", None), ("ism_services", "ISM", None))
+
+
+def official_major_releases(date_iso: str) -> tuple[list[dict], list[str]] | None:
+    """(rows, names) from the agencies' own published schedule
+    (world_context.OFFICIAL_RELEASES), with no request to anyone: the
+    releases it lists for `date_iso` in the ForexFactory row shape, and the
+    short names of the releases it lists at all in that year (ISM's 2027
+    dates are not in it). None when the date is outside the table: it
+    cannot say nothing is due then.
+
+    2026-12-13, audit run 17 C1: Friday's sheet for Monday is past the
+    ForexFactory week, FRED was its only other source, and on three of five
+    Fridays FRED did not answer, so the sheet read "unavailable tonight"."""
+    from world_context import OFFICIAL_RELEASES, OFFICIAL_RELEASES_NOT_ON_FRED
+    from report.fred_data import _RELEASE_EVENT_MAP, _RELEASE_TIME_ET
+    if not OFFICIAL_RELEASES or not (min(OFFICIAL_RELEASES) <= date_iso <= max(OFFICIAL_RELEASES)):
+        return None
+    year = {k for d, keys in OFFICIAL_RELEASES.items() if d[:4] == date_iso[:4] for k in keys}
+    names: list[str] = []
+    for key, short, _ in _OFFICIAL_KEYS:
+        if key in year and short not in names:
+            names.append(short)
+    rows = []
+    for key, _, fred_name in _OFFICIAL_KEYS:
+        if key not in OFFICIAL_RELEASES.get(date_iso, ()):
+            continue
+        hhmm, event = ((_RELEASE_TIME_ET, _RELEASE_EVENT_MAP[fred_name]) if fred_name
+                       else OFFICIAL_RELEASES_NOT_ON_FRED[key])
+        rows.append(_scheduled_row(date_iso, hhmm, event))
+    return sorted(rows, key=lambda r: r["time"]), names
+
+
 def fetch_us_major_releases_from_fred(date_iso: str) -> list[dict] | None:
     """The Tier-1 releases scheduled for `date_iso`, in the ForexFactory
     row shape, for dates the FF feed does not reach yet or cannot serve:

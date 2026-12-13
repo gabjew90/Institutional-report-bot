@@ -5015,3 +5015,41 @@ Process: research arrived on one day in the window, 1,081 notes on 12-08, and no
 The FOMC alert of 12-09 was 13 minutes late (fixed that day).
 
 Registry: 94 findings, 1 open with a failing test.
+
+
+## 2026-12-13 (later): six of audit run 17's findings fixed, and the purge report moved
+
+Owner: "Yes go ahead" to A1, A2, A3, F1, F2 and C1 in that order, and "make sure the analyst log purge still
+works including its message. Make the message go to test channel instead of stock channel."
+
+- **A1** an index print from after the session is worded as the level now (`ask_tools.mark_live_index`,
+  `price_block`, `market_direction`). The VIX is computed overnight and the S&P 500 is not.
+- **A2** a request to be told when something happens keeps its answer under one line saying no message will
+  come (`action_claims.notify_first`). This also changes "remind me when X reports", which got the answer
+  alone since 10-08.
+- **A3** a dated news line with no words is no news line (`news_tool.dated_lines`, `has_words`). Cause, from
+  the ask ledger: the market search's reply was four lines of a date and a publisher.
+- **F1, F2** one team's path to first place and the playoffs is posted by code (`league_lines._path`), and a
+  schedule asked about one team is that team's row.
+- **C1** with no economic feed the sheet lists the agencies' own dates and says what that covers.
+- **Purge** checked on the worker, read-only: registered at boot, ran 09:30 UTC today, deleted 72 rows, no
+  error, next run 12-20. No row matching the rule was left. Its message went to the stocks room because the
+  purge and the trade-logged posts shared `ANALYST_TEST_ANNOUNCE_CHANNEL`. It now goes to the ops channel
+  (test-channel) through `ops_alert`, from the next run. Still marked and correctly kept: 300 rows posted
+  inside 45 days, 5 whose contract expired under 14 days ago. Never deleted by the rule: 13 marked rows with
+  no expiry. Seen while checking and left alone: `analyst_trades` holds about 122,550 rows with no action
+  (posts the classifier read as no trade, back to 05-13) that no job trims. The owner's call whether to trim.
+
+Measured: 1,155 logged questions replayed on the old and new code, no route changes, 7 league views change
+(the two incident questions and two "will I make playoffs" get the path, three get the new schedule header),
+and no logged question but the incident reads as a notice request. Two harness runs on a copy on the worker:
+the league question got the asker's own gaps (they match Sleeper: 51.98 ahead of one rival, 14.70 behind
+another), and "tell me as soon as avgo reports" got the line and then the report. The two schedule-only
+sheets were rendered and looked at.
+
+Seen in the replay and not changed: "who do the falcons play this week and how's their run defense" (12-08)
+routes to the league table, so the fantasy league's remaining-schedule list would be offered under an NFL
+question.
+
+Registry: A1, A2, A3, F1 and F2 are fixed findings with tests, C1 and the purge report are covered. Open from
+run 17: A4, A5, A6, A7, F3.

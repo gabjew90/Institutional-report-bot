@@ -164,17 +164,32 @@ ECON_DOWN_EMPTY = "no major US releases scheduled · full list unavailable"
 ECON_DOWN_NOTE = "major releases only · full list unavailable"
 
 
+# Neither feed answered (2026-12-13): the rows are the agencies' own
+# published dates, and the text names the releases that schedule lists.
+ECON_SCHEDULE_NOTE = "agency release schedule only · other releases not checked"
+
+
 def _feed_down(day) -> bool:
     return getattr(day, "econ_partial_reason", "") == "feed_down"
 
 
+def _schedule_only(day) -> bool:
+    return getattr(day, "econ_partial_reason", "") == "schedule_only"
+
+
 def _econ_partial_note(day) -> str:
+    if _schedule_only(day):
+        return ECON_SCHEDULE_NOTE
     return ECON_DOWN_NOTE if _feed_down(day) else ECON_PARTIAL_NOTE
 
 
 def _econ_empty_text(day) -> str:
     if not getattr(day, "econ_partial", False):
         return "no notable US releases"
+    if _schedule_only(day):
+        names = list(getattr(day, "econ_schedule_names", None) or [])
+        listed = (", ".join(names[:-1]) + " or " + names[-1]) if len(names) > 1 else "".join(names)
+        return f"no {listed} release scheduled · others not checked" if listed else "unavailable tonight"
     return ECON_DOWN_EMPTY if _feed_down(day) else ECON_PARTIAL_EMPTY
 
 

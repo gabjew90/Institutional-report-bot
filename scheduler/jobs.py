@@ -1777,11 +1777,34 @@ async def _missing_pulse_watchdog_job(bot=None):
         log.error(f"Missing-pulse watchdog failed: {e}", exc_info=True)
 
 
+def purge_message(purged: list[dict], retention: int) -> str:
+    """The line the weekly purge reports: how many rows left the trade log,
+    which rows the rule takes, and the ten tickers with the most."""
+    from db_parts.analyst import PURGE_MIN_AGE_DAYS
+    by_ticker: dict[str, int] = {}
+    for r in purged:
+        tk = r.get("ticker") or "?"
+        by_ticker[tk] = by_ticker.get(tk, 0) + 1
+    top = sorted(by_ticker.items(), key=lambda x: (-x[1], x[0]))
+    tickers = ", ".join(f"{tk}×{n}" for tk, n in top[:10])
+    more = f", and {len(top) - 10} more tickers" if len(top) > 10 else ""
+    rows = "row" if len(purged) == 1 else "rows"
+    return (f"🧹 **Analyst log purge:** deleted {len(purged)} {rows} from the trade log. Each was "
+            f"posted more than {PURGE_MIN_AGE_DAYS} days ago for a contract that expired more than "
+            f"{retention} days ago with no exit posted. By ticker: {tickers}{more}.")
+
+
 async def _analyst_purge_job(bot=None):
     """Weekly cron (Sunday 04:30 local). Hard-deletes analyst_trades rows
-    that are marked expired_unknown AND have been past expiry for more
-    than settings.analyst_trade_retention_days. Announces the count to
-    the configured channel if anything was purged.
+    that are marked expired_unknown, have been past expiry for more than
+    settings.analyst_trade_retention_days and were posted more than
+    db_parts.analyst.PURGE_MIN_AGE_DAYS ago. Reports the count to the ops channel
+    (test-channel) when anything was purged.
+
+    Until 2026-12-13 the report went to the channel the trade-logged posts
+    go to (ANALYST_TEST_ANNOUNCE_CHANNEL, the stocks room on the worker),
+    because the two shared one setting (owner: "make the message go to
+    test channel instead of stock channel").
     """
     try:
         import db
@@ -1805,38 +1828,10 @@ async def _analyst_purge_job(bot=None):
             log.info("Analyst purge: nothing to delete")
             return
         log.info(f"Analyst purge: deleted {len(purged)} rows")
-        if bot is None:
-            return
-        chan_name = (settings.analyst_test_announce_channel or "").strip()
-        if not chan_name:
-            return
-        target = None
-        for guild in bot.guilds:
-            for ch in guild.text_channels:
-                if ch.name.lower() == chan_name.lower():
-                    target = ch
-                    break
-            if target:
-                break
-        if target is None:
-            log.warning(f"Analyst purge: announce channel '{chan_name}' not found")
-            return
-        # Group by ticker for a compact summary
-        by_ticker: dict[str, int] = {}
-        for r in purged:
-            tk = r.get("ticker") or "?"
-            by_ticker[tk] = by_ticker.get(tk, 0) + 1
-        ticker_summary = ", ".join(
-            f"{tk}×{n}" for tk, n in sorted(by_ticker.items(), key=lambda x: -x[1])[:10]
-        )
-        body = (
-            f"🧹 **Analyst log purge** — deleted {len(purged)} expired rows "
-            f"older than {retention}d. By ticker: {ticker_summary}"
-        )
-        try:
-            await target.send(body[:1900])
-        except Exception as e:
-            log.error(f"Analyst purge: announce failed: {e}")
+        from datetime import datetime, timezone
+        from discord_bot.ops_alert import ops_alert
+        await ops_alert(purge_message(purged, retention),
+                        dedupe_key=f"analyst-purge-{datetime.now(timezone.utc):%Y-%m-%d}")
     except Exception as e:
         log.error(f"Analyst purge failed: {e}", exc_info=True)
 
@@ -2067,6 +2062,9 @@ async def _daily_calendar_job(bot=None):
         if not day.econ_available:
             log.error(f"Calendar {date_iso}: econ feed down — "
                       f"posted earnings-only sheet")
+        elif getattr(day, "econ_partial_reason", "") == "schedule_only":
+            log.warning(f"Calendar {date_iso}: no economic feed answered, rows are the agencies' "
+                        f"schedule only ({len(day.econ)} listed)")
 
         if bot is None:
             log.warning(f"Calendar {date_iso}: no bot instance — rendered "

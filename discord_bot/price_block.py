@@ -99,7 +99,12 @@ def _quote_line(q: dict, session: str = "", with_symbol: bool = True) -> str:
     if sym.startswith("^"):
         # An index level is points, not dollars. The cash index does not
         # trade outside the session: after the close, before the open and
-        # at a weekend its last print is the close, not "today".
+        # at a weekend its last print is the close, not "today". The VIX is
+        # computed overnight: a print from after the session is the level
+        # now, and its move is from the last close (ask_tools.mark_live_index).
+        if fresh == "live_outside_session":
+            return (f"→ {who}at **{p:,.2f}** now"
+                    + (f", {chg:+.1f}% from the last close" if chg is not None else "") + ".")
         if session == "AFTER-HOURS":
             lead = f"{who}closed" if who else "Closed"
             return f"→ {lead} at **{p:,.2f}**" + (f", {chg:+.1f}% on the day" if chg is not None else "") + "."

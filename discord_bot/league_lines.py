@@ -41,6 +41,20 @@ Standings, and both views above, lead with the row of the team the
 question is about: the asker's own (the reading's ASKER, or "my" in the
 words) and any team the words name.
 
+- path (2026-12-13, audit run 17 F1 and F2): one team's way to first place
+  and to a playoff spot. "How can I make sure I win this league" was
+  answered "you hold fragile margins of 67.84 points over [one manager] and
+  1.16 over [another]", which were another team's margins: the model had
+  worked them from the table. "Will I get to first place" got all twelve
+  teams ranked by this week's opponent, and the room read rank 12 as last
+  place. When the asker's words name the playoffs, first place or the
+  title and pick out one team, code posts that team's row, whether first
+  place can still be reached on record, whether a playoff spot is
+  clinched, lost or open (with the bot's own estimate), the teams whose
+  final record can match or cross its own with each one's points-for gap,
+  and the games it has left. The schedule view, asked about one team,
+  posts that team's row and not the league's.
+
 A fourth view has its own payload (`strength`, report/roster_strength.py,
 2026-11-26): how good each roster is. "Who has the best team if everyone is
 healthy" was answered with the three highest season point totals, because
@@ -58,7 +72,22 @@ _SCHEDULE_RE = re.compile(
 # week" is about one game.
 _PLAYOFF_RE = re.compile(
     r"\b(?:playoffs?|post\s?season|clinch\w*|eliminat\w*|in\s+the\s+hunt|bubble"
-    r"|win\s+(?:the\s+)?(?:league|championship|it\s+all|chip|ship))\b", re.I)
+    r"|win\s+(?:(?:the|this|our|my)\s+)?(?:league|championship|title|it\s+all|chip|ship))\b", re.I)
+# The asker's words name the playoffs, first place or the title: with one
+# team picked out, the question is that team's path (`_path`).
+_REACH_RE = re.compile(
+    r"\b(?:playoffs?|post\s?season|clinch\w*|eliminat\w*|in\s+the\s+hunt|bubble"
+    r"|(?:first|1st|top)\s+(?:place|seed|spot)|(?:number\s+one|no\.?\s*1|#\s?1)\s+seed"
+    r"|win\s+(?:(?:the|this|our|my)\s+)?(?:league|championship|title|it\s+all|chip|ship|whole\s+thing))\b",
+    re.I)
+_SELF_RE = re.compile(r"\b(?:i|i'?m|me|my|mine|we|us|our|ours)\b", re.I)
+_EVERY_RE = re.compile(
+    r"\b(?:every(?:one|body)?(?:'s)?|all\s+(?:the\s+|12\s+|twelve\s+)?teams|each\s+team|whole\s+league"
+    r"|league[\s-]*wide|who(?:'s|s\b|\s+(?:is|has|are|will|wins?|makes?|gets?|clinch\w*)))\b", re.I)
+# a lineup or roster move asked about: the players are the answer, not the table
+_MOVE_RE = re.compile(
+    r"\b(?:start|sit|bench|flex|lineup|swap|pick\s*up|add|drop|trade|waivers?|stream)\b", re.I)
+RACE_ROWS = 6
 # "top 5 rbs" is about players: a count needs a word that says teams.
 _STANDINGS_RE = re.compile(
     r"\b(?:standings?|records?|seeds?|seeding|first\s+place|last\s+place"
@@ -112,7 +141,7 @@ def _standings(table: dict, question: str) -> list[str]:
     return lines
 
 
-def _schedule(table: dict, question: str) -> list[str]:
+def _schedule(table: dict, question: str, focus: list[dict] | None = None) -> list[str]:
     if not table.get("is_current"):
         return []
     m = _NEXT_RE.search(question or "")
@@ -132,8 +161,23 @@ def _schedule(table: dict, question: str) -> list[str]:
     rows.sort(key=lambda r: -r[0])
     weeks = sorted({g["week"] for _, _, games in rows for g in games})
     span = f"week {weeks[0]}" if len(weeks) == 1 else f"weeks {weeks[0]} to {weeks[-1]}"
-    lines = [f"→ Remaining schedule, {span}, hardest first. The figure is what the opponents have "
-             f"averaged a week through week {table['through_week']}."]
+    picked = {t["manager"] for t in focus or []}
+    if picked and not _EVERY_RE.search(question or ""):
+        # asked about one team: that team's row, and where it ranks
+        lines = []
+        for i, (avg, t, games) in enumerate(rows, 1):
+            if t["manager"] in picked:
+                opp = ", ".join(g["opponent"] for g in games)
+                rank = ("the hardest" if i == 1 else "the easiest" if i == len(rows)
+                        else f"the {_ordinal(i)} hardest")
+                lines.append(f"→ **{t['manager']}** ({_record(t)}) has {span} left: {opp}. Those opponents "
+                             f"have averaged **{avg:,.1f}** a week through week {table['through_week']}, "
+                             f"{rank} of {len(rows)} remaining schedules.")
+        if lines:
+            return lines
+    lines = [f"→ Remaining schedule, {span}, hardest first. This ranks each team's opponents, not the "
+             f"standings. The figure is what the opponents have averaged a week through week "
+             f"{table['through_week']}."]
     for i, (avg, t, games) in enumerate(rows, 1):
         opp = ", ".join(g["opponent"] for g in games)
         lines.append(f"→ {i}. **{t['manager']}** ({_record(t)}): opponents average **{avg:,.1f}** ({opp})")
@@ -160,6 +204,137 @@ def _playoffs(table: dict, question: str) -> list[str]:
         lines.append(f"→ **{t['manager']}** ({_record(t)}, seed {t['seed']}): **{shown}**, "
                      f"about {t['expected_wins']:.1f} wins expected")
     return lines
+
+
+def _eff(t: dict) -> float:
+    """Wins as the table seeds them: a tie is half a win."""
+    return t["wins"] + 0.5 * (t.get("ties") or 0)
+
+
+def _best(t: dict, left: int) -> str:
+    """The record a team finishes with if it wins every game it has left."""
+    return f"{t['wins'] + left}-{t['losses']}" + (f"-{t['ties']}" if t.get("ties") else "")
+
+
+def _odds(p: float, settled: bool = True) -> str:
+    """`settled` False: the record alone does not decide it, so every
+    simulated finish going one way is still not a certainty."""
+    pct = p * 100
+    if not settled:
+        pct = min(max(pct, 0.5), 99.5)
+    return "over 99%" if 99 < pct < 100 else "under 1%" if 0 < pct < 1 else f"{pct:.0f}%"
+
+
+def _path(table: dict, focus: list[dict]) -> list[str]:
+    """One team's way to first place and to a playoff spot, from the table.
+
+    What is certain is said as certain and is conservative: a spot is
+    clinched only when too few teams can even match the team's record if it
+    loses out, and lost only when enough teams are already past the record
+    it reaches by winning out. Everything between is open, with the
+    simulation's estimate. A tie on record goes to points for, so each
+    team in the race is listed with its gap."""
+    if not table.get("is_current") or not focus:
+        return []
+    teams = table["teams"]
+    n, spots = len(teams), int(table.get("playoff_spots") or 0)
+    left, wk = int(table.get("weeks_left") or 0), table["through_week"]
+    by = {u["manager"]: u for u in teams}
+    lines: list[str] = []
+    for t in focus[:2]:
+        me = t["manager"]
+        row = _team_row(t, table)
+        if not left:
+            lines.append(row + (f" The regular season is over and the top {spots} make the playoffs: "
+                                f"**{me}** finished {'inside' if t['seed'] <= spots else 'outside'} them."
+                                if spots else ""))
+            continue
+        lines.append(row + (f" Top {spots} make the playoffs and {left} {'week is' if left == 1 else 'weeks are'} left."
+                            if spots else ""))
+        others = [u for u in teams if u is not t]
+        low, high = _eff(t), _eff(t) + left
+        # first place
+        gone = [u for u in others if _eff(u) > high]
+        if t["seed"] == 1:
+            nxt = others[0] if others else None
+            if nxt is None or _eff(nxt) + left < low:
+                lines.append(f"→ **{me}** has first place locked up"
+                             + (f": **{nxt['manager']}** can finish at most {_best(nxt, left)}." if nxt else "."))
+            else:
+                gap = round(t["points_for"] - nxt["points_for"], 2)
+                lines.append(f"→ **{me}** holds first place. **{nxt['manager']}** is {_record(nxt)} and "
+                             f"{abs(gap):,.2f} points for {'behind' if gap >= 0 else 'ahead'}, the tiebreak.")
+        elif gone:
+            names = _and([f"**{u['manager']}** ({_record(u)})" for u in gone[:3]])
+            lines.append(f"→ First place is out of reach: {names} cannot be caught, because **{me}** can "
+                         f"finish at most {_best(t, left)}.")
+        else:
+            top = teams[0]
+            gap = round(top["points_for"] - t["points_for"], 2)
+            ahead = sum(1 for u in others if u["seed"] < t["seed"])
+            lines.append(f"→ First place is still open on record: **{me}** can finish {_best(t, left)} and "
+                         f"**{top['manager']}** is {_record(top)}"
+                         + (f", with {ahead - 1} more {'team' if ahead == 2 else 'teams'} in between" if ahead > 1 else "")
+                         + f". A tie on record goes to points for, where **{me}** "
+                         f"{'trails' if gap > 0 else 'leads'} **{top['manager']}** by **{abs(gap):,.2f}**.")
+        # a playoff spot
+        if spots and spots < n:
+            can_match = [u for u in others if _eff(u) + left >= low]
+            past = [u for u in others if _eff(u) > high]
+            if len(can_match) <= spots - 1:
+                lines.append(f"→ **{me}** has clinched a playoff spot: only {len(can_match)} other "
+                             f"{'team' if len(can_match) == 1 else 'teams'} can match its record even if it loses out.")
+            elif len(past) >= spots:
+                lines.append(f"→ **{me}** is eliminated: {len(past)} teams are already past {_best(t, left)}, "
+                             "the most it can finish with.")
+            else:
+                odds = t.get("playoff_odds")
+                lines.append("→ A playoff spot is not settled"
+                             + (f". My own estimate is **{_odds(odds, settled=False)}**: 10,000 simulated finishes, each team "
+                                "scoring around its average so far." if odds is not None else "."))
+                race = [u for u in others if _eff(u) <= high and _eff(u) + left >= low]
+                if race:
+                    parts = []
+                    for u in race[:RACE_ROWS]:
+                        d = round(u["points_for"] - t["points_for"], 2)
+                        parts.append(f"**{u['manager']}** {_record(u)}, {abs(d):,.2f} "
+                                     f"{'ahead' if d > 0 else 'behind'}")
+                    more = f" · and {len(race) - RACE_ROWS} more" if len(race) > RACE_ROWS else ""
+                    lines.append(f"→ Teams whose final record can match or cross **{me}**'s, and how far each "
+                                 f"is ahead of or behind **{me}** on points for (the tiebreak): "
+                                 + " · ".join(parts) + more + ".")
+        games = (t.get("remaining") or [])[:3]
+        if games:
+            parts = []
+            for g in games:
+                o = by.get(g["opponent"])
+                parts.append(f"week {g['week']} against **{g['opponent']}**"
+                             + (f" ({_record(o)}, **{o['points_per_game']:,.1f}** a game)" if o else ""))
+            lines.append("→ Left to play: " + ", then ".join(parts) + ".")
+    if lines and left and table.get("week_in_progress"):
+        lines.append(f"→ Week {table['week_in_progress']} is in progress and is not counted.")
+    return lines
+
+
+def reach(question: str) -> bool:
+    """The words name the playoffs, first place or the title."""
+    return bool(_REACH_RE.search(question or ""))
+
+
+def _path_focus(table: dict, question: str, focus: list[dict], which: str | None) -> list[dict]:
+    """The team or two whose path the question asks for, [] when it asks
+    for the league's (every team's odds, the standings) or for a lineup."""
+    q = question or ""
+    if which not in ("playoffs", "standings", "schedule", None) or _EVERY_RE.search(q):
+        return []
+    if which != "playoffs" and not reach(q):
+        return []
+    if which is None and _MOVE_RE.search(q):
+        return []
+    if focus:
+        return focus
+    asker = table.get("asker") or ""
+    return [t for t in table["teams"] if asker and t["manager"] == asker and _SELF_RE.search(q)]
 
 
 # asked fact -> view, when the structured reading chose the plan
@@ -249,9 +424,14 @@ def block_lines(result: dict, question: str = "", asked: list | None = None,
     if table.get("status") != "ok" or not table.get("teams"):
         return []
     which = FACT_VIEW.get(asked[0]) if asked else view(question)
+    focus = _focus(table, question, about_asker)
+    one = _path_focus(table, question, focus, which)
+    if one and (which != "schedule" or reach(question)):
+        lines = _path(table, one)
+        if lines:
+            return lines
     if not which:
         return []
-    focus = _focus(table, question, about_asker)
     if which == "points":
         return _points(table, question, focus)
     if which == "result":
@@ -261,7 +441,9 @@ def block_lines(result: dict, question: str = "", asked: list | None = None,
     if asked and int(asked) > int(table.get("last_played_week") or 0):
         note = [f"→ Week {asked} is not final. The last week scored is week {table['last_played_week']}."]
     if which == "schedule":
-        lines = _schedule(table, question)
+        asker = table.get("asker") or ""
+        lines = _schedule(table, question, focus or [
+            t for t in table["teams"] if asker and t["manager"] == asker and _SELF_RE.search(question or "")])
     elif which == "playoffs":
         lines = _playoffs(table, question)
     else:

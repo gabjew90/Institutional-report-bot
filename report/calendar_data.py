@@ -251,8 +251,11 @@ class CalendarDay:
     # Monday): rows are FRED's scheduled majors only, and the sheet says so
     econ_partial: bool = False
     # why the econ rows are FRED majors only: "next_week" (past the FF
-    # feed's week) or "feed_down" (FF unreachable for a date it covers)
+    # feed's week) or "feed_down" (FF unreachable for a date it covers).
+    # "schedule_only": neither feed answered and the rows are the agencies'
+    # own schedule, which lists the releases named in econ_schedule_names
     econ_partial_reason: str = ""
+    econ_schedule_names: list[str] = field(default_factory=list)
     bmo: list[EarnRow] = field(default_factory=list)
     amc: list[EarnRow] = field(default_factory=list)
     earnings_available: bool = True
@@ -1033,6 +1036,16 @@ def build_calendar_day(date_iso: str) -> CalendarDay:
             econ = fred
             day.econ_partial = True
             day.econ_partial_reason = "feed_down"
+    if econ is None:
+        # Neither feed answered. The agencies' own release dates are in the
+        # repository and need no request: the sheet lists those and says
+        # which releases that covers (2026-12-13, audit run 17 C1: the
+        # Monday sheet read "unavailable tonight" on three of five Fridays).
+        sched = news_data.official_major_releases(date_iso)
+        if sched is not None:
+            econ, day.econ_schedule_names = sched
+            day.econ_partial = True
+            day.econ_partial_reason = "schedule_only"
     if econ is None:
         day.econ_available = False
     else:

@@ -2782,6 +2782,42 @@ def _et_date(ts):
         return None
 
 
+# An index's regular session is over by this New York hour: the VIX's last
+# regular print is 4:15 PM and a late settlement print of a cash index can
+# be stamped after 5:00. A print after it belongs to the overnight session
+# (the VIX's starts at 8:15 PM), which the S&P 500 does not have.
+_INDEX_SESSION_OVER_HOUR = 18
+# A print older than this is not the level now: the index's own market has
+# closed (the Nikkei's last print at 8 AM New York is its close).
+_INDEX_LIVE_MAX_AGE_S = 45 * 60
+
+
+def mark_live_index(q: dict, last_ts, session_code: str, expected, now_ts: float | None = None) -> dict:
+    """An index quote printed after the last regular session ended, labelled
+    as a live print.
+
+    2026-12-13 audit run 17 A1: at 8:09 AM ET on 12-11 the VIX was posted as
+    "VIX last close 25.71 (-2.0% that session)". It had closed at 26.23, up
+    26.5%. The VIX is computed overnight, so before the open Yahoo's last
+    print is that morning's and its move is from the last close. The S&P
+    500 and Nasdaq-100 are not computed overnight: their last print is the
+    close, and they are left alone here."""
+    if session_code == "OPEN" or not last_ts or expected is None:
+        return q
+    try:
+        import pytz
+        at = datetime.fromtimestamp(int(last_ts), pytz.UTC).astimezone(pytz.timezone("America/New_York"))
+        if now_ts is not None and float(now_ts) - int(last_ts) > _INDEX_LIVE_MAX_AGE_S:
+            return q
+    except (TypeError, ValueError, OverflowError, OSError):
+        return q
+    if at.date() > expected or (at.date() == expected and at.hour >= _INDEX_SESSION_OVER_HOUR):
+        q["data_freshness"] = "live_outside_session"
+        q["note"] = ("a live print outside the regular session: price is the level now and "
+                     "change_pct is the move from the last close, not the last session's move")
+    return q
+
+
 def mark_last_trade(q: dict, traded_on, expected) -> dict:
     """A stock quote whose last trade is from a session before the latest
     one, labelled as that day's price.
@@ -3004,10 +3040,12 @@ async def _execute_market_price(args: dict) -> dict:
                             "note": "a Treasury yield index: yield_pct is the yield in percent; "
                                     "its move is change_bps (basis points)"})
                     else:
-                        quotes.append({
+                        quotes.append(mark_live_index({
                             "symbol": sym, "price": lp,
                             "change_pct": ((lp - float(pc)) / float(pc) * 100.0) if pc else None,
-                            "prev_close": pc, "source": "yahoo"})
+                            "prev_close": pc, "source": "yahoo"},
+                            yi.get("last_timestamp"), session_code, expected_day,
+                            now_ts=now_et.timestamp()))
                 else:
                     quotes.append({"symbol": sym, "error": f"no Yahoo quote for {sym} right now"})
                 continue

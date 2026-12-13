@@ -59,8 +59,9 @@ def test_the_schedule_is_the_remaining_opponents_and_what_they_average():
     """2026-11-16: "toughest schedule over the next 5 weeks" was answered
     with points against over the past nine."""
     lines = L.block_lines(_result(), "who has the toughest remaining schedule")
-    assert lines[0] == ("→ Remaining schedule, weeks 4 to 5, hardest first. The figure is what the "
-                        "opponents have averaged a week through week 3.")
+    assert lines[0] == ("→ Remaining schedule, weeks 4 to 5, hardest first. This ranks each team's "
+                        "opponents, not the standings. The figure is what the opponents have averaged a week "
+                        "through week 3.")
     # Ry plays Tulch (91.5 a week) and BK (123.6): the hardest pair left
     assert lines[1] == "→ 1. **Ry** (1-1-1): opponents average **107.5** (Tulch, BK)"
     # BK plays Abe (102.2) and Ry (107.2)

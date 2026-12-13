@@ -251,21 +251,50 @@ def dated_lines(text: str, today=None, days: int = WINDOW_DAYS) -> list[str]:
     from zoneinfo import ZoneInfo
     today = today or datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York")).date()
     out = []
-    for ln in (text or "").splitlines():
+    rows = (text or "").splitlines()
+    skip = -1
+    for i, ln in enumerate(rows):
         m = _DATED_RE.match(ln)
-        if not m or "NO RECENT NEWS" in ln.upper():
+        if i == skip or not m or "NO RECENT NEWS" in ln.upper():
             continue
         try:
             d = date.fromisoformat(m.group(1))
         except ValueError:
             continue
-        if today - timedelta(days=days) <= d <= today + timedelta(days=1):
+        if not (today - timedelta(days=days) <= d <= today + timedelta(days=1)):
+            continue
+        if has_words(ln):
             out.append(ln.strip())
+            continue
+        # A date and a publisher with nothing between them is no news. On
+        # 2026-12-11 the market search came back as four such lines and
+        # "Dec 11: (CNN Business)." was posted as the reason for a 2.9% drop
+        # (audit run 17 A3). When the words are on the line below, the two
+        # are one item. Otherwise the line is dropped.
+        nxt = next((j for j in range(i + 1, len(rows)) if rows[j].strip()), None)
+        if (nxt is not None and not _DATED_RE.match(rows[nxt]) and "NO RECENT NEWS" not in rows[nxt].upper()
+                and has_words(rows[nxt])):
+            pm = _PUBLISHER_RE.search(ln)
+            words = rows[nxt].strip().lstrip("-*• ").rstrip(". ")
+            if _PUBLISHER_RE.search(words):          # the words carry their own publisher
+                pm = None
+            out.append(f"{m.group(1)}: {words}" + (f" ({pm.group(1)})" if pm else ""))
+            skip = nxt
     return out
 
 
 # a name, never a closing figure ("beat consensus ($4.2B)", "(Q3)")
 _PUBLISHER_RE = re.compile(r"\s*\(([A-Z][^()\d]{1,39})\)\s*\.?\s*$")
+MIN_WORDS = 2
+
+
+def has_words(line: str) -> bool:
+    """The line says something: at least MIN_WORDS words besides its date
+    and its closing publisher."""
+    m = _DATED_RE.match(line or "")
+    body = (line or "")[m.end():] if m else (line or "")
+    body = _PUBLISHER_RE.sub("", body.rstrip(". "))
+    return len(re.findall(r"[A-Za-z][A-Za-z'&-]*", body)) >= MIN_WORDS
 
 
 def checked_publishers(lines: list[str], sources: list[dict]) -> list[str]:
