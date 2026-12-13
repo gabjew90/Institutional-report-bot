@@ -4983,3 +4983,35 @@ warrant's value is registered as unbuilt. 83 findings, none open with a failing 
 **Cost.** One or two Flash-Lite grounded calls on these questions, a fraction of a cent each, and Google's
 grounding pool (5,000 a month free). About 0.7 s more on news, follow-up and profile turns about a stock,
 which now wait for the reading.
+
+## 2026-12-13: quality audit run 17 (2026-12-08T16:29Z to 2026-12-13T03:25Z)
+
+57 /ask answers (7 in the football channel), 33 profiles, 2 print alerts, 4 calendar sheets. The room read
+flagged 14 answers and every one was already fixed or registered before the audit (the 12-08 mention, the Fed
+question, the CPI reply, the red-Thursday streak, the Broadcom debt, the airline stocks, the CoreWeave terms).
+The audit's own finds come from checking the other 43 against outside sources.
+
+New, recorded in `tests/test_findings_replay.py` and not fixed (the owner picks):
+- A1 code: before the open the index lines call the VIX's live quote its last close (four answers).
+- A2 code: "tell me as soon as avgo reports" is not read as a reminder request (failing test written).
+- A3 code: a news line with no words left was posted ("Dec 11: (CNN Business).").
+- A4 code: a one-word reaction under the bot's trade-log post got a stock rundown.
+- A5, A6 rule: a member's phrase defined with no source, and "FOMC is landing today" after the decision.
+- A7 rule, owner's call: grade words in front of balance-sheet figures, and a "Wait" to a would-you-buy.
+- F1 rule: another team's point margins given as the asker's (checked against Sleeper, weeks 1 to 13).
+- F2, F3 code: the remaining-schedule list read as standings, and broken bold around a projection.
+- C1 process: the Monday sheet's economic section read "unavailable tonight" on three of the last five
+  Fridays (11-13, 12-04, 12-11). 12-04 is before the FRED timeout was shortened on 12-10.
+
+Verified true: the league standing and first-place arithmetic of 12-08 (Sleeper), Falcons at Browns Dec 13
+1:00 PM ET (ESPN), the index and bitcoin moves of 12-08 and 12-09 and AVGO's close (Yahoo), the Nebius and
+CoreWeave financing terms of 12-11 (web search: only the label "DDTL 4.5" has no second source), the next
+release dates (the agencies' schedule), the November CPI figures (BLS release of 12-10). Not checked: the
+Browns' run-defense figures, "second rate hike of the year" (the ledger starts in September), the Dec 23 GDP
+date. Profiles were checked by program only (five sections each, 578 quote bullets all tagged, counts-only
+Personality sections), not traced by hand this run.
+
+Process: research arrived on one day in the window, 1,081 notes on 12-08, and none from 12-09 to 12-12.
+The FOMC alert of 12-09 was 13 minutes late (fixed that day).
+
+Registry: 94 findings, 1 open with a failing test.

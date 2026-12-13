@@ -379,6 +379,16 @@ def test_a_reply_about_a_deals_terms_searches_the_deal():
     assert out.prefetch[0][0] == R.T_EVENT and "CoreWeave priced a $3 billion placement" in out.prefetch[0][1]["about"]
 
 
+@finding("audit17-A2-reminder-request-not-recognised", "audit run 17 A2 (12-09 21:00)", status="open")
+def test_a_request_to_be_told_when_something_happens_is_a_reminder_request():
+    """"tell me as soon as avgo reports" got the report's rundown and no
+    line saying the bot cannot notify anyone: the detector reads "ping me
+    when" and not these."""
+    from discord_bot import action_claims as AC
+    for q in ("tell me as soon as avgo reports", "remind me when avgo reports", "let me know when nvda drops"):
+        assert AC.is_reminder_request(q), q
+
+
 COVERED = [
     ("room-2026-12-10-denied-a-reported-debt-raise", "room read 12-10 18:50 (the answer of 18:50:57)", "2026-12-11",
      "tests.test_absence_claims::test_a_denial_of_something_announced_is_read_whatever_the_thing_is"),
@@ -447,6 +457,41 @@ NO_CHECK = [
     ("room-2026-12-10-gamma-flip", "room read 12-10 14:57", "open", "model",
      "no feed carries dealer gamma and the answer said so, then named an open-interest zone the chain summary "
      "does not hold (it has totals, not strikes). No such question in 1,155 before it"),
+    # audit run 17 (2026-12-08T16:29Z to 2026-12-13T03:25Z), recorded and not fixed: the owner picks
+    ("audit17-A1-vix-quote-before-the-open", "audit run 17 A1 (12-09 13:34, 12-11 13:09 and 13:10)", "open", "unbuilt",
+     "before the open the index lines call the VIX's live quote its last close: 'VIX last close 25.71 (-2.0% "
+     "that session)' on a morning after it closed at 26.23, up 26.5%. The VIX is quoted from 3:15 AM ET"),
+    ("audit17-A3-news-line-with-no-words", "audit run 17 A3 (12-11 13:10)", "open", "unbuilt",
+     "'Dec 11: (CNN Business).' was posted as the cause: a news line whose words were all cut as an article's "
+     "own index move is still posted"),
+    ("audit17-A4-reaction-under-a-trade-log-post", "audit run 17 A4 (12-10 14:35)", "open", "unbuilt",
+     "a one-word reaction under the bot's own 'Logged: OPEN ...' post got the stock's price and a research "
+     "rundown: that post is no answer, and the price-only route still let the model fetch research"),
+    ("audit17-A5-member-phrase-defined", "audit run 17 A5 (12-09 14:50, two answers)", "open", "model",
+     "a member's phrase ('2 dots') was defined as standard shorthand for two rate cuts with no source, and "
+     "the dot count was 18 where the bot's answer 21 minutes earlier said 19"),
+    ("audit17-A6-decision-already-out", "audit run 17 A6 (12-09 20:22)", "open", "model",
+     "'FOMC is landing today' 82 minutes after the decision was posted: the question named no Fed word, so "
+     "the dated Fed block was not in the turn"),
+    ("audit17-A7-grades-on-balance-sheet-figures", "audit run 17 A7 (12-09 20:31, 12-11 15:21)", "open", "owner",
+     "'a massive $66.2B in total debt against just $4.23B in cash', 'robust coverage', and 'Wait on both "
+     "names' to a would-you-buy question: the grade check reads a grade word next to the metric's name, not "
+     "one in front of its figure, and whether the bot gives a buy or wait is the owner's call"),
+    ("audit17-F1-another-teams-margins", "audit run 17 F1 (12-08 19:21)", "open", "unbuilt",
+     "'you hold fragile margins of 67.84 points over [one manager] and 1.16 points over [another]' are the 4th-place "
+     "team's margins. The asker's team was 51.98 ahead of one and 14.70 behind the other (Sleeper, weeks 1 "
+     "to 13). The model worked them from the table. Not built: the path to the playoffs posted by code"),
+    ("audit17-F2-schedule-list-read-as-standings", "audit run 17 F2 (12-08 16:33)", "open", "unbuilt",
+     "'will I get to first place' got all twelve teams ranked by this week's opponent, and the room read "
+     "rank 12 as last place. With one week left the remaining-schedule view is one game a team"),
+    ("audit17-F3-broken-bold-around-a-projection", "audit run 17 F3 (12-08 19:21, 20:05)", "open", "unbuilt",
+     "'**Zay Flowers (**16.7**)**': the model bolded a name and its figure together and the figure bolding "
+     "split it"),
+    ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "open",
+     "process",
+     "the Friday sheet for Monday has only FRED behind its economic rows, and on three of the last five "
+     "Fridays FRED did not answer: the sheet read 'unavailable tonight'. The agencies' schedule in the "
+     "repository needs no feed"),
     ("room-2026-12-11-warrant-value", "room read 12-11 15:30 to 15:38", "open", "unbuilt",
      "what a share cost net of the warrants sold with it: the event search posts the terms and says no page "
      "states a net price. An estimate of the warrant's value (an option model on the stock's own volatility) "
