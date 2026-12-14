@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-11T14:09:30.839681Z",
+  "updated_at": "2026-12-14T14:09:08.612018Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-14T14-04-15Z",
+      "filename": "2026-12-14T14-04-15Z.md",
+      "title": "Tankers burn, Oracle reports",
+      "date_utc": "2026-12-14",
+      "pdf_count": 551,
+      "themes": [],
+      "archive_sha": "848577409ae39c483cc3db6678172c17a011a084",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-14T14-04-15Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-14T14-04-15Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-11T14-04-22Z",
       "filename": "2026-12-11T14-04-22Z.md",
@@ -500,14 +512,6 @@
       "target_channels": "",
       "archive_sha": "041380a9b7a6477d4d664d4acb2a442d16d67b39",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-18T14-06-50Z.html"
-    },
-    {
-      "ts": "2026-09-17T14-06-07Z",
-      "filename": "2026-09-17T14-06-07Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-17T14-06-07Z.md",
-      "target_channels": "",
-      "archive_sha": "8f22b3f80f0aeed527e377baf5ec11e5aeee66e4",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-17T14-06-07Z.html"
     }
   ]
 }
