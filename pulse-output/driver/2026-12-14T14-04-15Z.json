@@ -1,0 +1,169 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-14T14-04-15Z",
+   "at": "2026-12-14T14:04:15.810897Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-14T14:04:18.096049Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=551",
+   "at": "2026-12-14T14:04:21.514184Z"
+  },
+  "omnipulse": {
+   "decision": "LIGHT",
+   "detail": "no new bank research since the last pulse",
+   "at": "2026-12-14T14:04:21.633850Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "soft violations only (advisory)",
+   "at": "2026-12-14T14:05:10.601131Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "15 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-14T14:06:11.854690Z"
+  },
+  "final_validate": {
+   "decision": "DISPATCH_FIXUP",
+   "detail": "1 EDIT/SCRUB-introduced hard violation(s); violations at /tmp/final_fixup_violations.json; after FIXUP run: gate final_validate --recheck",
+   "at": "2026-12-14T14:06:15.989609Z"
+  },
+  "final_validate_recheck": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-14T14:06:30.280134Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-14T14:06:30.389062Z"
+  },
+  "adversarial": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-14T14:07:05.272139Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-14T14:07:07.565445Z",
+   "final_sha256": "38bd63c92e3408133a2bd62ad7b9ad8b18f12e0e6e5ff6f2b16c7720526a3e84"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal f037e8f1850c2395, target all configured channels",
+   "at": "2026-12-14T14:07:07.655157Z",
+   "file_sha256": "3c847bfded27fe3bd124cc5efb74c4b46e45778bcf70e2a7d95c552d37927dbf"
+  }
+ },
+ "budgets": {
+  "draft_rerolls": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-14T14:04:15.810502Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:04:15.810897Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-14T14:04:18.055373Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:04:18.096049Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-14T14:04:21.449423Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:04:21.514184Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "LIGHT",
+   "at": "2026-12-14T14:04:21.633850Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-14T14:04:21.750300Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "REROLL_DRAFT",
+   "at": "2026-12-14T14:05:01.387635Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:05:10.601131Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-14T14:06:11.854690Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-14T14:06:15.560808Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "DISPATCH_FIXUP",
+   "at": "2026-12-14T14:06:15.989609Z"
+  },
+  {
+   "gate": "final_validate_recheck",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:06:30.280134Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:06:30.389062Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "CONTINUE",
+   "at": "2026-12-14T14:07:05.272139Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-14T14:07:07.565445Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-14T14:07:07.655157Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-14T14:07:10.786902Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
