@@ -1521,3 +1521,10 @@ Not filing a fresh queue item for the staleness itself, per the
 - **prompt-session** — WHAT TO WATCH uses a bank-sourced line for the funding deadline while a newer Reuters headline in the context ("Senate poised to pass spending bill") is not used. The quarterly options expiry on Dec 18 is not listed. "This Week" holds next week's dates.
 - **observation** — The lead gives SPY -2.93% while the CNBC line says the S&P 500 fell more than 3%. Check the feed's basis. "Seventh straight weekly gain" for the dollar has no trace in the dump.
 - **observation** — The Waller wording ("half-point hike needed unless January hike signaled") differs from the dump's GS line ("should be considered if core CPI 0.3% or higher"). Verify against the source note.
+
+## 2026-12-14 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (snapshot 12-15 06:42 EST). RECAP prices cannot be audited. Archive the dump keyed by `QC_PULSE_TS`. Thirteenth day running.
+- **deterministic-fixable** — The Fed decision of 12-09 is missing from RECAP for the third run. Copy the print-alert ledger row into the context dump and hard-fail a RECAP that speaks of rate hikes with no Fed baseline.
+- **deterministic-fixable** — The draft re-roll and the FIXUP dispatch (1 hard violation) leave no record of the violation or the change. Store both in the driver trail.
+- **prompt-session** — WHAT TO WATCH dropped Friday's funding-deadline and Waller items with no outcome, and lists PPI and retail sales as scheduled. The Dec 18 quarterly options expiry is absent. The oil lead has no size for the move and no desk.
+- **observation** — PPI headline forecast: pulse says a 0.2% fall, the later dump says -0.1%. Check which calendar value the pulse read at publish time.
