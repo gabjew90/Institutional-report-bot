@@ -271,7 +271,7 @@ def poll_and_download() -> list[dict]:
 
         # The same bytes under another name are not new research: a row
         # keeps the path known, and nothing analyses it again.
-        twin = None if existing else db.find_same_file(entry.content_hash)
+        twin = None if existing else db.find_same_file(getattr(entry, "content_hash", None))
         if twin:
             pdf_id = db.insert_pdf_file(
                 dropbox_path=entry.path, file_name=entry.name, local_path="", dropbox_rev=entry.rev,
@@ -323,7 +323,7 @@ def poll_and_download() -> list[dict]:
                 dropbox_rev=entry.rev,
                 file_size_bytes=entry.size,
                 dropbox_modified_at=entry.server_modified,
-                content_hash=entry.content_hash,
+                content_hash=getattr(entry, "content_hash", None),
             )
             db.log_event(pdf_id, "download", "completed", f"Size: {entry.size} bytes")
             downloaded.append(db.get_pdf_by_path(entry.path))
