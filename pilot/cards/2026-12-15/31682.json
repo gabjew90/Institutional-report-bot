@@ -1,0 +1,991 @@
+{
+ "brief": "Morgan Stanley's inaugural US Enterprise AI Survey (103 US decision-makers, Sept 2026) argues enterprise AI diffusion is on track despite debate over flattening AI spend. Token spending growth is accelerating 5pts to ~28-30% Y/Y next year even as 96% of firms already run cost controls, because those controls target efficiency (model routing, inference optimization) rather than usage caps, implying demand outpaces spend. Usage-based token spend is estimated at $34-46B today, rising to $46-59B in a base case (+30%) or $75-90B in a bull case (+100%). Use cases are broadening beyond coding into data analysis and IT operations, though diffusion to sales/HR will take longer. Security/trust, the top adoption bottleneck (~30% vs 15% for ROI), favors MSFT and cyber vendors PANW/CRWD/CSCO. Open-weight model adoption (83% of firms, 33% of tokens) is higher than expected and resilient to Chinese-model geopolitical risk because 75% of users run only US/European open models; MS expects incremental rather than broad US regulation. Hyperscalers monetize regardless of which model type wins. On-premise open-weight deployment is an early but growing tailwind for enterprise hardware, VARs, colocation and managed infrastructure providers. MS stays bullish across hyperscalers, infrastructure software, cyber and colocation names.",
+ "cards": [
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley estimates US enterprises with $500 million or more in revenue are spending $34-46 billion today on usage-based AI tokens.",
+   "anchor": "US enterprises ($500 million+ in revenue) are spending $34-46 billion on usage-based tokens today",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley forecasts usage-based token spend growing 30% Y/Y in a base case and 100% Y/Y in a bull case next year.",
+   "anchor": "this grows 30% Y/Y in a base case and 100% Y/Y in a bull case next year",
+   "topic": "Enterprise AI token spend growth",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "next year"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "In the base case, Morgan Stanley forecasts $46-59 billion of US enterprise usage-based token spend next year, up 30% Y/Y.",
+   "anchor": "Base Case: $46-59B of US enterprise usage-based token spend (+30% Y/Y).",
+   "topic": "Enterprise AI token spend growth",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "In the bull case, Morgan Stanley forecasts $75-90 billion of US enterprise usage-based token spend next year, up 100% Y/Y.",
+   "anchor": "Bull Case: $75-90B of US enterprise usage-based token spend (+100% Y/Y).",
+   "topic": "Enterprise AI token spend growth",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "The median surveyed company is spending $5-7 million on AI tokens today.",
+   "anchor": "the median company in our survey is spending $5-7M on tokens today",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley's base case implies token spend per company rises to about $7-9 million next year.",
+   "anchor": "usage-based token spend rises to ~$7-9M per company",
+   "topic": "Enterprise AI token spend growth",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley's bull case implies about $11-13 million of token spend per company and $75-90 billion in aggregate.",
+   "anchor": "This implies ~$11-13M token spend per company and $75-90B total US enterprise usage-based token spend.",
+   "topic": "Enterprise AI token spend growth",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Token spending growth is expected to accelerate by 5 percentage points to 28% Y/Y over the next twelve months.",
+   "anchor": "AI spending growth is expected to accelerate by 5pts to 28% Y/Y over the NTM",
+   "topic": "Enterprise AI token spend growth",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "96% of survey respondents already have AI cost controls in place and 99% expect to implement or expand controls over the next twelve months.",
+   "anchor": "96% of survey respondents have cost controls in place today, and 99% expect to implement new controls or expand existing ones over the NTM",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Median AI token spend per employee using AI is $175 per month today, expected to rise to $200 over the next twelve months.",
+   "anchor": "Median spend per employee is only $175 per month today and expected to rise to $200 over the NTM",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "By share of token usage, 50% of companies cite data analysis, 47% cite IT operations, and 40% cite code generation as a top-three AI use case.",
+   "anchor": "50% cited data analysis, 47% cited IT operations, and 40% cited code generation",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Security, privacy and compliance concerns are the single biggest factor limiting AI spending growth, cited by about 30% of respondents, roughly twice the rate citing difficulty demonstrating ROI.",
+   "anchor": "~30% of survey respondents cited that security, privacy, and compliance were the biggest factor limiting AI spending growth",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley's stock implications from the spending-growth debate are positive for model providers, MSFT, PANW, CRWD, and CSCO.",
+   "anchor": "Positive: Model providers, MSFT, PANW, CRWD, CSCO",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [
+    "MSFT",
+    "PANW",
+    "CRWD",
+    "CSCO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley views IT services companies DXC and KD as a negative read if AI token spending accelerates alongside higher security spending without overall IT budget growth.",
+   "anchor": "if AI token spending accelerates next year alongside higher security spending, but overall IT budget growth does not accelerate",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [
+    "DXC",
+    "KD"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "next year"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "CrowdStrike's proposed acquisition of Zscaler would broaden its security opportunity across endpoint and network security.",
+   "anchor": "CRWD's proposed ZS acquisition broadens that opportunity across endpoint and network security",
+   "topic": "Enterprise AI token spend growth",
+   "status": "level",
+   "instruments": [
+    "CRWD",
+    "ZS"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Deutsche Telekom laid out a plan for AI and automation to generate gross savings of \u20ac1.1 billion in 2027 and \u20ac2.5 billion by 2030.",
+   "anchor": "Deutsche Telekom laid out a road map for AI/automation to generate gross savings of \u20ac1.1B in 2027 and \u20ac2.5B by 2030",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "by 2030"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Deutsche Telekom's goal is for token costs not to exceed a low-double-digit percentage of its gross AI savings.",
+   "anchor": "Their goal is for token costs \"not to exceed low-double-digit-% of gross savings.\"",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Deutsche Telekom aims to generate over \u20ac1 billion of additional revenue from new AI-driven value pools by 2030.",
+   "anchor": "They also aim to generate over \u20ac1B of additional revenues from new value pools by 2030",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "by 2030"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Deutsche Telekom targets 50-60% software productivity gains and 70-80% of code written by AI by 2030.",
+   "anchor": "aiming for 50-60% software productivity and 70-80% of code written by AI by 2030",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "by 2030"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Microsoft (MSFT) Overweight with a $650 price target, implying 36.7% upside from $475.46.",
+   "anchor": "Microsoft MSFT Adam Wood US OW 475.46 650.00 36.7%",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Palantir (PLTR) Equal-weight with a $233 price target, implying 29.1% upside from $180.55.",
+   "anchor": "Palantir PLTR Sanjit Singh US EW 180.55 233.00 29.1%",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [
+    "PLTR"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Snowflake (SNOW) Overweight with a $470 price target, implying 56.8% upside from $299.72.",
+   "anchor": "Snowflake SNOW Sanjit Singh US OW 299.72 470.00 56.8%",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [
+    "SNOW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Palo Alto Networks (PANW) Overweight with a $410 price target, implying 3.1% upside from $397.57.",
+   "anchor": "Palo Alto Networks PANW Meta Marshall US OW 397.57 410.00 3.1%",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [
+    "PANW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates CrowdStrike (CRWD) Overweight with a $254 price target, implying 9.0% upside from $232.97.",
+   "anchor": "Crowdstrike CRWD Meta Marshall US OW 232.97 254.00 9.0%",
+   "topic": "Enterprise AI token spend growth",
+   "status": "target",
+   "instruments": [
+    "CRWD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "83% of companies are already using open-weight models in some part of their AI stack, higher than many expect.",
+   "anchor": "83% of companies are already using open-weight models in some part of their stack",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Open-weight model adoption among companies is expected to rise to over 90% over the next twelve months.",
+   "anchor": "this is expected to rise to over 90% over the NTM",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Open-weight models' share of token usage is expected to rise 5-6 points over the next twelve months to 38%.",
+   "anchor": "Open-weight models as % of token usage is expected to rise 5-6 pts over the NTM to 38%",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Companies use about 4.5 AI models on average today, split between 2.5 closed-weight and 2.0 open-weight models.",
+   "anchor": "companies are using ~4.5 models in their organization (2.5 closed-weight, 2 open-weight models)",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "About 75% of respondents who use open-weight models use only US or European open-weight models.",
+   "anchor": "~75% of respondents only use US/European open-weight models",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "22% of US companies use at least one Chinese AI model today, rising to 35% in Technology and Financial Services.",
+   "anchor": "22% of companies use Chinese models today, and this is up to 35% of companies in industries like Technology and Financials.",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Among enterprises using open-weight models, 73% use only non-Chinese models and 26% use a combination of Chinese and non-Chinese models.",
+   "anchor": "73% only use non-Chinese open-weight models, while another 26% use a combination of Chinese/non-Chinese models",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "DeepSeek is the most popular Chinese open-weight model among surveyed companies, used by 18%.",
+   "anchor": "DeepSeek is the most popular Chinese model (18% usage)",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "American open-weight models such as Google Gemma, Microsoft Phi, and Meta Llama/Muse Glimmer dominate adoption at 30-45%.",
+   "anchor": "such as Google Gemma, Microsoft Phi, and Meta Llama or Muse Glimmer \u2014 still dominate adoption (30-45% adoption)",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley believes the US government is unlikely to broadly regulate or ban open-weight models in the near term given their criticality for enterprise adoption.",
+   "anchor": "the US government is unlikely to broadly regulate or ban open-weight models in the near-term, given their criticality for enterprise adoption",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "near term"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley expects incremental, voluntary measures such as reporting requirements to monitor Chinese open-weight model deployment rather than a ban.",
+   "anchor": "supports the case for incremental, voluntary measures to monitor Chinese open-weight deployment, such as reporting requirements",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Chinese open-weight model adoption alone, at about 1%, is not yet sizable enough to be load-bearing in US enterprise AI adoption.",
+   "anchor": "the share of Chinese open-weight model adoption alone is not sizable enough yet to be considered load-bearing in US enterprise adoption (~1%)",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Alibaba, MiniMax and Z.ai are a wildcard, advantaged only if US enterprises are not prohibited from using Chinese open-weight models.",
+   "anchor": "Wildcard: BABA, Minimax, Z.ai (dependent on if US enterprises are not prohibited from using Chinese open-weight models)",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [
+    "BABA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Alibaba (BABA) Overweight, viewing it as advantaged if US enterprises are not barred from using Chinese open-weight models.",
+   "anchor": "We still view Alibaba (BABA.US, OW), Z.ai (2513.HK, OW), and MiniMax (0100.HK, OW) as advantaged",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "target",
+   "instruments": [
+    "BABA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Key AI policy catalysts include Jensen Huang's Congressional appearances on December 1 and 3, and Commerce Secretary Lutnick's testimony on December 10.",
+   "anchor": "Jensen Huang's appearances before Congress December 1 (closed-door) and 3, Commerce Secretary Lutnick's testimony December 10",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "December 2026"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "The new BIS commerce rule expands chip export controls, limits Chinese access to compute, and closes loopholes granting China access to chip production.",
+   "anchor": "The new BIS commerce rule expands chip export controls, limits Chinese access to compute, and eliminates loopholes that grant China access to chip production",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "The survey predates the November 2026 BIS rule on remote access to advanced semiconductors, so its findings don't reflect that rule's potential impact.",
+   "anchor": "the survey predates the November 2026 US Bureau of Industry and Security (BIS) rule addressing remote access to advanced semiconductors",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GEOPOLITICS",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "60% of companies use hyperscalers to access closed-weight models and 46% use hyperscalers to access open-weight models.",
+   "anchor": "60%/46% of companies surveyed use hyperscalers to access closed-/open-weight models",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "94% of surveyed companies use hosted AI services, led by Microsoft Foundry, Amazon Bedrock, and Google's Enterprise Agent Platform.",
+   "anchor": "94% of companies in our survey use hosted services, with MSFT Foundry, Amazon Bedrock, and Google Enterprise Agent Platform screening best",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [
+    "MSFT",
+    "AMZN",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Microsoft Foundry leads hosted AI platform adoption at 57%, ahead of Amazon Bedrock at 45% and Google at 43%.",
+   "anchor": "Microsoft Foundry leads with 57% adoption among managed-platform users, ahead of Amazon Bedrock at 45% and Google at 43%",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [
+    "MSFT",
+    "AMZN",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "The top reasons companies use hosted hyperscaler services over direct model APIs are security, easy integration with existing cloud infrastructure, and centralized monitoring/governance.",
+   "anchor": "the top reasons they use hosted services vs. direct model APIs are 1) security, 2) easy integration with existing cloud infrastructure, and 3) centralized monitoring/governance",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "60% of closed-weight model inference workloads run through the public cloud today, while 25% run through direct model-provider APIs.",
+   "anchor": "60% of closed-weight inference workloads run through the public cloud (35% provisioned capacity, 25% hosted service), while 25% run through direct model provider APIs.",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "About 45% of open-weight model inference workloads run through the public cloud and about 25% run on-premise.",
+   "anchor": "~45% run through the public cloud and ~25% are run on-premise",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley's stock implication from the hyperscaler debate is positive for Amazon, Google, and Microsoft.",
+   "anchor": "Stock Implications: Positive for AMZN, GOOGL, MSFT.",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [
+    "AMZN",
+    "GOOGL",
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Over 60% of companies report using models from at least one leading frontier lab, and Google's Gemma models are among the most-adopted open-weight models.",
+   "anchor": "60%+ of companies report using models from at least one of the leading frontier labs, while Alphabet's Gemma models are among the most adopted",
+   "topic": "Hyperscaler AI monetization",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "About 80% of all surveyed respondents have an on-premise AI footprint today, and 27% of open-weight workloads already run on-premise.",
+   "anchor": "~80% of all respondents have on-premise footprints for AI today, and 27% of open-weight workloads already run on-premise",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "today"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "The share of open-weight workloads running on-premise is expected to stay relatively steady, rising only to 29% over the next twelve months.",
+   "anchor": "27% of open-weight workloads run on-prem today. This is expected to uptick 2pts over the NTM",
+   "topic": "On-premise AI hardware cycle",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "NTM"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "94% of open-weight users and 79% of all surveyed companies have an on-premise or colocation footprint for AI.",
+   "anchor": "79% of all surveyed companies and 94% of open-weight users have an on-premise footprint for AI",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "The main reasons companies deploy open-weight models on-premise are security (72%), data sovereignty (57%), and control over infrastructure (54%), ahead of cost-related reasons.",
+   "anchor": "The main reasons today are security (72%), data sovereignty (57%), and control over infrastructure (54%), rather than cost-related reasons",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley also sees positive on-premise AI implications for colocation data centers EQIX, DLR and CSQR, and traditional firewall vendors CSCO, PANW and FTNT.",
+   "anchor": "Colocation data centers (EQIX preferred, DLR, CSQR); Traditional firewall vendors (CSCO, PANW, FTNT)",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [
+    "EQIX",
+    "DLR",
+    "CSQR",
+    "CSCO",
+    "PANW",
+    "FTNT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Revolut is deploying the GLM model on-premise on 56 Nvidia B200 GPUs for coding use cases.",
+   "anchor": "Revolut is deploying the GLM model on-premise on 56 NVDA B200s for coding use cases",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Revolut now pays about 10% of what it used to pay AI labs for tokens, a blended cost of $0.30 per million tokens, after moving on-premise.",
+   "anchor": "They are now paying 10% of what they used to pay the labs (blended cost of $0.30 per million tokens)",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates TD Synnex (SNX) Overweight and calls it its preferred Overweight among potential beneficiaries of on-premise AI deployment.",
+   "anchor": "SNX remains our preferred Overweight among the potential beneficiaries of on-prem AI",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "SNX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley views Equinix (EQIX) as the clearest beneficiary of a more distributed and interconnected enterprise AI architecture.",
+   "anchor": "We see OW EQIX as the clearest beneficiary of a more distributed and interconnected enterprise AI architecture",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "EQIX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Equinix (EQIX) Overweight with a $1,250 price target, implying 23.8% upside from $1,009.92.",
+   "anchor": "Equinix EQIX Cameron McVeigh US OW 1,009.92 1,250.00 23.8%",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "EQIX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Dell Technologies (DELL) Equal-weight with a $408 price target, implying 15.6% upside from $353.01.",
+   "anchor": "Dell Technologies DELL Erik Woodring US EW 353.01 408.00 15.6%",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "DELL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Everpure (P) Overweight with a $142 price target, implying 27.4% upside from $111.49.",
+   "anchor": "Everpure P Erik Woodring US OW 111.49 142.00 27.4%",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "P"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates TD Synnex (SNX) Overweight with a $359 price target, implying 51.6% upside from $236.75.",
+   "anchor": "TD Synnex SNX Erik Woodring US OW 236.75 359.00 51.6%",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "SNX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates DXC Equal-weight with a $12 price target, implying 18.4% downside from $14.71.",
+   "anchor": "DXC DXC James Faucette US EW 14.71 12.00 (18.4%)",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "DXC"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley rates Kyndryl (KD) Equal-weight with a $15 price target, implying 8.7% downside from $16.43.",
+   "anchor": "Kyndryl KD James Faucette US EW 16.43 15.00 (8.7%)",
+   "topic": "On-premise AI hardware cycle",
+   "status": "target",
+   "instruments": [
+    "KD"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "12-18 months"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "DXC and KD are estimated to have 20-35% exposure to on-premise infrastructure, and an on-prem revival pushing growth into the low single digits could support a re-rating.",
+   "anchor": "which we estimate have 20\u201335% exposure to on-prem infrastructure",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [
+    "DXC",
+    "KD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "More than 60% of Accenture's European clients are planning sovereignty-related AI investment next fiscal year.",
+   "anchor": "more than 60% of ACN's European clients planning sovereignty-related investment next FY",
+   "topic": "On-premise AI hardware cycle",
+   "status": "forecast",
+   "instruments": [
+    "ACN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "next FY"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "94% of respondents use a model router today.",
+   "anchor": "94% of respondents using a model router today",
+   "topic": "Open-weight model enterprise adoption",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "today",
+   "_reason": "anchor not found in source"
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
+   "claim": "Morgan Stanley's on-premise AI stock implications are positive for enterprise hardware DELL, HPE, NTAP and P, distributors/VARs CDW, INGM and SNX, and managed infrastructure providers DXC and KD.",
+   "anchor": "Positive: Enterprise hardware names (DELL, HPE, NTAP, P); Distributors and VARs (CDW, INGM, SNX), Managed infrastructure providers (DXC, KD)",
+   "topic": "On-premise AI hardware cycle",
+   "status": "level",
+   "instruments": [
+    "DELL",
+    "HPE",
+    "NTAP",
+    "P",
+    "CDW",
+    "INGM",
+    "SNX",
+    "DXC",
+    "KD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "",
+   "_reason": "anchor not found in source"
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/31682__ms-us-technology-us-enterprise-ai-survey-demand-is-real-and-.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 68,
+  "matched": 66,
+  "failed": 2,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": true
+ }
+}
