@@ -1,0 +1,336 @@
+ 
+The Great AI CapEx Downgrade Begins: Bloomberg 
+Slashes Neocloud Spending By Half A Trillion As 
+"Nearly Every Enabling Condition Has Since 
+Weakened" 
+ 
+BY TYLER DURDEN 
+WEDNESDAY, DEC 09, 2026 - 03:35 AM 
+One of the most contrarian (and fervent) themes we have pounded the table on in the past year 
+is that due to challenges in financing, permitting and building data centers, AI capex is set to 
+slow substantially (ironically just as Goldman raises its long-term capex forecast to $2 trillion). 
+Well, appropriately enough, today Bloomberg writes that the neoclouds which rent AI computing 
+power to the likes of Microsoft (MSFT), Meta (META) and Anthropic are set to spend roughly 
+40% less than previously forecast through 2030, and the reasons are the very same three: 
+financing, permitting and construction. 
+The numbers come from a new Bloomberg Intelligence analysis, which now expects capital 
+spending by neoclouds such as CoreWeave (CRWV), Nebius (NBIS), Nscale and IREN (IREN), 
+together with the developers who build high-performance computing sites for them, to total 
+$754.8 billion from 2027 to 2030, down 41% from the $1.27 trillion it expected previously. That's 
+some $516 billion of chips, servers, substations and concrete which were in the forecast a few 
+months ago and no longer are. 
+ 
+
+ 
+ 
+Note what happens to the blue bars after 2028: they stop growing. The old forecast climbed 
+every year to almost $400 billion in 2030. The new one flatlines just under $200 billion. 
+This is how BI's Vasu Kasibhotla summarized the dramatic revision: 
+Funding and delivery constraints are set to curb neocloud expansion through 2030 as higher 
+Treasury yields, weaker high-yield credit, limited parent borrowing, permitting scrutiny, potential 
+Southeast Asia chip restrictions and power, supplier and commissioning delays tighten 
+execution. 
+In other words, every single reason we have laid out since the summer for why the buildout 
+cannot happen on schedule has now made it into a Bloomberg model. And the hyperscalers 
+aren't spared either: according to Bloomberg, spending by the largest data center operators will 
+also come in below prior forecasts, with Microsoft and Amazon (AMZN) seen 11% and 2% 
+lower, respectively, largely because of the overwhelming number of Democrats who won the 
+midterms in part on promises to rein in data center construction (something we warned about 
+the day before the vote, and the morning after it). 
+ 
+
+ 
+It Gets Worse: $1.3 Trillion Gone From The Whole Data Center 
+Universe 
+The neoclouds are the headline, but the chart Bloomberg ran with its story covers everyone: 
+hyperscalers, neoclouds, colocation and data center REITs, enterprise and sovereign. Here is 
+BI's total data center capex forecast as of Oct 13, three weeks before the election, and today: 
+ 
+Some quick math on those bars. The 2027 estimate drops by $136 billion, to $1.87 trillion. Then 
+the gap widens every year: $258 billion in 2028, $385 billion in 2029 and $486 billion in 2030, 
+when the forecast falls to $2.49 trillion from $2.97 trillion. Add up 2027 through 2030 and the 
+industry is now expected to spend about $8.75 trillion, down from just over $10 trillion. That's 
+$1.27 TRILLION in data center spending erased in under two months, which by sheer 
+coincidence is the same number BI used to think the neoclouds alone would spend. 
+More important than the level is the growth rate, because growth is what the semiconductor 
+complex is priced on. Run the numbers and BI's universe still grows 40% next year... and then 
+hits a wall: 
+ 
+
+ 
+ 
+Bloomberg's own description is that capex growth for hyperscalers and neoclouds may slow 
+from around 40% in 2027 to high single digits in 2028. As BI's Mandeep Singh put it, "both point 
+to sharply moderating growth across major data-center peer groups after 2027." 
+So here is where things stand. Late last week Goldman's semiconductor team told clients to 
+expect $2 trillion a year in capex by 2028 in its 2027 Outlook (available to pro subs), having 
+already hiked its data center spending forecasts days after the vote. Bloomberg's analysts 
+looked at the same election, the same credit market and the same power queue, and took more 
+than a trillion out. One of the two is going to be very wrong, and probably soon. Over the 
+weekend we showed what happens to S&P earnings when AI capex stops growing, using 
+Goldman's own numbers. BI just gave that scenario a date: 2028. 
+And Bloomberg's analysts are hardly alone in circling that year. SemiAnalysis, the research 
+shop which pretty much everyone in the industry (well, at least the bulls) follows for supply chain 
+trends, has just taken an axe to its own 2028 numbers, according to a summary of its latest 
+update making the rounds this morning: 
+Read that again: net-new AI power demand in 2028 is now seen below 2027, and below the 78 
+GW the firm had previously modeled. BI merely has spending growth slowing to single digits; 
+SemiAnalysis has the amount of new capacity the industry needs going into outright reverse, 
+and since capex pays for new gigawatts, the dollars would follow. 
+The reasoning is, if anything, more worrying for the builders than BI's funding and permitting 
+story, because it comes from the demand side. As summarized, efficiency and monetization are 
+running ahead of the physical buildout: revenue per megawatt is up roughly fivefold, which 
+means only about 20% of the compute that was previously assumed is needed to deliver the 
+same economic result. Meanwhile OpenAI is increasingly offloading training and inference 
+ 
+
+ 
+instead of carrying them on its own balance sheet, and Meta has already cut its near-term 
+power and cluster plans. The firm stresses that AI revenue can keep growing through all of this. 
+The practical conclusion is nonetheless overbuild risk into 2028, with power and interconnect 
+that were underwritten against a much steeper demand curve now staring at a flatter one. 
+We don't need to spell out who gets hit first and hardest by overcapacity. The hyperscalers can 
+fill a half-empty data center with their own workloads and write the rest off against $100 
+billion-plus in annual cash flow. A neocloud with one product (rented GPUs), a handful of 
+customers and a mid-teens cost of debt has no such luxury, which is why an industry-wide glut 
+shows up in its forecasts first. 
+One more observation, and it explains why this story broke in the neoclouds first. On BI's new 
+numbers, the neocloud and landlord group accounts for about 9% of all data center spending in 
+2027-30 ($755 billion out of $8.75 trillion). Yet its $516 billion haircut is roughly 41% of the $1.27 
+trillion that came out of the total (very approximate, since we can't confirm that the two sets of 
+"prior" estimates were struck on the same day). Put differently, the weakest balance sheets get 
+a sliver of the money and almost half the cuts, which is how it tends to work when the funding 
+comes from the junk bond market and the "Bank of Nvidia" rather than from Azure's cash flow. 
+We said as much back in June, when the consensus was still debating how many trillions more 
+would be needed: 
+Half A Trillion, Line By Line: The Less You Disclose, The More 
+You Lose 
+Where exactly did the $516 billion go? BI splits its universe into four buckets, and the pattern is 
+hard to miss: the further a company is from public markets, signed contracts and audited 
+numbers, the bigger the cut. 
+ 
+
+ 
+ 
+1. The listed names: CoreWeave, Nebius and IREN. Combined cash capex is now $419.5 billion 
+for 2027-30, which is 6.7% below the $449.4 billion consensus. Next year's $96.6 billion is 5% 
+below the Street, 2028 is within 2%, and then the gap widens again to 6% in 2029 and 12% in 
+2030. BI's explanation: "The change reflects a slower conversion of contracted power into 
+financed, customer-ready capacity, not a collapse in demand." 
+ 
+There is a wrinkle here which the 41% headline glosses over. BI's original $596.7 billion 
+scenario for these three used a broader definition than cash capex, one which included 
+ 
+
+ 
+equipment that CoreWeave finances through OEMs, vendors and leases. On that broader basis 
+the current figure is $441.2 billion, a 26% cut, with 2027 down 20% to $100.9 billion from $126.5 
+billion. Swap that into the total and the like-for-like haircut for the whole group is about 39% 
+instead of 41% (our math). Which changes nothing, although it is a nice reminder that in this 
+industry even the forecasts need an off-balance sheet reconciliation. 
+It also bears repeating that the "listed" bucket is the good one, which is saying something on the 
+day CoreWeave needed $3 billion in "rescue financing" from Jane Street, at a premium that is 
+really a discount, to fund a backlog it has already signed. Bernstein put the size of that funding 
+hole at $76 billion back in October. 
+2. The named private platforms: Nscale, Crusoe and Lambda. This is where the cut doubles. 
+Gross capex across the three is now $165.9 billion, 51% below the original $338.3 billion. 
+Nscale accounts for $65.9 billion and the Crusoe-led projects plus Lambda Labs for $100 billion. 
+BI blames limited disclosure, less public-equity funding and a reliance on project debt, 
+prepayments and delivery milestones. 
+ 
+Regular readers will not be shocked. We wrote about the neocloud nightmare spreading to 
+Nscale in October, when Microsoft walked from its UK deal and IPO investors cut the valuation 
+ask in half, and then about Nscale's $32 billion problem a month later, when the company 
+ 
+
+ 
+admitted it had no binding commitments to fund its Anthropic megaproject. As for the Anthropic 
+compute deal itself, we wondered at the time if it was for 2040, "when the UK finally has the 
+electricity to power up the data center." BI appears to have reached a similar conclusion, with 
+fewer jokes. 
+To be fair, BI adds that projects which fail to proceed may shift to another provider instead of 
+disappearing. We agree, and we know who the other provider is: when Google bought Crusoe's 
+Wyoming site a month ago we called it the start of the hyperscaler takeover of the neoclouds. 
+3. The long tail. Then there is everyone else: Fluidstack, Firmus, Volta, Voltage Park/Lightning 
+AI, TensorWave, GMI Cloud, Hyperstack/NexGen Cloud, CUDO Compute and assorted regional 
+and sovereign AI clouds. BI doesn't model them one by one and instead gives the group a 
+lump-sum "allowance", which has just been cut to $82 billion from $199.7 billion. That's a 59% 
+reduction, the largest of the four. 
+ 
+Several of these names already feature on our running casualty list (see below): Firmus slashed 
+and then pulled its IPO in October, and GMI Cloud is one of the Southeast Asian borrowers 
+whose loans banks stalled last month. Curiously, BI still has the group's annual spending rising 
+from $16 billion in 2027 to $24 billion in 2030, leaving room for newcomers and for projects 
+ 
+
+ 
+reallocated from providers that fail to deliver. Maybe. Gartner, you will recall, expects more than 
+80% of neoclouds to fold. BI is candid about which way this group cuts: 
+This group is the most sensitive to market conditions. Tighter funding, scarce power and 
+permitting delays would pressure it first, while easier capital, improving credit markets and 
+greater power availability can drive a sharper rebound in backlog expectations and funding 
+access. 
+4. The landlords. Finally, the former bitcoin miners who discovered that a power contract is 
+worth more with a GPU tenant than with an ASIC: Applied Digital (APLD), Cipher (CIFR), Core 
+Scientific (CORZ), TeraWulf (WULF), Hut 8 (HUT), Galaxy (GLXY), Riot (RIOT) and WhiteFiber 
+(WYFI). Their capex totals $87.5 billion in 2027-30, 36% below the original scenario and about 
+12% below consensus. The shape matters more than the total: spending holds near $26 billion 
+in both 2027 and 2028, because those projects are already under construction with tenants and 
+project financing in place. Then it falls to $18.9 billion in 2029 and $16.2 billion in 2030, because 
+everything after the current phases needs new tenants, new financing, new power and new 
+permits. 
+ 
+Translation: the landlords will finish what they started, and after that nobody knows. Which, 
+come to think of it, is a fair summary of the entire data center pipeline. 
+ 
+
+ 
+3.3 Gigawatts That Won't Show Up (And The Revenue That Goes 
+With Them) 
+Less capex means fewer gigawatts. BI still has CoreWeave, Nebius and IREN growing quickly, 
+with combined active or customer-accepted capacity rising from 4.2 GW at the end of 2027 to 
+9.7 GW in 2030. The original scenario had 4.6 GW and 13 GW. So the shortfall starts at 0.4 
+GW, or 9%, and grows to 3.3 GW, or 25%, by 2030: 
+ 
+A quick sanity check using a number we derived ourselves: we have shown that the all-in price 
+of a gigawatt is about $49 billion once the chips go in. Multiply by 3.3 and you get roughly $162 
+billion, which is remarkably close to the 
+596.7 billion less $441.2 
+155𝑏𝑖𝑙𝑙𝑖𝑜𝑛𝑡ℎ𝑎𝑡𝐵𝐼𝑡𝑜𝑜𝑘𝑜𝑢𝑡𝑜𝑓𝑡ℎ𝑒𝑡ℎ𝑟𝑒𝑒𝑐𝑜𝑚𝑝𝑎𝑛𝑖𝑒𝑠'𝑏𝑟𝑜𝑎𝑑𝑒𝑟𝑖𝑛𝑣𝑒𝑠𝑡𝑚𝑒𝑛𝑡(
+billion). Very approximate, but at least the gigawatts and the dollars are telling the same story. 
+And fewer gigawatts means less revenue. Combined 2030 revenue for the three now comes to 
+$139.9 billion, 8.5% below consensus and 34% below BI's original scenario, while adjusted 
+EBITDA of $94.7 billion is 14% below consensus and 32% below the original. Working 
+backwards from those percentages, the Street still has about $153 billion of revenue and $110 
+billion of EBITDA penciled in for 2030 (our math), and that consensus snapshot is from Nov 20, 
+so it's already stale. 
+ 
+
+ 
+ 
+Why can't the neoclouds simply charge more for the capacity they do have? Because most of it 
+is already sold. Nearly all newly commissioned megawatts are committed under long-term 
+contracts and prepayments (which is how they got financed in the first place), leaving only a 
+small residual for premium short-term pricing. CoreWeave cites $20-25 million per megawatt on 
+its four- and five-year contracts, Nebius has reported deals above $25 million and IREN signed 
+five-year capacity near $22 million. The $40 million-plus prints apply only to limited, 
+short-duration capacity, and BI's revised model no longer applies the highest rates to the entire 
+incremental fleet. We made the same point when we showed that spot was four times the 
+hurdle: a spot price is only as good as the amount of capacity you have left to sell at it. 
+Which brings us to the best question anyone asked this morning. It came from Jim Chanos, who 
+has been bearish on the neoclouds for longer than most of them have been public, and who 
+read the same Bloomberg story and professed to be puzzled: 
+He is not confused, of course. The bull case for the group rests on today's exorbitant spot rates, 
+at which a new GPU cluster supposedly earns back its cost in about two years. If that were true 
+of the whole fleet, this would be the easiest lending decision in the history of credit: banks would 
+be fighting each other to fund every megawatt, CoreWeave would not be selling stock and 
+warrants to Jane Street, and BI would be raising its capex forecast by 41%. 
+ 
+
+ 
+The fact that the exact opposite is happening tells you what the two-year payback is really 
+worth, and the BI report spells out why. The eye-watering prices apply to the sliver of capacity 
+that is still unsold, on short-duration deals that can reprice lower as quickly as they repriced 
+higher. Everything else was committed years in advance at roughly half that level, because that 
+was the only way to get it financed. In other words, the neoclouds can have the spot price or 
+they can have the funding, but so far nobody has managed to get both on the same megawatt. 
+And an industry which truly believed in a two-year payback would probably not be walking away 
+from 3.3 gigawatts of it. 
+The market, for what it's worth, is on Chanos' side. A two-year payback only works if rents hold 
+up for two years, and anyone can check what traders think of that on Polymarket, which lists 
+contracts on the average hourly rental price of each Nvidia chip all the way out to December 
+2028. Here is how that strip has moved in the two weeks since Nov 24: 
+ 
+Two things stand out. First, spot itself is already rolling over: since Nov 24 the H100 has slipped 
+from $3.03 to $2.85 an hour, the B200 from $9.06 to $8.60 and the brand new B300 from $11.19 
+to $10.45, declines of 5% to 7% in two weeks. Second, and more important, every single chip is 
+priced to rent for less two years from now: as of this afternoon the December 2028 contracts 
+imply $8.63 for the B300 (17% below spot), $4.72 for the H200 (-20%), $2.11 for the H100 
+(-26%) and $5.74 for the B200, a full third below today's price. 
+ 
+
+ 
+So the cash flows behind the two-year payback are expected to shrink by anywhere from a sixth 
+to a third before the two years are up, and that's for the minority of capacity which earns spot in 
+the first place. Maybe that is why nobody is rushing to build more of it. 
+Why Now? Because Everything We Have Been Writing About 
+Finally Fit Into One Spreadsheet 
+Here is how BI describes the before and after: 
+Through mid-2026, conditions supported aggressive neocloud expansion. Demand was 
+accelerating, power and customer contracts were signed ahead of delivery and prepayments, 
+asset-level debt and buoyant markets helped finance construction. Nearly every enabling 
+condition has since weakened. Treasury yields are elevated, high-yield credit and credit-default 
+swaps weakened, parent-level unsecured debt is expensive and projects have slipped because 
+of power, supplier and commissioning problems. 
+"Nearly every enabling condition has since weakened." Having pounded the table on each of 
+those conditions for much of the past year, we'll allow ourselves a modest victory lap, because 
+BI's list of culprits reads like our table of contents: 
+●​ Credit. We first warned that AI is now a debt bubble too in October 2025. A year later we 
+asked who funds the data center pipeline now that junk buyers have left the building. BI's 
+answer, apparently, is "nobody, for about $516 billion of it." 
+●​ The backstop. The neoclouds borrowed against Nvidia's balance sheet until it was last 
+call at the Bank of Nvidia. Bloomberg now concedes that few of them carry 
+investment-grade ratings and that they relied on Nvidia and other deep-pocketed giants 
+to back them. 
+●​ Power. Bernstein's project screen, which we covered last month in "Gigawatts vs. 
+Bragawatts", found that only 199 GW of the 586 GW announced in the US is credible (its 
+Data Center Pipeline Probabilities note is available to pro subs). Wood Mackenzie had 
+already concluded that more than two-thirds of the power sought for US data centers will 
+never materialize. 
+●​ Politics. Morgan Stanley mapped "people, power and politics" as the three ways AI's 
+$1.6 trillion capex plan could collapse in October. Then came the blue tsunami, after 
+which Goldman's economists saw moratoria freezing as much as 45% of capacity, and 
+JPMorgan asked if you can build a $2 trillion capex cycle without a permit. (You can't.) 
+ 
+
+ 
+●​ Chips. The possible Southeast Asia chip restrictions on BI's list are the same ones that 
+turned the region's orphaned GPUs from paperweights into a fire sale. 
+The most interesting line in the report, though, is the one that won't make the headlines. 
+Bloomberg's story pins much of the cut on the midterms, and the election certainly didn't help. 
+BI's own admission, however, is that the problems predate the vote: 
+CoreWeave, Nebius Group and IREN also show that execution risk is not purely political. 
+Supplier, power and commissioning delays predated or are unrelated to election effects. 
+Precisely. The buildout was running behind well before a single ballot was cast, which is what 
+we were getting at on the last day of September, when utilities were having their worst quarter 
+since the pandemic... 
+... and again two days after the election, the same day we reported that Goldman's top trader 
+admitted "what I got wrong"as the market started to price peak capex: 
+That question still has no answer. But a forecast which just lost 3.3 GW of listed neocloud 
+capacity, and half of everything the private ones were going to build, suggests the number of 
+chips looking for a home is about to go up. 
+For those who prefer their evidence one blowup at a time, this weekend we put out our running 
+tally of every AI data center listing, loan and project that has been pulled, pushed, repriced or 
+puked since September. BI's report is what those 32 dots look like once they are added up in a 
+spreadsheet: 
+ 
+
+ 
+ 
+The First Cut Is Rarely The Last 
+BI goes out of its way to stress that demand is intact, and that what has slowed is the 
+conversion of contracted power into financed, customer-ready capacity. And if capital gets 
+easier, credit heals and more power comes online, the report says backlog expectations and 
+funding access could rebound sharply. 
+Well, maybe. But consider what it would take: lower Treasury yields from a Fed that is still 
+hiking, a junk bond market that reopens for an industry where the bellwether just sold stock and 
+ 
+
+ 
+warrants to its own customer, a few dozen governors and zoning boards changing their minds, 
+and an Nvidia willing to reopen the checkbook. We would take the other side of that parlay. 
+We would also point out what the report does not yet assume. The listed names are only 5% 
+below consensus for 2027, the consensus itself is more than two weeks old, and the 
+hyperscaler cuts so far are a rounding error next to what the neoclouds just took. In this 
+business the first cut to a forecast has rarely been the last, and this one hasn't even reached the 
+consensus yet. When the sellside's 2028 numbers start following BI's lower (and they will), the 
+$2 trillion crowd will have some explaining to do. 
+Until then, we'll simply note that it took the credit market about three months, 32 casualties and 
+one election to convince Bloomberg's analysts of what the bragawatt math said all along. The 
+equity analysts are next. 
+Much more in the full Goldman "2027 Outlook" and Bernstein's "Data Center Pipeline 
+Probabilities" notes, both available to pro subs. 
+ 
+ 
+ 
+ 
