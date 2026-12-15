@@ -1,0 +1,757 @@
+{
+ "brief": "Bloomberg Intelligence cuts its 2027-2030 neocloud capex forecast 41% ($516bn) to $754.8bn, citing financing, permitting and construction constraints (higher Treasury yields, weaker high-yield credit, limited parent borrowing, permitting scrutiny, possible Southeast Asia chip restrictions, power/supplier delays) therefore the buildout slows. BI's total data-center universe forecast (hyperscalers, neoclouds, colocation, REITs, enterprise, sovereign) falls $1.27tn to $8.75tn for 2027-2030, with growth decelerating from ~40% in 2027 to high-single-digits in 2028 therefore BI dates peak capex growth to 2028, contrasting Goldman's same-week upgrade to $2tn/year by 2028. SemiAnalysis separately cut 2028 net-new AI power demand below 2027 and below its prior 78GW estimate, driven by demand efficiency (revenue per megawatt up ~5x, so ~20% of previously assumed compute needed) therefore overbuild risk into 2028. Cuts concentrate in the weakest-disclosure names: listed CoreWeave/Nebius/IREN cash capex is only 6.7% below consensus while private platforms (Nscale, Crusoe, Lambda) fall 51% and the long-tail allowance 59%, so capacity for the listed three shortfalls to 3.3GW (25%) below prior scenario by 2030 and their 2030 revenue is 34% below the original forecast. ZeroHedge (author) argues this is the first of further downward revisions, expecting sellside 2028 estimates to follow BI lower.",
+ "cards": [
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence now expects neocloud and data-center-developer capital spending to total $754.8 billion from 2027 to 2030, down 41% from its prior $1.27 trillion forecast.",
+   "anchor": "to total $754.8 billion from 2027 to 2030, down 41% from the $1.27 trillion it expected previously.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence's prior neocloud capex forecast climbed every year to almost $400 billion in 2030, while its new forecast flatlines just under $200 billion.",
+   "anchor": "The old forecast climbed every year to almost $400 billion in 2030. The new one flatlines just under $200 billion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence expects funding and delivery constraints to curb neocloud expansion through 2030.",
+   "anchor": "Funding and delivery constraints are set to curb neocloud expansion through 2030",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "through 2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence sees Microsoft's and Amazon's data center spending forecasts coming in 11% and 2% lower than prior estimates, respectively.",
+   "anchor": "with Microsoft and Amazon (AMZN) seen 11% and 2% lower, respectively",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "MSFT",
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence's 2027 total data center capex estimate drops by $136 billion to $1.87 trillion.",
+   "anchor": "The 2027 estimate drops by $136 billion, to $1.87 trillion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence's 2030 total data center capex forecast falls to $2.49 trillion from $2.97 trillion.",
+   "anchor": "when the forecast falls to $2.49 trillion from $2.97 trillion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence now expects the whole data center industry, covering hyperscalers, neoclouds, colocation, REITs, enterprise and sovereign buyers, to spend about $8.75 trillion from 2027 through 2030, down from just over $10 trillion.",
+   "anchor": "the industry is now expected to spend about $8.75 trillion, down from just over $10 trillion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "The data center capex forecast cut of $1.27 trillion happened in under two months.",
+   "anchor": "$1.27 TRILLION in data center spending erased in under two months",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg describes data center capex growth for hyperscalers and neoclouds slowing from around 40% in 2027 to high single digits in 2028.",
+   "anchor": "capex growth for hyperscalers and neoclouds may slow from around 40% in 2027 to high single digits in 2028.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Goldman Sachs' semiconductor team told clients to expect $2 trillion a year in data center capex by 2028.",
+   "anchor": "expect $2 trillion a year in capex by 2028 in its 2027 Outlook",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "SemiAnalysis now expects net-new AI power demand in 2028 to come in below 2027's level and below its previously modeled 78 GW.",
+   "anchor": "net-new AI power demand in 2028 is now seen below 2027, and below the 78 GW the firm had previously modeled.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "SemiAnalysis",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "SemiAnalysis attributes the lower AI power demand outlook to efficiency gains, with revenue per megawatt up roughly fivefold, meaning only about 20% of previously assumed compute is needed to deliver the same economic result.",
+   "anchor": "revenue per megawatt is up roughly fivefold, which means only about 20% of the compute that was previously assumed is needed",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence puts combined cash capex for CoreWeave, Nebius and IREN at $419.5 billion for 2027-2030, 6.7% below the $449.4 billion consensus.",
+   "anchor": "Combined cash capex is now $419.5 billion for 2027-30, which is 6.7% below the $449.4 billion consensus.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence sees 2027 cash capex for CoreWeave, Nebius and IREN at $96.6 billion, 5% below Street estimates.",
+   "anchor": "Next year's $96.6 billion is 5% below the Street",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence's cash capex estimate for CoreWeave, Nebius and IREN is within 2% of consensus in 2028, widening to 6% below in 2029 and 12% below in 2030.",
+   "anchor": "2028 is within 2%, and then the gap widens again to 6% in 2029 and 12% in 2030.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence says its capex change for CoreWeave, Nebius and IREN reflects a slower conversion of contracted power into financed, customer-ready capacity, not a collapse in demand.",
+   "anchor": "The change reflects a slower conversion of contracted power into financed, customer-ready capacity, not a collapse in demand.",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "On a broader capex definition including OEM-financed and leased equipment, Bloomberg Intelligence's current figure for CoreWeave, Nebius and IREN is $441.2 billion, a 26% cut, with 2027 down 20% to $100.9 billion from $126.5 billion.",
+   "anchor": "the current figure is $441.2 billion, a 26% cut, with 2027 down 20% to $100.9 billion from $126.5 billion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "ZeroHedge calculates that on a like-for-like basis the capex haircut for the CoreWeave, Nebius and IREN group is about 39% instead of the headline 41%.",
+   "anchor": "the like-for-like haircut for the whole group is about 39% instead of 41% (our math).",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "CoreWeave needed $3 billion in rescue financing from Jane Street to fund an already-signed backlog.",
+   "anchor": "CoreWeave needed $3 billion in \"rescue financing\" from Jane Street",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bernstein estimated CoreWeave's funding hole at $76 billion in October.",
+   "anchor": "Bernstein put the size of that funding hole at $76 billion back in October.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "October"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence now expects gross capex across Nscale, Crusoe and Lambda to total $165.9 billion, 51% below its original $338.3 billion estimate.",
+   "anchor": "Gross capex across the three is now $165.9 billion, 51% below the original $338.3 billion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Within the private-platform group, Bloomberg Intelligence attributes $65.9 billion of capex to Nscale and $100 billion combined to Crusoe-led projects and Lambda Labs.",
+   "anchor": "Nscale accounts for $65.9 billion and the Crusoe-led projects plus Lambda Labs for $100 billion.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence blames the private-platform capex cut on limited disclosure, less public-equity funding, and reliance on project debt, prepayments and delivery milestones.",
+   "anchor": "BI blames limited disclosure, less public-equity funding and a reliance on project debt, prepayments and delivery milestones.",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence cut its lump-sum capex allowance for the long tail of smaller neocloud and data center providers to $82 billion from $199.7 billion, a 59% reduction, the largest cut of its four groups.",
+   "anchor": "which has just been cut to $82 billion from $199.7 billion. That's a 59% reduction, the largest of the four.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence still has the long-tail provider group's annual spending rising from $16 billion in 2027 to $24 billion in 2030.",
+   "anchor": "BI still has the group's annual spending rising from $16 billion in 2027 to $24 billion in 2030",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence puts total capex for the bitcoin-miner-turned-landlord group at $87.5 billion for 2027-2030, 36% below its original scenario and about 12% below consensus.",
+   "anchor": "Their capex totals $87.5 billion in 2027-30, 36% below the original scenario and about 12% below consensus.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "APLD",
+    "CIFR",
+    "CORZ",
+    "WULF",
+    "HUT",
+    "GLXY",
+    "RIOT",
+    "WYFI"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence has landlord-group spending holding near $26 billion in both 2027 and 2028, as those projects are already under construction with tenants and financing in place.",
+   "anchor": "spending holds near $26 billion in both 2027 and 2028",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "APLD",
+    "CIFR",
+    "CORZ",
+    "WULF",
+    "HUT",
+    "GLXY",
+    "RIOT",
+    "WYFI"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence then has landlord-group spending falling to $18.9 billion in 2029 and $16.2 billion in 2030 as later phases need new tenants, financing, power and permits.",
+   "anchor": "Then it falls to $18.9 billion in 2029 and $16.2 billion in 2030",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "APLD",
+    "CIFR",
+    "CORZ",
+    "WULF",
+    "HUT",
+    "GLXY",
+    "RIOT",
+    "WYFI"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2029-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence has combined active or customer-accepted capacity for CoreWeave, Nebius and IREN rising from 4.2 GW at the end of 2027 to 9.7 GW in 2030, down from an original scenario of 4.6 GW and 13 GW.",
+   "anchor": "combined active or customer-accepted capacity rising from 4.2 GW at the end of 2027 to 9.7 GW in 2030",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "The capacity shortfall for CoreWeave, Nebius and IREN against Bloomberg Intelligence's original scenario starts at 0.4 GW, or 9%, and grows to 3.3 GW, or 25%, by 2030.",
+   "anchor": "the shortfall starts at 0.4 GW, or 9%, and grows to 3.3 GW, or 25%, by 2030",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "ZeroHedge estimates the all-in price of a gigawatt of AI data center capacity at about $49 billion once the chips go in.",
+   "anchor": "the all-in price of a gigawatt is about $49 billion once the chips go in.",
+   "topic": "AI capex estimate cuts",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence now expects combined 2030 revenue for CoreWeave, Nebius and IREN of $139.9 billion, 8.5% below consensus and 34% below its original scenario.",
+   "anchor": "Combined 2030 revenue for the three now comes to $139.9 billion, 8.5% below consensus and 34% below BI's original scenario",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence expects combined 2030 adjusted EBITDA for CoreWeave, Nebius and IREN of $94.7 billion, 14% below consensus and 32% below its original scenario.",
+   "anchor": "adjusted EBITDA of $94.7 billion is 14% below consensus and 32% below the original.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Working backwards from Bloomberg Intelligence's percentages, ZeroHedge calculates that consensus still has about $153 billion of 2030 revenue and $110 billion of 2030 EBITDA penciled in for CoreWeave, Nebius and IREN.",
+   "anchor": "the Street still has about $153 billion of revenue and $110 billion of EBITDA penciled in for 2030 (our math)",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "CoreWeave",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "CoreWeave cites $20-25 million per megawatt on its four- and five-year contracts.",
+   "anchor": "CoreWeave cites $20-25 million per megawatt on its four- and five-year contracts",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nebius",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Nebius has reported deals above $25 million per megawatt.",
+   "anchor": "Nebius has reported deals above $25 million",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "NBIS"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "IREN",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "IREN signed five-year capacity near $22 million per megawatt.",
+   "anchor": "IREN signed five-year capacity near $22 million.",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bloomberg Intelligence's revised model applies the $40 million-plus per-megawatt prints only to limited, short-duration capacity rather than the entire incremental fleet.",
+   "anchor": "The $40 million-plus prints apply only to limited, short-duration capacity",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Since Nov 24, Polymarket contracts on Nvidia chip hourly rental rates show the H100 slipping from $3.03 to $2.85, the B200 from $9.06 to $8.60, and the B300 from $11.19 to $10.45.",
+   "anchor": "the H100 has slipped from $3.03 to $2.85 an hour, the B200 from $9.06 to $8.60 and the brand new B300 from $11.19 to $10.45",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "since Nov 24"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Polymarket's December 2028 contracts imply the B300's hourly rental rate at $8.63, 17% below spot, and the H200's at $4.72, 20% below spot.",
+   "anchor": "the December 2028 contracts imply $8.63 for the B300 (17% below spot), $4.72 for the H200 (-20%)",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "December 2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Polymarket's December 2028 contracts imply the H100's hourly rental rate at $2.11, 26% below spot, and the B200's at $5.74, a third below today's price.",
+   "anchor": "$2.11 for the H100 (-26%) and $5.74 for the B200, a full third below today's price.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "December 2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Bernstein's project screen found only 199 GW of the 586 GW of announced US data center capacity to be credible.",
+   "anchor": "only 199 GW of the 586 GW announced in the US is credible",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wood Mackenzie",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Wood Mackenzie concluded that more than two-thirds of the power sought for US data centers will never materialize.",
+   "anchor": "more than two-thirds of the power sought for US data centers will never materialize.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Morgan Stanley",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Morgan Stanley mapped people, power and politics as the three ways AI's $1.6 trillion capex plan could collapse.",
+   "anchor": "mapped \"people, power and politics\" as the three ways AI's $1.6 trillion capex plan could collapse",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Goldman Sachs economists see moratoria freezing as much as 45% of data center capacity.",
+   "anchor": "Goldman's economists saw moratoria freezing as much as 45% of capacity",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Gartner",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "Gartner expects more than 80% of neoclouds to fold.",
+   "anchor": "Gartner, you will recall, expects more than 80% of neoclouds to fold.",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "ZeroHedge calls Google's purchase of Crusoe's Wyoming site, made about a month before this note, the start of a hyperscaler takeover of the neoclouds.",
+   "anchor": "when Google bought Crusoe's Wyoming site a month ago we called it the start of the hyperscaler takeover of the neoclouds.",
+   "topic": "AI capex estimate cuts",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "ZeroHedge expects sellside 2028 capex estimates to follow Bloomberg Intelligence's lower numbers.",
+   "anchor": "When the sellside's 2028 numbers start following BI's lower (and they will)",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "The Great AI CapEx Downgrade Begins: Bloomberg Slashes Neocloud Spending By Half A Trillion As 'Nearly Every Enabling Condition Has Since Weakened'",
+   "claim": "ZeroHedge notes the listed neocloud names (CoreWeave, Nebius, IREN) are only 5% below consensus for 2027, and that the consensus estimate itself is more than two weeks old.",
+   "anchor": "The listed names are only 5% below consensus for 2027, the consensus itself is more than two weeks old",
+   "topic": "AI capex estimate cuts",
+   "status": "forecast",
+   "instruments": [
+    "CRWV",
+    "NBIS",
+    "IREN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/32902__the-great-ai-capex-downgrade-begins-bloomberg-slashes-neoclo.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 49,
+  "matched": 49,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
