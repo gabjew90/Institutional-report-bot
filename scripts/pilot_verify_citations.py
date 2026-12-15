@@ -64,17 +64,25 @@ def cites_in(text: str) -> list[tuple[str, int]]:
 _PCT = r"(?:%|\s?(?:percent|per cent)(?![A-Za-z]))"
 NUM_RE = re.compile(
     r"(?<![A-Za-z])[$€£¥]?\d[\d,]*(?:\.\d+)?" + _PCT + r"?"
-    r"(?:\s?(?:basis points?|bp|bps|mb/d|kb/d|k|K|mn|m|M|bn|bln|B|tn|T|x|times|thousand|million|billion|trillion)"
+    r"(?:\s?(?:basis points?|bp|bps|mb/d|kb/d|k|K|mn|mm|m|M|bn|bln|B|trn|trln|tn|T|x|times|thousand|million|billion|trillion)"
     r"(?![A-Za-z]))?")
-_MAGNITUDE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "mn": 1e6, "million": 1e6,
+_MAGNITUDE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "mn": 1e6, "mm": 1e6, "million": 1e6,
               "bn": 1e9, "b": 1e9, "bln": 1e9, "billion": 1e9,
-              "t": 1e12, "tn": 1e12, "trillion": 1e12}
+              "t": 1e12, "tn": 1e12, "trn": 1e12, "trln": 1e12, "trillion": 1e12}
 # "3.5-3.75%" carries the % on the second number only; the pulse writes
 # "3.5% to 3.75%". The first bound gets its own % figure.
 # The first bound must not itself follow a hyphen: "voting 6-3 to 4.85%"
 # is a vote and a rate, and read "3%" as a figure (2026-11-06).
 _RANGE_PCT_RE = re.compile(
     r"(?<![\d.\-–])(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(\d+(?:\.\d+)?)" + _PCT)
+
+# "$155-195bn" and "+$15 to -$40bn" name the magnitude once too: the first
+# bound is billions. Read on the card side only, where the shorthand is. The
+# analyses write it far more than the claim cards did, and two sentences of
+# the first wide-pack rehearsal were cut for it (2026-12-15).
+_RANGE_MAG_RE = re.compile(
+    r"(?<![\d.\-–A-Za-z])[$€£¥]?(\d[\d,]*(?:\.\d+)?)\s*(?:-|–|to)\s*[+\-−]?[$€£¥]?\d[\d,]*(?:\.\d+)?"
+    r"\s?(k|thousand|mn|mm|m|million|bn|bln|b|billion|trn|trln|tn|t|trillion)(?![A-Za-z/])", re.IGNORECASE)
 
 
 def _fmt(val: float) -> str:
@@ -128,7 +136,7 @@ def _norm_num(tok: str) -> str:
     # A multiple is the bare number: "14.5x" and "14.5 times" are one
     # figure, and "raised guidance 3 times" is a count, not a figure.
     t = re.sub(r"(times|x)$", "", t)
-    m = re.fullmatch(r"(\d+(?:\.\d+)?)(k|thousand|mn|m|million|bn|bln|b|billion|tn|t|trillion)", t)
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)(k|thousand|mn|mm|m|million|bn|bln|b|billion|trn|trln|tn|t|trillion)", t)
     if m:
         return _fmt(float(m.group(1)) * _MAGNITUDE[m.group(2)])
     # A percentage carries no magnitude: "0.3%m/m" is 0.3%, not 0.3% of a
@@ -167,6 +175,10 @@ def _numbers(text: str, *, card_side: bool = False) -> set[str]:
         if re.fullmatch(r"(19|20)\d\d", m.group(1)):
             continue
         out.add(m.group(1) + "%")
+    if card_side:
+        for m in _RANGE_MAG_RE.finditer(text or ""):
+            if not re.fullmatch(r"(19|20)\d\d", m.group(1)):
+                out.add(_norm_num(m.group(1) + m.group(2)))
     return out
 
 

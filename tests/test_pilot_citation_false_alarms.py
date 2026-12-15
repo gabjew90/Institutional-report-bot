@@ -128,6 +128,23 @@ def test_a_cited_sentence_still_needs_its_own_bank():
     assert any("goldman" in r for r in _reasons(md, pack))
 
 
+def test_the_shorthand_of_the_analyses_2026_12_15():
+    """The first rehearsal on the wide pack: two good sentences were cut
+    and the edition came in over the drop limit."""
+    pack = _pack(("GS AI infrastructure capex 2028: $2 trn (Up 42% yoy)", "Goldman Sachs"),
+                 ("1-month systematic buying in upside/lower vol scenario: $155-195bn", "Goldman Sachs"),
+                 ("it shrinks to +$15 to -$40bn over the month", "Goldman Sachs"),
+                 ("CTAs sold $25mm of futures", "Goldman Sachs"))
+    md = _md("Goldman raised its 2028 figure to $2 trillion, 42% above 2027 [c1].",
+             "Goldman sees $155 billion to $195 billion if prices rise [c2], against a range of $15 billion "
+             "of buying to $40 billion of selling [c3].", "Trend followers sold $25 million [c4].")
+    assert _reasons(md, pack) == []
+    # the unit is not lent to a year, and a wrong bound still fails
+    assert "2026000000000" not in _numbers("from 2026 to $3bn", card_side=True)
+    assert _reasons(_md("Goldman sees $165 billion to $195 billion [c2]."), pack) == [
+        "figures not in cited card(s): ['165000000000']"]
+
+
 # ------------------------------------------ what must still fail: real cases
 
 def test_a_figure_no_cited_card_carries_still_fails():
