@@ -5209,3 +5209,15 @@ Owner approved a narrow program of five stages after an architecture review: bac
 **SQL.** A first version used an authorizer on the live connection and was beaten by its own tests: `WITH chat_messages AS (SELECT * FROM main.chat_messages)` passed as the view, and `COUNT(*)` of a closed table passed with no column named. Attaching the file under a random name ends both. Eight production queries gave the same rows at the same speed.
 
 **Channels.** Read from Discord the same day: every stored channel is visible to every Verified member. The limit changes nothing for them.
+
+## 2026-12-15: stabilization, stages 1 to 4
+
+**Stage 1, coverage (live).** Which evidence each posted pulse used is recorded from the post, not from the writing. The 12-09 edition was rebuilt from its exact pack: 20 notes cited, 28 shown.
+
+**Stage 2, the wide pack.** Rehearsed once on a runner for 12-16 (`pilot/stress/2026-12-16-1d`): 511 HIGH notes, 335 packed, 131 deferred, 41 expired, 3 failed, 1 with no evidence; 544,144 characters; 9.5 minutes with one re-ask. The edition was good and would still have been refused: the citation check cut 13.2% of it against a limit of 10%. Two of the four sentences were correct, and the check could not read the analyses' shorthand ("$2 trn", "$155-195bn"). With that read, 6.6% goes: a Citi rate path cited to a Goldman card and a Tesla target with no card. Watch the dropped share on the first live editions.
+
+**Stage 3, the asked thing first: built, measured, reverted.** The structured reading chose which lines were posted and told the model what its first line must deliver. 38 logged questions were answered by current code with the rule off and on, one run each, and two blind reviewers compared them. Of the 18 failed questions each reviewer preferred the new answer on 4 and the old on 5. Of the 20 that landed one preferred the new on 7 and the old on 5, the other 5 and 4. It also produced one false answer (the straddle's implied move given as call premium). Today's code already delivers most of those failures through the fixes of 12-09 to 12-14. Not tested: the rule in place of those fixes, which is the only case left for it. The comparison cost about $1.10 at list price and is not in the spend ledger. My estimate was $0.50. The reviewers are Claude models.
+
+**Stage 4, deletions.** The Opus ingestion bridge (off since the Claude lane took HIGH notes) with its four jobs, six database helpers and settings, and three /ask guards with no firing since 11-14. About 1,760 lines.
+
+**Seen and not changed.** The bot's Dropbox account is over its quota (2,313 of 2,048 MB). In the comparison the model gave SPY's gain over a stated close as 1.52% where the two prices give 0.8% (a dividend-adjusted return beside an unadjusted price is the likely cause, not checked), and called two dots "two rate cuts".

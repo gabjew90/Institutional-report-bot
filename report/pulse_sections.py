@@ -562,7 +562,7 @@ def _call_day(iso: str | None) -> str:
         return ""
 
 
-_BOARD_LINE_RE = re.compile(r"(?m)^- \*\*(.+?)\*\* \$([A-Z.]+)(?: \([A-Z][a-z]{2} \d{1,2}\))?(?: · ([^·\n]*))?")
+_BOARD_LINE_RE = re.compile(r"(?m)^- \*\*(.+?)\*\* \$([A-Z0-9.\-/]+)(?: \([A-Z][a-z]{2} \d{1,2}\))?(?: · ([^·\n]*))?")
 
 
 def _call_key(bank: str, ticker: str, tag: str) -> tuple[str, str, str]:
