@@ -1,0 +1,25 @@
+{
+ "violations": [
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "soft",
+   "message": "4.87% is stated for Ppi but matches neither the ACTUAL nor prev on that event's RELEASED calendar row (row values: [-0.1, 0.3, 0.4]). Desk previews carry ESTIMATES (2026-07-15: consensus 3.88%/2.86% shipped as the CPI print; actual was 3.5%/2.6%). Verify the figure is the real print, label it as an expectation, or drop it.",
+   "figure": "4.87",
+   "event": "PPI",
+   "matches_estimate": false,
+   "sentence": "- **Wholesale inflation came in hot beneath a soft headline (8:30 AM ET).** November core PPI, which strips out food and energy, rose 0.4% on the month against 0.2% expected, while headline PPI fell 0"
+  },
+  {
+   "kind": "unreconciled-release-figure",
+   "severity": "hard",
+   "message": "0.2% stated for Ppi MATCHES THE CONSENSUS ESTIMATE on the calendar row, not the ACTUAL \u2014 near-certain estimate-shipped-as-print (the 2026-07-15 CPI failure). Replace with the ACTUAL= value or label it as the expectation.",
+   "figure": "0.2",
+   "event": "PPI",
+   "matches_estimate": true,
+   "sentence": "- **Wednesday, Dec 16, 8:30 AM ET: November retail sales.** Forecasts call for no change on the month after a 0.2% gain, and a 0.1% decline excluding autos after a 0.6% rise. A weak number after this "
+  }
+ ],
+ "hard_count": 0,
+ "soft_count": 2,
+ "exit_code": 4
+}

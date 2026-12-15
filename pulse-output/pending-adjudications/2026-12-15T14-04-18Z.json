@@ -1,0 +1,491 @@
+{
+  "pulse_date": "2026-12-15",
+  "window_label": "last-24h",
+  "themes": [
+    {
+      "theme": "power infrastructure for data centers",
+      "selected": true,
+      "stance_counts": {
+        "supportive": 3,
+        "skeptical": 1,
+        "neutral": 42
+      },
+      "consensus_view": "Desks agree that electricity supply is now a main limit on how fast AI data centers can be built, which supports spending on power and grid equipment, but they split on whether that limit and US politics slow the buildout in 2028.",
+      "facts_agreed": [
+        {
+          "claim": "Electricity supply is a binding limit on AI data center construction, with one cited estimate putting the US shortfall at 38 gigawatts.",
+          "banks_for": [
+            "multiple desks (unattributed)",
+            "ZeroHedge summarizing JPMorgan 2027 Year Ahead Outlook"
+          ],
+          "evidence_quotes": [
+            "AI-driven data center power shortfall",
+            "Data center power shortage of 38 gigawatts",
+            "Power constraints on data centres and AI",
+            "Compute supply constraints from chips, memory, networking, power",
+            "AI bottlenecks migrating to optics and power"
+          ]
+        },
+        {
+          "claim": "Data center growth is expected to keep spending on power and grid infrastructure high, and it feeds demand for copper.",
+          "banks_for": [
+            "UBS",
+            "multiple desks (unattributed)"
+          ],
+          "evidence_quotes": [
+            "Fast-growing data center demand should sustain investment in power and grid infrastructure",
+            "Copper demand from AI infrastructure and data centers",
+            "Copper structural demand from power grids",
+            "Data center share of US electricity use by 2035"
+          ]
+        },
+        {
+          "claim": "Goldman Sachs favors owning AI power stocks against AI hardware stocks as a paired trade.",
+          "banks_for": [
+            "Goldman Sachs"
+          ],
+          "evidence_quotes": [
+            "Thematic Neutral AI Trades make sense in this environment"
+          ]
+        }
+      ],
+      "facts_contested": [
+        {
+          "claim": "Whether data center demand keeps the buildout and its power spending growing through 2028, or US capacity growth slows that year",
+          "banks_for": [
+            "UBS"
+          ],
+          "for_evidence": "Fast-growing data center demand should sustain investment in power and grid infrastructure",
+          "banks_against": [
+            "ZeroHedge summarizing JPMorgan 2027 Year Ahead Outlook"
+          ],
+          "against_evidence": "likely slower growth in 2028 than would have occurred otherwise"
+        }
+      ],
+      "falsifiable_predictions": []
+    },
+    {
+      "theme": "fed hiking cycle",
+      "selected": true,
+      "stance_counts": {
+        "supportive": 23,
+        "skeptical": 6,
+        "neutral": 18
+      },
+      "consensus_view": "Banks agree the Fed raises rates by a quarter point in December and treats the weak November jobs report as noise, but they split on 2027: most forecasters see one more hike in March and then a pause, which is fewer hikes than the bond market prices, while a minority says the Fed is behind on inflation and must go further.",
+      "facts_agreed": [
+        {
+          "claim": "A quarter-point (25 basis point) hike at the December FOMC meeting is the base case across desks and is fully priced.",
+          "banks_for": [
+            "Deutsche Bank",
+            "UBS",
+            "SEB",
+            "Goldman Sachs",
+            "Rabobank"
+          ],
+          "evidence_quotes": [
+            "widely expected 25bp hike",
+            "we expect the Federal Reserve to raise policy rates by 25 basis points on Wednesday",
+            "A December rate hike is fully expected by both markets",
+            "This is in line with consensus.",
+            "the consensus view (and our own Philip Marey's view)"
+          ]
+        },
+        {
+          "claim": "The negative November payrolls print does not stop the hike, because the Fed is focused on inflation running above target.",
+          "banks_for": [
+            "Deutsche Bank",
+            "ANZ Research",
+            "Goldman Sachs",
+            "State Street Investment Management"
+          ],
+          "evidence_quotes": [
+            "more likely to be treated by the Fed as noise than signal",
+            "we place more weight on the fall in the unemployment rate",
+            "a Fed that is actively looking to tighten policy",
+            "comfortably deliver another hike in December while also saying there is no need to rush"
+          ]
+        },
+        {
+          "claim": "Several banks expect one more hike in March 2027 after December, for three hikes in total, followed by a pause.",
+          "banks_for": [
+            "Goldman Sachs",
+            "UBS Chief Investment Office GWM",
+            "Cr\u00e9dit Agricole CIB",
+            "Rabobank"
+          ],
+          "evidence_quotes": [
+            "We continue to forecast a third and final hike in March.",
+            "another in March, consistent with the Fed re-calibrating policy with three hikes in total",
+            "we continue to expect the Fed to be on track to tighten modestly further",
+            "the FOMC is getting the feeling that they have unfinished business"
+          ]
+        }
+      ],
+      "facts_contested": [
+        {
+          "claim": "Whether the bond market prices too many Fed hikes for 2027",
+          "banks_for": [
+            "Goldman Sachs",
+            "Raymond James",
+            "Probus Pleion",
+            "WisdomTree"
+          ],
+          "for_evidence": "less hawkish than bond market pricing of just over two more hikes in 2027",
+          "banks_against": [
+            "ZeroHedge",
+            "ANZ Research"
+          ],
+          "against_evidence": "the Fed is way behind the tightening curve, just as it was in 2022"
+        },
+        {
+          "claim": "Whether hiking after a negative payrolls print is a policy mistake",
+          "banks_for": [
+            "ZeroHedge"
+          ],
+          "for_evidence": "the Fed is about to make a big mistake",
+          "banks_against": [
+            "Deutsche Bank",
+            "ANZ Research",
+            "UBS"
+          ],
+          "against_evidence": "more likely to be treated by the Fed as noise than signal"
+        },
+        {
+          "claim": "Whether the December FOMC message is hawkish or measured",
+          "banks_for": [
+            "Goldman Sachs",
+            "Mizuho International Plc"
+          ],
+          "for_evidence": "tolerance for above-target inflation has evaporated as the Board of Governors breaks with Chair Warsh",
+          "banks_against": [
+            "Morgan Stanley"
+          ],
+          "against_evidence": "we expect a more measured message in December than some investors anticipate"
+        }
+      ],
+      "falsifiable_predictions": []
+    },
+    {
+      "theme": "ai trade monetization and capex",
+      "selected": true,
+      "stance_counts": {
+        "supportive": 22,
+        "skeptical": 16,
+        "neutral": 6
+      },
+      "consensus_view": "Banks agree the AI build-out keeps going through 2027, but they split on whether AI revenue and the debt paying for it can justify the spending after that, so the trade is moving from the companies building AI toward the ones that use it and make money from it.",
+      "facts_agreed": [
+        {
+          "claim": "The reported OpenAI revenue shortfall put the question of whether AI spending pays for itself back at the center of the market and drove the AI selloff.",
+          "banks_for": [
+            "Goldman Sachs",
+            "UBS",
+            "Syz Group",
+            "Rabobank",
+            "Bank J. Safra Sarasin",
+            "Westpac"
+          ],
+          "evidence_quotes": [
+            "AI monetization debates back into focus",
+            "raises concerns that AI monetization isn't as strong as hoped",
+            "OpenAI is reportedly struggling to grow its revenue after a weaker-than-expected launch",
+            "drawing focus back on broader overhangs including compute/capex demand vs peak growth, funding, cost of capital",
+            "renewed concerns around the AI trade weighed on sentiment"
+          ]
+        },
+        {
+          "claim": "AI spending is largely committed through 2027, and the uncertainty is about 2028 onward.",
+          "banks_for": [
+            "Eastspring Investments",
+            "UBS Chief Investment Office GWM",
+            "Goldman Sachs"
+          ],
+          "evidence_quotes": [
+            "most of this risk is about spending from 2028 forward, not 2027",
+            "the buildout should continue as anticipated, at least through 2027",
+            "a lack of visibility on forward earnings growth (particularly in 2028)",
+            "tight supply/demand conditions persisting through at least 2027"
+          ]
+        },
+        {
+          "claim": "Investor attention is shifting from the companies building AI infrastructure to those that adopt and monetize it, with rotation and diversification preferred over leaving equities.",
+          "banks_for": [
+            "UBS",
+            "Goldman Sachs",
+            "HSBC Asset Management",
+            "BlackRock Investment Institute",
+            "RBC Global Asset Management",
+            "UBS Chief Investment Office GWM"
+          ],
+          "evidence_quotes": [
+            "investor focus is shifting to monetization & funding",
+            "names that are largely agnostic to specific capex (and/or GW) outcomes",
+            "That argues for equity rotation rather than retreat.",
+            "We have returned to an overweight as we see greater potential",
+            "reducing excessive exposure to individual technology stocks while retaining participation in the AI theme"
+          ]
+        },
+        {
+          "claim": "Debt funding of the AI build-out is a growing pressure point.",
+          "banks_for": [
+            "Deutsche Bank Research Institute",
+            "ZeroHedge",
+            "Goldman Sachs",
+            "ZeroHedge summarizing BofA Michael Hartnett Flow Show"
+          ],
+          "evidence_quotes": [
+            "funding conditions could become the more important pressure point to watch",
+            "we are reaching the cap on the art of the possible for debt markets",
+            "Expect greater differentiation in curve performance, concessions and cash/CDS basis",
+            "DRAM/chip prices topping (following token prices) causes AI credit event"
+          ]
+        }
+      ],
+      "facts_contested": [
+        {
+          "claim": "Whether the AI selloff is a repricing that overshot fundamentals or a justified reaction to weak monetization",
+          "banks_for": [
+            "Raymond James",
+            "Probus Pleion",
+            "F.L. Putnam Investment Management Company",
+            "UBS",
+            "Goldman Sachs"
+          ],
+          "for_evidence": "the business and earnings outlook did not fundamentally change. Market dynamics did.",
+          "banks_against": [
+            "JPMorgan",
+            "Goldman Sachs",
+            "Pictet Trading & Sales",
+            "Deutsche Bank"
+          ],
+          "against_evidence": "We remain Tactically Cautious"
+        },
+        {
+          "claim": "Whether falling AI token prices raise or destroy the revenue needed to pay for the build-out",
+          "banks_for": [
+            "TCW",
+            "Morgan Stanley"
+          ],
+          "for_evidence": "Lower prices do not imply lower profits.",
+          "banks_against": [
+            "TS Lombard",
+            "The Market Ear"
+          ],
+          "against_evidence": "suggest the industry has yet to reach this threshold (-1.0)"
+        },
+        {
+          "claim": "Whether debt markets can keep financing the AI build-out",
+          "banks_for": [
+            "Goldman Sachs"
+          ],
+          "for_evidence": "Lev Fin remains light on AI.",
+          "banks_against": [
+            "ZeroHedge",
+            "Deutsche Bank Research Institute"
+          ],
+          "against_evidence": "we are reaching the cap on the art of the possible for debt markets"
+        },
+        {
+          "claim": "Whether the structural AI investment cycle is intact or the buildout is failing to earn its cost",
+          "banks_for": [
+            "UBS",
+            "Eastspring Investments",
+            "Citi",
+            "Kepler Partners"
+          ],
+          "for_evidence": "We do not think the structural AI investment cycle has broken.",
+          "banks_against": [
+            "The Market Ear",
+            "Syz Group",
+            "Rabobank",
+            "Amundi Investment Institute"
+          ],
+          "against_evidence": "the volume showed up and the price didn't."
+        }
+      ],
+      "falsifiable_predictions": []
+    },
+    {
+      "theme": "us china chip export controls",
+      "selected": true,
+      "stance_counts": {
+        "supportive": 1,
+        "skeptical": 3,
+        "neutral": 27
+      },
+      "consensus_view": "Desks agree the new US chip export rules and the Congressional scrutiny around them hit Nvidia and chip stocks, but they split on whether the rules actually constrain China: Goldman says they do in the short term without drawing major retaliation, Jefferies says they lack enforcement and may be softened.",
+      "facts_agreed": [
+        {
+          "claim": "Export controls and Congressional scrutiny are part of the overhang on Nvidia after its sharp Friday selloff, with the 10-Q filing deadline on Wednesday the next catalyst.",
+          "banks_for": [
+            "Deutsche Bank",
+            "Goldman Sachs"
+          ],
+          "evidence_quotes": [
+            "Nvidia continues to be in the headlines after falling -7.81% on Friday",
+            "A timely filing by Wednesday could alleviate"
+          ]
+        },
+        {
+          "claim": "Multiple desks flag the MATCH Act and the FY2027 NDAA as the legislative vehicles for tighter chip and chipmaking-equipment restrictions on China.",
+          "banks_for": [
+            "Goldman Sachs",
+            "Jefferies"
+          ],
+          "evidence_quotes": [
+            "MATCH Act restricting chipmaking equipment and repair",
+            "FY2027 NDAA vehicle for chip restrictions",
+            "AI Overwatch Act and Chip Security Act in NDAA"
+          ]
+        },
+        {
+          "claim": "China's domestic AI chip build-out stays limited by a shortage of advanced memory into 2027.",
+          "banks_for": [
+            "Morgan Stanley"
+          ],
+          "evidence_quotes": [
+            "We expect HBM3e shortages to persist into 2027."
+          ]
+        }
+      ],
+      "facts_contested": [
+        {
+          "claim": "Whether the new US chip controls are a real constraint on China or will prove weak in practice",
+          "banks_for": [
+            "Goldman Sachs"
+          ],
+          "for_evidence": "we do not expect major retaliation",
+          "banks_against": [
+            "Jefferies"
+          ],
+          "against_evidence": "China chip restrictions may prove more noise than substance"
+        }
+      ],
+      "falsifiable_predictions": []
+    },
+    {
+      "theme": "quantum risk to bitcoin",
+      "selected": true,
+      "stance_counts": {
+        "supportive": 6,
+        "skeptical": 7,
+        "neutral": 22
+      },
+      "consensus_view": "Banks agree the bitcoin crash after the NSA post-quantum warning was a reaction to uncertainty and not to a demonstrated break of its signatures, but they split on whether the unresolved upgrade question keeps capping the price and on whether the cybersecurity rally it triggered is backed by real new revenue.",
+      "facts_agreed": [
+        {
+          "claim": "No practical attack on bitcoin's cryptography has been shown, and the sell-off reflects uncertainty and a deadline to upgrade, not a confirmed break.",
+          "banks_for": [
+            "Rabobank",
+            "Deutsche Bank",
+            "Goldman Sachs",
+            "The Market Ear"
+          ],
+          "evidence_quotes": [
+            "no practical attack on Bitcoin or current encryption protocols in general has been demonstrated",
+            "Q-Day should also be seen as a deadline, rather than a verdict",
+            "The crypto sell-off looks more like a reaction to uncertainty",
+            "the panic does not reflect an active exploit"
+          ]
+        },
+        {
+          "claim": "The post-quantum warning pulls forward security spending and upgrade work by companies and governments.",
+          "banks_for": [
+            "Goldman Sachs",
+            "UBS",
+            "The Market Ear"
+          ],
+          "evidence_quotes": [
+            "Post-quantum cryptography (PQC) could catalyze another broad-based upgrade cycle",
+            "Companies and governments need to accelerate and increase security spending.",
+            "The great cyber squeeze is attracting some very serious money."
+          ]
+        }
+      ],
+      "facts_contested": [
+        {
+          "claim": "Whether post-quantum upgrades add meaningful revenue for cybersecurity vendors and justify staying long the group",
+          "banks_for": [
+            "Goldman Sachs"
+          ],
+          "for_evidence": "we still like being long this space given an 8x TAM growth potential",
+          "banks_against": [
+            "Bernstein"
+          ],
+          "against_evidence": "limited incremental revenue benefit for names across our cybersecurity coverage"
+        },
+        {
+          "claim": "Whether the quantum scare is a lasting reason to stay away from crypto or a confidence and leverage shock with no demonstrated threat behind it",
+          "banks_for": [
+            "One River Asset Management"
+          ],
+          "for_evidence": "you generally want to be short complexity, long simplicity",
+          "banks_against": [
+            "Rabobank"
+          ],
+          "against_evidence": "no practical attack on Bitcoin or current encryption protocols in general has been demonstrated"
+        }
+      ],
+      "falsifiable_predictions": []
+    },
+    {
+      "theme": "openai revenue concerns",
+      "selected": true,
+      "stance_counts": {
+        "supportive": 0,
+        "skeptical": 0,
+        "neutral": 19
+      },
+      "consensus_view": "Desks across the corpus cite the report that OpenAI's sales have stalled about 20% short of its own fourth-quarter target as a reason AI stocks and AI-linked debt sold off, but none has staked a directional call on what comes next.",
+      "facts_agreed": [
+        {
+          "claim": "Several desks relay the press report that OpenAI's revenue is running short of its own internal fourth-quarter target, with Goldman Sachs putting the November shortfall at 20%.",
+          "banks_for": [
+            "Goldman Sachs",
+            "UBS",
+            "Westpac",
+            "JPMorgan",
+            "Pictet Trading & Sales",
+            "Jefferies",
+            "BNZ"
+          ],
+          "evidence_quotes": [
+            "OpenAI November run-rate 20% below Q4 target",
+            "OpenAI missing internal Q4 revenue targets per WSJ",
+            "OpenAI Q4 revenue shortfall after GPT-6.2 launch",
+            "OpenAI missing internal Q4 revenue targets",
+            "OpenAI annualised revenue stall versus Q4 target"
+          ]
+        },
+        {
+          "claim": "Desks name the OpenAI revenue report as a weight on equities and AI-linked credit in the week of December 4.",
+          "banks_for": [
+            "Goldman Sachs",
+            "Academy Securities",
+            "Deutsche Bank"
+          ],
+          "evidence_quotes": [
+            "OpenAI revenue miss triggers AI selloff",
+            "OpenAI disappointing revenue story pressuring Nasdaq",
+            "OpenAI reporting weighing on markets",
+            "OpenAI revenue miss hits AI credit beta",
+            "OpenAI revenue concerns Dec 4"
+          ]
+        }
+      ],
+      "facts_contested": [],
+      "falsifiable_predictions": []
+    }
+  ],
+  "discarded_themes": [
+    {
+      "theme": "ecb tightening path",
+      "reason": "falsifiable_prediction bank not in inputs or agency whitelist: 'Morgan Stanley'"
+    },
+    {
+      "theme": "persian gulf oil supply risk",
+      "reason": "falsifiable_prediction bank not in inputs or agency whitelist: 'Goldman Sachs'"
+    }
+  ]
+}

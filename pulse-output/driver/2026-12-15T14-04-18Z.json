@@ -1,0 +1,179 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-15T14-04-18Z",
+   "at": "2026-12-15T14:04:19.570228Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-15T14:04:19.693175Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=242; anchors 1771/1803 matched, 2 empty, 5 too_short (rate=0.982)",
+   "at": "2026-12-15T14:04:24.052564Z"
+  },
+  "omnipulse": {
+   "decision": "CLASSIC",
+   "detail": "omnipulse: none for 2026-12-15 (not published after 600s) -> classic pulse",
+   "at": "2026-12-15T14:14:35.600139Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "clean",
+   "at": "2026-12-15T14:18:15.807531Z"
+  },
+  "lint": {
+   "decision": "DISPATCH_SCRUB",
+   "detail": "2 hard issue(s)",
+   "at": "2026-12-15T14:20:45.079327Z"
+  },
+  "scrub_relint": {
+   "decision": "CONTINUE",
+   "detail": "0 hard issues after SCRUB",
+   "at": "2026-12-15T14:21:31.806424Z"
+  },
+  "final_validate": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-15T14:21:35.305744Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-15T14:21:43.728277Z"
+  },
+  "adversarial": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings",
+   "at": "2026-12-15T14:23:18.407331Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-15T14:23:18.499873Z",
+   "final_sha256": "439bf314913da25c6d978f506f44d51e4fa99304b732b23e94ea6a7649f34cbd"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 18abc6abbd2a5703, target all configured channels",
+   "at": "2026-12-15T14:23:22.575463Z",
+   "file_sha256": "49a30c7ce8f1a565a94d01af1a2903c72a073cba90c82fcd4a360ddef94b730a"
+  }
+ },
+ "budgets": {
+  "draft_rerolls": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-15T14:04:19.569825Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:04:19.570228Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-15T14:04:19.651870Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:04:19.693175Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-15T14:04:24.001580Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:04:24.052564Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "CLASSIC",
+   "at": "2026-12-15T14:14:35.600139Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-15T14:14:35.733591Z"
+  },
+  {
+   "step": "adjudication_inputs",
+   "exit": 0,
+   "at": "2026-12-15T14:14:43.750216Z"
+  },
+  {
+   "step": "adjudication_assemble",
+   "exit": 0,
+   "at": "2026-12-15T14:16:01.855417Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "REROLL_DRAFT",
+   "at": "2026-12-15T14:17:39.291648Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:18:15.807531Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "DISPATCH_SCRUB",
+   "at": "2026-12-15T14:20:45.079327Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-15T14:20:45.185652Z"
+  },
+  {
+   "gate": "scrub_relint",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:21:31.806424Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:21:35.305744Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:21:43.728277Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "CONTINUE",
+   "at": "2026-12-15T14:23:18.407331Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-15T14:23:18.499873Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-15T14:23:22.575463Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "11 file(s)",
+   "at": "2026-12-15T14:23:22.622128Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
