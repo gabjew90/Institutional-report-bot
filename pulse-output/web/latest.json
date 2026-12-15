@@ -1,13 +1,18 @@
 {
-  "ts": "2026-12-14T14-04-15Z",
-  "title": "Tankers burn, Oracle reports",
-  "date_utc": "2026-12-14",
-  "pdf_count": 551,
-  "input_tokens": 1714590,
-  "output_tokens": 717,
-  "themes": [],
-  "source_filename": "2026-12-14T14-04-15Z.md",
-  "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-14T14-04-15Z.md",
+  "ts": "2026-12-15T14-04-18Z",
+  "title": "AI's bill comes due",
+  "date_utc": "2026-12-15",
+  "pdf_count": 242,
+  "input_tokens": 775932,
+  "output_tokens": 2624,
+  "themes": [
+    "AI spending is running into power and funding limits",
+    "Chip export rules that may not bite",
+    "Bitcoin's quantum deadline",
+    "What to own if not AI"
+  ],
+  "source_filename": "2026-12-15T14-04-18Z.md",
+  "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-15T14-04-18Z.md",
   "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/latest-fragment.html",
   "target_channels": ""
 }
