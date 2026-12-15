@@ -1,0 +1,226 @@
+{
+ "brief": "Nvidia-backed Nscale is scaling back construction at its $45bn Anthropic data-centre campus and has abandoned a $1.65bn Anyscale acquisition, and Goldman flags a reported delay in securing Nvidia's credit backstop for the project. Goldman reads this as a possible first sign that the vendor-backed AI financing loop is stalling, noting Nvidia captures an estimated 35-55% of hyperscaler AI capex through such financing, a structure the piece calls fine on the way up but not on the way down. Nvidia's delayed 10-Q shows guarantee exposure risen to $118bn, $105bn of it tied to the SB Energy project for OpenAI, with no payments made yet. Credit markets stay wary: Nvidia's five-year CDS is elevated despite the equity bounce, CoreWeave's CDS has eased from panic levels, Oracle's credit looks strained, and CCC-rated credit is underperforming broadly as real yields rise (US 10-year near 3%). If Nscale proves to be the first of several such disruptions and the Nasdaq reversal holds, Goldman sees scope for another 8-10% contraction in AI multiples. The piece poses this as an open question, not a settled conclusion.",
+ "cards": [
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Nvidia-backed Nscale is scaling back construction at its Monarch Compute Campus, tied to a $45bn Anthropic data centre project.",
+   "anchor": "Nvidia-backed Nscale is scaling back construction at its Monarch Compute Campus, tied to a $45bn Anthropic data centre project.",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Nscale has abandoned its planned $1.65bn acquisition of Anyscale.",
+   "anchor": "The company has also abandoned its planned $1.65bn acquisition of Anyscale.",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "There is a reported delay in Nscale securing Nvidia's credit backstop for its project.",
+   "anchor": "The more interesting part, however, is the reported delay in securing Nvidia's credit backstop.",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Goldman suggests the Nscale financing delay could be the first visible sign of the vendor-backed AI financing loop stalling.",
+   "anchor": "Goldman suggests this could be the first visible sign of the vendor-backed AI financing loop stalling.",
+   "topic": "AI infrastructure financing risk",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "External estimates cited by Goldman suggest Nvidia captures between 35% and 55% of hyperscaler AI capex through its financing support.",
+   "anchor": "External estimates cited by Goldman suggest Nvidia captures somewhere between 35% and 55% of hyperscaler AI capex.",
+   "topic": "AI infrastructure financing risk",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Nvidia's circular vendor financing is favourable while AI spending grows but becomes a risk if that spending slows.",
+   "anchor": "Circular financing is a beautiful thing on the way up. Less so on the way down.",
+   "topic": "AI infrastructure financing risk",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Nvidia's maximum potential exposure under guarantees has risen to $118bn, of which $105bn relates to the SB Energy project for OpenAI.",
+   "anchor": "Nvidia's maximum potential exposure under guarantees has risen to $118bn, of which $105bn relates to the SB Energy project for OpenAI.",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "No payments have been made under Nvidia's guarantees so far, though the $118bn exposure is not insignificant.",
+   "anchor": "No payments have been made under these guarantees so far, but $118bn is not exactly a rounding error.",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Nvidia's five-year CDS remains elevated despite the recent bounce in equities.",
+   "anchor": "Nvidia's five-year CDS remains elevated despite the recent bounce in equities.",
+   "topic": "AI infrastructure financing risk",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "CoreWeave's CDS spreads have come in lately but were trading at outright panic levels not long ago.",
+   "anchor": "CoreWeave's CDS spreads have come in lately, but remember they were trading at outright panic levels not long ago.",
+   "topic": "AI infrastructure financing risk",
+   "status": "level",
+   "instruments": [
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Oracle's credit is hardly looking relaxed either.",
+   "anchor": "Oracle's credit is hardly looking relaxed either.",
+   "topic": "AI infrastructure financing risk",
+   "status": "level",
+   "instruments": [
+    "ORCL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "Goldman's credit strategy team highlights significant underperformance of CCC-rated corporate credit.",
+   "anchor": "Goldman's credit strategy team highlights the significant underperformance of CCC-rated corporate credit.",
+   "topic": "AI infrastructure financing risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "US 10-year real yields are flirting with 3%, raising the cost of capital for AI infrastructure buildout.",
+   "anchor": "Doing it with US 10-year real yields flirting with 3% is something else.",
+   "topic": "AI infrastructure financing risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "UST",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "the ai boom is running into the one thing nvidia cant manufacture money",
+   "claim": "If Nscale proves to be the first of several AI financing disruptions and the Nasdaq reversal holds, Goldman sees scope for another 8-10% contraction in AI multiples.",
+   "anchor": "Goldman sees scope for another 8\u201310% contraction in AI multiples.",
+   "topic": "AI infrastructure financing risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/32869__the-ai-boom-is-running-into-the-one-thing-nvidia-cant-manufa.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 14,
+  "matched": 14,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
