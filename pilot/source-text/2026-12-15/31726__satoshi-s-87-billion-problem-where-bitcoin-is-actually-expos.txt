@@ -1,0 +1,169 @@
+ 
+Satoshi's $87 Billion Problem: Where Bitcoin Is 
+Actually Exposed To The Quantum Scare, And The 
+Four Ways Out 
+ 
+BY TYLER DURDEN 
+SATURDAY, DEC 05, 2026 - 03:35 AM 
+Bitcoin just lost about 14% of its value in three days (more today as it tumbles below $49000 for 
+the first time since 2024) on the fear that an AI lab has found a way to pick its locks. 
+We covered the panic as it unfolded (here, here and here), and earlier today we lined up what 
+six Wall Street desks make of it in "Six Wall Street Desks On Whether The NSA Just Started 
+The Clock On Bitcoin". The short version of that piece: nobody knows what the labs told the 
+NSA, Morgan Stanley thinks the odds of a break are little changed, and the base case is an 
+overhang that can't be disproved. 
+Which leaves the question the six notes mostly dance around. Suppose the worst is true and 
+elliptic-curve signatures can be forged, whether by a quantum machine in 2030 or by clever 
+math sooner. How much bitcoin is actually at risk, who owns it, and what can be done about it? 
+The most useful answer we have seen comes from Compass Point's Ed Engel, whose "Primer: 
+Quantum Risks to Crypto" (available to pro subs) does something unusual for a week like this 
+one: it counts. 
+Two-Thirds Already Safe 
+Start with how a theft would work. To forge a bitcoin signature, an attacker needs the wallet's 
+public key, from which a powerful enough machine could in theory derive the private one. 
+Brute-forcing that today would take around 10^19 years. The headline number everyone quoted 
+this week, including Morgan Stanley and Cantor, is that roughly 7 million BTC, or about 35% of 
+supply, sit in addresses where the public key is already visible on-chain. 
+True, and a little misleading. Bitcoin addresses have hidden their public keys by default since 
+2012; the key is revealed only when the wallet spends. So Compass flips the number around: 
+ 
+
+ 
+13.6 million BTC, or 66% of supply, is already quantum-resistant, and what remains breaks into 
+three very different buckets. 
+ 
+●​ Re-used addresses: 5.0M BTC (24%). Addresses that send and receive repeatedly 
+expose their keys. The vast majority belong to exchanges and custodians, which can 
+sweep the coins to fresh addresses whenever they decide to. 
+●​ Taproot: 0.2M BTC (1%). Exposed, but spread across 4.3 million addresses, which 
+makes them a lousy target. 
+●​ Satoshi-era P2PK: 1.7M BTC (8%). Wallets created before 2012, in a format that never 
+hid the key. These have been exposed for more than a decade, most are presumed lost, 
+and they include the roughly 1.1 million coins attributed to Satoshi himself. 
+As Compass Point's Ed Engel writes: 
+We don't believe investors appreciate that most BTC is already held in quantum-resistant 
+wallets and that developers can already make quantum-secure transactions. We believe BTC's 
+biggest threat is that quantum hackers exploit the 1.7 million lost coins owned by Satoshi and 
+pre-2012 wallets. 
+Coinbase's CEO said as much on Thursday: 
+"Today the majority of the Bitcoin we custody is already quantum resistant, held on addresses 
+with undisclosed public keys." 
+In other words, the 35% that had everyone hyperventilating is mostly a housekeeping problem 
+for a few dozen institutions. The part that can't be fixed with housekeeping is the 8%. 
+ 
+
+ 
+The Fix Exists. It Costs $60. 
+Here is the part the selloff skipped. A bitcoin holder who wants a quantum-resistant transaction 
+can already make one, today, with no fork and no permission. 
+StarkWare's "Quantum-Safe Bitcoin" format (the kind of no-fork approach we first wrote about in 
+April), implemented in August, wraps a transaction in a computational puzzle that keeps the 
+address safe even when the public key is out. The drawback is the bill: about $60 a transaction 
+versus roughly 20 cents for a regular one. On Dec. 1, one day before the NSA spoke up (funny 
+how that works), Fireblocks announced a more efficient version called "Post-Quantum Bitcoin" 
+that cuts the cost by 20x, to as little as $3. 
+ 
+For a custodian moving a nine-figure cold wallet, $3 is a rounding error. For anyone using 
+bitcoin to buy coffee it is a problem, though to be fair nobody was doing that anyway. 
+The permanent fix needs a soft fork, and two are on the table. BIP-360, authored by developers 
+at MARA, creates a new address type that keeps public keys hidden until coins are spent. 
+SHRINCS, a draft from Blockstream, would replace elliptic-curve signatures with hash-based 
+ones built on SHA-256, which is already quantum-resistant. Morgan Stanley's digital asset team, 
+in its own note this week, adds the fine print: BIP-360 does not itself add a post-quantum 
+signature, so it leaves pending transactions exposed and depends on a companion proposal 
+that hasn't been written. 
+That last part may be changing. After the week's bloodbath, nine Bitcoin Core developers put 
+out a statement on Thursday: 
+We intend to draft a set of proposals by the end of January 2027 for transacting safely on 
+Bitcoin without relying solely on Elliptic Curve cryptography. They will include a post-quantum 
+ 
+
+ 
+signature scheme, its integration into Bitcoin Script, and at least one new output type. These 
+proposed changes will be reviewed in public and their adoption will depend on Bitcoin's users 
+like any other proposal. 
+Compass reads that as the catalyst the network needed. Engel's summary of the whole upgrade 
+debate is the best line in any of this week's research: with quantum-secure solutions already in 
+existence, blockchain upgrades are "more of a social problem than technological issue." 
+Well, yes. And social problems are the ones bitcoin is slowest at. The network has completed 18 
+upgrades in its history and none since 2021. Morgan Stanley notes that the last one, Taproot, 
+took nearly four years from proposal to activation, and it was uncontroversial. 
+Everyone Has A Date Except Bitcoin 
+The comparison with every other major chain is not flattering. Compass and Cantor both run 
+through the list: Zcash has an interim recovery method in place and a full upgrade targeted by 
+year-end 2027; NEAR users have been able to opt in to quantum-resistant transactions since 
+July; Sui began testing on Nov. 26 and targets opt-in accounts in the first quarter; Solana targets 
+backup keys in March 2027 and quantum-resistant validators by year-end. Hyperliquid has no 
+roadmap at all, although with just 27 validators it could probably just reverse a theft, which is 
+one way to solve decentralization's problems. 
+ 
+
+ 
+ 
+Ethereum is the moving target. Compass has it at 2029 and considering 2028. Cantor says the 
+Ethereum Foundation has, within the past 48 hours, set a goal of post-quantum security before 
+the end of 2027. Either way it has a number. Bitcoin's line on Cantor's timeline reads, in full, "No 
+activation date set" (chart source: Cantor). 
+ 
+
+ 
+ 
+The market noticed. Zcash, the closest economic comp to bitcoin with a plan, gained 33% 
+against BTC on Thursday alone. 
+Burn, Move, Leave Or Throttle 
+Which brings us to the 8%, and the one decision no software can make for bitcoin. 
+The 1.7 million Satoshi-era coins can't be migrated because, as far as anyone knows, nobody is 
+home to migrate them. Assume their owners are unreachable, and they are the first thing a 
+quantum attacker would go after. Compass sizes that vulnerable supply at about $60 billion; at 
+this morning's price of roughly $51,000 our napkin math puts the full 1.7 million closer to $87 
+billion. Against that, bitcoin trades about 
+71 billion including 
+11𝑏𝑖𝑙𝑙𝑖𝑜𝑛𝑎𝑑𝑎𝑦𝑎𝑐𝑟𝑜𝑠𝑠𝑠𝑝𝑜𝑡𝑎𝑛𝑑𝐸𝑇𝐹𝑠(
+derivatives). Call it eight days of total spot volume, held by owners who are presumed long 
+gone, waiting for whoever builds the machine first. 
+ 
+
+ 
+No soft fork can protect those wallets without also restricting their rightful owners, so the options 
+are all bad in different ways. 
+ 
+Burning the coins is the cleanest for price and the dirtiest for principle. Moving them to a neutral 
+custodian asks a trustless system to trust somebody with $87 billion. Leaving them alone keeps 
+the faith and invites the dump, although Compass makes the fair point that once the coins are 
+redistributed the overhang is gone for good. Morgan Stanley flags a fifth idea, the draft BIP-361, 
+which would restrict spending on old coins roughly five years after activation and let owners 
+recover them by proving they hold the seed phrase. The trouble is that no such recovery path 
+exists for the early-era coins, the proposal's own lead author says it isn't ready, and critics call 
+any freeze a breach of bitcoin's property-rights guarantee. 
+Compass's favorite is the compromise. "Hourglass", also from MARA's developers, would leave 
+the old wallets crackable and simply throttle how fast coins can leave them: about 144 BTC a 
+day in aggregate, or one per block. At that pace a thief would need 32 years to move all 1.7 
+million coins, turning an $87 billion cliff into something closer to a second mining subsidy for 
+whoever has the best quantum computer. 
+It is an elegant answer. It also means bitcoin's official policy would be that theft is fine as long as 
+it is orderly, which is probably the most honest thing any monetary system has ever put in 
+writing. 
+ 
+
+ 
+The Hard Fork In The Road 
+Regular readers will recall that we have been skeptical of the quantum-apocalypse trade for a 
+long time: in October we ran "Quantum Isn't Coming For Your Bitcoin", in July "A Quantum 
+Roadmap Would Push Bitcoin Much Higher", and back in May 2025 we noted that BlackRock 
+had quietly added quantum computing to the risk factors of its bitcoin ETF. Nothing in the 
+Compass math changes that view. Two-thirds of supply is safe, most of the rest is one custodian 
+sweep from safe, and a $3 workaround exists for anyone who can't wait. 
+What the scare did change is the price of procrastination. A roadmap with a date on it, the thing 
+we said in July would send bitcoin higher, is now the single most valuable piece of paper the 
+Core developers could produce, and they have given themselves until the end of January to 
+draft one. Morgan Stanley's base case of lingering ambiguity lasts exactly as long as that takes, 
+plus however long it takes the network to agree on what to do with a ghost's coins. 
+We'd guess the proposals show up on time and the Satoshi vote doesn't happen for years. In 
+the meantime, the first lab to build the machine has an $87 billion incentive not to tell anyone. 
+Much more in the full Compass Point "Primer: Quantum Risks to Crypto" and the Morgan 
+Stanley "Trust, but Upgrade: What the NSA Warning Means for Bitcoin" note, both available to 
+pro subs. 
+ 
+ 
+ 
+ 
