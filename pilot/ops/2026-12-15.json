@@ -54,6 +54,13 @@
    "total": 25,
    "failed": 2,
    "in_pulse_window": true
+  },
+  {
+   "run_id": "49548594068",
+   "finished_utc": "15:09",
+   "total": 25,
+   "failed": 2,
+   "in_pulse_window": false
   }
  ],
  "reader_failure_rate": 0.08,
