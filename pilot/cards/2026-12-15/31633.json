@@ -1,0 +1,462 @@
+{
+ "brief": "BTIG's weekly technical note stays bearish on the S&P: SPX rallied to 7427 last week, near BTIG's prior ~7400 stall call, then turned down Friday; the monthly MACD gave a sell signal as SPX tests long-term support, and further '27 weakness would mark a bigger top. Peak Fed hawkishness has not historically marked bottoms (2018, 2020, 2022 all saw lower lows after), so BTIG would use strength to reduce exposure rather than chase it. Tech and semis add to the case: the SOX posted a death cross, with forward returns historically negative 80% of the time; Nvidia's relative strength nears a break below its 2025 lows despite 2024-high support; hyperscaler CDS hit fresh wides while the hyperscaler index held; and tech's relative uptrend is breaking. Against this, cybersecurity (HACK) broke out of a 10-year base after back-to-back +15%/+8% weeks, though tactically extended; gold holds $3500 support with room toward 4k and GDX shows a bullish divergence; banks are breaking a 3-year uptrend, with BAC near 52-week lows. Bitcoin, which lost about a third of its value on AI-cryptography fears, hit BTIG's 40k target and should back-and-fill toward 60k, though the trend stays bearish.",
+ "cards": [
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The SPX rallied as high as 7427 last week before turning lower on Friday.",
+   "anchor": "The SPX rallied as high as 7427 last week before turning lower on Friday",
+   "topic": "SPX technical downside risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "BTIG continues to see downside risk broadly in the market.",
+   "anchor": "we continue to see downside risk broadly",
+   "topic": "SPX technical downside risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "1918, 2020 and 2022 all saw peak Fed hawkishness followed by further market downside.",
+   "anchor": "'18, '20, and '22 all saw peak hawkishness followed by further downside in the market",
+   "topic": "SPX technical downside risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "In 2022 peak Fed hawkishness coincided with a major rally off the June lows, but the market later made a lower low in October.",
+   "anchor": "2022 did see a major rally off the June lows at peak hawkishness, but then it ultimately made a lower low in October",
+   "topic": "SPX technical downside risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The monthly MACD for the S&P 500 is now firmly negative, giving a sell signal.",
+   "anchor": "The monthly MACD for SPX is now firmly in negative territory indicating a \u2018sell signal\u2019",
+   "topic": "SPX technical downside risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The S&P 500 is testing a key long-term support level.",
+   "anchor": "SPX is testing some key long-term support",
+   "topic": "SPX technical downside risk",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Further S&P weakness into 2027 would suggest a bigger topping process is underway.",
+   "anchor": "Any further weakness into \u201927 would suggest a bigger topping process",
+   "topic": "SPX technical downside risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "into 2027"
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "BTIG expected the S&P rally to stall out around the 7400 level.",
+   "anchor": "we think it more likely stalls out by the ~7400 level",
+   "topic": "SPX technical downside risk",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "BTIG has yet to see the final lows of the current S&P correction.",
+   "anchor": "we have yet to see the final lows of this correction",
+   "topic": "SPX technical downside risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "BTIG would use market strength to reduce exposure rather than chase the rally.",
+   "anchor": "we would use strength to reduce exposure rather than chase it",
+   "topic": "SPX technical downside risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The SOX index formed a death cross last week, with its 50-day average closing below its 200-day average.",
+   "anchor": "The SOX index suffered a \u2018death cross\u2019 last week with the 50 DMA closing below the 200 DMA",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "20-day forward returns after a SOX death cross are negative 80% of the time, with a median return of -8.83%.",
+   "anchor": "20-day forward returns are negative 80% of the time for a median -8.83% return",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The median drawdown in the 60 days after a SOX death cross is -14%, more than twice the median drawup.",
+   "anchor": "the median drawdown over the next 60 days is -14%, more than 2x the median drawup",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Nvidia continues to struggle even though it has strong support from its 2024 highs.",
+   "anchor": "Nvidia (NVDA, Not Rated) continues to struggle even with strong support from its 2024 highs",
+   "topic": "Tech and semis technical breakdown",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Nvidia's relative strength is nearing a break below its 2025 lows.",
+   "anchor": "The bigger issue is relative strength nearing a break below the 2025 lows",
+   "topic": "Tech and semis technical breakdown",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Nvidia's stock is technically damaged and has a lot of repair work ahead.",
+   "anchor": "this stock is damaged and has a lot of work to do to repair that",
+   "topic": "Tech and semis technical breakdown",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "A basket of hyperscaler credit default swaps hit fresh wides last week even though the hyperscaler equity index did not make new lows.",
+   "anchor": "A basket of Hyperscaler CDS hit fresh wides last week, even as the Hyperscaler index didn\u2019t make new lows",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "In early November, hyperscaler CDS widening correctly led equities to fresh lows.",
+   "anchor": "We saw this in early November, and the CDS market was right leading the equities to fresh lows",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The tech sector has confirmed a medium-term top in absolute terms and is breaking its multi-year relative uptrend.",
+   "anchor": "it has now confirmed a medium-term top in absolute terms and is breaking a multi-year relative uptrend",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The HACK cybersecurity ETF gained over 15% last week, on top of about 8% the prior week.",
+   "anchor": "the HACK ETF gaining over 15%, and that\u2019s on top of +~8% the prior week",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "HACK"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Cybersecurity names are now tactically extended and in need of near-term consolidation.",
+   "anchor": "Tactically they are now quite extended and in need of consolidation",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [
+    "HACK"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Cybersecurity stocks structurally broke out of a 10-year trading range relative to the S&P 500 and the broad software sector.",
+   "anchor": "structurally they just broke out of a 10-yr trading range relative the to the SPX as well as the broad IGV",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "HACK",
+    "IGV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Cybersecurity stocks versus broad software had their best week in over a decade, up 11.6%, breaking out of a 10-year base.",
+   "anchor": "Cyber Security (HACK) vs. broad Software (IGV) had its best week in over a decade (+11.6%) and broke out of its own 10-year base",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "HACK",
+    "IGV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Bank stocks' relative strength is breaking a three-year uptrend and now looks like a topping formation.",
+   "anchor": "relative strength breaking a three-year uptrend and looking more like a topping formation",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Bank of America is quietly nearing fresh 52-week lows.",
+   "anchor": "Bank of America (BAC, Not Rated) quietly nearing fresh 52wk lows",
+   "topic": "misc",
+   "status": "level",
+   "instruments": [
+    "BAC"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Gold has held support at $3500/oz and continues to act well.",
+   "anchor": "Gold continues to act well after holding support at $3500/oz",
+   "topic": "Gold rebound setup",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "GOLD",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Gold looks to have rebound potential back toward 4,000 an ounce.",
+   "anchor": "looks to have rebound potential back towards 4k",
+   "topic": "Gold rebound setup",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "GOLD",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "The gold miners ETF made a new low in absolute terms but not relative to the S&P 500, creating a bullish divergence.",
+   "anchor": "The gold miners (GDX) made a new low but relative to SPX they didn\u2019t, creating a bullish divergence",
+   "topic": "Gold rebound setup",
+   "status": "released",
+   "instruments": [
+    "GDX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Fear over AI cryptography caused Bitcoin to lose about one-third of its value over a three-day period.",
+   "anchor": "the recent fear over AI cryptography saw Bitcoin lose ~one-third of its value over a three-day period",
+   "topic": "Bitcoin quantum risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "BTIG said last week that the break of Bitcoin's 60k support level targeted the low-40k area.",
+   "anchor": "Last week we suggested the break of key support (60k) on BTC targeted the low 40k level",
+   "topic": "Bitcoin quantum risk",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Bitcoin hit a low of 40,875, with downside exhaustion signals appearing.",
+   "anchor": "BTC hit a low of 40,875 with some downside exhaustion signals",
+   "topic": "Bitcoin quantum risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "BTIG",
+   "document": "The Chronicles of Nvidia",
+   "claim": "Bitcoin's trend is still bearish, though BTIG expects some near-term backing and filling up toward 60k.",
+   "anchor": "The trend is still bearish, but for now there is likely to be some backing and filling up towards 60k",
+   "topic": "Bitcoin quantum risk",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/31633__the-chronicles-of-nvidia.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 32,
+  "matched": 32,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 2,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
