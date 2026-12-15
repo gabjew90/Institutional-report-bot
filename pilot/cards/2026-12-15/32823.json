@@ -1,0 +1,779 @@
+{
+ "brief": "Last Friday's sell-off (S&P -1.5%, Nasdaq -2.4%) revived AI-monetisation doubts after OpenAI's revenue run rate reportedly stalled below target and Nvidia's quarterly filing faced delay uncertainty; separately, fears that advanced AI could expose cryptographic weaknesses hit crypto, with leveraged liquidations over the weekend. Microsoft urged AI-safety and encryption legislation, and OpenAI/Anthropic accelerated their own post-quantum migration (targeting H1 2027), but the note stresses these are emerging, unconfirmed risks rather than breaches. That backdrop, plus rising FBI-tracked cybercrime losses, more-than-doubled attack frequency and more earnings-call mentions, supports a demand cycle for cybersecurity providers beyond the AI capex buildout. Cybersecurity (CIBR) and quantum (QTUM) ETFs have outperformed the S&P 500 and its Growth index; cybersecurity ETF flows (+25%) diverged from Bitcoin-trust outflows (-7%, linked to post-quantum/protocol uncertainty) and subdued SPY flows (+2%). Cybersecurity earnings-revision momentum and Pair Trend scores (LT 9/10, ST 10/10 since 3 December) stay strong even as broad-market revisions weaken. Technically, CIBR's one-year relative z-score (+4 std dev) is extreme, tempering but not reversing the bullish case; CIBR targets 130 and QTUM a return to 170 if 139 breaks, despite near-term RSI exhaustion. A quant/technical screen of large-cap CIBR names is appended.",
+ "cards": [
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Last Friday's sell-off, tied to renewed doubts about whether heavy AI infrastructure spending will generate commensurate returns, took the S&P 500 down 1.5%.",
+   "anchor": "Last Friday\u2019s sell-off brought the market\u2019s sensitivity to the AI trade back into focus. The S&P 500 fell 1.5% and the",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The Nasdaq fell 2.4% in last Friday's sell-off as investors again questioned whether heavy AI infrastructure spending will generate commensurate returns.",
+   "anchor": "Nasdaq 2.4% as investors once again questioned whether heavy AI infrastructure spending will generate",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Reports that OpenAI's annualised revenue run rate had stalled below its internal target revived concerns about AI monetisation.",
+   "anchor": "commensurate returns. Reports that OpenAI\u2019s annualised revenue run rate had stalled below its internal target",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Uncertainty over a possible delay to Nvidia's quarterly filing added pressure to the AI-trade sell-off.",
+   "anchor": "revived concerns about monetisation, while uncertainty over a possible delay to Nvidia\u2019s quarterly filing added",
+   "topic": "AI trade rotation",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Fears that advanced AI could expose weaknesses in some cryptographic systems weighed on crypto, with leveraged liquidations amplifying the decline over the weekend.",
+   "anchor": "pressure. Separately, fears that advanced AI could expose weaknesses in some cryptographic systems weighed on\ncrypto, with leveraged liquidations amplifying the decline over the weekend.",
+   "topic": "Bitcoin quantum risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "On Tuesday, 8 December, Microsoft called for urgent US legislation, including government testing of advanced AI models and safeguards against encryption misuse.",
+   "anchor": "The debate is now moving beyond market volatility to policy and security. On Tuesday, 8 December, Microsoft called",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "OpenAI and Anthropic have said they are accelerating the migration of their own systems to post-quantum protections, targeting the first half of 2027.",
+   "anchor": "OpenAI and Anthropic have said they are accelerating the migration of their own\nsystems to post-quantum protections, targeting the first half of 2027.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "first half of 2027"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "AI-related and quantum computing threats to cryptography remain distinct, emerging risks rather than confirmed near-term breaches.",
+   "anchor": "case for closer attention to cybersecurity, while underscoring that AI-related and quantum computing threats to\ncryptography remain distinct, emerging risks rather than confirmed near-term breaches.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The First Trust Nasdaq Cybersecurity ETF (CIBR) is up 57.5% year-to-date, versus 6.2% for the S&P 500.",
+   "anchor": "Cybersecurity has shown striking relative strength: the First Trust Nasdaq Cybersecurity ETF (CIBR) is up 57.5% year-\nto-date, versus 6.2% for the S&P 500.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "year-to-date"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The Defiance Quantum ETF (QTUM) is up 14.8% year-to-date.",
+   "anchor": "quantum-resistant security into sharper focus. The Defiance Quantum ETF (QTUM), up 14.8% year-to-date, is also",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "QTUM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "year-to-date"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Direct cybersecurity exposure is breaking out, while the broader quantum theme remains more mixed.",
+   "anchor": "learning and includes cybersecurity-linked holdings such as Cloudflare. Overall, direct cybersecurity exposure is\nbreaking out, while the broader quantum theme remains more mixed.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "US FBI data show reported cybercrime complaints climbed from around 792,000 in 2020 to more than 1 million in 2025.",
+   "anchor": "from around 792,000 in 2020 to more than 1 million in 2025, while reported losses rose from approximately USD",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "US FBI data show reported cybercrime losses rose from approximately USD 4.2bn to USD 20.9bn.",
+   "anchor": "reported losses rose from approximately USD\n4.2bn to USD 20.9bn:",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Check Point Research data show average weekly cyberattacks per organisation increasing from 1,158 in 2023 to 2,332 in 2026, more than doubling.",
+   "anchor": "(source below) reports average weekly attacks per organisation increasing from 1,158 in 2023 to 2,332 in 2026, more",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "S&P 500 earnings-call references to cyberattacks have increased markedly, suggesting cybersecurity is receiving increasing attention from corporate management.",
+   "anchor": "also shows a marked increase in S&P 500 earnings-call references to\ncyberattacks, suggesting that cybersecurity is receiving increasing attention from corporate management.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "AI is reshaping the economics of cybercrime by lowering barriers to entry, and the rise in attacks may only be beginning.",
+   "anchor": "Importantly, this may only be the beginning. AI is reshaping the economics of cybercrime by lowering barriers to",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Rising cyber threats could support a prolonged demand cycle for cybersecurity providers, extending well beyond the initial AI infrastructure buildout.",
+   "anchor": "This could support a prolonged demand\ncycle for cybersecurity providers, extending well beyond the initial AI infrastructure buildout.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Outstanding cyber catastrophe-bond capacity rose from about USD 490m in 2023 to USD 800m in 2024 and peaked at USD 1.24bn in 2025.",
+   "anchor": "Outstanding cyber capacity rose from about USD 490m in 2023 to USD 800m in 2024 and peaked at USD 1.24bn in",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Cyber catastrophe-bond capacity, around 2% of the cat-bond market in 2025, is estimated to have eased to roughly USD 1.07bn, or 1.5%, in 2026.",
+   "anchor": "2025, equivalent to around 2% of the market. It is estimated to have eased to roughly USD 1.07bn in 2026, or 1.5%, as",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Total catastrophe-bond capital grew from USD 45bn in 2023 to USD 61.3bn in 2025.",
+   "anchor": "early bonds matured. Meanwhile, total catastrophe-bond capital grew from USD 45bn in 2023 to USD 61.3bn in 2025",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Total catastrophe-bond capital is projected to reach USD 69.6bn in 2026.",
+   "anchor": "and is projected to reach USD 69.6bn in 2026. The contrast points to a developing market: while pure cyber remains",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CREDIT",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "On 8 December, JPMorgan said it was investigating claims that company information had appeared on the dark web.",
+   "anchor": "Recent headlines show why that risk is drawing attention. On 8 December, JPMorgan said it was investigating claims",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "JPM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "JPMorgan found no evidence to support claims on X that company information had appeared on the dark web.",
+   "anchor": "on X that company information had appeared on the dark web but had found no evidence to support them. Its",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "JPM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "JPMorgan's shares were down around 2% in afternoon trading, although the extent to which the dark-web allegations contributed to the decline was unclear.",
+   "anchor": "Its\nshares were down around 2% in afternoon trading, although the extent to which the allegations contributed to the",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "JPM"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "JPMorgan had disclosed the previous month that third-party providers had been targeted in a cyberattack, with no link established to the new allegation.",
+   "anchor": "The bank had disclosed the previous month that third-party providers had been targeted in a cyberattack, though no link",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "JPM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Nestl\u00e9 is investigating a possible cyberattack, and the episode underscores how cyber incidents, and even unverified claims, can quickly raise operational and reputational concerns.",
+   "anchor": "Alongside Nestl\u00e9\u2019s investigation into a possible\nattack, the episode underscores how cyber incidents, and even unverified claims, can quickly raise operational and",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Year-to-date the First Trust Nasdaq Cybersecurity ETF (CIBR) has risen 55.3%, versus a flat 1.1% for the S&P 500 Growth index and about 6.5% for the broader S&P 500.",
+   "anchor": "has risen 55.3%. By comparison, the S&P 500 Growth index is virtually flat at 1.1%, while the broader S&P 500 is up\nabout 6.5%.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "year-to-date"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Cumulative flows into cybersecurity ETFs have seen a sharp increase, reaching around 25% by December.",
+   "anchor": "Cybersecurity ETFs have seen a sharp increase, reaching around 25% by December, while flows into the iShares",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Cumulative flows into the iShares Bitcoin Trust reversed after rising earlier in the year, ending the period near -7%.",
+   "anchor": "Bitcoin Trust have reversed after rising earlier in the year and ended the period near \u22127%.",
+   "topic": "Bitcoin quantum risk",
+   "status": "released",
+   "instruments": [
+    "IBIT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Cumulative flows into the SPDR S&P 500 ETF have remained comparatively subdued, finishing the period at around 2%.",
+   "anchor": "Flows into the SPDR S&P\n500 ETF have remained comparatively subdued, finishing at around 2%.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Concerns about AI and quantum threats to encryption may have contributed to Bitcoin ETF redemptions amid uncertainty over protocol upgrades.",
+   "anchor": "These concerns may have contributed to Bitcoin ETF redemptions amid uncertainty over protocol upgrades, while",
+   "topic": "Bitcoin quantum risk",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "BTC",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Quantum-security concerns are reinforcing investor interest in cybersecurity as enterprises and financial institutions prepare for the transition to post-quantum security.",
+   "anchor": "reinforcing investor interest in cybersecurity as enterprises and financial institutions prepare for the transition to\npost-quantum security.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The S&P 500 Earnings Revision Ratio (ERR) has deteriorated sharply in recent months, reflecting a broader slowdown in analyst upgrades.",
+   "anchor": "While the S&P\n500 Earnings Revision Ratio (ERR) has deteriorated sharply in recent months, reflecting a broader slowdown in",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Pictet's custom cybersecurity basket has maintained remarkably strong earnings-revision momentum, with its ERR remaining near recent highs even as the broader market's deteriorated.",
+   "anchor": "analyst upgrades, our custom cybersecurity basket has maintained remarkably strong revision momentum, with its\nERR remaining near recent highs.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Cybersecurity's recent outperformance versus the S&P 500 has pushed the one-year relative-performance z-score to around +4 standard deviations, historically an extreme reading.",
+   "anchor": "Cybersecurity\u2019s recent outperformance versus the S&P 500 has pushed the one-year relative-performance z-score to\naround +4 standard deviations, historically an extreme reading.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The extreme z-score does not by itself signal an imminent reversal, but it tempers the bullish case on cybersecurity and makes the technical assessment crucial.",
+   "anchor": "This does not, by itself, signal an imminent reversal,\nbut it tempers the bullish case and makes the technical assessment crucial.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Since the COVID-19 low, the Cybersecurity ETF (CIBR) has followed a positive trend, recently reaching 110.41, a short-term wave 3 target.",
+   "anchor": "Since the COVID-19 low, the ETF has followed a positive trend, recently reaching 110.41, a short-term wave 3 target,",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "target",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The Cybersecurity ETF (CIBR) approached its 200-day SMA and then rebounded, potentially completing a wave 4 near the 38.2% Fibonacci retracement at 88.",
+   "anchor": "before consolidating. The ETF approached its 200-day SMA and then rebounded, potentially completing a wave 4\nnear the 38.2% Fibonacci retracement at 88.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The Cybersecurity ETF (CIBR) has recovered and reached a new all-time high of 114, suggesting a new bullish sequence may be developing.",
+   "anchor": "Since then, the ETF has recovered and reached a new all-time high of 114, suggesting that a new bullish sequence",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "A possible extended wave 3 target for the Cybersecurity ETF (CIBR), based on the move that began at the COVID-19 low, is 130.",
+   "anchor": "may be developing. A possible extended wave 3 target, based on the move that began at the COVID-19 low, is 130. A",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "target",
+   "instruments": [
+    "CIBR"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The CIBR/SPY relative-performance ratio traded sideways within a range over the past six years before breaking upwards in June, potentially opening the way for further gains.",
+   "anchor": "Over the past six years, the ratio has traded sideways within a range. It broke upwards in June, potentially opening",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CIBR",
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "An intermediate wave-3 target area for the CIBR/SPY ratio lies between 0.1580 and 0.1678, where a pause may occur.",
+   "anchor": "the way for further gains. An intermediate wave-3 target area lies between 0.1580 and 0.1678, where a pause may",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "target",
+   "instruments": [
+    "CIBR",
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "While the CIBR/SPY ratio remains above the 0.1479-0.1433 support area, the technical picture remains positive, with a potential final wave-5 target at 0.1981.",
+   "anchor": "While the ratio remains above the 0.1479\u20130.1433 support area, the technical picture remains positive, with a\npotential final wave-5 target at 0.1981.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "target",
+   "instruments": [
+    "CIBR",
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "A bearish RSI divergence suggests some near-term exhaustion in the CIBR/SPY ratio as it approaches its wave-3 target area, potentially favouring a pause or corrective pullback.",
+   "anchor": "However, the bearish RSI divergence suggests some near-term exhaustion as the ratio approaches its wave-3 target\narea, potentially favouring a pause or corrective pullback before any further advance.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "CIBR",
+    "SPY"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The long-term Pair Trend signal on the cybersecurity sector has remained firmly bullish throughout the recent correction, highlighting the resilience of the underlying trend.",
+   "anchor": "Cybersecurity stands out in this respect. The LT signal on the sector has remained firmly bullish throughout the\nrecent correction, highlighting the resilience of the underlying trend.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The short-term Pair Trend signal on cybersecurity turned positive on 3 December, following a breakout in both short-term absolute and relative momentum.",
+   "anchor": "More importantly, the ST signal turned\npositive on 3 December, following a breakout in both short-term absolute and relative momentum.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Since the 3 December breakout, cybersecurity's LT and ST Pair Trend scores have strengthened to 9/10 and 10/10 respectively, indicating broad confirmation across the underlying momentum indicators.",
+   "anchor": "Since then, the\nLT and ST scores have strengthened to 9/10 and 10/10, respectively, indicating broad confirmation across the",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The Defiance Quantum ETF (QTUM) recently reached a long-term wave 3 target at 170, which also coincided with the upper boundary of its six-year channel.",
+   "anchor": "reached a long-term wave 3 target at 170, which also coincided with the upper boundary of the channel in place for",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "target",
+   "instruments": [
+    "QTUM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "In the medium term, as long as the Defiance Quantum ETF (QTUM) holds above the 102-118 support area, it may stabilise and move higher.",
+   "anchor": "In the medium term, as long as the ETF holds above the 102\u2013118 support area, it may stabilise and move higher.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "QTUM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "A break above 139 could support the view that a low in the Defiance Quantum ETF (QTUM) was made recently at 109 and open the way for a potential rise towards 170.",
+   "anchor": "A break above 139 could support the view that a low was made recently at 109 and open the way for a potential rise",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "target",
+   "instruments": [
+    "QTUM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "medium-term"
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "The Defiance Quantum ETF's (QTUM) RSI has rebounded from its long-term support, although bearish pressure persists.",
+   "anchor": "The RSI has also rebounded from its long-term support, although bearish pressure persists.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "QTUM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Pictet screened CIBR constituents with a market capitalisation above USD 5bn for a PTS Global Grade above 50 and an absolute trend score of at least 60.",
+   "anchor": "CIBR constituents with a market\ncapitalisation above USD 5bn for a PTS Global Grade above 50 and an absolute trend score of at least 60.",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Pictet",
+   "document": "AI-enabled cyberattacks put cybersecurity in the spotlight",
+   "claim": "Pictet's custom cybersecurity basket comprises nine US-listed stocks selected for positive long-term and short-term signals in its PTS Pair Trend System, including CRWD, FTNT, OKTA, PANW and QLYS.",
+   "anchor": "selected for positive long-term (LT) and short-term (ST) signals in our proprietary PTS Pair Trend System: CRWD-US, FTNT-US, OKTA-US, PANW-US, QLYS-US,",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "level",
+   "instruments": [
+    "CRWD",
+    "FTNT",
+    "OKTA",
+    "PANW",
+    "QLYS",
+    "RBRK",
+    "S",
+    "TENB",
+    "ZS"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/32823__ai-enabled-cyberattacks-put-cybersecurity-in-the-spotlight.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 53,
+  "matched": 53,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 3,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
