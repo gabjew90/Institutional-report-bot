@@ -438,15 +438,14 @@
    "bank": "UBS",
    "document": "AI concerns weigh on stocks",
    "claim": "The Nasdaq 100 declined 2.6% on Friday as semiconductor and other AI-related stocks led a sell-off in US stocks.",
-   "anchor": "US stocks fell on Friday, led by semiconductor and other AI-related companies. The Nasdaq 100 declined by 2.6%.",
+   "anchor": "US stocks fell on Friday, led by semiconductor and other AI-related companies. The Nasdaq 100 declined by 2.6%",
    "topic": "AI trade rotation",
    "status": "released",
    "instruments": [],
    "macro_key": "SPX",
    "direction": "bearish",
    "conviction": "low",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "rest",
@@ -458,8 +457,8 @@
  },
  "verify": {
   "total": 34,
-  "matched": 33,
-  "failed": 1,
+  "matched": 34,
+  "failed": 0,
   "too_short": 0,
   "label_count": 4,
   "labels_over_cap": 0,
@@ -468,6 +467,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
