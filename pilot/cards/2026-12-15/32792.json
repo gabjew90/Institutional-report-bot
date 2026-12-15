@@ -1,0 +1,836 @@
+{
+ "brief": "Jefferies initiates SpaceX (SPCX) at Buy with a $210 price target (+64% from $127.79), based on a 2029E sum-of-the-parts valuation (~$3.08TT enterprise value). Thesis: launch dominance (Falcon 9 cut cost-to-orbit ~90% versus prior vehicles; SpaceX did ~52% of 2025 global launches) is the platform's foundation, and Starship's improving reuse cuts launch cost/kg from ~$1,804 to ~$505 by 2030, which lowers Starlink's deployment cost per Tbps ~80% and drives Connectivity revenue from $11.4BB (2025) to $140.8BB (2030E, 65% CAGR). That capacity and cash generation also fund the SI segment (compute leasing, Grok, Cursor, X advertising), forecast to grow at a 112% CAGR to ~$537BB by 2030E and become ~83% of 2029E EBITDA. Because capex (to ~$589BB by 2030) far exceeds EBITDA, consolidated FCF stays negative every year through 2030E, requiring ~$522BB of new debt; net debt/EBITDA stays near 1x. Estimates sit below consensus on Starship cadence and SI revenue (called prudent conservatism, not bearishness) but above on margins. Bull/bear cases are $350/$75.",
+ "cards": [
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies initiates SpaceX (SPCX) at a Buy rating with a $210 price target.",
+   "anchor": "We initiate SPCX at Buy with a $210 PT.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12 months"
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX conducted roughly half of all global orbital launches in 2025, about 170 of a record 329 attempts.",
+   "anchor": "SpaceX conducted roughly half of all orbital launches globally in 2025, approximately 170 of a record 329 attempts.",
+   "topic": "SpaceX Starship launch economics",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Falcon 9 reset the economics of reaching orbit to roughly $3,000/kg, a greater than 90% reduction versus prior-generation expendable vehicles.",
+   "anchor": "Its Falcon 9 reset the economics of reaching orbit at roughly $3,000/kg, an >90% reduction below prior generation expendable vehicles.",
+   "topic": "SpaceX Starship launch economics",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies assumes SpaceX's Starship launches rise from 49 in 2027 to 735 by 2030.",
+   "anchor": "assume 49 launches in 2027 rising to 735 by 2030. Improving reuse",
+   "topic": "SpaceX Starship launch economics",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SpaceX's cost per launch falling from $112MM in 2026E to $40MM in 2030E, with cost to orbit declining from about $1,800/kg to about $500/kg.",
+   "anchor": "cost per launch falls from $112MM in 2026E to $40MM in 2030E, while effective cost to orbit declines from ~$1,800/kg to ~$500/kg",
+   "topic": "SpaceX Starship launch economics",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts Starship V3's cost per kilogram to orbit declining 72% through 2030E from $1,804 to $505, with future V4/V5 variants reaching $335 and $267 per kg.",
+   "anchor": "V3 cost/kg declines 72% through 2030E ($1,804 \u2192 $505); future V4 / V5 scenarios reach $335 / $267 per kg.",
+   "topic": "SpaceX Starship launch economics",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SpaceX's Space segment revenue growing from $4.1BB to $9.5BB and Adj. EBITDA rising from $654MM (16% margin) to $4.1BB (42.7% margin) by 2030E.",
+   "anchor": "Space segment revenue grows\nfrom $4.1BB to $9.5BB, and Adj. EBITDA rises from $654MM (16% margin) to $4.1BB (42.7%)",
+   "topic": "SpaceX Starship launch economics",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies models 735 Starship launches in 2030E, 33% below Visible Alpha consensus.",
+   "anchor": "We model 735 Starship launches in 2030E, 33% below VA consensus. Our",
+   "topic": "SpaceX Starship launch economics",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX has announced a $100BB investment in 136,000 acres of coastal marshland in Vermilion Parish for its Starbase Louisiana launch site.",
+   "anchor": "SpaceX has announced a $100BB investment in 136,000 acres of coastal marshland in\nVermillon Parish.",
+   "topic": "SpaceX Starship launch economics",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "A one-year delay to Starbase Louisiana would leave Starship capacity closer to the 335 launches Jefferies assumed for 2029E.",
+   "anchor": "A one-year delay would leave Starship with capacity closer to the 335 launches assumed for\n2029E",
+   "topic": "SpaceX Starship launch economics",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "The U.S. Space Force increased the NSSL Phase 3 Lane 1 ceiling from $5.6BB to approximately $17BB and added roughly 110 launches.",
+   "anchor": "the U.S. Space Force increased the NSSL Phase\n3 Lane 1 ceiling from $5.6BB to approximately $17BB and added roughly 110 launches",
+   "topic": "SpaceX Starship launch economics",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SpaceX Connectivity revenue rising from $11.4BB in 2025 to $140.8BB in 2030E, a 65% CAGR.",
+   "anchor": "We forecast Connectivity revenue rising from $11.4BB in 2025 to $140.8BB in 2030E, a 65% CAGR",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts Starlink's network capacity rising about 23x from roughly 646 Tbps to over 15,000 Tbps by 2030.",
+   "anchor": "exponential increase in network capacity, which rises ~23x from ~646Tbps to >15,000Tbps by 2030",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts Starlink broadband subscribers increasing from 8.9MM to 98.1MM despite blended ARPU declining from $82 to $44 a month.",
+   "anchor": "with Broadband subscribers increase from 8.9MM to 98.1MM despite blended ARPU declining from $82 to $44/month",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies assumes the 2028 launch of direct-to-consumer Starlink Mobile adds 79MM subscribers by 2030.",
+   "anchor": "launch of direct-to-consumer Starlink Mobile in 2028 adds 79MM subscribers by 2030",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Starlink V3 satellites deployed on Starship cut broadband deployment cost from about $10.5MM per Tbps on V2 Mini/Falcon to about $2.1MM per Tbps by 2030E, an ~80% reduction.",
+   "anchor": "Starlink V3 deployed on Starship reduces broadband deployment cost from ~$10.5MM/Tbps for V2 Mini/Falcon to ~$2.1MM/Tbps by\n2030E, an ~80% reduction",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX agreed to acquire EchoStar's AWS-4 and H-Block spectrum licenses for about $17.0BB, up to $8.5BB in cash and $8.5BB in SpaceX stock.",
+   "anchor": "EchoStar\u2019s nationwide AWS-4 and H-Block licenses for ~$17.0BB\u2014up\nto $8.5BB in cash and $8.5BB in SpaceX stock",
+   "topic": "Starlink connectivity buildout",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX agreed to buy Grain Management's nationwide 800 MHz spectrum portfolio, up to 14 MHz of paired spectrum, for about $8BB in cash.",
+   "anchor": "SpaceX agreed to buy Grain Management's nationwide 800 MHz spectrum portfolio, up to 14 MHz of paired spectrum, for ~$8BB in cash",
+   "topic": "Starlink connectivity buildout",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies assumes about 27% of its $740BB estimated Home Broadband TAM, or about $200BB, is addressable to SpaceX.",
+   "anchor": "We assume ~27% of the $740BB estimated Home Broadband TAM, or ~$200BB is addressable to SpaceX.",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies assumes 36% of its $223BB Mobile/Direct-to-Consumer TAM, or $80BB, is addressable to SpaceX given competition and wallet share with MNO partners.",
+   "anchor": "We assume 36% of the $223BB Mobile/DTC TAM, or $80BB is addressable to SpaceX given competition and wallet share with MNO partners",
+   "topic": "Starlink connectivity buildout",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "The U.S. Space Force awarded SpaceX a $2.29BB contract for the Space Data Network Backbone running on Starshield.",
+   "anchor": "the U.S. Space Force awarded SpaceX a $2.29BB contract for the Space Data Network\n(SDN) Backbone",
+   "topic": "Starlink connectivity buildout",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SI segment revenue growing at a 112% CAGR from $27B in 2026E to about $537BB by 2030E, with EBITDA growing from about $13BB to $432BB.",
+   "anchor": "We Forecast SI Revenues Growing at 112% CAGR from $27B in 2026E to ~$537BB by 2030E, with\nEBITDA Growing From ~$13BB to $432BB",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies sizes SpaceX's AI opportunity across four end markets reaching about $8.4TT by 2030E in its base case.",
+   "anchor": "We size SPCX's AI opportunity across four end markets, which together reach ~$8.4TT by 2030E in our base case",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' 2030E SI revenue estimate of about $537BB implies about 6.4% penetration of its AI TAM, versus about 0.3% in 2026E.",
+   "anchor": "Our 2030E SI revenue of ~$537BB implies ~6.4% penetration (~0.3% in 2026E).",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX expects to have 2.5-3 GW of AI compute online exiting 2026 and at least 13 GW by year-end 2027, versus Jefferies' 10.5 GW estimate.",
+   "anchor": "SPCX will have 2.5-3 GWs of\ncompute online exiting 2026 and expects at least 13 GWs by YE27 (JEF 10.5 GWs)",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SpaceX's terrestrial nameplate compute increasing from 2.6 GW at year-end 2026E to 10.5 GW at year-end 2027E and over 28 GW by 2030E.",
+   "anchor": "we forecast terrestrial nameplate compute increasing from 2.6 GW at YE26E to 10.5 GW at YE27E and 28+ GW by 2030E.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX's disclosed compute agreements represent approximately $5.3BB of monthly revenue at full ramp, equivalent to a $63.4BB annualized run rate.",
+   "anchor": "SPCX has disclosed compute agreements representing approximately $5.3BB of monthly revenue at full ramp, equivalent to a $15.8BB quarterly or $63.4BB annualized run rate.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX's disclosed compute deals include Google at $920MM, Reflection AI at over $150MM, and an unidentified hosting customer at $1.11BB.",
+   "anchor": "Some of the deals include Google at $920MM, Reflection AI at $150MM+, and an unidentified hosting customer at $1.11BB.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' base case for SpaceX's orbital AI1 satellites produces a 44% direct ROI and 26% IRR before operating expenses, factory allocation and failure reserves.",
+   "anchor": "the base case produces a 44% direct ROI and 26% IRR before broader operating\nexpenses, factory allocation, and failure reserves",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX's 100 GW annual orbital compute ambition implies over 5,000 Starship flights, versus the 735 Jefferies forecasts for 2030.",
+   "anchor": "100 GW of annual orbital compute at our assumed mass density implies >5,000\nStarship flights versus the 735 we forecast for 2030",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SpaceX's Cursor business reaching about $37BB in revenue by FY30E.",
+   "anchor": "We forecast the Cursor business reaching ~$37BB in revenue by FY30E.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX exercised its option to acquire Cursor in June 2026 at an implied equity value of approximately $60BB.",
+   "anchor": "SpaceX exercised its option to acquire Cursor in June 2026 at an implied equity value of approximately $60BB.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies models Grok paid subscription revenue of $1.2BB in 2026E rising to $8.5BB by 2030E.",
+   "anchor": "We model Grok paid subscription revenue of $1.2BB in 2026E rising to $8.5BB by 2030E.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "X's advertising revenue was about $1.8BB in 2025, up about 7% year over year but about 60% below Twitter's $4.5BB in 2021.",
+   "anchor": "Advertising revenue was ~$1.8BB in 2025, up ~7% y/y but ~60% below Twitter's ~$4.5BB in 2021",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' 2030E Enterprise Applications revenue estimate of about $204BB, including Cursor, implies about 4.1% penetration versus under 0.1% in 2026E.",
+   "anchor": "Our 2030E Enterprise Applications revenue of ~$204BB, including Cursor, implies ~4.1% penetration (<0.1% in 2026E).",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX and Tesla set up Terafab to build a facility aiming to produce 1 TW of custom compute hardware per year.",
+   "anchor": "SpaceX and Tesla set up Terafab to build a facility that aims to produce 1 TW of custom compute hardware per year",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX's AI segment was initially formed through its all-stock acquisition of xAI in February 2026 at a $250B valuation.",
+   "anchor": "The segment was initially formed via SpaceX's all-stock acquisition of xAI in February 2026 (at a $250B valuation).",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "A meaningful share of SpaceX's contracted AI infrastructure revenue is concentrated among a small number of large customers, several of which compete directly with Grok.",
+   "anchor": "A meaningful share of contracted AI Infrastructure revenue is concentrated among a small number of large customers, several of which compete directly with Grok",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' sum-of-the-parts analysis yields about $3.08TT of enterprise value and about $2.76TT of equity value for SpaceX after deducting about $360BB of debt and adding about $46BB of cash.",
+   "anchor": "Our analysis yields ~$3.08TT of enterprise value and ~$2.76TT of equity value\nafter deducting ~$360BB of debt and adding ~$46BB of cash",
+   "topic": "SpaceX SOTP valuation",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies values SpaceX's Grok/Enterprise Software/Other business at about $1.12TT of enterprise value, or about $85 a share, applying a 7.4x EV/Sales multiple to 2029E revenue.",
+   "anchor": "We apply the comparable group's median 7.4x EV/Sales multiple to ~$151.5BB of 2029E revenue, implying ~$1.12TT of enterprise value, or ~$85/share.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies values SpaceX's Connectivity segment at about $933BB of enterprise value, or about $71 a share, applying a 16.2x EV/EBITDA multiple to 2029E EBITDA.",
+   "anchor": "We value Connectivity at the peer group's median 16.2x EV/EBITDA multiple on our ~$57.8BB 2029E EBITDA estimate, implying ~$933BB of enterprise value, or ~$71/share.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX trades at 6.8x/4.6x 2028E/2029E EBITDA versus megacap peer medians of 8.6x/6.9x, a discount on out-year earnings.",
+   "anchor": "SPCX trades at 6.8x/4.6x 2028E/2029E EBITDA versus megacap peer medians of 8.6x/6.9x.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "level",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' SI revenue estimates run 9-22% below consensus through 2030E on more conservative utilization, revenue per MW and inference/software revenue assumptions.",
+   "anchor": "SI revenue is 9\u201322%\nbelow consensus through 2030E because we assume more conservative utilization, revenue per MW,\nand Inference-related/Software revenues",
+   "topic": "SpaceX SOTP valuation",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' 2030E Adjusted EBITDA estimate of $519BB for SpaceX is only 1% below the Street.",
+   "anchor": "our 2030E Adj. EBITDA of $519BB is only 1% below the Street",
+   "topic": "SpaceX SOTP valuation",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies estimates SpaceX's net debt to Adjusted EBITDA stays near 1x from 2027 to 2030.",
+   "anchor": "net debt/EBITDA staying near ~1x from 2027-2030, but this magnifies the\nfinancing risks",
+   "topic": "SpaceX SOTP valuation",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies' model requires $522BB of cumulative external debt capital for SpaceX from 2026E through 2030E.",
+   "anchor": "$522BB of\ncumulative debt capital required from 2026E through 2030E in our model",
+   "topic": "SpaceX SOTP valuation",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts SpaceX's free cash flow remaining negative every year through 2030, as capex rises from $81BB in 2026 to about $589BB by 2030.",
+   "anchor": "FCF remaining negative every year in our forecast, with capex rising from $81BB in\n2026 to ~$589BB by 2030",
+   "topic": "SpaceX SOTP valuation",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Elon Musk controls approximately 82.4% of SpaceX's total voting power through Class B super-voting shares.",
+   "anchor": "Elon Musk controls\napproximately 82.4% of total voting power through ownership of Class B super-voting shares.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Elon Musk's 2026 performance award covering 1.0 billion restricted Class B shares vests on market-capitalization milestones from $500 billion to $7.5 trillion.",
+   "anchor": "covering 1.0 billion restricted Class B shares vests upon achieving a series of market capitalization milestones ranging from $500 billion to $7.5 trillion",
+   "topic": "SpaceX SOTP valuation",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX's future investment requirements may exceed internally generated cash flow, requiring additional debt, equity or other financing.",
+   "anchor": "future\ninvestment requirements may exceed internally generated cash flow. As a result, SpaceX may\nrequire additional debt, equity",
+   "topic": "SpaceX SOTP valuation",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX's October 2026 roughly $40BB GPU financing commitment with an Apollo-managed entity diversifies its funding beyond corporate debt and equity.",
+   "anchor": "The October 2026 ~$40BB GPU financing commitment with an Apollo-managed entity illustrates how SPCX can diversify funding beyond corporate debt and equity.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "SpaceX CEO Elon Musk first floated $30-50 per watt ($30-50MM per MW) as his best guess for monetization of Rubin-class compute.",
+   "anchor": "CEO Elon Musk first floated $30\u2013\n50/W ($30\u201350MM/MW) on the 2Q call as his \"best guess\" for monetization per watt of Rubin-class\ncompute.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "released",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies forecasts X advertising revenue increasing from about $2BB in FY26E to about $18BB by FY30E.",
+   "anchor": "We forecast X advertising revenue increasing from ~$2BB in FY26E to ~$18BB by FY30E.",
+   "topic": "SpaceX AI compute monetization",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Jefferies",
+   "document": "It's Just Rocket Science: Initiating at Buy; PT $210",
+   "claim": "Jefferies values SpaceX's compute infrastructure business at about $927BB of enterprise value, or about $71 a share, applying a 4.0x average EV/Sales multiple of MSFT, AMZN and GOOGL to 2029E revenue.",
+   "anchor": "We apply the 4.0x average EV/Sales of MSFT, AMZN and GOOGL to ~\n$231.1BB of 2029E revenue, implying ~$927BB of enterprise value, or ~$71/share.",
+   "topic": "SpaceX SOTP valuation",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/32792__it-s-just-rocket-science-initiating-at-buy-pt-210.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 54,
+  "matched": 54,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
