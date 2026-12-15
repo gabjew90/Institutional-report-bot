@@ -13,16 +13,22 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from report.print_data import CORE_MOM, Release
+from report.print_data import CORE_MOM, Release, tenths
 
 HAWKISH, DOVISH = "hawkish", "dovish"
 # Payrolls within this many thousand of forecast count as in line (owner
 # default, 2026-10-28): the market reacts to misses of about 50K, though
 # BLS's own margin of error on the monthly change is about +-130K.
 PAYROLL_BAND_K = 50
+# A revision to last month's core rate can cancel this month's surprise only
+# at this size, in tenths of a point: replayed over 407 releases
+# (2014 to 2026), a 0.1 revision was mostly rounding (0.02 to 0.05 unrounded).
+CANCEL_MIN_TENTHS = 2
 # The policy state looks back this many decisions for the last move.
 POLICY_LOOKBACK = 4
 
+MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December")
 _CORE_YOY = {"cpi": "Core CPI y/y", "pce": "Core PCE y/y", "ppi": "Core PPI y/y"}
 _HEADLINE_MOM = {"cpi": "CPI m/m", "pce": "PCE m/m", "ppi": "PPI m/m"}
 
@@ -46,6 +52,24 @@ def row_signal(row: dict | None) -> int | None:
     return {"above": 1, "below": -1, "in line": 0}.get(row.get("verdict") or "")
 
 
+def core_gap(rel: Release) -> tuple[int | None, int]:
+    """(this month's core rate against its forecast, last month's revision),
+    in tenths of a point. The first is None with no forecast."""
+    row = rel.rows.get(CORE_MOM[rel.key]) or {}
+    actual, cons = row.get("actual_value"), row.get("consensus_value")
+    gap = None if actual is None or cons is None else tenths(actual) - tenths(cons)
+    rev = rel.prior_revisions[0] if rel.prior_revisions else None
+    return gap, (tenths(rev["now"]) - tenths(rev["was"]) if rev else 0)
+
+
+def revision_cancels(rel: Release) -> bool:
+    """Last month was revised the other way by at least this month's
+    surprise (2026-12-15: core PPI +0.4% against +0.2%, October cut to 0.0%
+    from +0.3%, titled "Hotter than expected")."""
+    gap, rev = core_gap(rel)
+    return bool(gap) and _sign(rev) == -_sign(gap) and abs(rev) >= max(CANCEL_MIN_TENTHS, abs(gap))
+
+
 def inflation_verdict(rel: Release) -> Verdict:
     core = row_signal(rel.rows.get(CORE_MOM[rel.key]))
     if core is None:
@@ -56,8 +80,13 @@ def inflation_verdict(rel: Release) -> Verdict:
         return Verdict("Released, no forecast to compare", "no_forecast", None, sig)
     if core == 0:
         return Verdict("In line with expectations", "in_line", None, sig)
+    if revision_cancels(rel):
+        month = MONTHS[int(rel.prior_revisions[0]["period"][5:7]) - 1]
+        return Verdict(f"Mixed. {'Hot' if core > 0 else 'Cool'} month, {month} revised "
+                       f"{'down' if core > 0 else 'up'}", "cancelled", None, {**sig, "cancelled": core})
     if head == -core:
-        return Verdict("Mixed", "mixed", None, sig)
+        return Verdict(f"Mixed. Core {'hotter' if core > 0 else 'cooler'}, headline "
+                       f"{'cooler' if core > 0 else 'hotter'}", "mixed", None, sig)
     if core == 1:
         return Verdict("Hotter than expected", "hotter", HAWKISH, sig)
     return Verdict("Cooler than expected", "cooler", DOVISH, sig)

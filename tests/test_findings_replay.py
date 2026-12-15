@@ -656,6 +656,8 @@ def test_working_notes_are_cut_and_a_gif_gets_no_print_figures():
 
 
 COVERED = [
+    ("owner-2026-12-15-ppi-title-ignored-the-revision", "owner, 2026-12-15 (the November PPI alert)", "2026-12-15",
+     "tests.test_print_alerts::test_golden_dec15_ppi_a_hot_month_cancelled_by_a_revision"),
     ("audit18-M1-one-date-on-two-messages", "audit run 18 M1 (profiles of 12-14 and 12-15)", "2026-12-14",
      "tests.test_profile_guards::test_a_bullet_from_two_days_gives_both_dates"),
     ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "2026-12-13",

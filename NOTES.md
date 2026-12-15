@@ -5167,3 +5167,35 @@ Not changed: no /ask prompt text. Not built: logging the response's parts, which
 notes arrive as a part of their own. If a second case appears, add that to the ask ledger first.
 
 Registry: `owner-2026-12-15-working-notes-posted`, fixed, with a replay test.
+
+## 2026-12-15 (later): a shorter CPI, PPI and PCE alert, and a title that reads the revision
+
+The owner asked whether the morning's PPI alert was right, then what a reader waiting for the number needs.
+Every actual matched BLS. The title "Hotter than expected" read core on the month alone, and October's cut to
+0.0% from +0.3% more than cancelled the beat. He approved a four-block layout and asked for tests on past
+releases first.
+
+Data: first-published figures from FRED's archive (13 series, read on the worker) and the forecasts of a
+public ForexFactory history (2007 to March 2025), with our own ledger for September to December 2026. No
+forecast history was found for April 2025 to August 2026. 407 releases: CPI 136, PPI 135, PCE 136. One
+rebuilt core figure differs from the feed's recorded actual (core PCE for March 2019, 0.0% against 0.1%).
+
+What the replay changed in the design:
+
+1. Any revision that cancelled the surprise was going to read "Mixed". Six of the eleven such cases were 0.1
+   revisions, five of them 0.02 to 0.05 before rounding. The revision now has to be 0.2 or more and at
+   least as big as the surprise. That leaves five releases, all PPI (2022-05, 2023-08, 2024-05, 2024-09,
+   2026-12). I set the cutoff after seeing the data.
+2. "Core 4.9%, up from 4.7%" contradicted the 5.0% our November alert posted. Both figures are shown.
+3. "Reports like this tend to push Treasury yields up" was posted on PPI and PCE. The 2-year yield on the
+   day a report came in hotter: CPI +5.1 bp (30 up, 11 down), PPI +0.3 (22, 19), PCE +0.6 (7, 9). Cooler:
+   CPI -3.3, PPI -3.3, PCE -2.0. The line stays on CPI only.
+4. "-0.0%" came from one formatter that did not use the shared zero rule.
+
+Not shown by it: that markets treat a cancelled surprise as neutral. The four past days moved -10, +7, -4 and
++2 bp. The title rests on the arithmetic. Also seen and not changed: 61 of 137 jobs reports read "Mixed".
+
+The post drops CPI's shelter, food and energy and PCE's spending, income and saving lines (owner). They are
+kept in the ledger entry's `facts`, which /ask reads.
+
+Registry: `owner-2026-12-15-ppi-title-ignored-the-revision`, covered in `tests/test_print_alerts.py`.

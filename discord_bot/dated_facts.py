@@ -293,7 +293,7 @@ def print_lines(key: str, entry: dict, today: date, schedule: dict | None = None
     day = str(entry.get("day") or str(entry.get("at") or "")[:10])
     head = str(entry.get("content") or PRINT_NAMES.get(key, key)).strip()
     out = [f"{head} (released {_day(day)})"]
-    out += [f"- {str(ln).strip()[:320]}" for ln in (entry.get("lines") or []) if str(ln).strip()][:PRINT_MAX_LINES]
+    out += [f"- {str(ln).strip()[:320]}" for ln in (entry.get("facts") or entry.get("lines") or []) if str(ln).strip()][:PRINT_MAX_LINES]
     nxt = _next_release(key, day, schedule)
     if nxt:
         when = PRINT_TIMES.get(key, "8:30 AM ET")

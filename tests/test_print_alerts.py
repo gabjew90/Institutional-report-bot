@@ -44,7 +44,13 @@ def alert(rel, today="2026-10-14", policy=TIGHTENING, release_et="08:30"):
     return PR.render(SPEC[rel.key], rel, v, take, release_et), v
 
 
+RED, GREEN, WHITE = "\U0001F534", "\U0001F7E2", "\u26AA"
+INFLATION = ("cpi", "ppi", "pce")
+
+
 def takeaway_of(a):
+    if "**What it means**" in a.lines:
+        return a.lines[a.lines.index("**What it means**") + 1]
     return next(ln for ln in a.lines if ln.startswith("Takeaway: "))[len("Takeaway: "):]
 
 
@@ -59,7 +65,7 @@ def _voice_clean(a):
 def _data_lines(a):
     out = []
     for ln in a.lines:
-        if ln.startswith("Takeaway: "):
+        if ln.startswith(("Takeaway: ", "**The catch**", "**What it means**")):
             break
         if ln and not ln.startswith(("Was: ", "Now: ", "Dissent: ", "Statement changes")):
             out.append(ln)
@@ -74,8 +80,8 @@ def _data_lines(a):
     ((0.4, 0.3), None, "Hotter than expected", PV.HAWKISH),
     ((0.2, 0.3), (0.2, 0.3), "Cooler than expected", PV.DOVISH),
     ((0.2, 0.3), (0.3, 0.3), "Cooler than expected", PV.DOVISH),
-    ((0.4, 0.3), (0.2, 0.3), "Mixed", None),
-    ((0.2, 0.3), (0.4, 0.3), "Mixed", None),
+    ((0.4, 0.3), (0.2, 0.3), "Mixed. Core hotter, headline cooler", None),
+    ((0.2, 0.3), (0.4, 0.3), "Mixed. Core cooler, headline hotter", None),
     ((0.3, 0.3), (0.5, 0.3), "In line with expectations", None),
     ((0.3, 0.3), (0.3, 0.3), "In line with expectations", None),
     ((0.3, None), (0.3, 0.3), "Released, no forecast to compare", None),
@@ -95,7 +101,7 @@ def test_the_verdict_uses_the_published_precision_not_the_unrounded_figure():
     rel.unrounded["Core CPI m/m"] = 0.34
     a, v = alert(rel)
     assert v.label == "In line with expectations"
-    assert a.lines[0] == "Core CPI +0.3% on the month vs +0.3% expected"
+    assert a.lines[1] == f"{WHITE} Core **+0.3%** vs +0.3% expected"
 
 
 def test_core_yoy_decides_when_core_mom_has_no_forecast():
@@ -220,14 +226,16 @@ def test_golden_sep30_pce(ledger_dir):
     a, v = PW.compose_alert(PW.PCE, rel, "2026-09-30", "08:30")
     assert a.content == "Aug PCE: Cooler than expected"
     assert a.lines == [
-        "Core PCE +0.2% on the month vs +0.3% expected",
-        "Core PCE 3.0% over the year",
-        "Headline PCE +0.3% on the month",
-        "Headline PCE 3.4% over the year",
+        "**On the month**",
+        f"{GREEN} Core **+0.2%** vs +0.3% expected",
+        "Headline **+0.3%**",
         "",
-        "Takeaway: Core PCE, the Fed's preferred inflation gauge, rose less than expected. "
-        "That eases pressure on the Fed to hike again, and reports like this "
-        "tend to pull Treasury yields down.",
+        "**Over the year**",
+        "Core **3.0%**",
+        "Headline **3.4%**",
+        "",
+        "**What it means**",
+        "Core inflation came in below the forecast. Core PCE is running at 3.0% a year, against the Fed's 2% goal.",
     ]
     assert a.footer == "BEA · forecast: ForexFactory · released 8:30 AM ET"
 
@@ -293,25 +301,149 @@ def test_golden_nov6_jobs_reads_once_and_names_a_yearly_revision(ledger_dir):
 
 def test_golden_oct14_cpi(ledger_dir):
     rel = release("cpi", {"Core CPI m/m": (0.3, 0.2), "Core CPI y/y": (2.6, 2.5), "CPI m/m": (0.6, 0.6),
-                          "CPI y/y": (3.7, 3.6), "Shelter m/m": (0.4,), "Energy m/m": (5.2,),
+                          "CPI y/y": (3.7, 3.6, 3.4), "Shelter m/m": (0.4,), "Energy m/m": (5.2,),
                           "Food m/m": (0.0,)}, three_m=3.4)
     a, v = PW.compose_alert(PW.CPI, rel, "2026-10-14", "08:30")
     assert a.content == "Sep CPI: Hotter than expected"
     assert a.lines == [
-        "Core CPI +0.3% on the month vs +0.2% expected",
-        "Core CPI 2.6% over the year vs 2.5% expected",
-        "Headline CPI +0.6% on the month vs +0.6% expected",
-        "Headline CPI 3.7% over the year vs 3.6% expected",
-        "Core CPI, last 3 months annualized: 3.4%",
+        "**On the month**",
+        f"{RED} Core **+0.3%** vs +0.2% expected",
+        f"{WHITE} Headline **+0.6%** vs +0.6% expected",
         "",
-        "Shelter +0.4% on the month",
-        "Food 0.0% on the month",
-        "Energy +5.2% on the month",
+        "**Over the year**",
+        "Core **2.6%**",
+        "Headline **3.7%**, up from 3.4%",
         "",
-        "Takeaway: Core inflation rose more than expected. Shelter rose 0.4% and energy 5.2% on "
-        "the month. That supports another rate hike, and reports like "
+        "**What it means**",
+        "Core inflation came in above the forecast. That supports another rate hike, and reports like "
         "this tend to push Treasury yields up.",
     ]
+    # what the post leaves out stays in the record /ask reads, in plain words
+    for ln in ("Core CPI +0.3% on the month vs +0.2% expected", "Core CPI 2.6% over the year vs 2.5% expected",
+               "Core CPI, last 3 months annualized: 3.4%", "Shelter +0.4% on the month", "Energy +5.2% on the month"):
+        assert ln in a.facts
+    assert "**" not in "".join(a.facts) and RED not in "".join(a.facts) and "" not in a.facts
+
+
+def test_golden_dec15_ppi_a_hot_month_cancelled_by_a_revision(ledger_dir):
+    """Posted on 2026-12-15 as "Hotter than expected ... October was revised
+    to -0.0% ... That supports another rate hike". Core over the two months
+    was below what forecasters had, and the yearly rate came in under its
+    forecast."""
+    rel = release("ppi", {"Core PPI m/m": (0.4, 0.2), "Core PPI y/y": (4.9, None, 4.7), "PPI m/m": (-0.1, -0.1),
+                          "PPI y/y": (5.7, None, 6.3), "PPI ex trade m/m": (0.4,)}, period="2026-11")
+    prev = {"rows": [{"label": "Core PPI y/y", "actual_value": 5.0, "period": "2026-10"},
+                     {"label": "PPI y/y", "actual_value": 6.5, "period": "2026-10"}]}
+    rel.yoy_revisions = PD.yoy_revisions(list(rel.rows.values()), rel.period, prev)
+    rel.prior_revisions = [{"label": "Core PPI m/m", "period": "2026-10", "now": -0.0, "was": 0.3}]
+    a, v = PW.compose_alert(PW.PPI, rel, "2026-12-15", "08:30")
+    assert a.content == "Nov PPI: Mixed. Hot month, October revised down"
+    assert v.direction is None and v.kind == "cancelled"
+    assert a.lines == [
+        "**On the month**",
+        f"{RED} Core **+0.4%** vs +0.2% expected",
+        f"{WHITE} Headline **-0.1%** vs -0.1% expected",
+        "",
+        "**Over the year**",
+        "Core **4.9%** (Oct 4.7%, first 5.0%)",
+        "Headline **5.7%** (Oct 6.3%, first 6.5%)",
+        "",
+        "**The catch**",
+        "October core was revised to 0.0% from +0.3%. Over the two months core rose 0.4%, below the 0.5% "
+        "forecasters implied.",
+        "",
+        "**What it means**",
+        "A hot month on top of a softer one. No clear new signal for the Fed.",
+    ]
+    assert "October core revised to 0.0% from +0.3%" in a.facts and "-0.0" not in "".join(a.facts)
+
+
+@pytest.mark.parametrize("day,core,was,now,label", [
+    # every release since 2014 whose revision cancelled the surprise (all PPI)
+    ("2022-05-12", (0.4, 0.6), 1.0, 1.2, "Mixed. Cool month, March revised up"),
+    ("2023-08-11", (0.3, 0.2), 0.1, -0.1, "Mixed. Hot month, March revised down"),
+    ("2024-05-14", (0.5, 0.2), 0.2, -0.1, "Mixed. Hot month, March revised down"),
+    ("2024-09-12", (0.3, 0.2), -0.0, -0.2, "Mixed. Hot month, March revised down"),
+    # real releases it must leave alone: a 0.1 revision, a smaller one, the same way
+    ("2022-07-14", (0.4, 0.5), 0.5, 0.6, "Cooler than expected"),
+    ("2023-04-13", (-0.1, 0.2), -0.0, 0.2, "Cooler than expected"),
+    ("2024-02-16", (0.5, 0.1), -0.0, -0.1, "Hotter than expected"),
+    ("2025-02-13", (0.3, 0.3), 0.0, 0.4, "In line with expectations"),
+])
+def test_a_revision_cancels_only_when_it_is_real_and_as_big_as_the_surprise(day, core, was, now, label):
+    rel = release("ppi", {"Core PPI m/m": core}, period="2022-04")
+    rel.prior_revisions = [{"label": "Core PPI m/m", "period": "2022-03", "now": now, "was": was}]
+    assert PV.verdict_for(rel).label == label
+
+
+def _text_problems(rel, a):
+    """A reader's check, from the finished text alone: every dot, the title
+    and the two-month sum must follow from the figures printed."""
+    num, t = r"([+-]?\d+\.\d)%", lambda s: round(float(s) * 10)
+    text, title, bad = "\n".join(a.lines), a.content.split(": ", 1)[1], []
+    gap = {}
+    for dot, name, act, exp in re.findall(rf"^(\S+) (Core|Headline) \*\*{num}\*\* vs {num} expected$", text, re.M):
+        gap[name] = t(act) - t(exp)
+        if dot != (RED if gap[name] > 0 else GREEN if gap[name] < 0 else WHITE):
+            bad.append("dot")
+    rev, m = 0, re.search(rf"(\w+) core was revised to {num} from {num}\.", text)
+    if m:
+        rev = t(m[2]) - t(m[3])
+        core = re.search(rf"Core \*\*{num}\*\* vs {num}", text)
+        two = re.search(rf"core (was flat|rose|fell)(?: {num})?, (above|below|matching) the {num} forecasters", text)
+        if core:
+            total, implied = t(core[1]) + t(m[2]), t(core[2]) + t(m[3])
+            said = {"was flat": 0, "rose": 1, "fell": -1}[two[1]] * (t(two[2]) if two[2] else 0)
+            where = "above" if total > implied else "below" if total < implied else "matching"
+            if (said, two[3], t(two[4])) != (total, where, implied):
+                bad.append("two-month sum")
+    s, h = gap.get("Core"), gap.get("Headline")
+    if s is None:
+        want = "Released, no forecast to compare"
+    elif s == 0:
+        want = "In line with expectations"
+    elif s * rev < 0 and abs(rev) >= abs(s):
+        want = f"Mixed. {'Hot' if s > 0 else 'Cool'} month, {m[1]} revised {'down' if s > 0 else 'up'}"
+    elif h and h * s < 0:
+        want = f"Mixed. Core {'hotter' if s > 0 else 'cooler'}, headline {'cooler' if s > 0 else 'hotter'}"
+    else:
+        want = f"{'Hotter' if s > 0 else 'Cooler'} than expected"
+    if title != want:
+        bad.append(f"title {title!r}, the figures say {want!r}")
+    if re.search(r"[+-]0\.0%", text + title):
+        bad.append("signed zero")
+    if "Treasury" in text and (rel.key != "cpi" or want not in ("Hotter than expected", "Cooler than expected")):
+        bad.append("yield claim")
+    return bad
+
+
+@pytest.mark.parametrize("key", INFLATION)
+def test_the_title_the_dots_and_the_sums_follow_from_the_printed_figures(key):
+    import itertools
+    core, head = PD.CORE_MOM[key], PV._HEADLINE_MOM[key]
+    n = 0
+    for act, exp, was, rev, hd in itertools.product(
+            (-4, -1, 0, 1, 3, 8), (None, -2, 0, 2, 5), (-2, 0, 3), range(-4, 5), ((2, 2), (3, 2), (1, 2), (4, None))):
+        rel = release(key, {core: (act / 10, None if exp is None else exp / 10),
+                            head: (hd[0] / 10, None if hd[1] is None else hd[1] / 10)})
+        if rev:
+            rel.prior_revisions = [{"label": core, "period": "2026-08", "now": (was + rev) / 10, "was": was / 10}]
+        a, _ = alert(rel)
+        assert not _text_problems(rel, a), (act, exp, was, rev, hd, a.content, a.lines)
+        n += 1
+    assert n == 3240
+
+
+def test_the_text_check_notices_a_wrong_alert():
+    rel = release("ppi", {"Core PPI m/m": (0.4, 0.2), "PPI m/m": (0.1, 0.1)})
+    rel.prior_revisions = [{"label": "Core PPI m/m", "period": "2026-08", "now": 0.0, "was": 0.3}]
+    a, _ = alert(rel)
+    assert not _text_problems(rel, a)
+    for old, new in ((RED, GREEN), ("rose 0.4%", "rose 0.7%"), ("below the", "above the"), ("to 0.0%", "to -0.0%")):
+        wrong = PR.Alert(a.content, [ln.replace(old, new) for ln in a.lines])
+        assert _text_problems(rel, wrong), (old, new)
+    for title in ("Hotter than expected", "Mixed. Hot month, August revised up"):
+        assert _text_problems(rel, PR.Alert(f"Sep PPI: {title}", a.lines)), title
 
 
 def test_golden_oct28_fomc_hawkish_hold(ledger_dir):
@@ -399,9 +531,11 @@ def _scenarios():
 
 EXPECT = {
     "cpi": {"hotter": "Hotter than expected", "cooler": "Cooler than expected", "in_line": "In line with expectations",
-            "mixed": "Mixed", "missing_secondary": "Hotter than expected", "missing_primary": "Released, no forecast to compare"},
+            "mixed": "Mixed. Core hotter, headline cooler", "missing_secondary": "Hotter than expected",
+            "missing_primary": "Released, no forecast to compare"},
     "ppi": {"hotter": "Hotter than expected", "cooler": "Cooler than expected", "in_line": "In line with expectations",
-            "mixed": "Mixed", "missing_secondary": "Hotter than expected", "missing_primary": "Released, no forecast to compare"},
+            "mixed": "Mixed. Core hotter, headline cooler", "missing_secondary": "Hotter than expected",
+            "missing_primary": "Released, no forecast to compare"},
     "pce": {"hotter": "Hotter than expected", "cooler": "Cooler than expected", "in_line": "In line with expectations",
             "mixed": "Hotter than expected", "missing_secondary": "Hotter than expected",
             "missing_primary": "Released, no forecast to compare"},
@@ -419,7 +553,7 @@ def test_every_release_in_every_scenario(key, scenario):
     assert v.label == EXPECT[key][scenario]
     assert a.content.endswith(f"{SPEC[key].name}: {v.label}")
     take = takeaway_of(a)
-    assert 1 <= len(re.findall(r"[.!?](?:\s|$)", take)) <= 3, take
+    assert 1 <= len(re.findall(r"[.!?](?:\s|$)", take)) <= (2 if key in INFLATION else 3), take
     assert all(len(ln) <= PR.MAX_DATA_LINE for ln in _data_lines(a)), _data_lines(a)
     assert not _voice_clean(a), _voice_clean(a)
     assert "None" not in "\n".join(a.lines)
@@ -427,13 +561,13 @@ def test_every_release_in_every_scenario(key, scenario):
 
 def test_in_line_core_with_a_hot_headline_says_so():
     a, _ = alert(release("cpi", _scenarios()["cpi"]["in_line"]))
-    assert takeaway_of(a).startswith("Core inflation matched expectations, while headline came in higher.")
-    assert takeaway_of(a).endswith("The report gives the Fed no clear new signal.")
+    assert takeaway_of(a).startswith("Core inflation matched the forecast, and headline came in above it.")
+    assert takeaway_of(a).endswith("No clear new signal for the Fed.")
 
 
 def test_in_line_core_never_claims_a_headline_forecast_that_does_not_exist():
     a, _ = alert(release("pce", _scenarios()["pce"]["in_line"]))
-    assert takeaway_of(a).startswith("Core inflation matched expectations. ")
+    assert takeaway_of(a)== "Core inflation matched the forecast. No clear new signal for the Fed."
 
 
 def test_no_forecast_states_the_figure_without_a_fed_read():
@@ -446,96 +580,68 @@ def test_no_forecast_states_the_figure_without_a_fed_read():
 def test_ppi_points_at_the_next_pce_date():
     a, _ = alert(release("ppi", _scenarios()["ppi"]["hotter"]), today="2026-11-13")
     assert "PPI matters mostly for what it implies for core PCE, out Wed Nov 25." in takeaway_of(a)
-    assert "PPI ex food, energy, trade +0.3% on the month" in a.lines
+    assert "Treasury" not in takeaway_of(a)
+    assert "PPI ex food, energy, trade +0.3% on the month" in a.facts
 
 
-def test_a_large_ppi_revision_replaces_the_pce_pointer():
+def test_a_revision_the_same_way_is_the_catch_and_keeps_the_title():
     rel = release("ppi", _scenarios()["ppi"]["hotter"])
     rel.prior_revisions = [{"label": "Core PPI m/m", "period": "2026-08", "now": 0.4, "was": 0.2}]
+    a, v = alert(rel, today="2026-11-13")
+    assert v.label == "Hotter than expected"
+    assert a.lines[a.lines.index("**The catch**") + 1] == (
+        "August core was revised to +0.4% from +0.2%. Over the two months core rose 0.9%, above the 0.4% "
+        "forecasters implied.")
+    # a 0.1 revision stays out of the post and in the record
+    rel.prior_revisions = [{"label": "Core PPI m/m", "period": "2026-08", "now": 0.3, "was": 0.2}]
     a, _ = alert(rel, today="2026-11-13")
-    assert "August was revised to +0.4% from +0.2%." in takeaway_of(a)
-    assert "core PCE, out" not in takeaway_of(a)
-    assert "August core revised to +0.4% from +0.2%" in a.lines
+    assert "**The catch**" not in a.lines and "August core revised to +0.3% from +0.2%" in a.facts
 
 
-def test_a_level_without_a_forecast_is_set_against_the_month_before():
+def test_a_surprise_is_never_followed_by_no_signal():
+    for key, label in (("ppi", "Core PPI m/m"), ("pce", "Core PCE m/m")):      # no PCE date left, no yearly rate
+        a, _ = alert(release(key, {label: (0.4, 0.2)}), today="2099-01-01")
+        assert takeaway_of(a).endswith("came in above the forecast.")
+
+
+def test_a_yearly_rate_is_set_against_the_month_before():
     rel = release("pce", {"Core PCE m/m": (0.3, 0.3), "Core PCE y/y": (3.1, None, 3.1),
                           "PCE m/m": (0.5,), "PCE y/y": (3.6, None, 3.4)}, three_m=2.9)
     a, _ = alert(rel)
-    assert a.lines[:5] == [
-        "Core PCE +0.3% on the month vs +0.3% expected",
-        "Core PCE 3.1% over the year, unchanged",
-        "Headline PCE +0.5% on the month",
-        "Headline PCE 3.6% over the year, up from 3.4%",
-        "Core PCE, last 3 months annualized: 2.9%",
-    ]
+    assert a.lines[4:7] == ["**Over the year**", "Core **3.1%**, unchanged", "Headline **3.6%**, up from 3.4%"]
+    assert "Core PCE, last 3 months annualized: 2.9%" in a.facts
 
 
-def test_pce_secondary_lines_and_spending_sentence():
-    a, _ = alert(release("pce", _scenarios()["pce"]["hotter"]))
-    assert a.lines[a.lines.index("") + 1:a.lines.index("", a.lines.index("") + 1)] == [
-        "Real consumer spending +0.6% on the month", "Personal income +0.3% on the month vs +0.4% expected", "Saving rate 4.1%, down from 4.4%"]
-    # the 0.4% headline month takes the second sentence on a directional day
-    assert takeaway_of(a).split(". ")[1] == "Headline inflation rose 0.4% on the month"
-    rel = release("pce", {**_scenarios()["pce"]["hotter"], "PCE m/m": (0.2,)})
-    assert ("Real consumer spending rose 0.6%, and the saving rate fell to 4.1% from 4.4%."
-            in takeaway_of(alert(rel)[0]))
+def test_the_yearly_forecast_is_printed_when_it_decided_the_title():
+    a, v = alert(release("pce", {"Core PCE m/m": (0.3,), "Core PCE y/y": (3.1, 3.0)}))
+    assert v.label == "Hotter than expected"
+    assert a.lines[:5] == ["**On the month**", "Core **+0.3%**", "", "**Over the year**",
+                           f"{RED} Core **3.1%** vs 3.0% expected"]
 
 
 def test_golden_oct29_pce():
-    """The first live post under the new format, with the 10-29 review's
-    lines and takeaway: headline, spending against income, and no 'no
-    clear new signal'."""
     rel = release("pce", {"Core PCE m/m": (0.3, 0.3), "Core PCE y/y": (3.1, None, 3.0),
                           "PCE m/m": (0.5,), "PCE y/y": (3.6, None, 3.4),
-                          "Real Consumer Spending m/m": (0.0,), "Personal Spending m/m": (0.5, 0.6),
+                          "Real Consumer Spending m/m": (-0.0,), "Personal Spending m/m": (0.5, 0.6),
                           "Personal Income m/m": (0.2, 0.3), "Saving Rate": (3.8, None, 4.0)},
                   three_m=2.9, unrounded={"Core PCE m/m": 0.3165})
     a, v = PW.compose_alert(PW.PCE, rel, "2026-10-29", "08:30")
     assert a.content == "Sep PCE: In line with expectations"
     assert a.lines == [
-        "Core PCE +0.3% on the month vs +0.3% expected",
-        "Core PCE 3.1% over the year, up from 3.0%",
-        "Headline PCE +0.5% on the month",
-        "Headline PCE 3.6% over the year, up from 3.4%",
-        "Core PCE, last 3 months annualized: 2.9%",
+        "**On the month**",
+        f"{WHITE} Core **+0.3%** vs +0.3% expected",
+        "Headline **+0.5%**",
         "",
-        "Real consumer spending 0.0% on the month",
-        "Personal spending +0.5% on the month vs +0.6% expected",
-        "Personal income +0.2% on the month vs +0.3% expected",
-        "Saving rate 3.8%, down from 4.0%",
+        "**Over the year**",
+        "Core **3.1%**, up from 3.0%",
+        "Headline **3.6%**, up from 3.4%",
         "",
-        "Takeaway: Core inflation matched expectations. Headline inflation rose 0.5% on the month, "
-        "and the yearly rate rose to 3.6% from 3.4%. Real consumer spending was flat, and the saving "
-        "rate fell to 3.8% from 4.0% as spending outpaced income.",
+        "**What it means**",
+        "Core inflation matched the forecast. Core PCE is running at 3.1% a year, against the Fed's 2% goal.",
     ]
-
-
-@pytest.mark.parametrize("values,text", [
-    # a quiet headline month leaves room for the 2% sentence
-    ({"Core PCE m/m": (0.2, 0.2), "Core PCE y/y": (2.9,), "PCE m/m": (0.2,), "PCE y/y": (2.7, None, 2.6)},
-     "Core inflation matched expectations. Core PCE is running at 2.9% a year, against the Fed's 2% goal."),
-    # the yearly step alone triggers the headline sentence, and a fall reads as one
-    ({"Core PCE m/m": (0.2, 0.2), "Core PCE y/y": (2.9,), "PCE m/m": (0.1,), "PCE y/y": (2.4, None, 2.7)},
-     "Core inflation matched expectations. Headline inflation rose 0.1% on the month, and the yearly "
-     "rate fell to 2.4% from 2.7%. Core PCE is running at 2.9% a year, against the Fed's 2% goal."),
-    # a negative month always does
-    ({"Core PCE m/m": (0.2, 0.2), "PCE m/m": (-0.1,), "PCE y/y": (2.6, None, 2.6)},
-     "Core inflation matched expectations. Headline inflation fell 0.1% on the month, and the yearly "
-     "rate held at 2.6%. The report gives the Fed no clear new signal."),
-])
-def test_pce_headline_and_goal_sentences(values, text):
-    assert takeaway_of(alert(release("pce", values))[0]) == text
-
-
-def test_saving_reason_only_when_the_growth_rates_agree():
-    base = {"Core PCE m/m": (0.2, 0.2), "Real Consumer Spending m/m": (0.1,)}
-    rose = takeaway_of(alert(release("pce", {**base, "Personal Spending m/m": (0.2, 0.3),
-                                              "Personal Income m/m": (0.5,), "Saving Rate": (4.3, None, 4.0)}))[0])
-    assert "the saving rate rose to 4.3% from 4.0% as income outpaced spending." in rose
-    odd = takeaway_of(alert(release("pce", {**base, "Personal Spending m/m": (0.5, 0.3),
-                                             "Personal Income m/m": (0.2,), "Saving Rate": (4.3, None, 4.0)}))[0])
-    assert "the saving rate rose to 4.3% from 4.0%." in odd and "outpaced" not in odd
+    for ln in ("Real consumer spending 0.0% on the month", "Personal income +0.2% on the month vs +0.3% expected",
+               "Saving rate 3.8%, down from 4.0%"):
+        assert ln in a.facts
 
 
 def test_jobs_revisions_cancelling_a_beat_are_named():
@@ -554,7 +660,7 @@ def test_incomplete_data_is_titled_and_says_so():
     rel = release("cpi", {"Core CPI m/m": (0.3, 0.3)}, incomplete=True)
     a, v = alert(rel)
     assert a.content == "Sep CPI: Incomplete data"
-    assert a.lines[-1] == "Takeaway: The initial release is incomplete."
+    assert a.lines[-2:] == ["**What it means**", "The initial release is incomplete."]
 
 
 def test_unrounded_jobless_rate_from_the_counts():

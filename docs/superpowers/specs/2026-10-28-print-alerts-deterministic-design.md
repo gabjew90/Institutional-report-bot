@@ -234,3 +234,10 @@ With no model call, the time from the agency's publication to the post is the po
 ## Rollout
 
 The Oct 29 PCE posts in the current format. Target the Nov 6 jobs report for the new path, Nov 10 CPI next, the projections and dissent parsing before the Dec 9 FOMC.
+
+## Amendment, 2026-12-15 (owner): CPI, PPI and PCE
+
+The sections above still describe jobs and the FOMC. For CPI, PPI and PCE the title rule, the layout and the
+takeaway are replaced by the four-block layout ("On the month", "Over the year", "The catch", "What it
+means") and the revision rule described in CLAUDE.md under `report/print_watch.py`. The replay behind it is
+in NOTES.md, 2026-12-15.

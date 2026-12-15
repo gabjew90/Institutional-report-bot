@@ -6,15 +6,22 @@ expected"). The embed has no title: the primary numbers, a blank line,
 the secondary ones, a blank line, the takeaway. One metric per line and
 no column alignment, since Discord's font is proportional and most of
 the room reads on a phone.
+
+CPI, PPI and PCE are shorter (owner, 2026-12-15): the two monthly rates
+with a dot each (red above the forecast, green below, white in line), the
+two yearly rates, the catch when a revision changes the read, and what it
+means. The lines left out of the post (shelter, food, energy, spending, the
+3-month rate) stay in `Alert.facts`, the plain text the ledger keeps for
+/ask.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from report.print_data import Release
-from report.print_templates import month_name
-from report.print_verdict import Verdict
+from report.print_data import CORE_MOM, Release, tenths
+from report.print_templates import INFLATION, catch_sentence, month_name, pct
+from report.print_verdict import Verdict, row_signal
 
 # A data line longer than this wraps on a phone (tests check it).
 MAX_DATA_LINE = 60
@@ -39,6 +46,8 @@ class Alert:
     content: str                     # the message text, without the mention
     lines: list[str] = field(default_factory=list)
     footer: str = ""
+    # every figure in plain words, for the ledger: what /ask reads
+    facts: list[str] = field(default_factory=list)
 
 
 # The span a rate covers, after the figure: "MoM" and "YoY" were desk
@@ -189,10 +198,53 @@ def _data_blocks(rel: Release) -> tuple[list[str], list[str]]:
     if rel.three_m is not None and rel.key in _THREE_M:
         primary.append(f"{_THREE_M[rel.key]} {rel.three_m:.1f}%")
     secondary = _rows(rel, _SECONDARY[rel.key])
-    secondary += [_revised(month_name(r["period"]), f"{r['now']:+.1f}%", f"{r['was']:+.1f}%", "core")
+    secondary += [_revised(month_name(r["period"]), pct(tenths(r["now"])), pct(tenths(r["was"])), "core")
                   for r in rel.prior_revisions]
     secondary += yearly
     return primary, secondary
+
+
+_DOT = {1: "\U0001F534", -1: "\U0001F7E2", 0: "\u26AA"}
+
+
+def _forecast_line(row: dict, name: str) -> str:
+    """'🔴 Core **+0.4%** vs +0.2% expected', or the figure alone."""
+    if row.get("consensus") is None:
+        return f"{name} **{row['actual']}**"
+    return f"{_DOT[row_signal(row)]} {name} **{row['actual']}** vs {row['consensus']} expected"
+
+
+def _yearly_line(rel: Release, row: dict, name: str) -> str:
+    """'Headline **5.7%**, down from 6.3%'. When last month's rate is no
+    longer the one we posted, both are given: 'Core **4.9%** (Oct 4.7%,
+    first 5.0%)', since 'up from 4.7%' contradicts the last alert."""
+    line = f"{name} **{row['actual']}**"
+    if row.get("prior") is None:
+        return line
+    rev = next((r for r in rel.yoy_revisions if r["label"] == row["label"]), None)
+    if rev:
+        return f"{line} ({_SHORT_MONTH[int(rev['period'][5:7]) - 1]} {rev['now']}, first {rev['was']})"
+    if row["prior"] == row["actual"]:
+        return f"{line}, unchanged"
+    return f"{line}, {'up' if row['actual_value'] > row['prior_value'] else 'down'} from {row['prior']}"
+
+
+def _inflation_lines(rel: Release, takeaway: str) -> list[str]:
+    core, core_y, head, head_y = (rel.rows.get(label) or {} for label in _PRIMARY[rel.key])
+    has = lambda row: row.get("actual") is not None
+    month = [_forecast_line(r, n) for r, n in ((core, "Core"), (head, "Headline")) if has(r)]
+    # the yearly forecast is shown only when it is what decided the title
+    decides = core.get("consensus") is None and core_y.get("consensus") is not None
+    year = [_forecast_line(r, n) if decides and n == "Core" else _yearly_line(rel, r, n)
+            for r, n in ((core_y, "Core"), (head_y, "Headline")) if has(r)]
+    catch = catch_sentence(rel)
+    blocks = [("On the month", month), ("Over the year", year), ("The catch", [catch] if catch else []),
+              ("What it means", [takeaway] if takeaway else [])]
+    out: list[str] = []
+    for head_text, body in blocks:
+        if body:
+            out += ([""] if out else []) + [f"**{head_text}**"] + body
+    return out
 
 
 def footer(spec, rel: Release, release_et: str) -> str:
@@ -212,4 +264,10 @@ def render(spec, rel: Release, v: Verdict, takeaway: str, release_et: str) -> Al
     if takeaway:
         lines += ["", f"Takeaway: {takeaway}"]
     content = f"{_SHORT_MONTH[int(rel.period[5:7]) - 1]} {spec.name}: {v.label}"
-    return Alert(content=content, lines=lines, footer=footer(spec, rel, release_et))
+    facts = list(lines)
+    if rel.key in INFLATION:
+        catch = catch_sentence(rel)
+        facts = [ln for ln in primary + secondary + ([f"Catch: {catch}"] if catch else [])
+                 + ([f"Takeaway: {takeaway}"] if takeaway else []) if ln]
+        lines = _inflation_lines(rel, takeaway)
+    return Alert(content=content, lines=lines, footer=footer(spec, rel, release_et), facts=facts)

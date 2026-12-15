@@ -25,6 +25,12 @@ CORE_MOM = {"cpi": "Core CPI m/m", "pce": "Core PCE m/m", "ppi": "Core PPI m/m"}
 REVISION_MIN_PT = 0.1
 
 
+def tenths(x: float) -> int:
+    """A rate at its published precision, in tenths of a point: every sum
+    and comparison the alert makes uses the figures the reader sees."""
+    return round(float(f"{x:.1f}") * 10)
+
+
 @dataclass
 class Release:
     key: str

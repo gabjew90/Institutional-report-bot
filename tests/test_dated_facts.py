@@ -179,6 +179,13 @@ def test_no_print_named_means_no_block_and_a_print_not_on_record_is_not_made_up(
     assert F.print_note("what was cpi", "", AT_833, {}) == ""
 
 
+def test_the_block_reads_the_plain_record_when_the_entry_has_one():
+    entry = {**CPI_DEC, "lines": ["**On the month**", "\U0001F534 Core **+0.3%** vs +0.2% expected"],
+             "facts": ["Core CPI +0.3% on the month vs +0.2% expected", "Shelter +0.4% on the month"]}
+    block = F.print_note("what did shelter do in cpi", "", AT_833, {"cpi": entry})
+    assert "- Shelter +0.4% on the month" in block and "**" not in block and "\U0001F534" not in block
+
+
 def test_a_record_older_than_the_next_release_says_so():
     # the morning of the January release, before it is posted
     jan = datetime(2027, 1, 13, 9, 0, tzinfo=ZoneInfo("America/New_York"))

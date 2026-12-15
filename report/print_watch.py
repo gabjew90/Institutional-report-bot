@@ -967,7 +967,7 @@ async def _publish(bot, spec: ReleaseSpec, rel, today_iso: str, release_et: str,
     alert, v = compose_alert(spec, rel, today_iso, release_et)
     if not await _post(bot, alert.content, alert.lines, alert.footer, ping=ping):
         return False
-    extra = {"content": alert.content,
+    extra = {"content": alert.content, "facts": alert.facts,
              "verdict": {"label": v.label, "kind": v.kind, "direction": v.direction, "signals": v.signals}}
     if rel.fomc:
         extra.update({"action": rel.fomc["action"], "dissent_net": rel.fomc["dissent_net"],

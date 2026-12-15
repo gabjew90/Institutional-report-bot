@@ -3,27 +3,28 @@ release's own figures (2026-10-28 redesign, owner-approved text in
 docs/superpowers/specs/2026-10-28-print-alerts-deterministic-design.md).
 
 No model call: the alert posts the moment the agency's number is read,
-and the same verdict always reads the same way. Two or three sentences:
-what came in hotter, cooler, stronger or weaker, the supporting facts,
-then what it means for the Fed and the first market effect. Sentences
-state facts and never say a component "drove" the result, since
-contributions are not computed.
+and the same verdict always reads the same way. Jobs and the FOMC get two
+or three sentences: what came in stronger or weaker, the supporting facts,
+then what it means for the Fed and the first market effect. CPI, PPI and
+PCE (owner, 2026-12-15) get one or two under "What it means", plus the
+"catch" when last month's revision changes the read. Sentences state facts
+and never say a component "drove" the result, since contributions are not
+computed.
+
+Only CPI says which way Treasury yields tend to go. Replayed over 2014 to
+2026, the 2-year yield rose 5.1 basis points on average the day CPI came in
+hotter (30 days up, 11 down) and 0.3 on PPI (22 and 19) and 0.6 on PCE (7
+and 9), so the line was not true of those two.
 """
 from __future__ import annotations
 
 from datetime import date
 
-from report.print_data import CORE_MOM, Release
-from report.print_verdict import DOVISH, HAWKISH, Verdict
+from report.print_data import CORE_MOM, Release, tenths
+from report.print_verdict import CANCEL_MIN_TENTHS, DOVISH, HAWKISH, MONTHS, Verdict, core_gap
 
-# A food move this size earns a place beside shelter and energy, in points.
-FOOD_MIN_PT = 0.3
 # Net payroll revisions this size are worth a sentence, in thousands.
 REVISION_SENTENCE_K = 50
-# A PCE headline move this size gets a sentence: the month's change in
-# percent, the yearly rate's change in points.
-HEADLINE_MOM_PT = 0.4
-HEADLINE_YOY_PT = 0.2
 
 # Plain words, not desk shorthand ("leans hawkish"), owner 2026-11-06.
 _FED = {
@@ -36,14 +37,14 @@ _FED = {
 }
 _YIELDS = {HAWKISH: "push Treasury yields up", DOVISH: "pull Treasury yields down"}
 NO_SIGNAL = "The report gives the Fed no clear new signal."
+# CPI, PPI and PCE use the shorter form the owner approved (2026-12-15).
+NO_SIGNAL_SHORT = "No clear new signal for the Fed."
 INCOMPLETE = "The initial release is incomplete."
 _COUNT = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
-_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
-           "August", "September", "October", "November", "December")
 
 
 def month_name(period: str) -> str:
-    return _MONTHS[int(period[5:7]) - 1]
+    return MONTHS[int(period[5:7]) - 1]
 
 
 def fed_sentence(direction: str | None, policy: dict) -> str:
@@ -57,20 +58,6 @@ def _moved(value: float) -> str:
     if round(value, 1) == 0:
         return "was flat"
     return f"{'rose' if value > 0 else 'fell'} {abs(value):.1f}%"
-
-
-def _facts(items: list[tuple[str, float]], tail: str = "") -> str:
-    """'Shelter rose 0.4% and energy 5.2% on the month.': one clause per
-    item, the verb left out when it repeats the one before."""
-    clauses, last_verb = [], None
-    for name, value in items:
-        moved = _moved(value)
-        verb = moved.split()[0]
-        clauses.append(f"{name} {moved.split(' ', 1)[1]}" if verb == last_verb and verb != "was"
-                       else f"{name} {moved}")
-        last_verb = verb
-    text = clauses[0] if len(clauses) == 1 else ", ".join(clauses[:-1]) + " and " + clauses[-1]
-    return text[0].upper() + text[1:] + tail + "."
 
 
 def _join(parts: list[str]) -> str:
@@ -89,105 +76,40 @@ def _point_phrase(size: float | None) -> str:
 
 # ------------------------------------------------------------ inflation
 
-def _inflation_opening(rel: Release, v: Verdict, subject: str, plural: str) -> str:
-    """`subject` names the core measure ("Core inflation", "Core producer
-    prices"), `plural` the pair ("inflation", "producer prices")."""
-    core = rel.value(CORE_MOM[rel.key])
-    if v.kind == "hotter":
-        return f"{subject} rose more than expected."
-    if v.kind == "cooler":
-        return (f"{subject} rose less than expected." if core is not None and core > 0
-                else f"{subject} came in lower than expected.")
-    if v.kind == "no_forecast":
-        if core is not None:
-            return f"{subject} {_moved(core)} on the month."
-        yoy = rel.value(CORE_MOM[rel.key].replace("m/m", "y/y"))
-        if yoy is not None:
-            return f"{subject} ran at {yoy:.1f}% over the year."
-    if v.kind == "mixed":
-        return f"Core and headline {plural} pointed in opposite directions."
-    if v.kind == "in_line":
-        head = v.signals.get("headline")
-        if head:
-            return (f"Core {plural} matched expectations, while headline came in "
-                    f"{'higher' if head > 0 else 'lower'}.")
-        if head is None:
-            # no headline forecast to compare (PCE's feed lists core only)
-            return f"{subject} matched expectations."
-        return f"Core and headline {plural} matched expectations."
-    return ""
+INFLATION = ("cpi", "ppi", "pce")
+_SUBJECT = {"cpi": "Core inflation", "ppi": "Core producer prices", "pce": "Core inflation"}
 
 
-def _cpi(rel: Release, v: Verdict) -> list[str]:
-    out = [_inflation_opening(rel, v, "Core inflation", "inflation")]
-    items = [(n, rel.value(lbl)) for n, lbl in (("shelter", "Shelter m/m"), ("energy", "Energy m/m"))]
-    food = rel.value("Food m/m")
-    if food is not None and abs(food) >= FOOD_MIN_PT - 1e-9:
-        items.append(("food", food))
-    items = [(n, x) for n, x in items if x is not None]
-    if items:
-        out.append(_facts(items, " on the month"))
-    return out
+def pct(t: int) -> str:
+    """Tenths of a point as a signed monthly rate. Zero carries no sign
+    (2026-12-15: "revised to -0.0%")."""
+    return "0.0%" if t == 0 else f"{t / 10:+.1f}%"
 
 
-def _headline_pce(rel: Release) -> str:
-    """'Headline inflation rose 0.5% on the month, and the yearly rate rose
-    to 3.6% from 3.4%.' PCE's headline has no forecast, so it never reaches
-    the verdict; the sentence appears when it moved enough to be news
-    (owner review, 2026-10-29)."""
-    mom, yoy_row = rel.value("PCE m/m"), rel.rows.get("PCE y/y") or {}
-    yoy, before = yoy_row.get("actual_value"), yoy_row.get("prior_value")
-    yoy_step = None if yoy is None or before is None else round(yoy, 1) - round(before, 1)
-    big_month = mom is not None and (mom >= HEADLINE_MOM_PT - 1e-9 or round(mom, 1) < 0)
-    big_year = yoy_step is not None and abs(yoy_step) >= HEADLINE_YOY_PT - 1e-9
-    if mom is None or not (big_month or big_year):
+def catch_sentence(rel: Release) -> str:
+    """What a revision to last month's core rate does to the picture: the
+    revision, then the two months together against what the first figure and
+    the forecast implied. '' below CANCEL_MIN_TENTHS."""
+    gap, rev = core_gap(rel)
+    if abs(rev) < CANCEL_MIN_TENTHS:
         return ""
-    text = f"Headline inflation {_moved(mom)} on the month"
-    if yoy_step is None:
-        return text + "."
-    if round(yoy_step, 1) == 0:
-        return f"{text}, and the yearly rate held at {yoy:.1f}%."
-    return f"{text}, and the yearly rate {'rose' if yoy_step > 0 else 'fell'} to {yoy:.1f}% from {before:.1f}%."
-
-
-def _spending_pce(rel: Release) -> str:
-    """'Real consumer spending was flat, and the saving rate fell to 3.8%
-    from 4.0% as spending outpaced income.' The reason clause is stated
-    only when the two growth rates point the way the saving rate moved."""
-    real = rel.value("Real Consumer Spending m/m")
-    saving, before = rel.value("Saving Rate"), (rel.rows.get("Saving Rate") or {}).get("prior_value")
-    spend, income = rel.value("Personal Spending m/m"), rel.value("Personal Income m/m")
-    parts = []
-    if real is not None:
-        parts.append(f"real consumer spending {_moved(real)}")
-    if saving is not None:
-        if before is None or round(before, 1) == round(saving, 1):
-            parts.append(f"the saving rate held at {saving:.1f}%")
-        else:
-            fell = saving < before
-            clause = f"the saving rate {'fell' if fell else 'rose'} to {saving:.1f}% from {before:.1f}%"
-            agree = spend is not None and income is not None \
-                and round(spend, 1) != round(income, 1) and (spend > income) == fell
-            if agree:
-                clause += " as spending outpaced income" if fell else " as income outpaced spending"
-            parts.append(clause)
-    if not parts:
-        return ""
-    return _cap(", and ".join(parts) if len(parts) == 2 else parts[0]) + "."
+    r = rel.prior_revisions[0]
+    now, was = tenths(r["now"]), tenths(r["was"])
+    out = f"{month_name(r['period'])} core was revised to {pct(now)} from {pct(was)}."
+    if gap is None:
+        return out
+    row = rel.rows[CORE_MOM[rel.key]]
+    total, implied = tenths(row["actual_value"]) + now, tenths(row["consensus_value"]) + was
+    where = "matching" if total == implied else "above" if total > implied else "below"
+    return (f"{out} Over the two months core {_moved(total / 10)}, {where} the "
+            f"{pct(implied).lstrip('+')} forecasters implied.")
 
 
 def goal_sentence(rel: Release) -> str | None:
-    """In place of NO_SIGNAL on a PCE report the verdict gives no
-    direction to: where core PCE, the gauge the Fed's 2% goal is set on,
+    """Where core PCE, the gauge the Fed's 2% goal is set on,
     stands over the year (owner review, 2026-10-29)."""
     yoy = rel.value("Core PCE y/y")
     return None if yoy is None else f"Core PCE is running at {yoy:.1f}% a year, against the Fed's 2% goal."
-
-
-def _pce(rel: Release, v: Verdict) -> list[str]:
-    subject = "Core PCE, the Fed's preferred inflation gauge," if v.kind in ("hotter", "cooler") \
-        else "Core inflation"
-    return [_inflation_opening(rel, v, subject, "inflation"), _headline_pce(rel), _spending_pce(rel)]
 
 
 def next_release(key: str, today_iso: str) -> str:
@@ -200,16 +122,32 @@ def next_release(key: str, today_iso: str) -> str:
     return ""
 
 
-def _ppi(rel: Release, v: Verdict, today_iso: str) -> list[str]:
-    out = [_inflation_opening(rel, v, "Core producer prices", "producer prices")]
-    if rel.prior_revisions:
-        r = rel.prior_revisions[0]
-        out.append(f"{month_name(r['period'])} was revised to {r['now']:+.1f}% from {r['was']:+.1f}%.")
-    else:
-        when = next_release("pce", today_iso)
-        if when:
-            out.append(f"PPI matters mostly for what it implies for core PCE, out {when}.")
-    return out
+def _context(rel: Release, today_iso: str) -> str:
+    """The sentence a report with no direction for the Fed ends on."""
+    if rel.key == "pce":
+        return goal_sentence(rel) or NO_SIGNAL_SHORT
+    when = next_release("pce", today_iso) if rel.key == "ppi" else ""
+    return f"PPI matters mostly for what it implies for core PCE, out {when}." if when else NO_SIGNAL_SHORT
+
+
+def _inflation(rel: Release, v: Verdict, policy: dict, today_iso: str) -> str:
+    subject, core = _SUBJECT[rel.key], rel.value(CORE_MOM[rel.key])
+    if v.kind == "cancelled":
+        hot = v.signals.get("cancelled") == 1
+        return f"A {'hot' if hot else 'cool'} month on top of a {'softer' if hot else 'hotter'} one. {NO_SIGNAL_SHORT}"
+    if v.kind == "mixed":
+        return f"Core and headline pointed in opposite directions. {_context(rel, today_iso)}"
+    if v.kind == "no_forecast":
+        return f"{subject} {_moved(core)} on the month." if core is not None else (goal_sentence(rel) or "")
+    if v.kind == "in_line":
+        head = v.signals.get("headline")
+        also = f", and headline came in {'above' if head > 0 else 'below'} it" if head else ""
+        return f"{subject} matched the forecast{also}. {_context(rel, today_iso)}"
+    first = f"{subject} came in {'above' if v.kind == 'hotter' else 'below'} the forecast."
+    if rel.key == "cpi":
+        return f"{first} {fed_sentence(v.direction, policy)}"
+    context = _context(rel, today_iso)      # a surprise is never followed by "no signal"
+    return first if context == NO_SIGNAL_SHORT else f"{first} {context}"
 
 
 # ----------------------------------------------------------------- jobs
@@ -349,19 +287,9 @@ def takeaway(rel: Release, v: Verdict, policy: dict, today_iso: str) -> str:
         return INCOMPLETE
     if rel.key == "fomc":
         return " ".join(_fomc(rel, v))
-    if rel.key == "jobs":
-        body = _jobs(rel, v)
-    elif rel.key == "pce":
-        body = _pce(rel, v)
-    elif rel.key == "ppi":
-        body = _ppi(rel, v, today_iso)
-    else:
-        body = _cpi(rel, v)
-    body = [b for b in body if b]
+    if rel.key in INFLATION:
+        return _inflation(rel, v, policy, today_iso)
+    body = [b for b in _jobs(rel, v) if b]
     if v.kind != "no_forecast":
-        goal = goal_sentence(rel) if rel.key == "pce" and v.direction not in (HAWKISH, DOVISH) else None
-        if goal is None:
-            body = body[:2] + [fed_sentence(v.direction, policy)]
-        elif len(body) < 3:
-            body = body + [goal]
+        body = body[:2] + [fed_sentence(v.direction, policy)]
     return " ".join(body[:3])

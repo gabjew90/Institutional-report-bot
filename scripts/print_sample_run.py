@@ -10,7 +10,9 @@ worker, where the agency keys and the print-alert ledger live:
   /opt/venv/bin/python scripts/print_sample_run.py fomc <statement-url>
 
 Prints the message text, the embed lines and the footer. Reads the
-ledger and never writes it, never posts, and makes no model call.
+ledger and never writes it, and makes no model call. It posts nothing,
+unless the last argument is --post-test: the alert then goes to
+test-channel alone, labelled a sample and with no ping.
 """
 from __future__ import annotations
 
@@ -20,7 +22,30 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+def post_test(alert) -> None:
+    """The alert as Discord will show it, in test-channel (the admin
+    command channel) and nowhere else."""
+    import json
+    import urllib.request
+    from config import settings
+    from report import print_watch as PW
+    cid = settings.pulse_command_channels.split(",")[0].strip()
+    if not cid.isdigit():
+        raise SystemExit("no test channel id in PULSE_COMMAND_CHANNELS")
+    body = {"content": f"Sample, not a new release. {alert.content}", "allowed_mentions": {"parse": []},
+            "embeds": [{"description": "\n".join(alert.lines), "color": PW.EMBED_COLOR,
+                        "footer": {"text": alert.footer}}]}
+    req = urllib.request.Request(
+        f"https://discord.com/api/v10/channels/{cid}/messages", data=json.dumps(body).encode(),
+        headers={"Authorization": f"Bot {settings.discord_bot_token}", "Content-Type": "application/json",
+                 "User-Agent": "DiscordBot (print-sample, 1.0)"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        print(f"posted to {cid}: HTTP {r.status}, message {json.load(r).get('id')}")
+
+
 def main(argv: list[str]) -> int:
+    to_test = "--post-test" in argv
+    argv = [a for a in argv if a != "--post-test"]
     if len(argv) < 2:
         print(__doc__)
         return 2
@@ -59,6 +84,8 @@ def main(argv: list[str]) -> int:
     print("-" * 72)
     print(alert.footer)
     print(f"signals: {v.signals}")
+    if to_test:
+        post_test(alert)
     return 0
 
 

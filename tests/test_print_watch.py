@@ -156,13 +156,15 @@ def test_job_posts_once_and_records_it():
         content, embed = sent[0]
         assert content == "@everyone Aug CPI: Hotter than expected"
         lines = embed.description.split("\n")
-        assert lines[0] == "Core CPI +0.3% on the month vs +0.2% expected"
-        assert "Headline CPI 3.4% over the year vs 3.4% expected" in lines
-        assert lines[-1].startswith("Takeaway: Core inflation rose more than expected.")
+        assert lines[:2] == ["**On the month**", "\U0001F534 Core **+0.3%** vs +0.2% expected"]
+        assert lines[-2] == "**What it means**"
+        assert lines[-1].startswith("Core inflation came in above the forecast.")
         assert embed.footer.text == "BLS · forecast: ForexFactory · released 8:30 AM ET"
         ledger = json.loads((Path(td) / "print-alerts" / "2026-09-11.json").read_text(encoding="utf-8"))
         assert ledger["cpi"]["rows"][0] == {"label": "Core CPI m/m", "actual_value": 0.3, "period": "2026-08"}
         assert ledger["cpi"]["lines"] == lines
+        # /ask reads the plain record, not the Discord markup
+        assert "Headline CPI 3.4% over the year vs 3.4% expected" in ledger["cpi"]["facts"]
         assert ledger["cpi"]["content"] == "Aug CPI: Hotter than expected"
         assert ledger["cpi"]["verdict"]["direction"] == "hawkish"
         assert "statement" not in ledger["cpi"]
