@@ -82,11 +82,6 @@ class Settings(BaseSettings):
     # the event and posts what it finds (discord_bot/event_search.py,
     # 2026-12-12). Runs only while ask_request_shadow is on.
     ask_event_plan_enabled: bool = True
-    # The asked thing first (discord_bot/deliverable.py, 2026-12-15): lines
-    # nobody asked for are not posted, and the model is told what its first
-    # line must deliver. Needs the reading (ask_request_shadow).
-    # ASK_DELIVERABLE_ENABLED=false returns the lines chosen by shape alone.
-    ask_deliverable_enabled: bool = True
     # The nightly read of how each /ask answer was received
     # (discord_bot/room_outcome.py). false stops the job.
     room_outcome_enabled: bool = True

@@ -218,28 +218,13 @@ def _unnamed(line: str, symbol: str) -> str:
     return line
 
 
-def _opening(line: str, symbol: str, kind: str) -> str:
-    """The line naming the stock, for one that used to follow a line that
-    did."""
-    if kind == "company":
-        from discord_bot.price_block import named
-        return named(line, symbol)
-    for new, old in (("→ Reports ", "reports "), ("→ Was due to report ", "was due to report "),
-                     ("→ Expected to report ", "is expected to report "), ("→ Reported ", "reported ")):
-        if line.startswith(new):
-            return f"→ **{symbol}** {old}{line[len(new):]}"
-    return line.replace("→ ", f"→ **{symbol}**: ", 1)
-
-
 def build(shape: str, symbol: str, results: dict, fresh: dict | None = None,
-          asked: str = "", today: date | None = None, facts: list[str] | None = None) -> dict | None:
+          asked: str = "", today: date | None = None) -> dict | None:
     """The posted lines for one stock turn, or None when the turn is not
     one (another shape, a fund or a coin) or there is nothing to post.
     `results` maps a prefetched tool name to its result. `asked` is the
-    asker's own words (ask_router.asker_text). `facts` is what the reading
-    says was asked: a line whose fact was not asked is left out, except on
-    a date question, whose lines are one answer (discord_bot/deliverable.py).
-    Plain data: the ask log serializes _ask_meta."""
+    asker's own words (ask_router.asker_text). Plain data: the ask log
+    serializes _ask_meta."""
     from discord_bot import ask_router as R
     from discord_bot import print_block as pb
     symbol = (symbol or "").upper()
@@ -383,14 +368,6 @@ def build(shape: str, symbol: str, results: dict, fresh: dict | None = None,
             day_given = day_given or kind == "upcoming"
             kept.append((kind, ln))
         sections, desks = kept, []
-    if facts and not date_q:
-        from discord_bot import deliverable
-        sections = [(k, ln) for k, ln in sections if deliverable.keep(k, facts)]
-        desks = desks if deliverable.keep("desks", facts) else []
-        if desks and not sections:
-            sections, desks = [("desks", d["line"]) for d in desks], []
-        if sections and f"**{symbol}" not in sections[0][1]:
-            sections[0] = (sections[0][0], _opening(sections[0][1], symbol, sections[0][0]))
     if not sections:
         # No feed gave a line. The turn then runs without a body, as before,
         # and the checks that stand down for a body stay on.
