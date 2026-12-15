@@ -5700,6 +5700,19 @@ async def _ask_02_call_model_with_tools(
         # so a rung without the data answered from web snippets
         # (2026-10-26 audit A28)
         _ask_meta.setdefault("data_blocks", []).append(_pf_text)
+    # What was asked, from the structured reading that has been running since
+    # phase 0 (discord_bot/deliverable.py, 2026-12-15). None on a complaint:
+    # its words ask nothing new, and the question it points at is re-asked.
+    from discord_bot import deliverable as _deliver
+    _reading = None
+    _rd_shared = getattr(_ask_route, "request_task", None)
+    if (settings.ask_deliverable_enabled and _rd_shared is not None
+            and _ask_route.follow_up != _follow_up.COMPLAINT and _ask_meta.get("kind") != "BANTER"):
+        try:
+            _reading = await asyncio.wait_for(asyncio.shield(_rd_shared), 1.5)
+        except Exception as e:
+            log.info(f"/ask: reading not back in time, lines stay chosen by shape (non-fatal): {e!r}")
+    _asked_facts = _deliver.facts(_reading)
     # A turn about one stock: the lines the feeds carry are rendered in
     # code and posted as written (discord_bot/stock_body.py, 2026-11-13),
     # and the outline lists what is left for the model, each fact with its
@@ -5728,10 +5741,12 @@ async def _ask_02_call_model_with_tools(
         # announced" got five lines of the earnings report.
         _so_one = (sum(_t == _ask_router.T_SNAPSHOT for _t, _ in _pf_plan) <= 1
                    and not any(_t == _ask_router.T_EVENT for _t, _ in _pf_plan))
-        _body = (_sb.build(_ask_route.shape, _so_symbol, _pf_by_tool, fresh=_fresh, asked=_so_asked)
+        _body = (_sb.build(_ask_route.shape, _so_symbol, _pf_by_tool, fresh=_fresh, asked=_so_asked,
+                           facts=_asked_facts)
                  if _so_one else None)
         _outline = (_so.build_outline(_pf_by_tool, _ask_route.shape, _so_symbol, fresh=_fresh,
-                                      asked=_so_asked, posted=_body) if _so_one else "")
+                                      asked=_so_asked, posted=_body, facts=_asked_facts)
+                    if _so_one else "")
         # "Why did it move / what happened to it", with no report out: the
         # price lines and the cause from the news lines, nothing else, for
         # one stock or several (discord_bot/move_cause.py, 2026-11-21).
@@ -5853,6 +5868,13 @@ async def _ask_02_call_model_with_tools(
         contents.append(types.Content(role="user", parts=[types.Part.from_text(
             text=_ask_router.subject_note(_ask_route.context_tickers))]))
         _ask_meta["guards"].append("subject-from-context")
+    # Last, so nothing stands between it and the answer. Not under lines
+    # that are the whole reply.
+    if not any(b.get("whole") for b in _ask_meta.get("answer_blocks") or []):
+        _want = _deliver.note(_reading)
+        if _want:
+            contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_want)]))
+            _ask_meta["guards"].append("deliverable")
     _round_gm_chunks: list = []
     for round_idx in range(_CHAT_SEARCH_MAX_ROUNDS + 1):
         # Contents-size guard: fail CLEANLY (friendly reply + a log

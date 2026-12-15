@@ -431,7 +431,7 @@ _NO_NEW_FACTS = "Add no facts that are not in the blocks above.]"
 
 
 def build_outline(results: dict, shape: str, symbol: str, fresh: dict | None = None,
-                  asked: str = "", posted: dict | None = None) -> str:
+                  asked: str = "", posted: dict | None = None, facts: list[str] | None = None) -> str:
     """The outline block for a stock answer, or '' when the turn is not
     about one stock or there is nothing to outline. `results` maps a
     prefetched tool name to its result. `asked` is the asker's own words
@@ -461,12 +461,16 @@ def build_outline(results: dict, shape: str, symbol: str, fresh: dict | None = N
         state == "none" or (state == "pending" and not news_slots))
     slots: list = []
     if shape != "follow_up" and not lookup:
+        # a slot nobody asked for is a paragraph nobody asked for
+        from discord_bot.deliverable import keep
+        wanted = facts if shape != "earnings_date" else None
         slots = [
-            *news_slots,
-            _today_news_slot(results.get(R.T_NEWS)) if shape == "news_event" and not fresh else None,
-            _driver_slot(results.get(R.T_PRIMER), fresh),
-            analyst,
-            *_desk_slots(research, fresh, asked, {d["bank"] for d in desks}),
+            *(news_slots if keep("news", wanted) else []),
+            (_today_news_slot(results.get(R.T_NEWS))
+             if shape == "news_event" and not fresh and keep("news", wanted) else None),
+            _driver_slot(results.get(R.T_PRIMER), fresh) if keep("driver", wanted) else None,
+            analyst if keep("news", wanted) or keep("desks", wanted) else None,
+            *(_desk_slots(research, fresh, asked, {d["bank"] for d in desks}) if keep("desks", wanted) else []),
             _chain_error_slot(results.get(R.T_CHAIN)) if shape == "options_chain" else None,
         ]
     slots = [s for s in slots if s]
