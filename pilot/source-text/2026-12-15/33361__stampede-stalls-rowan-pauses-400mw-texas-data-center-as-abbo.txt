@@ -1,0 +1,180 @@
+ 
+Stampede Stalls: Rowan Pauses 400MW Texas 
+Data Center As Abbott's Grid Audit Claims First 
+Named Casualty 
+ 
+BY TYLER DURDEN 
+FRIDAY, DEC 11, 2026 - 12:45 PM 
+Two days, two halts. On Wednesday night it was Nscale, freezing Anthropic's $45 billion West 
+Virginia campus because the money (and the Bank of Nvidia's backstop) hadn't shown up. On 
+Thursday afternoon it was Texas' turn. 
+Rowan Digital Infrastructure is pausing work on a 400-megawatt data center in Temple, Texas, 
+Bloomberg reported, which helpfully added that this adds to worries about the durability of the AI 
+build-out. The reason has nothing to do with financing. According to CEO Charley Daitch, 
+Governor Greg Abbott's state-ordered audit of the Texas power queue was going to cause a 
+significant delay in getting the project a grid connection, so Rowan is putting down the tools until 
+it gets one. 
+The timing was, well, a little awkward. Bloomberg's story hit at 1:22pm ET. A few hours later, 
+ERCOT published the audit itself, which we dissected earlier tonight: 344 projects and 180 GW 
+passed, 18 projects and 11.2 GW failed, and the names of the 18 stayed confidential. 
+In that post we guessed the names would leak next week, "one awkward 8-K or local 
+newspaper story at a time". Turns out the first one came out before the report did, and probably 
+not even from the list of 18. Rowan isn't claiming it was disqualified, and nothing in its statement 
+suggests it was. Its problem is the lane it was put in. 
+Steel In January, Power In... Who Knows 
+Some background. Rowan is a Denver-based developer that was set up in 2021 by Quinbrook 
+Infrastructure Partners and Birch Infrastructure, and Temple, about 70 miles north of Austin, is 
+its home turf. The company opened its first data center there in 2023, broke ground on the 
+300MW Project Temple next door in January, and in May lined up $3 billion of construction debt 
+ 
+
+ 
+for it. Project Stampede, the 400MW campus now on ice, is the next piece of the roughly $4.2 
+billion Rowan plans to spend in Temple: two buildings on about 270 acres off Loop 363 in the 
+city's southeast. Per Bloomberg it is leased to a major US tech company, which neither Rowan 
+nor Bloomberg named. Texas' own paperwork may have done it for them. The state's data 
+center registry lists a "Stampede Data Center" owned and operated by Rowan Stampede LLC, 
+with an occupant called Polmer LLC, and the City of Temple identifies Polmer as Meta (META), 
+according to a public-records compilation. The registry entry carries no address, so the match 
+rests on the owner's LLC name, but Meta already runs its own campus across town, so the 
+tenant would hardly be a surprise. 
+As of late August, Stampede looked like this: several hundred acres of freshly graded dirt next 
+to the BNSF line, with downtown Temple on the horizon. 
+ 
+Site work on Rowan's Project Stampede campus off Tower Road, southeast Temple, August 29, 
+2026. Photo: templetxhomes.net 
+Rowan started building Stampede on the strength of guidance from ERCOT and had already 
+made "substantial investments", Daitch said. The problem is that the audit means Stampede will 
+now need to go through a comprehensive study before it can get power, and Daitch put the 
+blame squarely on ERCOT, saying the reclassification had cost Rowan any certainty on timing: 
+ERCOT's reclassification means Rowan no longer has certainty on when the project can 
+connect to the grid at full capacity. That uncertainty is limiting how fast the project can advance 
+and has real impact to the livelihood of Texans living in Temple. 
+ 
+
+ 
+So Rowan says it won't put up any structures until its complaint against ERCOT is resolved and 
+the project is moved back into the fast-track process. As for what is already on order, as Daitch 
+put it to Bloomberg: 
+Structural steel delivery is planned for the second week of January and our goal is to go vertical 
+once Stampede can be reclassified. 
+Translation: the steel arrives in Temple in about a month, and whether anyone bolts it together 
+depends on a regulator in Austin. Here is how Rowan's two years in Temple got here: 
+ 
+Fast Track, Meet Waiting Room 
+To understand Rowan's complaint, recall how ERCOT's "Batch Zero" sorts the queue. Projects 
+that are mature enough to be treated as a given go into "base load", which gets modeled first. 
+Everything else goes into "studied load", which gets whatever grid capacity is left over once the 
+study is done. According to the project's site history, ERCOT moved Stampede from the first 
+bucket to the second in September. On October 14, Rowan Stampede LLC filed a complaint at 
+the Public Utility Commission (Docket 60396) arguing that ERCOT had "unlawfully invalidated" 
+steady-state and stability studies it had already approved more than a year earlier. 
+And Rowan has company. According to Bloomberg, Rowan and other developers have lodged a 
+dozen complaints at the PUC arguing that ERCOT's audit put them in the wrong bucket and that 
+the process itself is flawed. At least ten are data centers, and one is a factory being built to 
+ 
+
+ 
+make grid equipment (yes, the very gear the grid needs to hook all of this up). Together they 
+account for at least 5.3 GW of demand, according to redacted filings, public disclosures and 
+details shared with Bloomberg. Stampede is only about 8% of that, so maybe the more 
+interesting question is who the other eleven are. 
+Why does the lane matter so much? Because the two lanes run on very different clocks, as 
+Goldman's Adam Wijaya wrote on Thursday morning, hours before the report: 
+Recall Batch Zero has two separate classifications - studied load vs base load ... studied load 
+not expected to receive allocations until April 2027 (+125 GW). Base load (+200 projects 
+totaling over 66 GW) is the main priority where desk convos highlight a haircut to the 66 GW. 
+Put differently, studied load isn't expected to see a single megawatt allocated before April 2027, 
+and that's before anyone knows how big the allocation will be. Now look at what the audit 
+actually did. The base-load lane that Goldman's desk and the buyside expected to be cut to 
+something like 30-35 GW instead came through with 208 projects and 72.8 GW intact. The fast 
+track, in other words, turned out to be a lot roomier than anyone thought. Stampede just wasn't 
+on it. 
+ 
+For reference, here is the full breakdown from Thursday's filing. Every one of the 136 
+studied-load survivors, 107 GW in all, cleared the audit by showing land and a deposit, and 
+every one of them now waits for the same study: 
+ 
+
+ 
+ 
+Be Careful What You Audit For 
+There is a certain irony here. When Abbott ordered the pause on August 3, Rowan publicly 
+backed the directive, with Daitch sending the governor a letter of support, and within ten days 
+the governor's office listed Rowan alongside Google, Meta, Oracle and OpenAI among the 
+developers whose filings were certified as compliant. At the time, the math behind the audit 
+looked like this: 
+Four months later, Rowan is the first developer we know of to publicly blame that audit for 
+stopping a project. And it was hardly a crowd favorite locally either: in August, Temple residents 
+pushed back on Rowan's plan for a sixth and final data center in the city. 
+It is also worth being clear about what Rowan's pause is not. Nobody pulled a loan, the tenant 
+hasn't walked, and the other 300MW campus down the road is still under construction. Nscale 
+ran out of money. Rowan ran out of fast track. The trouble for the AI trade is that the end result 
+looks identical from the outside (a half-built site, idle cranes and a CEO statement), and the 
+market has been in no mood to read the fine print. Broader US stocks tumbled on Thursday on 
+AI jitters, per Bloomberg, and Caterpillar, one of the biggest suppliers of on-site power gear to 
+data centers, dropped on the Nscale news alone: 
+Bloomberg's own framing tied the pause to two separate fears: a broad public backlash against 
+rising electric bills, and financing worries inside the industry. Rowan just added a third, which is 
+regulatory time. A data center that is fully financed and fully leased but can't get power until 
+some time after April 2027 is a data center that earns nothing for at least another year, while the 
+ 
+
+ 
+money already sunk into land, design and steel sits idle. Or, as one consultant put it to 
+Bloomberg: 
+The AI infrastructure investment cycle is not simply a question of how much capital is available 
+or how much computing capacity customers want. It is also a question of whether the physical 
+infrastructure necessary to monetize those investments can be delivered within the assumed 
+timelines and economics. 
+Four In A Day 
+Which brings us back to the casualty list. Rowan is entry #36 since September, and the fourth in 
+less than 24 hours, following Nscale (#33), Blue Owl's shelved $25 billion Stack sale and 
+Southeast Asia's wave of construction halts (#34 and #35): 
+ 
+
+ 
+ 
+There is, of course, one way to skip the queue entirely, which regular readers know we have 
+been banging the drum on for a while: build the power yourself, behind the meter. That is 
+increasingly what developers in Texas are doing, and as Goldman's commodities desk noted on 
+Wednesday: 
+On the policy side, the news flow centers on large-load interconnection. Texas is writing rules for 
+how large loads connect to the grid under SB 6, and industry reports suggest the state will soon 
+outline which data centers can connect. We are seeing developers increasingly building their 
+ 
+
+ 
+own supply, alongside Oncor's expectation that data centers will fund its planned transmission 
+upgrade, which it estimates could reduce residential bills. 
+The catch is that markets have stopped paying up for it. Wijaya was not exactly upbeat on that 
+trade either: 
+The "rising tide lifts all boats" trade is clearly over and has been for the last couple of months. 
+Equity px action responses to quality deals (or deals in general) has been challenging and 
+corporate messaging for the most part still indicates full steam ahead on potential contracting 
+activity. 
+107 Gigawatts In The Waiting Room 
+So what happens next? On Monday, the 18 disqualified projects get their letters. On December 
+17, ERCOT walks the PUC through the audit and its proposed study schedule, and Rowan's 
+complaint is presumably somewhere in that pile. On January 19, Abbott hands the keys to a 
+governor-elect who campaigned on keeping the data center pause until the Legislature writes 
+new rules, which, recall, was enough to knock Nasdaq futures on election night: 
+And somewhere in the middle of all that, Stampede's steel shows up. 
+The bigger question is what Rowan's pause says about the rest of the waiting room. Some 
+10,000 foot math: at the $7-15 billion per gigawatt that Bernstein uses for a data center before a 
+single chip goes in (Capacity, Construction & Cancellations), the 107 GW of studied load that 
+passed on Thursday works out to roughly $750 billion to $1.6 trillion of buildings, all of which 
+now sit behind the same study, on the same clock, with no allocations expected before April. 
+Most of them have not broken ground, so maybe the damage is mostly on paper. But Rowan is 
+proof that at least some developers poured concrete on the assumption that ERCOT's guidance 
+would hold. A dozen of them have already taken ERCOT to the PUC over at least 5.3 GW, and 
+if more conclude that waiting is cheaper than building, Rowan probably won't be the last name 
+to surface. The 18 were supposed to be the audit's casualties. The first one to show up, as far 
+as anyone can tell, passed. 
+Much more in the full Goldman notes, "Energy, Natural Resources and Utilities Preview: Power 
+in Focus" and "US Power Biweekly", as well as Bernstein's Capacity, Construction & 
+Cancellations note, available to pro subs. 
+ 
+ 
+ 
+ 
