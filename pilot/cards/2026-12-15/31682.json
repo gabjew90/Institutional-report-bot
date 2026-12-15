@@ -931,22 +931,21 @@
   {
    "bank": "Morgan Stanley",
    "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
-   "claim": "94% of respondents use a model router today.",
-   "anchor": "94% of respondents using a model router today",
+   "claim": "94% of respondents are already using a model router.",
+   "anchor": "94% of respondents using a model router",
    "topic": "Open-weight model enterprise adoption",
    "status": "level",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "neutral",
    "conviction": "medium",
-   "timeframe": "today",
-   "_reason": "anchor not found in source"
+   "timeframe": "today"
   },
   {
    "bank": "Morgan Stanley",
    "document": "US Enterprise AI Survey: Demand Is Real and Accelerating into 2027",
-   "claim": "Morgan Stanley's on-premise AI stock implications are positive for enterprise hardware DELL, HPE, NTAP and P, distributors/VARs CDW, INGM and SNX, and managed infrastructure providers DXC and KD.",
-   "anchor": "Positive: Enterprise hardware names (DELL, HPE, NTAP, P); Distributors and VARs (CDW, INGM, SNX), Managed infrastructure providers (DXC, KD)",
+   "claim": "Morgan Stanley's on-premise AI stock implications are positive for enterprise hardware names DELL, HPE, NTAP and P, distributors and VARs CDW, INGM and SNX, and managed infrastructure providers DXC and KD.",
+   "anchor": "Positive: Enterprise hardware names (DELL, HPE, NTAP, P); Distributors and VARs (CDW, INGM, SNX); Managed infrastructure providers (DXC, KD)",
    "topic": "On-premise AI hardware cycle",
    "status": "level",
    "instruments": [
@@ -963,8 +962,7 @@
    "macro_key": "",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "top",
@@ -976,8 +974,8 @@
  },
  "verify": {
   "total": 68,
-  "matched": 66,
-  "failed": 2,
+  "matched": 68,
+  "failed": 0,
   "too_short": 0,
   "label_count": 4,
   "labels_over_cap": 0,
@@ -986,6 +984,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
