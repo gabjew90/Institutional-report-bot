@@ -1,0 +1,467 @@
+{
+ "brief": "Goldman's weekly US TMT note (Peter Callahan) says tech outperformed (NDX +60bps, SOX +190bps) amid a sharp two-week VIX decline and short-covering, but a late-week selloff left the S&P 500 back below its 200-day average, leaving the tape fragile. Desk activity stayed muted because earnings, the Election, financing and the FOMC meeting all failed to ignite a Santa rally, so investors remain in wait-and-see mode. Structurally, conversations are broadening from AI capex/infrastructure names toward AI 'application' and adoption plays, a rotation that led to this summer's focus on 'inference economy' names such as cybersecurity and data infrastructure, and desks want to extend the list further into 2027 amid a 'too hard to call' capex debate. In cybersecurity, CRWD and PANW added about $250bn of market cap this week and $450bn this year on record cyber-ETF inflows, with CrowdStrike's CEO citing post-quantum-driven demand and a Falcon Flex/SASE opportunity. GIR's 2027 semis outlook upgraded MU and downgraded ON, NXPI and STX, alongside 15 new Taiwan semis initiations. AI adoption rose to 25.0% and is expected to reach 28.2% in six months. GIR estimates AI capex is driving about half of S&P earnings growth, which decelerates from about 30% this year to 18% in 2027 and 11% in 2028, concentrated in the top 10 contributors, and flags AI spending as a margin risk unless offset by reallocation or revenue growth.",
+ "cards": [
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Tech outperformed this week, with the Nasdaq-100 up 60 basis points and the Philadelphia Semiconductor Index up 190 basis points, amid one of the larger two-week VIX declines on record.",
+   "anchor": "Tech outperformed on the week (NDX +60 bps, SOX +190 bps) amidst a vol crush (one of larger",
+   "topic": "Tech tape wait-and-see mode",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "The S&P 500 is back below its 200-day moving average, underscoring how fragile the tape feels right now.",
+   "anchor": "was a stark reminder how \u2018fragile\u2019 the tape feels right now (cue S&P500 back below its 200-dma) with",
+   "topic": "Tech tape wait-and-see mode",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Desk activity levels were relatively muted for much of the week, with investors remaining in a wait-and-see mode until further notice.",
+   "anchor": "levels were relatively muted for much of the week as investors remain in wait-and-see mode until further",
+   "topic": "Tech tape wait-and-see mode",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "A number of once-promising catalysts, including earnings, the Election, financing and the FOMC meeting, failed to durably ignite a Santa rally.",
+   "anchor": "notice after a number of once promising catalysts failed to durably ignite a Santa rally (earnings, Election,",
+   "topic": "Tech tape wait-and-see mode",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "There were surprisingly few signs of offense being played across cash and vol channels this week despite the VIX drop and the equity rally.",
+   "anchor": "(surprisingly?) few signs of offense being played across cash & vol channels .. despite the VIX drop & Equity rally.",
+   "topic": "Tech tape wait-and-see mode",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Microsoft (MSFT) is sitting on its own 200-day moving average and is now in oversold territory, with a 14-day RSI of 27.",
+   "anchor": "MSFT .. sitting on its own 200-dma and now in 'oversold' territory (14-day RSI = 27).. where to?!",
+   "topic": "Tech tape wait-and-see mode",
+   "status": "level",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Investor conversations have added, or begun prioritizing, names seen as plays on the application of AI rather than only those exposed to AI infrastructure capex spending.",
+   "anchor": "the addition (if not, prioritization) of names that could be deemed plays on the \u201capplication\u201d of AI",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "There has been increased focus on names that are largely agnostic to specific AI capex and gigawatt outcomes and are more about the adoption and proliferation of AI.",
+   "anchor": "there has been increased focus on names that are largely agnostic to specific capex (and/or GW) outcomes and are more about the \u201cadoption\u201d and",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "This past summer the broadening trend led to a focus on 'inference economy' names such as cybersecurity and consumption or data infrastructure companies.",
+   "anchor": "this past Summer this had led to a focus on \u201cinference economy\u201d names (e.g. Cyber Security and/or Consumption / Data Infra names)",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "this past summer"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Heading into the new year, there is a desire to broaden the list of AI-adoption-linked names even further.",
+   "anchor": "now, into the new year, there is some desire to try and broaden the list even further\u2026",
+   "topic": "AI trade rotation",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "into the new year"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Publicly traded cybersecurity names added about $250 billion of combined market cap this week alone.",
+   "anchor": "Cyber names added ~$250bn of mrkt cap this week alone (\u2026 and as Cyber ETFs saw record 3-week",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Cybersecurity-focused ETFs saw record three-week inflows.",
+   "anchor": "Cyber ETFs saw record 3-week inflows",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3-week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "CrowdStrike (CRWD) and Palo Alto Networks (PANW) have added a combined approximately $450 billion of market cap this year.",
+   "anchor": "PANW + CRWD have added a combined ~$450bn of market cap this year) .. this chart caught my eye: the",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CRWD",
+    "PANW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "this year"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "The combined market cap of CRWD and PANW, at about $659 billion, now largely matches the combined market cap of Goldman's broader SaaS basket.",
+   "anchor": "combined market caps of CRWD + PANW = ~$659bn (black line below), which now largely matches the",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CRWD",
+    "PANW"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Goldman's SaaS basket of over 20 names, including CRM, ADBE, INTU and WDAY types, has a combined market cap of about $680 billion.",
+   "anchor": "combined market cap of the >20 names in our GS SaaS basket (think: CRM, ADBE, INTU, WDAY types) \u2013 blue line or ~$680bn",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "released",
+   "instruments": [
+    "CRM",
+    "ADBE",
+    "INTU",
+    "WDAY"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "CrowdStrike's CEO indicated that recent post-quantum cryptography news has the potential to drive an additional step function higher in security and infrastructure modernization demand.",
+   "anchor": "the potential for recent PQC news to drive an additional step function higher in security and infrastructure modernization",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [
+    "CRWD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "CrowdStrike believes its Falcon Flex platform and broader go-to-market approach could open up new avenues of SASE distribution and solve challenges prior endpoint and network companies faced.",
+   "anchor": "why CrowdStrike believes Falcon Flex and its broader go to market could open up new avenues of SASE distribution and solve challenges",
+   "topic": "cybersecurity post-quantum rally",
+   "status": "forecast",
+   "instruments": [
+    "CRWD"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Goldman's GIR upgraded Micron (MU) as part of its 2027 Semis Outlook refresh.",
+   "anchor": "2027 Semis Outlook (d/g of ON & NXPI v u/g of MU)",
+   "topic": "GS semis ratings refresh",
+   "status": "released",
+   "instruments": [
+    "MU"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Goldman's GIR downgraded ON Semiconductor (ON) as part of its 2027 Semis Outlook refresh.",
+   "anchor": "2027 Semis Outlook (d/g of ON & NXPI v u/g of MU)",
+   "topic": "GS semis ratings refresh",
+   "status": "released",
+   "instruments": [
+    "ON"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Goldman's GIR downgraded NXP Semiconductors (NXPI) as part of its 2027 Semis Outlook refresh.",
+   "anchor": "2027 Semis Outlook (d/g of ON & NXPI v u/g of MU)",
+   "topic": "GS semis ratings refresh",
+   "status": "released",
+   "instruments": [
+    "NXPI"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Goldman's GIR downgraded Seagate (STX) alongside its 2027 Semis Outlook refresh.",
+   "anchor": "feedback on \u201927 Semis outlook from GIR (MU u/g, STX d/g,",
+   "topic": "GS semis ratings refresh",
+   "status": "released",
+   "instruments": [
+    "STX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "GIR initiated coverage on 15 Taiwan semiconductor names, with Buy ratings on GUC, Alchip and Faraday on the growing ASIC trend.",
+   "anchor": "Taiwan Semis - 15 Initiations (Buy GUC, Alchip, Faraday on growing ASIC trend)",
+   "topic": "GS semis ratings refresh",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "GIR estimates that AI capex is driving about half of S&P 500 earnings growth.",
+   "anchor": "markets as GIR estimates that AI capex is driving about half of S&P 500 earnings growth. Specifically,",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "GIR strategists expect S&P 500 earnings growth, excluding accounting distortions, to decelerate from about 30% this year to 18% in 2027 and 11% in 2028.",
+   "anchor": "GIR strategists expect S&P earnings growth, excluding accounting distortions, to decelerate from ~30% this year to +18% in 2027 and 11% in 2028",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "The top 10 contributors account for about 70% of consensus S&P 500 EPS growth in 2027 and 60% in 2028.",
+   "anchor": "handful of stocks: The top 10 contributors account for about 70% of consensus S&P 500 EPS growth in 2027 and 60% in 2028.",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "AI adoption by US firms rose 0.4 percentage points to 25.0% among US establishments, according to the Census Bureau's BTOS survey.",
+   "anchor": "AI adoption by firms rose by 0.4pp to 25.0% among US establishments",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "AI adoption among US establishments is expected to rise to 28.2% over the next six months.",
+   "anchor": "with adoption expected to rise to 28.2% in the next 6 months",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "next 6 months"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "At a detailed subsector level, computing and publishing firms now have AI adoption rates exceeding 60%.",
+   "anchor": "level, computing and publishing firms now have adoption rates exceeding 60%.",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "As corporate AI adoption increases, the earnings impact of AI expenses will detract from profit margins unless companies reallocate from other budgets or increase revenues.",
+   "anchor": "so will the earnings impact of AI expenses, which will detract from profit margins unless companies reallocate from other budgets or increase revenues.",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Investors need comfort that improving operating leverage isn't coming just from semiconductor margins, which are already well above historical levels.",
+   "anchor": "investors just need comfort this isn\u2019t coming just from Semiconductor margins, which are well above historical levels.",
+   "topic": "S&P 2028 earnings outlook",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Market pricing (WIRP) implies one hike priced in for the December 9 FOMC meeting.",
+   "anchor": "Weds 12/9: FOMC (WIRP = 1 hike priced) + Existing Home Sales",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "Dec 9"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS - Callahan - US TMT wait-and-see mode - 6 Dec 2026",
+   "claim": "Consensus expects December 10 US CPI to show core inflation of 0.2% month over month.",
+   "anchor": "Thu 12/10: US CPI data (cons core ests 0.2% m/m) + jobless claims",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "CPI",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "Dec 10"
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/31649__gs-callahan-us-tmt-wait-and-see-mode-6-dec-2026.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 32,
+  "matched": 32,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 2,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
