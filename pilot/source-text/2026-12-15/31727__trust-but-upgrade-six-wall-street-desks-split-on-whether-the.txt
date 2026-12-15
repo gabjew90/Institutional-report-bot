@@ -1,0 +1,202 @@
+ 
+"Trust, But Upgrade": Six Wall Street Desks Split On 
+Whether The NSA Just Started The Clock On Bitcoin 
+ 
+BY TYLER DURDEN 
+SATURDAY, DEC 05, 2026 - 04:58 PM 
+It has been six days since a blog post about rumors, two days since a terse NSA advisory, and 
+roughly one deleted Cloudflare tweet since bitcoin lost more than $10,000. 
+The facts, for those who spent the week doing something more productive: on Wednesday the 
+NSA told operators of national security systems to "immediately accelerate" their move to 
+post-quantum cryptography, citing discoveries privately disclosed by AI labs. A joint statement 
+the same day said those discoveries pose no "immediate and widespread threat". Neither 
+document named an algorithm, a lab or a finding. Bitcoin promptly crashed to a two-year low, 
+sliding as much as 16% to below $49,000 on Friday, while cybersecurity stocks ripped to fresh 
+highs. 
+ 
+ 
+
+ 
+With the government saying nothing and the labs saying less, it fell to Wall Street to fill the void, 
+and by Friday morning no fewer than six desks had done so. The most important line in the 
+whole pile comes from Morgan Stanley's digital asset team, whose note "Trust, but Upgrade: 
+What the NSA Warning Means for Bitcoin" (available to pro subs) concludes that the advisory 
+changed the urgency and left the odds about where they were. As the bank's digital asset team 
+put it: 
+We believe the probability of quantum computers and/or AI being able to crack Bitcoin is 
+probably not meaningfully higher than it was before, but long-term concerns have been brought 
+to the forefront, which we discuss below. 
+In other words, the risk is the same one the bank was writing about in August; what changed is 
+that someone official put it on a clock. Well, maybe. Because the other five desks don't all 
+agree, and where they disagree is where the trade is. 
+ 
+So What Did The Labs Actually Find? 
+Nobody outside a SCIF knows, which hasn't stopped anyone, correction - everyone, from 
+guessing. 
+ 
+
+ 
+The calm camp is led by Morgan Stanley: Anthropic's Nov. 30 lattice papers (the ones that sent 
+bitcoin to $58K before it turned out nothing was broken) target the math behind post-quantum 
+standards, which bitcoin doesn't use. The established threat to bitcoin is Shor's algorithm 
+running on a machine that can derive a private key from a public one, and Google's March 
+estimate (which we covered at the time) put that at fewer than 500,000 physical qubits, a 20-fold 
+cut from prior estimates and still far beyond anything that exists. The bank's own semiconductor 
+team sees vendor roadmaps clustering around 2029-30 for early fault-tolerant machines, with a 
+bitcoin-cracking machine a harder milestone with no reliable date. 
+The worried camp reads the same two government statements and gets somewhere less 
+comfortable. Canaccord's Luke Morison, who on Monday dismissed the lattice papers as having 
+little bearing on security budgets, reasoned: 
+Nobody tells you to migrate to an algorithm they've just found a hole in, so if the government's 
+answer is to get to the post-quantum standards faster, the problem most likely sits in today's 
+public-key cryptography (RSA and elliptic-curve) and not in ML-KEM. The statement also 
+describes the AI findings as a threat alongside quantum computing rather than part of it, and 
+Prince floated "post-AI" as possibly the better label. 
+Translation: if the cure is post-quantum math, the disease is probably in RSA or elliptic-curve, 
+and elliptic-curve is what signs every bitcoin transaction. Canaccord's working guess is a 
+meaningful improvement in attacks on one or both, reported privately by more than one lab, and 
+severe enough to pull the timeline forward without amounting to a working break. 
+Cantor's crypto team goes a step further and flags what it calls the bad news: the same AI math 
+that produced the lattice work may open classical, non-quantum attacks that could land well 
+before any quantum computer does. It notes that Ethereum Foundation researcher Justin Drake 
+asserted on Thursday that an improved classical attack on the elliptic-curve discrete log exists, 
+citing no source. Cantor could find no confirmation, and neither can we. 
+Bernstein splits the difference: legacy encryption will probably be broken within 3+ years, 
+"maybe less", as better math lowers the bar for quantum hardware, though the bank sees no 
+evidence the latest scare stems from a classical breakthrough. And Stifel, whose note borrows 
+its title from the Cloudflare CEO's now-famous "this is no longer a drill" post, shrugs that some 
+(older?) cryptography is likely weaker than understood and the industry is still guessing at 
+scope. 
+For the record, the same CEO whose company gives post-quantum encryption away for free 
+followed up with a blog post on how customers can use Cloudflare to make the transition. We 
+noticed. 
+ 
+
+ 
+Seven Places Where The Street Can't Agree 
+Strip out the throat-clearing and the six notes disagree on seven things, which we have lined up 
+below. Some are matters of opinion. At least two are matters of fact that one side simply has 
+wrong (or stale). 
+ 
+Three of these deserve a closer look. 
+●​ How much bitcoin is exposed. Morgan Stanley and Cantor both lead with roughly 7 
+million BTC, about 35% of supply, sitting in addresses with visible public keys. Compass 
+Point's Ed Engel starts from the other end: 66% of supply is already quantum-resistant, 
+most of the vulnerable remainder belongs to exchanges that can move it in an afternoon, 
+and the hard core is the 1.7 million Satoshi-era coins nobody can move. Same data, very 
+different headline. We drill into that math in a post to follow shortly. 
+●​ When Ethereum is ready. Morgan Stanley says 2029. Compass says 2029, maybe 2028. 
+Cantor says the Ethereum Foundation pulled its goal to end-2027 within the past 48 
+hours. When three notes published within a day of each other disagree by two years on 
+a date, the date is probably moving faster than the research. 
+●​ Whether bitcoin can do this at all. A bank can mandate an upgrade; bitcoin can't. Morgan 
+Stanley reminds readers that Taproot, an uncontroversial change, took nearly four years 
+from proposal to activation, and a contested one could split the chain and force 
+exchanges, custodians and ETF issuers to pick a side. Compass and Cantor counter 
+that the fix is already written and that a 16% drawdown is precisely the kind of nudge 
+bitcoin's governance needs. 
+ 
+
+ 
+The market has its own view. From Wednesday morning through Thursday evening, Zcash, 
+which proposed its quantum fix on Thursday, gained 18%. Bitcoin, which has proposals and no 
+date, lost 10%. Everything with a stated target sits in a tight pack in between. 
+ 
+Morgan Stanley's Three Roads 
+So where does bitcoin go from here? Morgan Stanley offers three paths, and the base case is 
+the least satisfying of the lot. 
+ 
+In the benign case, independent experts establish that whatever the labs found has no practical 
+bearing on bitcoin's signatures, the price bounces, and macro takes over again, which, as the 
+ 
+
+ 
+bank laid out in its "Bruised, Not Broken" outlook(also available to pro subs), means ETF flows 
+and a Fed that is about to hike. In the adverse case, someone shows a bitcoin key can be 
+recovered with attainable resources in a relevant timeframe, and the repricing gets much 
+sharper. 
+The base case is ambiguity: the affected systems stay classified, no attack on bitcoin emerges, 
+and the uncertainty simply sits on the price. That fits a market that had already bled $4.2 billion 
+from spot ETFs in the ten sessions before the advisory and saw more than $2 billion of 
+leveraged positions liquidated in 24 hours. Compass reaches the same place from the other 
+direction: until the NSA names the scheme (if it ever does), bitcoin's vulnerability is impossible 
+to disprove. 
+A risk that can't be disproved is the worst kind for an asset whose entire pitch is that the math is 
+the safe part. It is also, we would note, the best kind for anyone selling the cure. 
+"Overdone"... And That's From The Bulls 
+Which brings us to the other side of the trade. While bitcoin puked, the cybersecurity complex 
+ripped: Canaccord has Cloudflare (NET) up 29%, Palo Alto (PANW) up 28% and Zscaler (ZS) 
+up 26% since the Nov. 27 close, against 15% for the HACK ETF and all of 3% for Check Point 
+(CHKP). 
+ 
+ 
+
+ 
+Stifel sees a board-level tailwind running through 2027, with certificate management, edge 
+networks and network security the direct beneficiaries. Canaccord frames it as a share-shift 
+story: if AI keeps finding holes in decades-old cryptography, the post-quantum standards won't 
+be the last migration, and anything that can swap algorithms centrally (cloud platforms) wins at 
+the expense of anything that has to be upgraded box by box (firewalls and legacy VPN). 
+Morgan Stanley's cyber team, in a second note titled "Post-Quantum Readiness Comes Into 
+Focus"(also available to pro subs), is more careful. The bank's base case had cyber growth 
+accelerating from about 15% to 23% over two years. With PANW and CrowdStrike (CRWD) up 
+more than 30% on the week, the market is now building in the bull case of 33%, a scenario 
+whose closest proxy, in the bank's own exhibit, is labeled "Crypto". 
+ 
+
+ 
+ 
+The catch, by Morgan Stanley's own admission: in many cases the move to post-quantum 
+happens through a software update, with little cost to the end customer. The bank's back of the 
+envelope math on a firewall refresh gets to a big number only if the replacement cycle 
+ 
+
+ 
+compresses hard. At the usual five years, the uplift to the 2026 hardware market is 12%; it takes 
+a three-year cycle to get to 86%. 
+ 
+And then there is Bernstein, which went looking for the revenue and came back mostly 
+empty-handed. Analyst Peter Weed did not mince words: 
+We hate to rain on the parade, but we don't believe most cybersecurity vendors will see large 
+benefit from the latest worries around quantum's (future) potential to crack traditional RSA 
+2048-style encryption. 
+The argument is simple, and probably right. Encryption is open source and customers expect it 
+for free. Palo Alto and Fortinet (FTNT) shipped post-quantum support in 2023, Cloudflare 
+started in 2022, Verizon in 2021. The actual work is finding and patching the gaps, which lands 
+on IT teams already buried under this year's patching backlog. Bernstein's price targets on the 
+group sit 17% to 36% below Thursday's close for five of the six pure plays it covers. 
+ 
+ 
+
+ 
+Even the quantum stocks, the supposed villains of the piece, can't get much out of it. Cantor's 
+quantum team notes the names it covers are still down about 18% this quarter and 40% this 
+year after the week's bounce, that the issues in the NSA advisory were well known in the 
+industry, and that hardware executives still point to 2029. A machine that needs three more 
+years to exist is hard to blame for this week. 
+The Scare Is The Product 
+Put the six notes side by side and a pattern emerges. The firms closest to crypto (Morgan 
+Stanley's digital assets team, Compass, Cantor) all conclude the near-term risk to bitcoin is little 
+changed and the fix is a matter of will. The firms closest to cyber split between those who see a 
+tailwind and the one that checked whether anyone gets paid for it. The only people who know 
+what was found are the ones who can't say, and the loudest voice in the room sells the remedy. 
+We have been here before. When Google's quantum team cut its qubit estimate in March, we 
+observed that its marketing department had done a number with the "bitcoin encryption hack". 
+When Bernstein argued in April that bitcoin had already priced in quantum risk, it turned out 
+there was a little more pricing left to do. And as far back as May 2021 we were asking what a 
+commercial quantum computer by 2029 would do to bitcoin. The date hasn't moved. The 
+marketing budget has. 
+Of Morgan Stanley's three roads, ambiguity is the one we would bet on too, with one 
+amendment. Ambiguity cuts both ways: it caps bitcoin until someone credible says the 
+signatures are fine, and it props up a cyber rally that Bernstein and Morgan Stanley's own cyber 
+team both think has run ahead of the revenue. One of those two trades is wrong, and it is 
+probably the one that needs a customer to write a check. 
+Then again, bitcoin's developers have promised a plan by the end of January. Taproot took four 
+years. 
+Much more in the full Morgan Stanley "Trust, but Upgrade: What the NSA Warning Means for 
+Bitcoin" note, the bank's "Post-Quantum Readiness Comes Into Focus" and its "Bruised, Not 
+Broken" 2027 crypto outlook, all available to pro subs. 
+ 
+ 
+ 
+ 
