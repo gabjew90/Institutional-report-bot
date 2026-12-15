@@ -273,13 +273,23 @@ def problems(md: str, meta: dict) -> list[str]:
     return out
 
 
-def to_insights(md: str) -> tuple[str, str]:
+# Said by code on a morning no research arrived and the edition is written
+# from what earlier ones did not use (2026-12-15). The light pulse said so
+# on such a morning, and the fuller edition must not hide it.
+BACKLOG_LINE = ("*No new bank research arrived this morning. The research below arrived over the past two weeks and "
+                "was not used in earlier editions.*")
+
+
+def to_insights(md: str, meta: dict | None = None) -> tuple[str, str]:
     """(headline line, INSIGHTS section) in production's draft format."""
     headline = md.lstrip().splitlines()[0].strip()
     secs = _sections(md)
     main = next(v for k, v in secs.items() if re.fullmatch(r"(2\. )?THE MAIN EVENT", k))
     briefs = next(v for k, v in secs.items() if re.fullmatch(r"(3\. )?BRIEFS", k))
     themes = _themes(main) + _themes(briefs)[:MAX_BRIEFS]
+    if ((meta or {}).get("pack") or {}).get("from_backlog"):
+        title, _, text = themes[0].partition("\n")
+        themes[0] = f"{title}\n\n{BACKLOG_LINE}\n\n{text.strip()}"
     return headline, INSIGHTS_HEADER + "\n\n" + "\n\n".join(themes) + "\n"
 
 
@@ -359,7 +369,7 @@ def main(argv=None) -> int:
                 why = "not usable: " + "; ".join(bad)
         if why:
             return _miss_day(a.date, why, body_path, headline_path)
-        headline, insights = to_insights(md)
+        headline, insights = to_insights(md, meta)
         with open(body_path, "w", encoding="utf-8") as fh:
             fh.write(insights)
         with open(headline_path, "w", encoding="utf-8") as fh:

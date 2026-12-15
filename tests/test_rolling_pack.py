@@ -446,3 +446,28 @@ def test_the_editor_can_decline_and_prose_is_not_a_refusal():
     assert declined("**NO EDITION**\n") == "no reason given"
     assert declined("# No edition of this rally is like the last\n\n## 2. THE MAIN EVENT\n") is None
     assert declined("") is None and declined("I could not read the pack.") is None
+
+
+def test_a_note_is_titled_by_its_text_and_not_by_its_file_name(tree):
+    quotes = tree.note(1, "GS", "Broadcom review")
+    tree.put(f"source-text/{MON}/1.meta.json", {"pdf_file_id": 1, "source": "GS", "title": "FX Trader Call",
+                                                "note_date": MON, "file_name": "FX Trader Call.pdf"})
+    md = tree.pack(TUE)["md"]
+    assert quotes and "Broadcom review" in md and "FX Trader Call" not in md
+
+
+def test_an_edition_from_the_backlog_says_so(tree, tmp_path):
+    md = "# H\n\n## 2. THE MAIN EVENT\n\n### M\n\nText.\n\n## 3. BRIEFS\n\n### A\n\nA.\n\n### B\n\nB.\n"
+    plain = O.to_insights(md, {"pack": {"from_backlog": False}})[1]
+    assert plain == O.to_insights(md)[1] and O.BACKLOG_LINE not in plain
+    said = O.to_insights(md, {"pack": {"from_backlog": True}})[1]
+    assert said.replace(O.BACKLOG_LINE + "\n\n", "") == plain and said.index("### M") < said.index(O.BACKLOG_LINE)
+    # the packer's word reaches the edition's meta
+    import subprocess
+    import sys
+    for name, text in (("raw", md), ("pack", json.dumps({"from_backlog": True})), ("prompt", "p")):
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    subprocess.run([sys.executable, "scripts/pilot_finalize_edit.py", "--raw", str(tmp_path / "raw"), "--out",
+                    str(tmp_path / "o.md"), "--meta", str(tmp_path / "m.json"), "--model", "m", "--prompt",
+                    str(tmp_path / "prompt"), "--pack", str(tmp_path / "pack")], check=True)
+    assert json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))["pack"]["from_backlog"] is True

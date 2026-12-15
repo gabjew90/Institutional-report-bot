@@ -5221,3 +5221,15 @@ Owner approved a narrow program of five stages after an architecture review: bac
 **Stage 4, deletions.** The Opus ingestion bridge (off since the Claude lane took HIGH notes) with its four jobs, six database helpers and settings, and three /ask guards with no firing since 11-14. About 1,760 lines.
 
 **Seen and not changed.** The bot's Dropbox account is over its quota (2,313 of 2,048 MB). In the comparison the model gave SPY's gain over a stated close as 1.52% where the two prices give 0.8% (a dividend-adjusted return beside an unadjusted price is the likely cause, not checked), and called two dots "two rate cuts".
+
+## 2026-12-15: what HIGH, MEDIUM and LOW decide, and MEDIUM in the editor's pack
+
+**The labels, measured.** 60 random notes a label from the 12-08 and 12-15 uploads, read blind by two reviewers (Claude models, first 3,400 characters): useful to an edition HIGH 92%, MEDIUM 50%, LOW 12%; strong enough to lead 50%, 7%, 0%. Triage stays as it is. The loss was at the Omnipulse body, the one place that took HIGH alone, and HIGH evidence ran out by the third morning after an upload.
+
+**The rehearsal.** One third-morning edition, as 12-11 would have been: 24 HIGH and 182 MEDIUM notes, 292,489 characters, 9 minutes with one re-ask, 46 card citations, nothing dropped. 35 of the 46 cite MEDIUM notes. The pulse sent that day said no new research had come in. Read against the cited cards: no wrong figure, one overstatement (UBS's "in decades" became "on record"). Four of six themes were in no recent edition. The oil theme opened on a December 1 jump on a morning oil was falling, and half the gold theme had run on 12-09. An independent reader preferred it to the light pulse at 65% and would have cut those two. Enabled on that, narrowly. The weekly Claude figure moved from 76% to 77% across the run and this session's own work.
+
+**Watch, do not tune.** Third and fourth mornings after an upload: stale market context beside the RECAP, and themes repeated from the last edition. If several in a row read that way, the answer is `MEDIUM_FILL = False`.
+
+**Showing twice retires evidence nobody picked.** In the rehearsal's state 25% of HIGH items had been shown twice and not picked, 67% had aged out and 2% were cited. The retired ones are mostly forecasts. No consequential loss has been shown in production yet (one edition recorded), so the rule stands.
+
+**Wrong contents in the 12-15 upload.** At least 150 files in Dropbox hold another report than their name says (four downloaded again to confirm). From the text: bank, title, tickers, figures, rating. From the uploader: the note's date (its day folder) and, when a document never names its issuer, the bank (the folder). About ten notes got a wrong bank that way, five of them HIGH or MEDIUM. Byte-level duplicate detection misses copies that differ by a few bytes; the editor's pack catches them by passage. Bank counts in the classic pulse's themes can rise by one or two for such a copy. The earnings consensus comes from Yahoo and is not touched. The editor's pack now titles a note from its text.

@@ -153,6 +153,9 @@ def load_note(root: str, meta_path: str) -> dict:
     analysis = _json(os.path.join(root, ANALYSES_SUBDIR, arrived, f"{nid}.json")) or {}
     a = analysis.get("analysis") or {}
     note["type"] = a.get("report_type") or ""
+    # the title the document carries, not its file name: 150 files of the
+    # 12-15 upload held another report than the one they were named for
+    note["title"] = a.get("title") or note["title"]
     doc = _json(os.path.join(root, CARDS_SUBDIR, arrived, f"{nid}.json"))
     if doc and doc.get("cards"):
         note.update(tier=doc.get("reader_tier") or "reader", brief=doc.get("brief") or "")
