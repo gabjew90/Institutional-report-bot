@@ -403,6 +403,7 @@ def main() -> int:
     ap.add_argument("--reask-out")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--drop-failed", action="store_true")
+    ap.add_argument("--coverage-out", help="the edition's manifest: what it was shown and what it cites")
     a = ap.parse_args()
     with open(a.shadow_md, encoding="utf-8") as fh:
         md = fh.read()
@@ -436,6 +437,17 @@ def main() -> int:
     if a.stripped_out:
         with open(a.stripped_out, "w", encoding="utf-8") as fh:
             fh.write(strip_markers(out_md))
+    if a.coverage_out:
+        # from the text after the drop: a dropped sentence used nothing
+        try:
+            from scripts.omnipulse_body import MAX_BRIEFS
+            from scripts.pilot_evidence import coverage
+            manifest = {"edition": os.path.basename(a.coverage_out).split(".")[0],
+                        "accounting": pack.get("accounting"), "notes": coverage(pack, out_md, MAX_BRIEFS)}
+            with open(a.coverage_out, "w", encoding="utf-8") as fh:
+                json.dump(manifest, fh, separators=(",", ":"))
+        except Exception as e:                                       # noqa: BLE001
+            print(f"coverage manifest failed: {type(e).__name__}: {e}", file=sys.stderr)
     print(f"citations: {res['card_citations']} card / {res['brief_citations']} brief, "
           f"{len(res['failures'])} failure(s), "
           f"edge-quintile share {res['edge_quintile_share']:.0%}")

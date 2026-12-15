@@ -177,6 +177,7 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
         _init_schema(conn)
         _migrate_drop_unique_constraints(conn)
         _migrate_add_extraction_source(conn)
+        _migrate_add_content_hash(conn)
         _migrate_add_lean_prev_seen(conn)
         try:
             _migrate_pdf_query_surface(conn)
@@ -455,6 +456,21 @@ def _init_schema(conn: sqlite3.Connection) -> None:
             FOREIGN KEY (pdf_file_id) REFERENCES pdf_files(id)
         );
         CREATE INDEX IF NOT EXISTS idx_bridge_status ON bridge_ingestion_state(status);
+
+        -- What each POSTED edition used of each HIGH note (2026-12-15,
+        -- report/research_coverage.py). outcome: 'cited' or 'shown' (it was
+        -- in the editor's pack and no posted theme cites it, which is not
+        -- the same as having been weighed). refs holds the evidence items.
+        -- Every other state (awaiting, failed, deferred, expired) is
+        -- derived from the existing records and never stored.
+        CREATE TABLE IF NOT EXISTS research_coverage (
+            pdf_file_id INTEGER NOT NULL,
+            edition TEXT NOT NULL,
+            outcome TEXT NOT NULL,
+            refs TEXT NOT NULL,
+            recorded_at TEXT NOT NULL DEFAULT (datetime('now')),
+            PRIMARY KEY (pdf_file_id, edition)
+        );
         CREATE INDEX IF NOT EXISTS idx_bridge_queued_at ON bridge_ingestion_state(queued_at);
 
         -- Persistent /reanalyze job state. The Discord interaction handler
@@ -1274,6 +1290,17 @@ def _migrate_add_lean_prev_seen(conn: sqlite3.Connection) -> None:
         conn.commit()
 
 
+def _migrate_add_content_hash(conn: sqlite3.Connection) -> None:
+    """pdf_files.content_hash (2026-12-15): Dropbox's own hash of the bytes,
+    so the same file uploaded under a second name is not new research."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(pdf_files)")}
+    if "content_hash" not in cols:
+        conn.execute("ALTER TABLE pdf_files ADD COLUMN content_hash TEXT")
+        conn.commit()
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_pdf_files_content_hash ON pdf_files(content_hash)")
+    conn.commit()
+
+
 def _migrate_add_extraction_source(conn: sqlite3.Connection) -> None:
     """Add extraction_source column to analyst_trades (2026-06-02).
 
@@ -1856,6 +1883,7 @@ from db_parts.chat import (  # noqa: E402,F401
     upsert_user_profile,
 )
 from db_parts.pdf import (  # noqa: E402,F401
+    find_same_file,
     recently_covered_tickers,
     research_for_ticker,
     conference_sessions_for_date,
@@ -1915,6 +1943,9 @@ from db_parts.pdf import (  # noqa: E402,F401
     watchdog_already_alerted,
 )
 from db_parts.pulse import (  # noqa: E402,F401
+    covered_editions,
+    recent_daily_reports,
+    record_research_coverage,
     calendar_already_posted,
     count_recent_reversals,
     daily_pulse_delivered_on,

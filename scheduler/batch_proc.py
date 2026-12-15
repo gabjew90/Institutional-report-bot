@@ -54,6 +54,7 @@ BATCH_JOB_IDS = frozenset({
     "ask_outcome_read",
     "ask_outcome_read_startup",
     "db_backup",
+    "research_coverage",
 })
 # Per-process housekeeping both processes run.
 SHARED_JOB_IDS = frozenset({"malloc_trim"})

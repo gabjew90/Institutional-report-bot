@@ -171,6 +171,7 @@ def list_new_files(folder_path: str | None = None) -> tuple[list[DropboxFileEntr
                     rev=entry.rev,
                     size=entry.size,
                     server_modified=modified,
+                    content_hash=getattr(entry, "content_hash", None),
                 ))
         if not result.has_more:
             break
@@ -268,6 +269,18 @@ def poll_and_download() -> list[dict]:
                              and entry.rev != existing.get("dropbox_rev")):
             continue
 
+        # The same bytes under another name are not new research: a row
+        # keeps the path known, and nothing analyses it again.
+        twin = None if existing else db.find_same_file(entry.content_hash)
+        if twin:
+            pdf_id = db.insert_pdf_file(
+                dropbox_path=entry.path, file_name=entry.name, local_path="", dropbox_rev=entry.rev,
+                file_size_bytes=entry.size, dropbox_modified_at=entry.server_modified, status="DUPLICATE",
+                content_hash=entry.content_hash)
+            db.log_event(pdf_id, "download", "skipped", f"same file as {twin}")
+            log.info(f"Duplicate upload: {entry.name} is the same file as id={twin}")
+            continue
+
         # Download
         safe_name = entry.name.replace("/", "_")
         local_path = Path(settings.pdf_download_dir) / safe_name
@@ -310,6 +323,7 @@ def poll_and_download() -> list[dict]:
                 dropbox_rev=entry.rev,
                 file_size_bytes=entry.size,
                 dropbox_modified_at=entry.server_modified,
+                content_hash=entry.content_hash,
             )
             db.log_event(pdf_id, "download", "completed", f"Size: {entry.size} bytes")
             downloaded.append(db.get_pdf_by_path(entry.path))

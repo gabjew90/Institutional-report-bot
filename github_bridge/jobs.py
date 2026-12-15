@@ -377,6 +377,23 @@ def _parse_frontmatter(markdown: str) -> tuple[dict, str]:
     return meta, body
 
 
+async def _already_posted(bot, channel, embeds: list) -> bool:
+    """Every embed of this pulse is already in the channel. The DB row is
+    written after Discord takes the pulse, so a worker that died in between
+    finds the file still pending and would post it a second time. A partly
+    posted pulse is not "already posted": it is sent again, as before."""
+    try:
+        wanted = [(getattr(e, "title", None) or "", (getattr(e, "description", None) or "").strip()) for e in embeds]
+        seen = set()
+        async for m in channel.history(limit=len(embeds) * 4 + 20):
+            if bot.user is not None and m.author.id == bot.user.id:
+                seen.update((e.title or "", (e.description or "").strip()) for e in m.embeds)
+        return bool(wanted) and all(w in seen for w in wanted)
+    except Exception as e:
+        log.info(f"Bridge: could not look for an earlier post in {getattr(channel, 'id', '?')}: {e}")
+        return False
+
+
 async def _light_day_ping(meta: dict, name: str) -> None:
     """One ops page when a light pulse posts (spec 2026-09-29): the
     Omnipulse did not land and the reader got RECAP and WATCH around a
@@ -886,6 +903,11 @@ async def _process_one_pulse(bot, item: dict[str, Any]) -> None:
                     log.warning(f"Bridge: {msg}")
                     per_channel_errors.append(msg)
                     continue
+                if not _is_test_fire and await _already_posted(bot, channel, embeds):
+                    # posted whole by a process that died before the DB row
+                    channels_sent += 1
+                    log.warning(f"Bridge: {name} is already in channel {cid}: not posted again")
+                    continue
                 result = await send_embeds_detailed(
                     channel, embeds, leading_content=leading_content,
                 )
@@ -973,6 +995,12 @@ async def _process_one_pulse(bot, item: dict[str, Any]) -> None:
             output_tokens=output_tokens,
         )
         db.mark_report_sent(report_id)
+
+        # The pulse is out: record what it used. Never raises, and the
+        # 15-minute job repeats it if this process dies here.
+        if not _is_test_fire:
+            from report import research_coverage
+            await asyncio.to_thread(research_coverage.reconcile)
 
         # Residual-morning owner page (owner call 2026-08-28, option
         # B): the pulse just shipped CLEAN despite hard findings that

@@ -708,6 +708,18 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
         max_instances=1,
         misfire_grace_time=3600,
     )
+    # What each posted edition used (report/research_coverage.py). The
+    # bridge runs it right after a post. This run repairs whatever a
+    # restart between the post and the record left out.
+    if settings.github_token:
+        scheduler.add_job(
+            _research_coverage_job,
+            trigger=IntervalTrigger(minutes=15),
+            id="research_coverage",
+            name="Research coverage: posted editions against recorded ones",
+            max_instances=1,
+            misfire_grace_time=600,
+        )
     # A proven copy outside Railway every night (scripts/db_backup.py,
     # 2026-12-15). The batch process makes it, and the bot process checks at
     # noon that a recent one exists, so a job that never ran is noticed.
@@ -2301,6 +2313,14 @@ async def _malloc_trim_job():
         memtrim.trim_and_log("periodic")
     except Exception as e:
         log.debug(f"malloc trim job: {e}")
+
+
+async def _research_coverage_job():
+    import asyncio as _asyncio
+    from report import research_coverage
+    res = await _asyncio.to_thread(research_coverage.reconcile)
+    if res.get("recorded") or res.get("published"):
+        log.info(f"research coverage: {res}")
 
 
 async def _db_backup_job():

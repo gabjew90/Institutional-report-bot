@@ -10,3 +10,4 @@ class DropboxFileEntry:
     rev: str
     size: int
     server_modified: str
+    content_hash: str | None = None    # Dropbox's own hash of the bytes

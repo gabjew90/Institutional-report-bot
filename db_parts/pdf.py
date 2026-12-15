@@ -35,6 +35,7 @@ def insert_pdf_file(
     file_size_bytes: int | None = None,
     dropbox_modified_at: str | None = None,
     status: str = "DOWNLOADED",
+    content_hash: str | None = None,
 ) -> int:
     """`status` param (2026-08-20): the watcher registers a FAILED row
     for a download that exhausted its retries, so the cursor can advance
@@ -44,13 +45,24 @@ def insert_pdf_file(
     cur = conn.execute(
         """INSERT OR IGNORE INTO pdf_files
            (dropbox_path, file_name, local_path, dropbox_rev, file_size_bytes,
-            dropbox_modified_at, downloaded_at, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            dropbox_modified_at, downloaded_at, status, content_hash)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (dropbox_path, file_name, local_path, dropbox_rev, file_size_bytes,
-         dropbox_modified_at, datetime.utcnow().isoformat(), status),
+         dropbox_modified_at, datetime.utcnow().isoformat(), status, content_hash),
     )
     conn.commit()
     return cur.lastrowid
+
+
+def find_same_file(content_hash: str | None) -> int | None:
+    """The first row holding exactly these bytes, unless it failed: a copy
+    of a file that never processed is worth trying."""
+    if not content_hash:
+        return None
+    row = _db.get_connection().execute(
+        "SELECT id FROM pdf_files WHERE content_hash = ? AND status NOT IN ('FAILED', 'DUPLICATE') ORDER BY id LIMIT 1",
+        (content_hash,)).fetchone()
+    return row[0] if row else None
 
 
 def mark_pdf_not_a_pdf(pdf_id: int, error_message: str, *, dropbox_rev: str | None,

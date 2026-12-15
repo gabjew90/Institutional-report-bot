@@ -218,6 +218,10 @@ async def process_single_pdf(pdf_data: dict, use_claude_lane: bool = True) -> Pd
                 full_text=full_text,
                 total_pages=len(pages),
                 dropbox_path=dropbox_path,
+                # filed by arrival, like the lane's: the editor counts a
+                # note's shelf life from the day it could first be read
+                date=datetime.utcnow().date().isoformat(),
+                analysis=asdict(analysis), model=settings.gemini_model,
             )
         except Exception as e:
             log.warning(f"pilot publish dispatch failed (non-fatal): {e}")

@@ -291,6 +291,7 @@ def build_pack(cards: list[dict], briefs: dict[str, dict]) -> tuple[str, dict]:
             "direction": c.get("direction"), "conviction": c.get("conviction"),
             "doc": doc_ids[_doc_key(c)], "file": c.get("_file"),
             "tier": c.get("_reader_tier"),
+            **({"key": c["_key"]} if c.get("_key") else {}),
         } for c in ordered},
         "docs": {did: {"key": k, **(briefs.get(k) or {})}
                  for k, did in doc_ids.items()},
@@ -363,6 +364,9 @@ def main() -> int:
               file=sys.stderr)
         return EXIT_STALLED
     cards = load_window(a.cards_root, a.date, a.days)
+    from scripts.pilot_evidence import item_key
+    for c in cards:
+        c["_key"] = item_key(c.get("anchor") or c.get("claim") or "")
     briefs = load_briefs(a.cards_root, a.date, a.days)
     md, meta = build_pack(cards, briefs)
     ids = doc_ids(a.cards_root, a.date, a.days)

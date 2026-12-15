@@ -39,6 +39,30 @@ def insert_daily_report(
     return cur.lastrowid
 
 
+def recent_daily_reports(since_date: str) -> list[dict]:
+    """Scheduled pulses posted since a date, newest first. A row is written
+    only after Discord took the pulse."""
+    rows = _db.get_connection().execute(
+        "SELECT id, report_date, created_at, report_json, report_markdown FROM daily_reports "
+        "WHERE report_type = 'daily' AND report_date >= ? ORDER BY id DESC", (since_date,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def record_research_coverage(rows: list[tuple[int, str, str, str]]) -> int:
+    """(pdf_file_id, edition, outcome, refs) rows, all or none. A row that
+    is there already stays."""
+    conn = _db.get_connection()
+    with conn:
+        cur = conn.executemany(
+            "INSERT INTO research_coverage (pdf_file_id, edition, outcome, refs) VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(pdf_file_id, edition) DO NOTHING", rows)
+    return max(0, cur.rowcount)
+
+
+def covered_editions() -> set[str]:
+    return {r[0] for r in _db.get_connection().execute("SELECT DISTINCT edition FROM research_coverage")}
+
+
 def find_sent_report_by_pending_file(pending_file: str) -> int | None:
     """Return the id of a daily_reports row already SENT to Discord for
     this bridge pending filename, or None.

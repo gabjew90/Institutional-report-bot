@@ -44,12 +44,27 @@ def _slug(title: str) -> str:
     return re.sub(r"-+", "-", s).strip("-")[:60].lower() or "untitled"
 
 
+def _file_analysis(pdf_file_id: int, date: str, priority: str, analysis: dict | None, model: str) -> None:
+    """A HIGH note's finished analysis where the lane files its own. A
+    record that is there already stays."""
+    if not analysis or priority != "high":
+        return
+    from github_bridge import client as gh
+    from scripts.pilot_analyze import ANALYSES
+    from scripts.pilot_config import PILOT_BRANCH, PILOT_ROOT
+    path = f"{PILOT_ROOT}/{ANALYSES}/{date}/{pdf_file_id}.json"
+    if not gh.get_file(path, ref=PILOT_BRANCH):
+        _put(path, json.dumps({"pdf_file_id": pdf_file_id, "model": model, "analysis": analysis}, default=str),
+             f"pilot: analysis {pdf_file_id} ({model})")
+
+
 def publish_high_document(*, pdf_file_id: int, file_name: str,
                           source: str, title: str, priority: str,
                           published_at: str | None,
                           full_text: str, total_pages: int = 0,
                           date: str | None = None,
-                          dropbox_path: str = "", lane: bool = False) -> bool:
+                          dropbox_path: str = "", lane: bool = False,
+                          analysis: dict | None = None, model: str = "") -> bool:
     """Commit one HIGH document's text + meta. True when published.
 
     `date` names the folder; by default it is the document's own date
@@ -57,6 +72,10 @@ def publish_high_document(*, pdf_file_id: int, file_name: str,
     date it will look for the analysis under (github_bridge/claude_lane.py)
     and `lane=True`, which marks the meta so the lane analyses a MEDIUM
     note in source-text-all/ (2026-10-27).
+
+    `analysis` is the finished analysis of a HIGH note the lane did not
+    read (Gemini's, around the pulse). It is filed where the lane files its
+    own, so the editor's evidence covers the note (scripts/pilot_evidence.py).
 
     Best-effort by contract: this runs inside the analysis pipeline
     and must never be able to fail an analysis. Every exit is a return,
@@ -89,6 +108,7 @@ def publish_high_document(*, pdf_file_id: int, file_name: str,
         # duplicate would be read twice and double-count in every
         # pilot metric.
         if gh.get_file(meta_path, ref=PILOT_BRANCH):
+            _file_analysis(pdf_file_id, date, pri, analysis, model)
             return False
 
         # NUL bytes survive PDF extraction in about 3% of documents, and
@@ -120,6 +140,7 @@ def publish_high_document(*, pdf_file_id: int, file_name: str,
             **({"lane": True} if lane else {}),
         }, indent=1),
             f"pilot: meta {pdf_file_id}")
+        _file_analysis(pdf_file_id, date, pri, analysis, model)
         log.info(f"pilot: published {pdf_file_id} ({source}) "
                  f"{len(text)} chars{' [truncated]' if truncated else ''}")
         return True

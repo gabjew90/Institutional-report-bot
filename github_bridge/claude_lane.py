@@ -707,9 +707,10 @@ async def _gemini_one(row: dict) -> bool:
         db.update_pdf_status(pdf_file_id, "PROCESSED")
         db.log_event(pdf_file_id, "process", "completed",
                      f"Gemini after Claude lane ({row.get('fallback_reason') or 'n/a'})")
-        if fresh and triage.priority == "high":
-            # A note triaged here was never published for the Omnipulse
-            # readers: the hand-off before triage writes outside their folder.
+        if triage.priority == "high":
+            # A note triaged here was never published for the Omnipulse (the
+            # hand-off before triage writes outside its folder), and one the
+            # lane gave up on has its text there and no analysis.
             try:
                 from github_bridge.pilot_publish import publish_high_document
                 await asyncio.to_thread(
@@ -717,7 +718,8 @@ async def _gemini_one(row: dict) -> bool:
                     source=triage.source, title=title_from_file_name(file_name), priority="high",
                     published_at=None, full_text=extraction.full_text,
                     total_pages=extraction.total_pages, date=_date_of(row["bridge_filename"]),
-                    dropbox_path=row.get("dropbox_path") or "")
+                    dropbox_path=row.get("dropbox_path") or "",
+                    analysis=asdict(analysis), model=settings.gemini_model)
             except Exception as e:      # the note is stored: never fail it over the readers
                 log.warning(f"claude lane: {pdf_file_id} not published for the readers: {e}")
         _remove_local(row)

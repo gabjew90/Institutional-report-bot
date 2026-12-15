@@ -243,7 +243,8 @@ jobs:
           set +e
           python scripts/pilot_verify_citations.py "$OUTDIR/$EDIT_STEM.md" /tmp/ed/pack.json \
             --meta-out "$OUTDIR/$EDIT_STEM.meta.json" \
-            --stripped-out "$OUTDIR/$EDIT_STEM.clean.md" --final --drop-failed
+            --stripped-out "$OUTDIR/$EDIT_STEM.clean.md" --final --drop-failed \
+            --coverage-out "$OUTDIR/$EDIT_STEM.coverage.json"
           echo "pass 2 verifier exit: $?"
           set -e
 
