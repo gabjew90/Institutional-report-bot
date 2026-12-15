@@ -5053,3 +5053,52 @@ question.
 
 Registry: A1, A2, A3, F1 and F2 are fixed findings with tests, C1 and the purge report are covered. Open from
 run 17: A4, A5, A6, A7, F3.
+
+## 2026-12-14: quality audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z)
+
+Owner: "qa qc skill". A weekend and one market day: 13 /ask answers (3 in the football channel), 16 profiles,
+no print due (CPI was 12-10, PPI is 12-15), 1 calendar sheet and its X post. Nothing fixed. The owner picks.
+
+- **/ask, 10 answers: code 3, rule 3.** A1 (high): "is Wingstop more of a McDonald's type stock or more of a
+  cava type stock" was planned on CAVA alone. The patterns read the one lowercase symbol. The structured
+  reading named WING, MCD and CAVA, and `apply_stock_reading` took its fact and kept the patterns' ticker.
+  Cava's multiples were posted as a "Valuation" line that names no company. A2: the first draft answered the
+  question (Wingstop franchises like McDonald's and is priced like Cava). `absence_claims.check` read "rather
+  than direct store ownership" as a denied stake, the web-only retry was forced, and its answer was about
+  Cava. A3: after a 20% halt "the market reopens at 9:30 AM ET". The exchanges' filings (SR-NYSE-2026-43 and
+  its sister filings, September 2026) say 4:00 AM ET or later the next trading day. A4: a 0DTE question under
+  the halt answer was answered as a plain expiry question. A5: a SPAC price from the model's memory (right)
+  under a "Data: Yahoo" footer. The reading said corporate_event and the event search does not run on the
+  price-history shape. A6: a where-does-it-bottom answer in desk idiom with the unverified-figures hedge.
+- **Fantasy, 3 answers: code 2.** Every fact matched Sleeper (seeds and records through week 13, the 125.68 to
+  70.5 score, no player left for Monday night). F1: league odds posted on the Sunday evening of week 14 with
+  no line saying the week was in progress, and "100%" and "0%" where the records had settled nothing
+  (`_playoffs` does not use the clamp and the line `_path` has). F2: "what is losers bracket format" got a
+  general description. Sleeper's `losers_bracket` is not fetched by any topic.
+- **Profiles, 16: code 1.** By program, by `author_id`: 400 quoted lines, all the member's own. 278 tags, each
+  with a quote posted on the tag's date. 146 reply and after contexts, all the message replied to or the one
+  before. M1: a bullet built from two messages carries one date and one context, and in 17 of 278 bullets
+  the older message is from another day (up to two months earlier). Both nights' Claude drafts were kept (19
+  of 19). The counts in the Personality section were not recomputed by hand.
+- **Calendar, 1 sheet: no findings.** Posted 3:00:13 PM ET, X post a second later, lineup matches Nasdaq's
+  list for 12-15 (HEI, NDSN, WOR after the close, BHP refused again), image looked at.
+- **Process: 1.** P1: no research since 12-08 (1,081 PDFs that day, none from 12-09 to 12-14), so the pulses
+  of 12-10, 12-11 and 12-14 were light. Every market-day pulse posted with `gate_check: pass`.
+
+Figure check: 7 answers in the window carry market figures. Too few for the seeded draw of 30, so I checked
+all of them against the stored payloads and the web myself (no blind checker): 25 claims, 17 confirmed, 5
+mislabelled (Cava's multiples under a Wingstop question), 1 wrong (the 9:30 AM resumption), 2 not found (the
+$10 SPAC price for that deal, a 22x multiple for McDonald's).
+
+The room measure (`scripts/room_outcome_report.py`, 28 days to 12-14): 14.2% did not land overall against a
+target under 8%, 27.8% for a view on one stock (target under 20%), 13.0% for the league (target under 8%).
+The week of 12-07 read 20.2%. The judge has been Flash-Lite since 12-11, which flags more false alarms: of
+the 3 flagged in this window one was a joke about the question.
+
+Design note: A1, A5 and F2 are one gap. The reading names the subject and the fact, and the plan uses the
+patterns' ticker and runs on some shapes only. Proposed: on a stock request the reading's first ticker
+(listed, and named in the message by symbol or company name) is the plan's subject, a comparison fetches
+each named company, and a code-posted line always names its stock.
+
+Registry: A1, A2 and F1 are open findings with a failing test. A3, A5, F2 and M1 are unbuilt, A4 and A6 the
+model's, P1 process.

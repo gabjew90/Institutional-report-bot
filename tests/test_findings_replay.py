@@ -541,6 +541,56 @@ def test_will_i_get_to_first_place_is_not_a_list_of_every_teams_opponent():
     assert len(every) == 13 and "This ranks each team's opponents, not the standings." in every[0]
 
 
+# ---- audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z): recorded, not fixed ----
+
+@finding("audit18-A1-comparison-planned-on-the-wrong-stock", "audit run 18 A1 (12-14 15:19); room read: mocked",
+         status="open")
+def test_a_comparison_question_is_planned_on_the_stock_it_asks_about():
+    """"Is Wingstop more of a McDonald's type stock or more of a cava type
+    stock" was planned on CAVA alone. The patterns read the one lowercase
+    symbol. The reading named WING first, with MCD and CAVA, and the plan
+    took the reading's fact and kept the patterns' ticker. Cava's multiples
+    were posted as a "Valuation" line that names no company."""
+    q = "is Wingstop more of a McDonald\u2019s type stock or more of a cava type stock"
+    r = R.classify(q)
+    new = R.apply_stock_reading(r, q, _stock_reading("WING", "valuation", "view", tickers=["WING", "MCD", "CAVA"]))
+    # the stock the question is about is in the plan, with its own snapshot
+    assert "WING" in new.tickers
+    assert "WING" in [a.get("symbol") for a in _args(new, "lookup_ticker_snapshot")]
+
+
+@finding("audit18-A2-contrast-read-as-a-denial", "audit run 18 A2 (12-14 15:19)", status="open")
+def test_a_contrast_is_not_a_denial():
+    """The first draft answered the question. The denial check read "rather
+    than direct store ownership" as a denied stake, a web-only retry was
+    forced, and the retry's answer was about the other company."""
+    from discord_bot import absence_claims as A
+    draft = ("\u2192 **Business model:** Wingstop is a franchisor, running a near-100% franchised system where "
+             "revenue flows primarily from royalties and ad-fund fees rather than direct store ownership, whereas "
+             "Cava owns and operates almost all of its restaurants.")
+    assert not A.check(draft, "")[1]
+
+
+@finding("audit18-F1-league-odds-during-a-week-in-progress", "audit run 18 F1 (12-14 00:10); room read: mocked",
+         status="open")
+def test_league_odds_say_a_week_is_in_progress_and_what_is_not_settled():
+    """Asked on the Sunday evening of the last regular-season week: the
+    odds were through the week before, no line said the week being played
+    was not counted, and "100%" and "0%" were posted for teams whose
+    records had settled nothing (the one-team view says over 99% and
+    under 1% there, and says the week in progress is not counted)."""
+    from discord_bot import league_lines as L
+    res = _league_week_13("T03")
+    res["table"]["week_in_progress"] = 14
+    for t in res["table"]["teams"]:
+        t["playoff_odds"] = {"T03": 1.0, "T10": 0.0}.get(t["manager"], t["playoff_odds"])
+    lines = L.block_lines(res, "based on current standings who\u2019s projected to go to playoffs")
+    assert lines[0].startswith("\u2192 Playoff odds through week 13")
+    assert any("Week 14 is in progress and is not counted" in ln for ln in lines)
+    assert "**100%**" not in next(ln for ln in lines if "**T03**" in ln)
+    assert "**0%**" not in next(ln for ln in lines if "**T10**" in ln)
+
+
 COVERED = [
     ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "2026-12-13",
      "tests.test_calendar_data::test_with_no_feed_the_monday_sheet_reads_the_agencies_schedule"),
@@ -635,6 +685,33 @@ NO_CHECK = [
      "what a share cost net of the warrants sold with it: the event search posts the terms and says no page "
      "states a net price. An estimate of the warrant's value (an option model on the stock's own volatility) "
      "is not built: one incident"),
+    # audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z), recorded and not fixed: the owner picks
+    ("audit18-A3-halt-resumption-time", "audit run 18 A3 (12-14 21:43)", "open", "unbuilt",
+     "after a 20% market-wide halt 'trading remains frozen until the market reopens at 9:30 AM ET': the "
+     "exchanges' rule filings of September 2026 put the resumption at 4:00 AM ET or later on the next trading "
+     "day. The dated trading-hours list does not carry the halt rules, and a circuit-breaker question does "
+     "not get the block"),
+    ("audit18-A4-reply-read-without-its-scenario", "audit run 18 A4 (12-14 21:43)", "open", "model",
+     "'what happens to my 0DTE' under an answer about a market-wide halt was answered as a plain expiry "
+     "question ('the option is gone'), and the next member took it that puts cannot pay in a halt"),
+    ("audit18-A5-spac-price-from-memory", "audit run 18 A5 (12-14 18:54)", "open", "unbuilt",
+     "a past corporate event asked on a price-history route: the reading said corporate_event, the event "
+     "search runs on other shapes only, the model gave the SPAC price and sponsor from memory (both right) "
+     "and the footer credited the price feed for them"),
+    ("audit18-A6-levels-in-desk-idiom", "audit run 18 A6 (12-14 23:46)", "open", "model",
+     "a where-does-it-bottom question answered in desk idiom with levels of the model's own. The window's "
+     "low was in the price payload and not stated, and the unverified-figures hedge was posted under a "
+     "live quote"),
+    ("audit18-F2-losers-bracket-format", "audit run 18 F2 (12-14 14:20)", "open", "unbuilt",
+     "the league's own consolation bracket is in Sleeper's API and no topic of the league tool fetches it: "
+     "the format was described in general terms"),
+    ("audit18-M1-one-date-on-two-messages", "audit run 18 M1 (profiles of 12-14 and 12-15)", "open", "unbuilt",
+     "a profile bullet built from two messages carries one date and one reply context: in 17 of 278 bullets "
+     "the older message is from another day, up to two months earlier"),
+    ("audit18-P1-no-research-since-12-08", "audit run 18 P1", "open", "process",
+     "no research arrived from 12-09 to 12-14, so the pulses of 12-10, 12-11 and 12-14 were light"),
+    ("room-2026-12-14-joke-about-the-question", "room read 12-14 16:40", "fixed", "model",
+     "the reader's false alarm: a member joked about the question asked, not about the answer. Nothing to fix"),
     # audit run 16 rows not listed above
     ("audit16-A6-link-summary", "audit run 16 A6", "open", "unbuilt",
      "a link in the question is neither read by code nor refused, outside one site"),
@@ -706,7 +783,7 @@ def counts() -> dict:
            "fixed, pinned elsewhere": len(COVERED),
            "open, failing test written": sum(r["status"] == "open" for r in REGISTRY)}
     for kind in ("unbuilt", "model", "owner", "process"):
-        out[f"open, no check: {kind}"] = sum(n[3] == kind for n in NO_CHECK)
+        out[f"open, no check: {kind}"] = sum(n[3] == kind and n[2] == "open" for n in NO_CHECK)
     return out
 
 
