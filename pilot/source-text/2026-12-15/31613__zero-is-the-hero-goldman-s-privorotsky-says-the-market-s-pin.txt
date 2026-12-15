@@ -1,0 +1,194 @@
+ 
+Zero Is The Hero: Goldman's Privorotsky Says The 
+Market's Pining For A Poor Payrolls Print As 'Good 
+Is Bad' Again 
+ 
+BY TYLER DURDEN 
+FRIDAY, DEC 04, 2026 - 04:25 PM 
+Payrolls day is here, and somehow it's the third most interesting thing on the tape. 
+In the past 24 hours, bitcoin had its worst day since FTX on an AI-encryption scare that Big 
+Tech, Cloudflare and the NSA helped stoke (before the NSA hit the walkback button), the 
+Nasdaq somehow closed green anyway, and then, late Thursday, the Journal reported that 
+OpenAI's run-rate is stuck at $50 billion, about 20% below its own Q4 target. Nasdaq futures 
+promptly slid more than 2% overnight, and the KOSPI dropped about 5%. 
+Into that mess steps Goldman's Rich Privorotsky, whose morning "GS Basics" note (available to 
+pro subs) ties all three threads together with a theme we haven't seen anyone else on the Street 
+put a name on yet: the cyber tax. His conclusion is not pretty for anyone selling legacy software: 
+"To me, this is an implicit tax on corporates… disproportionately on smaller companies. 
+Surprised Russell didn't do worse." 
+Let's take it one thread at a time, and then get to why the market wants a payrolls print of 
+roughly... zero. 
+Is The Baton Passing... Or Is There Not Enough Revenue To Go 
+Around? 
+Start with the AI trade, which Privorotsky says is "back under pressure." The WSJ reported that 
+OpenAI's November figure is "nearly 20% lower than its internal outlook for the quarter," and the 
+Goldman trader lays out the two ways to read it: 
+"Bull case: the revenue baton is simply passing between frontier labs. Bear case: there aren't 
+enough revenues at the frontier to support all of them and their compute commitments." 
+ 
+
+ 
+Regular readers know where we stand. OpenAI is the anchor tenant of the entire AI buildout, 
+with roughly $750 billion of compute commitments against a $50 billion run-rate, and as we laid 
+out overnight, Anthropic eating its lunch is the problem for everyone who booked OpenAI as a 
+customer. A baton that passes from a company with $750 billion of promises to one that doesn't 
+need them is not much of a baton for Oracle, Nvidia or the neoclouds. 
+Then there's the "self-cheapening" problem, which Privorotsky flagged last week and which got 
+another data point overnight: China's MiniMax jumped as much as 48% after releasing its M4 
+model (before fading to +15%), claiming better inference efficiency on Huawei Ascend chips and 
+less dependence on HBM. 
+"Same point again… efficiency gains across software and hardware are compounding the 
+supply and availability of intelligence. More tokens per unit of compute. Good for adoption, more 
+complicated for the economics of supplying it." 
+Translation: the price of intelligence keeps falling faster than demand for it is growing, which is 
+exactly what the Ramp data showed when its co-CEO declared that AI's Jevons paradox broke. 
+ 
+And on Nvidia, Privorotsky found Trump's comments more telling than Jensen's actual 
+testimony: the president said Republicans should feel "free" to investigate and that he wants 
+"the total truth" to come out. Still supportive, "but feels a little more conditional than last week's 
+backing... Another small softening of the AI trade's underpinning." When the man who has been 
+Jensen's biggest booster starts talking about "the total truth," well, that is probably not the tone 
+Nvidia longs were hoping for. 
+ 
+
+ 
+Nothing Is Broken... But Nobody Wants To Hold The Tail 
+Which brings us to Thursday's encryption panic. Privorotsky starts by noting he tries "not to be a 
+doomer," but: 
+"When the NSA, frontier labs and hyperscalers tell you to urgently upgrade cryptography, I take 
+notice. The official message is no immediate, widespread threat. Cloudflare has nevertheless 
+brought forward full migration from 2029 to 2027. The published research does not demonstrate 
+a practical break of deployed cryptography, but AI is clearly changing the perceived timetable. 
+My concern is whether mathematical shortcuts could undermine existing systems without 
+waiting for a quantum computer… While developers will formalize post-quantum standards over 
+time, allocators will be hesitant to absorb open ended tail risk in the interim." 
+That last sentence is the key one for crypto. The facts haven't changed much since Monday, 
+when bitcoin first hit $58K on an "AI broke encryption" panic and it turned out nothing was 
+actually broken. The NSA itself spent Thursday evening walking back the scare: 
+But "probably fine" is not a pitch that works on allocators sitting on an asset whose entire value 
+proposition is that it can't be stolen. Bitcoin plunged as much as 14% to a two-year low on 
+Thursday, and still the Nasdaq finished green. Privorotsky calls that "remarkable," but warns not 
+to "make too light of that… there are real wealth and sentiment implications." His twist: "For AI, I 
+take this as another endorsement of the frontier's capabilities." Put differently, the models are 
+now good enough to scare the NSA, but not, apparently, good enough to hit OpenAI's revenue 
+targets. 
+The Cyber Tax: Software Pays, Banks Spend, Small Caps Suffer 
+Here is where the note gets really interesting. At first blush, Privorotsky sees the scare as 
+positive for hardware, and "potentially very negative for software," for two reasons: 
+"a.) the technology is becoming increasingly capable of disrupting all software products b.) while 
+cyber defense and AI spending threaten to absorb whatever discretionary IT budget remains. If 
+you're selling anything else, it might be challenging growing ARR. Add that to pricing pressure 
+and seat compression…very challenging for traditional software." 
+In other words, the software CFO's nightmare: the AI that's eating your product is also eating 
+your customer's budget. ARR was already under pressure from seat compression; now every 
+CIO has a mandate from the NSA to spend first on encryption. 
+ 
+
+ 
+But Privorotsky doesn't stop at the obvious trade. "The winners might not be the winners," he 
+writes, because if models become capable of undermining foundational cryptography, "how 
+freely can you release them?" The answer may be throttling: "Capabilities keep advancing, but 
+deployment gets constrained. That complicates the supposedly obvious hardware bull case." A 
+model too dangerous to release widely is a model that sells fewer tokens, which, given the 
+Ramp data above, is the last thing the labs need. 
+So who actually writes the checks? Privorotsky's list: 
+●​ Banks, which "would spend almost any price to prevent attacks that compromise 
+deposits or transaction integrity," with the big banks better placed than the regionals to 
+absorb the fixed costs ("see KRE yday"). 
+●​ Telecoms, exchanges and other critical infrastructure, where the hardware-vs-software 
+split "matters enormously… particularly where legacy equipment cannot be upgraded. 
+The NSA explicitly flags hardware replacement as a potential requirement." 
+●​ Cyber vendors, the obvious beneficiaries, "although it's still unclear which perceived 
+winners actually solve the problem." Privorotsky adds one more to watch: re-insurers 
+and those who sell cyber policies. 
+On the banks, he isn't alone. As Panmure Liberum's Joachim Klement put it on Thursday 
+morning: 
+And as BTIG's Jonathan Krinsky pointed out last night, the BKX/SPX ratio is already a hair 
+above a two-year low. Add a mandatory, open-ended security capex bill that falls hardest on the 
+smallest lenders, and it's hard to see what turns regionals around. Diversification at its finest: 
+the one tax everyone agrees on is the one nobody budgeted for. 
+Good Is Bad... Again 
+Then, almost as an afterthought ("Almost forgot this is happening today"), there's the November 
+jobs report. Consensus is looking for 90K after October's 165K blowout, which came in above 
+the highest Wall Street estimate and put the December hike right back on the table. 
+Privorotsky's version of the Goldilocks print is decidedly cold porridge: 
+"Market wants something soft enough to challenge further hikes without screaming recession. 
+Sweet spot probably near zero jobs and softer average earnings. A strong print reinforces the 
+overheating narrative: pre-committed aggressive AI capex showing up in backward looking data, 
+while equities are already looking through peak capex growth towards deceleration. Strong 
+ 
+
+ 
+data, more hawkish Fed, another headache for equities… remarkable how quickly 'good is bad' 
+again." 
+So the market is rooting for zero jobs. Nothing says "healthy economy" like that. And if Trump's 
+comment that Fed Chair Warsh told him the job numbers are projected at levels "that haven't 
+happened" turns out to mean strong, then the good-is-bad crowd is about to get exactly the 
+headache Privorotsky describes. 
+Systematic Sellers Have Almost Nothing Left To Sell 
+Now for the good news, such as it is. Privorotsky says the market "is trading as though we've 
+had a massive systematic deleveraging and HF nets are very light," and in a side-note he points 
+to the data showing that's exactly what happened. It comes from Goldman derivatives guru 
+Brian Garrett, whose chart of the day this week ("systematic unwind meets systematic rewind," 
+available to pro subs) shows that the three biggest systematic cohorts - CTAs, risk parity and vol 
+control - have sold roughly $270 billion of global equities in the past three months, one of the 
+largest unwinds in five years: 
+ 
+By cohort, per Garrett: CTAs sold 
+65 billion), vol control sold 
+206𝑏𝑖𝑙𝑙𝑖𝑜𝑛(𝑤𝑖𝑡ℎ𝑐𝑢𝑟𝑟𝑒𝑛𝑡𝑒𝑥𝑝𝑜𝑠𝑢𝑟𝑒𝑖𝑛𝑡ℎ𝑒0𝑡ℎ𝑝𝑒𝑟𝑐𝑒𝑛𝑡𝑖𝑙𝑒𝑜𝑣𝑒𝑟𝑜𝑛𝑒𝑦𝑒𝑎𝑟𝑎𝑡−
+$53.4 billion (5th percentile) and risk parity sold $14 billion (21st percentile). Which means, as 
+Garrett puts it, these strategies have "almost no incremental risk left to sell." 
+ 
+
+ 
+And given the "healing" in spot and vol, the cohort is set to buy back a big chunk. In an 
+up-moderate tape, Goldman's futures strats model +
+170 
+80𝑏𝑖𝑙𝑙𝑖𝑜𝑛𝑜𝑓𝑏𝑢𝑦𝑖𝑛𝑔𝑜𝑣𝑒𝑟𝑜𝑛𝑒𝑤𝑒𝑒𝑘𝑎𝑛𝑑+
+billion over one month, almost all of it from CTAs ($152 billion over the month). The CTA-only 
+"up big" demand is now near the top of its three-year range: 
+ 
+We flagged this setup on Monday, before the encryption scare hit: 
+Privorotsky agrees that equities shrugging off the crypto collapse "was objectively bullish," and 
+adds that the vol curve moving from inversion back into contango "has delivered the fattest part 
+of the vol slide, with scope for further systematic buying if stability holds." He even previews 
+what hedge funds will start positioning for in January: "AI capabilities accelerate / 'the frontier 
+eats the world'." 
+But here's the catch, and it's a big one. "As one famous investor once said to me, 'Positioning is 
+one thing, but you've got to be right.'" The rates impulse was already fading, and now the 
+cyclical impulse is turning back down: 
+"Optimistically, we're in a bit of a chop. The technical support requires prices to stay roughly 
+here. Another couple of percent lower in SPX and the gamma profile could look very different… 
+there goes your releveraging." 
+With NQ futures already down more than 2% overnight, "a couple of percent" is not exactly a 
+distant scenario. 
+ 
+
+ 
+A Stranglehold Only The Fed Can Break 
+Privorotsky closes on the dynamic that has defined the past two months, and the one we've 
+been hammering since last October, when we warned that the AI buildout runs on debt that 
+competes with Uncle Sam for the same duration buyers: 
+"Lets keep it simple, AI is a big debate and i think hard to see multiples expand. For everything 
+else, it's a massive 'over to you' to the Fed. The rates market increasingly feels like a reflection 
+of the AI growth trade. How far can equities run if every time AI gets going, rates price higher 
+real yields and less accommodation? It's a stranglehold. We need to break that equilibrium. Fed 
+next Wednesday, November CPI Thursday. We need convincing evidence that inflation is 
+peaking. If there is more capital, we can sustain capex for another year. If there isn't, the market 
+will be forced to make trade offs." 
+It's the same point BTIG's Krinsky made last night: every AI rebound gets repriced straight into 
+the 10Y, which puts a natural lid on the rally. So Goldman's trader and BTIG's technician agree: 
+the AI trade can recover, or yields can stay contained. Probably not both. 
+Could $170 billion of systematic buying and a near-zero payrolls print spark a Santa rally? 
+Maybe. But with the AI anchor tenant missing its own targets, the frontier labs telling corporate 
+America to rip out its encryption (and send the bill to software budgets and regional banks), and 
+a Fed hike next Wednesday that is fully priced, we think it's more likely that the "cyber tax" turns 
+out to be just the latest bill the AI buildout hands to everyone else. And "if there isn't" more 
+capital, as Privorotsky warns, the trade-offs start with whoever can least afford them. 
+We'll find out at 8:30am ET whether the market gets its near-zero sweet spot, or another 
+reminder that good is bad. 
+Much more in the full Goldman "GS Basics" note and Brian Garrett's "systematic unwind meets 
+systematic rewind" chart of the day, both available to pro subs. 
+ 
+ 
