@@ -331,5 +331,5 @@ def test_the_editor_workflow_ends_green_on_a_quiet_day():
     with open(".github/workflows/pilot-editor.yml", encoding="utf-8") as fh:
         wf = fh.read()
     assert "--unread /tmp/ed/unread.json --given-up /tmp/ed/given_up.json" in wf
-    quiet = wf.split('if [ "$PACK_RC" -eq 3 ]; then')[1].split("fi")[0]
+    quiet = wf.split('if [ "$PACK_RC" -eq 3 ]; then')[1].split('if [ "$PACK_RC" -eq 2 ]')[0]
     assert 'echo "cards=0"' in quiet and "exit 0" in quiet and "::error::" not in quiet

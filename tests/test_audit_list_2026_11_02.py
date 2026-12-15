@@ -243,7 +243,8 @@ def test_the_light_note_says_the_feed_is_down_when_polls_are_failing(tmp_path):
     (tmp_path / "ctx.json").write_text(json.dumps(
         {"today": "2026-11-02", "theme_map": {}, "no_new_research": True,
          "research_feed_down": True}), encoding="utf-8")
-    with patch.object(O, "ENABLED", True):
+    with patch.object(O, "ENABLED", True), \
+            patch.object(PD.Driver, "_run", lambda self, args: (3, "omnipulse: none")):
         assert d.gate_omnipulse("2026-11-02") == "LIGHT"
     body = (tmp_path / "omnipulse_body.md").read_text(encoding="utf-8")
     assert O.FEED_DOWN_NOTE in body and "No new bank research" not in body
