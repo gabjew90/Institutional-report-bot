@@ -1,19 +1,5 @@
 {
-"written_at": "2026-12-15T12:14:03Z",
+"written_at": "2026-12-15T12:19:03Z",
 "timeout_minutes": 120,
-"waiting": [
-{
-"id": 31605,
-"date": "2026-12-15",
-"priority": "untriaged",
-"deadline": "2026-12-15T14:02:45Z",
-"triage": true
-},
-{
-"id": 31584,
-"date": "2026-12-15",
-"priority": "medium",
-"deadline": "2026-12-15T14:03:50Z"
-}
-]
+"waiting": []
 }
