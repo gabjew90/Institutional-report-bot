@@ -1,0 +1,973 @@
+We visited 27 companies throughout the IT supply chain last week in Taiwan, 
+Korea, and Japan.  Our Top 10 high-level takeaways are listed below, and more 
+details from our company meetings are embedded within the body of this note: 
+#1: AI servers: Robust demand is expected to continue in 2027, with no signs of 
+slowing; suppliers expect growth in 2028.  Suppliers we met did not point to any 
+significant impact from recent US export control changes.  ASIC-based servers are 
+expected to significantly outgrow GPU-based servers in 2027. 
+#2: AI chip vendors: Nvidia’s Rubin Ultra appears on track for volume ramp in 2H27.  
+Suppliers noted strong traction for Broadcom and Mediatek TPU programs for 
+Google, as well as AMD’s GPU and CPU programs. 
+#3: Optical networking: Demand remains extremely strong, driven by significant 
+speed upgrades (transition to 800Gb and eventually 1.6T) and pricing uplift. 
+#4: Semi cap equipment: WFE expectations continue to increase with at least 30% 
+growth expected in 2027 and solid growth in 2028.  Spending is currently led by 
+DRAM and leading-edge logic; NAND and trailing-edge logic are improving. 
+#5: Semi test: Growth continues to be led by AI-driven applications, driven by ASIC, 
+memory, and GPU.  We expect stable market share dynamics in 2027. 
+#6: DRAM: Supply/demand is expected to tighten further in 2027.  Vendors have 
+confidence in pricing trends remaining higher YoY in each quarter of 2027. 
+#7: NAND: Supply/demand conditions remain tight, and this is expected to continue 
+in 2027.  Despite recent spot price declines, vendors expect contract prices to 
+remain higher YoY throughout 2027. 
+#8: HDD: The HDD market is expected to remain strong, with constrained supply.  
+Component vendors believe Toshiba’s ambition to grow volume and share is credible. 
+#9: PCs: Unit volumes in 2026 are expected to decline ~13%, and we expect 
+double-digit volume decline to extend into 2027 given input cost pressures. 
+#10: Smartphones: High-end units are solid, but low-end volumes are driving the 
+overall market lower, with unit declines possible in 2027 after a ~10% decline in 
+2026.
+James Schneider, Ph.D. 
++1(212)357-2929 | 
+jim.schneider@gs.com 
+Goldman Sachs & Co. LLC 
+Allen Chang 
++852-2978-2930 | 
+allen.k.chang@gs.com 
+Goldman Sachs (Asia) L.L.C. 
+Daiki Takayama 
++81(3)4587-9870 | 
+daiki.takayama@gs.com 
+Goldman Sachs Japan Co., Ltd. 
+Giuni Lee 
++65-6889-1025 | giuni.lee@gs.com 
+Goldman Sachs (Singapore) Pte 
+Shuhei Nakamura 
++81(3)4587-9932 | 
+shuhei.nakamura@gs.com 
+Goldman Sachs Japan Co., Ltd. 
+Verena Jeng 
++852-2978-1681 | verena.jeng@gs.com 
+Goldman Sachs (Asia) L.L.C. 
+Atsushi Ikeda 
++81(3)4587-9940 | 
+atsushi.ikeda@gs.com 
+Goldman Sachs Japan Co., Ltd. 
+Ryo Harada 
++81(3)4587-9865 | ryo.harada@gs.com 
+Goldman Sachs Japan Co., Ltd. 
+Ting Song 
++852-2978-6466 | ting.song@gs.com 
+Goldman Sachs (Asia) L.L.C. 
+Anmol Makkar 
++1(212)357-1366 | 
+anmol.makkar@gs.com 
+Goldman Sachs & Co. LLC 
+Kaho Otake 
++81(3)4587-7498 | kaho.otake@gs.com 
+Goldman Sachs Japan Co., Ltd. 
+Khalil Fenina 
++1(212)357-6392 | khalil.fenina@gs.com 
+Goldman Sachs & Co. LLC 
+Liana Wadhwani 
++1(212)357-3204 | 
+liana.wadhwani@gs.com 
+Goldman Sachs & Co. LLC 
+Marshall Wong 
++1(646)446-0222 | 
+marshall.wong@gs.com 
+Goldman Sachs & Co. LLC
+14 December 2026 | 5:00AM EST
+ 
+Goldman Sachs does and seeks to do business with companies covered in its research reports. As a result, investors 
+should be aware that the firm may have a conflict of interest that could affect the objectivity of this report. 
+Investors should consider this report as only a single factor in making their investment decision. For Reg AC 
+certification and other important disclosures, see the Disclosure Appendix, or go to 
+www.gs.com/research/hedge.html. Analysts employed by non-US affiliates are not registered/qualified as research 
+analysts with FINRA in the U.S. 
+Equity Research
+GLOBAL TECHNOLOGY 
+Top 10 Takeaways from our Asia Tech Tour — December 2026
+ 
+ 
+
+#1: AI servers: Robust demand expected to continue in 2027, with few 
+signs of slowing or BIS impact 
+AI server ODMs in Taiwan remain bullish on the level of AI server demand they expect 
+into 2027 and 2028.  Market expectations are for roughly 65k full rack system shipments 
+in 2026, with between 100k-120k, which translates to 50%-85% unit growth.  There was 
+also a general consensus among suppliers that AI server units are expected to growth in 
+the “high double digit” range again in 2027.  Although few ODMs have formally 
+commented on the direction of 2028 AI server volume shipments at this early stage, 
+almost all expressed strong confidence in YoY unit growth in 2028 relative to 2027.  
+Notably, rack shipment expectations among ODMs continue to lag reported GPU and 
+ASIC chip sales by 10-16 weeks in most cases, given assembly and extended testing 
+times required to ensure in-field reliability. 
+When asked about customer order behavior following the imposition of recent BIS 
+export control restrictions, none of the ODMs we met with indicated that they had seen 
+any customer impact.  However, we note that most of their customer exposure is tied to 
+US hyperscalers with some limited neocloud exposure. 
+With respect to general servers, 2027 is expected to be another growth year 
+(somewhere between 10%-15% unit growth) from ~20% unit expansion in 2026.  
+ 
+Exhibit 1: We expect the global server TAM to reach 
+$685bn/$1.1tn/$1.6tn in 2026/27/28 
+ -
+ 200,000
+ 400,000
+ 600,000
+ 800,000
+ 1,000,000
+ 1,200,000
+ 1,400,000
+ 1,600,000
+ 1,800,000
+2025
+2026E
+2027E
+2028E
+General servers
+AI servers
+General servers (new add)
+AI servers (new add)
+US$m
++0%
++31%
++45%
+Global server value TAM:
+General servers: +47% / +15% / +8% YoY in 2026-28E
+AI servers: +119% / +123% / +54% YoY in 2026-28E
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  2
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#2: AI chip vendors: Nvidia’s Rubin volume ramp on track starting in 
+4Q26, with stronger ASIC traction expected across the board in 2027 
+ODM module and system suppliers remain constructive on the growth prospects for 
+GPU-based server shipments, but are significantly more bullish on ASIC-based serves in 
+2027.  In most cases, growth in ASIC-based servers is expected to materially outgrow 
+GPU-based servers - partly as a result of a lower starting base in 2026, and partly as a 
+result of the ramp in new ASIC-based server programs in which the ODMs participate.  
+As a general observation, ODMs expect that ASIC-based solutions are likely to surpass 
+GPU-based shipments in the medium to long term.  Several vendors stated that they 
+expect ASIC-based server shipments to exceed 50% of unit market share in 2027 as 
+various programs (TPU v8, Trainium 3, and other solutions) ramp.  Nvidia’s VR200 
+solutions are expected to remain the dominant platform from a rack unit shipment 
+perspective in 2026, given a late-2027 production ramp for Rubin Ultra, along with 
+three-month system assembly and testing times.  Rubin Ultra is expected to see early 
+chip volume production starts beginning in 2H27, with full rack solutions on track to ship 
+significant volumes several months later.  AMD’s MI450 series products have already 
+seen early production in 4Q26, with volumes expected to ramp more materially in 1Q27. 
+Relative to ASIC programs, Google’s TPU V8I program (supplied by Broadcom) continues 
+to drive upside to forecasts given the success of Gemini and expanded use by other 
+customers, including Anthropic.  One supplier has begun to recognize meaningful 
+revenue for its TPU program beginning in 4Q26, with total revenue contribution 
+expected to be substantial in 2026, contingent on supply availability.  This same supplier 
+has engaged with Google for its next-generation TPU, which is expected to be a 
+significantly larger program, with substrates provided by Intel with its EMIB-T 
+technology.  However, this program is currently gated by yields (including substrates) - 
+with volume expected by 1Q28 if yields ramp as expected.  Amazon’s latest Trainium 
+program entered mass production in 2Q26, where a second vendor gained significant 
+content share from Marvell relative to its position in Trainium 2.  This program is 
+expected to continue through 2027, with the next Trainium potentially entering risk 
+production in 4Q27.  Microsoft’s next-generation Maia ASIC program is currently 
+expected to ramp into volume by 1H27.  
+ 
+Exhibit 2: We expect ASIC share of AI spending to increase in 
+2027 and going forward 
+Revenue share by merchant/ASIC supplier 
+87%
+86%
+82%
+77%
+70%
+5%
+4%
+4%
+6%
+6%
+8%
+9%
+13%
+14%
+18%
+1%
+1%
+1%
+3%
+5%
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+2024
+2025
+2026E
+2027E
+2028E
+Nvidia
+AMD
+Broadcom
+Marvell
+MediaTek
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  3
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#3: Optical networking: Demand is extremely strong, driven by 
+significant speed upgrades and volume transitions 
+Demand for optical components - including transceivers and lasers - continues to 
+outpace the bullish prior expectations.  From a conceptual perspective, scale-up 
+network expansion continues to drive the bulk of this growth, with scale-out and 
+scale-across now beginning to drive increasing contributions.  From a component 
+perspective, this growth is based on a confluence of factors, including steady volume 
+growth in overall switches (from 1.5mn to 2.0mn units), a significant upgrade in terms of 
+speeds (from 800Gbw being mainstream in 2026 and 1.6Tbs in 2027 and beyond), and a 
+significant increase in transceivers at higher speeds and ASPs to meet this demand.  We 
+expect this trend to drive significant benefits for vendors in our coverage with exposure 
+to these products, most notably Broadcom and Marvell.  Most component vendors do 
+not expect co-packaged optics (CPO) to become mainstream until 2028 or even 2029, 
+given the downtime requirements associated with addressing component failures.  On 
+the margin, more vendors appear confident that NPO (near-packaged optics) will server 
+as an intermediate stopgap technology that could last up to two years as CPO matures 
+into commercial production. 
+ 
+Exhibit 3: We expect continued growth for 800G in 2027, 
+with a strong ramp for 1.6T beginning in 2027 
+Global switch TAM ($mn) 
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+2023
+2024
+2025
+2026E
+2027E
+2028E
+2029E
+Below 800G
+800G
+1.6T
+3.2T
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  4
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#4: Semi Cap Equipment: Strong WFE growth expected in 2027 with 
+additional growth in 2028; near-term strength driven by DRAM and 
+leading-edge foundry/logic 
+WFE equipment vendors expect a very strong market backdrop in 2027 after a strong 
+year of growth in 2026 - and suppliers expect growth in 2028 as well.  Unlike in 2026, 
+when spending on node transitions outpaced new capacity additions, vendors expect 
+2027 to also be driven by capacity additions. In 2026, clean room space constraints 
+across several semiconductor vendors (both in DRAM and leading-edge logic) limited 
+upside to WFE spending - but accelerated cleanroom additions ultimately provided 
+upside to vendors forecasts from earlier in the year.  Vendors expect strong WFE growth 
+in 2027 - with some already having guided for 30% growth already in 2027.  Some 
+vendors expect that in 2027, supply chain and component constraints could be a 
+constraint.  We currently model 40% growth as we expect various constraints to be 
+resolved, with growth led by DRAM (particularly HBM), followed by leading-edge logic 
+and foundry.  NAND flash investment remains muted for now, but we expect this to 
+change over the course of 2027 with limited capacity upgrades planned beginning in 
+2H27.  Tokyo Electron noted that it has won process-of-record for its cryo etch product 
+at one 3D NAND customer, and expects to recognize revenue in 1HCY27.  Trailing-edge 
+logic spending is expected to remain muted, but will likely grow in 2027 in both 
+developed markets and China. 
+ 
+Exhibit 4: 2026-28 WFE is driven mainly by HBM, leading-edge foundry, and NAND 
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  5
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#5: Semi Test: Growth expected to continue in 2027 for AI-driven 
+applications driven by ASIC, Memory, and GPU 
+The semiconductor test ecosystem is broadly optimistic on the demand outlook for a 
+range of AI-related applications heading into 2027, including SoC, memory, and 
+networking - with market growth rates potentially approaching the ~50% growth 
+estimated for 2026.  Within SoC test, tester volumes are expected to increase most 
+materially for ASIC-based solutions followed by CPUs (both X86 and ARM) in 2027.  
+However, merchant GPU-based solutions are still expected to deliver solid growth off a 
+significantly elevated installed base.  Both volume and pricing are expected to increase 
+as Nvidia transitions to its next-generation Rubin Ultra platform in 2027, with test times 
+expected to increase again after significant increases for Rubin.  In general, the number 
+of test insertions and test times are both expected to increase in line with increasing 
+platform complexity.  Market share leader Advantest expects to maintain the vast 
+majority of market share in merchant GPUs in 2027, which is being supported by its 
+strong capacity expansion plan (from 5,000 systems/year to ~10,000 systems/year, and 
+more in the long run).  However, component constraints are expected to remain 
+significant over the next 12 months - and remain a key risk factor. 
+Memory test remains a strong growth driver across the industry.  HBM demand has been 
+elevated throughout 2026 and is expected to grow strongly again in 2027.  Conventional 
+DRAM test demand is expected to accelerate in 2027 given strong growth expectations 
+in both CPU demand and conventional servers.  Advantest is hopeful that it can 
+recapture some market share in 2027 as a result of the ramp of its new tester platform 
+ramp. 
+ 
+Exhibit 5: Teradyne is positioned to meaningfully grow its 
+exposure to ASICs in 2027 
+SOC revenue ($mn) 
+35.0%
+37.0%
+39.0%
+41.0%
+43.0%
+45.0%
+47.0%
+0
+500
+1000
+1500
+2000
+2500
+3000
+3500
+4000
+2023
+2024
+2025
+2026E
+2027E
+2028E
+SoC revenue
+% of total
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  6
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#6: DRAM: Supply growth remains moderate, with supply/demand 
+expected to tighten incrementally in 2027 
+Demand for both High-Bandwidth Memory (HBM) and conventional DRAM continues to 
+outstrip supply, with 2027 expected to be incrementally tighter relative to 2026.  
+Suppliers in Korea generally expect that at an aggregate level, industry DRAM bit 
+demand growth will be in the mid-20% range in 2027.  Hynix expects to grow its bit 
+supply at or above this range, while Samsung is likely to deliver bit supply significantly 
+below this range given its mix shift to HBM.  With HBM volume and pricing negotiations 
+for DRAM suppliers complete for 2027, vendors are expecting significant price increases 
+on a YoY basis beginning in 1Q27.  Most suppliers are expecting margins to increase over 
+the course of 2027.  Overall, capacity additions throughout the industry continue to be 
+constrained by available clean room capacity, and suppliers are generally focused on 
+moving WFE equipment into fabs such as Hynix M15X (move-ins through 4Q26) and 
+Yongin (for conventional DRAM with production starting in late 2027). Vendors do not 
+appear to be planning on converting HBM capacity to conventional DRAM, or NAND 
+capacity to DRAM, at this stage. 
+Conventional DRAM remains tight from a supply/demand perspective.  However, the 
+level of pricing growth is expected to more moderate in 2027 vs. 2026.  Most suppliers 
+believe that conventional DRAM pricing is likely to be up YoY in each quarter of 2027 - 
+although vendors were less willing to definitively comment that pricing would grow on a 
+QoQ basis. 
+ 
+Exhibit 6: We believe DRAM supply shortages will grow next 
+year before improving in 2028 
+DRAM S/D 
+0.7%
+-2.7%
+1.3%
+2.9%
+-0.9%
+-1.4%
+-4.1%
+-5.1%
+-1.2%
+-6%
+-4%
+-2%
+0%
+2%
+4%
+6%
+2020
+2021
+2022
+2023
+2024
+2025
+2026E
+2027E
+2028E
+ 
+ 
+Source: Goldman Sachs Global Investment Research
+14 December 2026
+  7
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#7: NAND: Supply/demand remains tight, with contract pricing 
+expected to remain stable despite spot pullback 
+NAND supply/demand conditions remain tight, driven by a combination of supply-side 
+discipline (including from Samsung, Hynix, Micron, and YMTC) and solid demand (mainly 
+from growing demand from AI inference despite consumer weakness).  Despite softer 
+spot pricing in recent weeks (which have been driven mainly by smartphone/PC demand 
+weakness), vendors generally expect contract prices to remain higher on a YoY basis 
+over the course of 2027 - although they were less definitive about pricing on a QoQ 
+basis in 2027.  Suppliers expect NAND bit demand growth in the high-teens range in 
+2027, and Hynix expects its supply growth to be at least in line with this level.  We did 
+not hear any reports of suppliers planning to add new NAND wafer capacity; rather, 
+normal-course technology shrinks through upgrades alone appear to be the plan across 
+the supplier base until 2028.  Bit demand growth is expected to be driven mainly by 
+datacenter applications — given the recent demand inflection from AI inference and 
+larger KV cache sizes.  As a result, we are expecting under-supply conditions to persist 
+for at least the next few quarters, and potentially into 2028 as well.  
+In terms of the enterprise solid state drive market, demand continues to be driven by the 
+hyperscaler AI and enterprise markets - and we estimate eSSD now represents ~60% of 
+overall NAND bit demand.  Based on our partner checks, we believe SanDisk continues 
+to ramp its product portfolio at Google, Meta, and others for eSSDs.  Vendors continue 
+to see NAND as an increasingly important part of the AI memory hierarchy, especially 
+given the recent shift in KV cache away from HBM DRAM content and toward NAND.  
+Hynix expects a shift to higher-performance NAND memory cell technologies, including 
+TLC (rather than QLC) and potentially SLC.  It sees HBF (high-bandwidth flash) as a 
+technology which holds promise - but does not currently expect mass production before 
+2029. 
+ 
+Exhibit 7: NAND is in a period of undersupply, driven by 
+supply-side discipline, though we also expect these trends 
+to improve by 2028 
+NAND S/D 
+0.8%
+0.4%
+1.1%
+3.2%
+-0.8%
+-0.6%
+-3.3%
+-2.2%
+-0.3%
+-4%
+-3%
+-2%
+-1%
+0%
+1%
+2%
+3%
+4%
+2020
+2021
+2022
+2023
+2024
+2025
+2026E
+2027E
+2028E
+ 
+ 
+Source: Goldman Sachs Global Investment Research
+14 December 2026
+  8
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#8: HDDs: Market outlook remains strong; Toshiba is emerging as a 
+more formidable competitor 
+We met with component suppliers across the hard drive (HDD) supply chain.  All 
+datapoints suggest that the strong market growth seen in 2026 is likely to continue into 
+2027.  For example, HDD glass substrate shipments are likely to grow 15%-20% in 2026 
+at an aggregate level, with 20%-25% growth in 3.5-inch nearline substrates offset by a 
+20%-25% decline in 2.5-inch PC/consumer substrates. 
+In 2027, Hoya’s shipment volume of 3.5-inch nearline substrates is likely to accelerate by 
+approximately 500bps to 25%-30%, mostly due to the ramp of Toshiba (Not Covered), 
+which has recently been onboarded as a glass substrate customer.  TDK’s head shipment 
+volume is expected to grow by 20%-30%.  Relative to long-term demand forecasts 
+through 2030, suppliers noted that demand forecasts have continued to move steadily 
+higher at each point over the past few years.   
+Seagate continues to drive strong volume growth given its HAMR progression, and has 
+been a longtime customer of glass substrates.  Western Digital is planned to adopt 
+Hoya’s glass substrates for its HAMR program, but initial volumes are not expected until 
+March 2028, with volumes not becoming material until March 2029.  This suggests to us 
+that Western Digital’s HAMR volume ramp could be very slow until hyperscalers gain 
+more confidence in its technology ramp - similar to the slow ramp initially experienced in 
+the initial phase of Seagate’s volume ramp.   
+Multiple suppliers confirmed the view that Toshiba’s intention to ramp significant volume 
+and gain market share appears more serious than in the past.  However, the company 
+still must continue to achieve technical milestones and customer qualifications even as 
+supply chain partners ramp capacity.  Toshiba is expected to begin ramping production 
+of a 35TB PMR-based drive based on an 11-platter conventional design, and move to a 
+12-platter design in the future.  Supply chain partners appear able to deliver significant 
+increases in substrate and head supply over the next two years.  Toshiba is expected to 
+begin initial HAMR production at some point in 2028. 
+ 
+Exhibit 8: Total petabyte shipments of Seagate, Toshiba, 
+and Western Digital and stated company objectives for 
+exabyte growth, 1Q16-1Q28 
+0
+100,000
+200,000
+300,000
+400,000
+500,000
+600,000
+700,000
+800,000
+900,000
+1Q16
+3Q16
+1Q17
+3Q17
+1Q18
+3Q18
+1Q19
+3Q19
+1Q20
+3Q20
+1Q21
+3Q21
+1Q22
+3Q22
+1Q23
+3Q23
+1Q24
+3Q24
+1Q25
+3Q25
+1Q26
+3Q26
+1Q27
+3Q27
+1Q28
+Total Petabytes Shipped
+Seagate
+Toshiba
+Western Digital
+ 
+ 
+Source: IDC, Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  9
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#9: PCs: Expectations are for unit declines to continue into 2027 
+Following a stronger-than-expected PC shipment year in 2025 and 1H26 (with 
+build-aheads being driven by procurement ahead of substantial DRAM price increases in 
+mid-2026), ODMs are currently expecting a very weak year in 2026, with most sources 
+expecting PC units to be down over 10% YoY.  This weakness is being driven mainly by 
+increased bill-of-materials cost — specifically by DRAM and NAND flash price increases.  
+Despite the fact that most OEM customers employed system de-specing in order to help 
+stabilize unit volume levels, the mainstream and mid-range portions of the market with 
+price sensitivity have in fact seen meaningful volume declines.  This has resulted in levels 
+of channel inventory relative to normal volume sell through becoming elevated relative 
+to low sell-through levels - thus vendors expect inventory reductions to continue into 
+1H27.  For component vendors (such as Intel and AMD), shipments are expected to 
+significantly under-run these levels in 4Q26 and 1Q27.  Although ODMs believe that the 
+top 3 OEM customers will receive their full requested allocation of DRAM and NAND 
+flash from memory suppliers, smaller OEMs subject to significant cost increases have 
+lost market share as a result. 
+Finally, relative to processor suppliers, Intel continues to hold a majority share in PCs — 
+but AMD continues to make market share progress at several OEM accounts, including in 
+commercial PCs where it has traditionally had very limited share. 
+ 
+Exhibit 9: PC unit shipments are on track for 13%/10% unit 
+declines in 2026/27 
+PC units (mn) 
+-15%
+-10%
+-5%
+0%
+5%
+10%
+15%
+ -
+ 50
+ 100
+ 150
+ 200
+ 250
+ 300
+ 350
+2024
+2025
+2026E
+2027E
+2028E
+2029E
+Units (mn)
+YoY (%)
+ 
+ 
+Source: IDC
+14 December 2026
+  10
+Goldman Sachs
+Global Technology
+ 
+ 
+
+#10: Smartphones: Volumes remain under pressure given demand 
+destruction, with ongoing premium mix shift 
+The smartphone market remains bifurcated, with flat to slight unit growth at the high 
+end driven by Apple and Samsung premium devices.  However, at the low- -end and 
+mid-range, market participants throughout the supply chain cited headwinds that began 
+in mid-2026 as a result of substantial price increases in conventional DRAM (DDR4/5), 
+which has driven smartphone price increases of 20%-30% or more at the low-end and 
+mid-range, with significant demand elasticity and an elongation of replacement rates.  
+Overall, this has had a disproportionate impact on the China and EM smartphone 
+markets.  Overall, aggregate market expectations across the supply chain suggest that 
+market volumes are likely to come in around down 10% for 2026.  For 2027, although 
+our market forecast contemplates modest (2%) growth on a unit basis, some vendors 
+expect another year of modest unit volume declines. 
+ 
+Exhibit 10: We expect smartphone unit shipments to 
+modestly grow by ~2% YoY in 2027/28 after a 10% decline in 
+2026 
+Smartphone units (mn) 
+-12%
+-10%
+-8%
+-6%
+-4%
+-2%
+0%
+2%
+4%
+ 1,000
+ 1,060
+ 1,120
+ 1,180
+ 1,240
+ 1,300
+2024
+2025
+2026E
+2027E
+2028E
+Units (mn)
+YoY (%)
+ 
+ 
+Source: Goldman Sachs Global Investment Research
+14 December 2026
+  11
+Goldman Sachs
+Global Technology
+ 
+ 
+
+Disclosure Appendix 
+ 
+ 
+Reg AC 
+We, James Schneider, Ph.D., Allen Chang, Daiki Takayama, Giuni Lee, Shuhei Nakamura, Verena Jeng, Atsushi Ikeda, Ryo Harada, Ting Song, Anmol 
+Makkar, Kaho Otake, Khalil Fenina, Liana Wadhwani and Marshall Wong, hereby certify that all of the views expressed in this report accurately reflect 
+our personal views about the subject company or companies and its or their securities. We also certify that no part of our compensation was, is or will 
+be, directly or indirectly, related to the specific recommendations or views expressed in this report. 
+Unless otherwise stated, the individuals listed on the cover page of this report are analysts in Goldman Sachs’ Global Investment Research division. 
+Contributing Authors: James Schneider, Ph.D. Goldman Sachs & Co. LLC, Allen Chang Goldman Sachs (Asia) L.L.C., Daiki Takayama Goldman Sachs 
+Japan Co., Ltd., Giuni Lee Goldman Sachs (Singapore) Pte, Shuhei Nakamura Goldman Sachs Japan Co., Ltd., Verena Jeng Goldman Sachs (Asia) L.L.C., 
+Atsushi Ikeda Goldman Sachs Japan Co., Ltd., Ryo Harada Goldman Sachs Japan Co., Ltd., Ting Song Goldman Sachs (Asia) L.L.C., Anmol Makkar 
+Goldman Sachs & Co. LLC, Kaho Otake Goldman Sachs Japan Co., Ltd., Khalil Fenina Goldman Sachs & Co. LLC, Liana Wadhwani Goldman Sachs & Co. 
+LLC, Marshall Wong Goldman Sachs & Co. LLC. 
+Unless otherwise stated, the individuals listed in the Contributing Authors disclosure of this report are analysts in Goldman Sachs’ Global Investment 
+Research division. 
+GS Factor Profile 
+The Goldman Sachs Factor Profile provides investment context for a stock by comparing key attributes to the market (i.e. our universe of rated stocks) 
+and its sector peers. The four key attributes depicted are: Growth, Financial Returns, Multiple (e.g. valuation) and Integrated (a composite of Growth, 
+Financial Returns and Multiple). Growth, Financial Returns and Multiple are calculated by using normalized ranks for specific metrics for each stock. The 
+normalized ranks for the metrics are then averaged and converted into percentiles for the relevant attribute. The precise calculation of each metric may 
+vary depending on the fiscal year, industry and region, but the standard approach is as follows: 
+Growth is based on a stock’s forward-looking sales growth, EBITDA growth and EPS growth (for financial stocks, only EPS and sales growth), with a 
+higher percentile indicating a higher growth company. Financial Returns is based on a stock’s forward-looking ROE, ROCE and CROCI (for financial 
+stocks, only ROE), with a higher percentile indicating a company with higher financial returns. Multiple is based on a stock’s forward-looking P/E, P/B, 
+price/dividend (P/D), EV/EBITDA, EV/FCF and EV/Debt Adjusted Cash Flow (DACF) (for financial stocks, only P/E, P/B and P/D), with a higher percentile 
+indicating a stock trading at a higher multiple. The Integrated percentile is calculated as the average of the Growth percentile, Financial Returns 
+percentile and (100% - Multiple percentile). 
+Financial Returns and Multiple use the Goldman Sachs analyst forecasts at the fiscal year-end at least three quarters in the future. Growth uses inputs 
+for the fiscal year at least seven quarters in the future compared with the year at least three quarters in the future (on a per-share basis for all metrics). 
+For a more detailed description of how we calculate the GS Factor Profile, please contact your GS representative.  
+M&A Rank 
+Across our global coverage, we examine stocks using an M&A framework, considering both qualitative factors and quantitative factors (which may vary 
+across sectors and regions) to incorporate the potential that certain companies could be acquired. We then assign a M&A rank as a means of scoring 
+companies under our rated coverage from 1 to 3, with 1 representing high (30%-50%) probability of the company becoming an acquisition target, 2 
+representing medium (15%-30%) probability and 3 representing low (0%-15%) probability. For companies ranked 1 or 2, in line with our standard 
+departmental guidelines we incorporate an M&A component into our target price. M&A rank of 3 is considered immaterial and therefore does not 
+factor into our price target, and may or may not be discussed in research. 
+Quantum 
+Quantum is Goldman Sachs’ proprietary database providing access to detailed financial statement histories, forecasts and ratios. It can be used for 
+in-depth analysis of a single company, or to make comparisons between companies in different sectors and markets.  
+Disclosures 
+Distribution of ratings/investment banking relationships 
+Goldman Sachs Investment Research global Equity coverage universe 
+ 
+As of October 1, 2026, Goldman Sachs Global Investment Research had investment ratings on 3,094 equity securities. Goldman Sachs assigns stocks as 
+Buys and Sells on various regional Investment Lists; stocks not so assigned are deemed Neutral. Such assignments equate to Buy, Hold and Sell for the 
+purposes of the above disclosure required by the FINRA Rules. See ‘Ratings, Coverage universe and related definitions’ below. The Investment Banking 
+Relationships chart reflects the percentage of subject companies within each rating category for whom Goldman Sachs has provided investment 
+banking services within the previous twelve months.     
+Regulatory disclosures 
+Disclosures required by United States laws and regulations 
+See company-specific regulatory disclosures above for any of the following disclosures required as to companies referred to in this report: manager or 
+co-manager in a pending transaction; 1% or other ownership; compensation for certain services; types of client relationships; managed/co-managed 
+public offerings in prior periods; directorships; registered market maker. Goldman Sachs trades or may trade as a principal in debt securities (or in 
+related derivatives) of issuers discussed in this report.  
+The following are additional required disclosures: Ownership and material conflicts of interest: Goldman Sachs policy prohibits its analysts, 
+professionals reporting to analysts and members of their households from owning securities of any company in the analyst’s area of coverage.  Analyst 
+compensation:  Analysts are paid in part based on the profitability of Goldman Sachs, which includes investment banking revenues.  Analyst as officer 
+or director: Goldman Sachs policy generally prohibits its analysts, persons reporting to analysts or members of their households from serving as an 
+Rating Distribution
+Investment Banking Relationships
+Buy
+Hold
+Sell
+Buy
+Hold
+Sell
+Global
+50%
+34%
+16%
+65%
+58%
+43%
+14 December 2026
+  12
+Goldman Sachs
+Global Technology
+ 
+ 
+
+officer, director or advisor of any company in the analyst’s area of coverage.  Non-U.S. Analysts:  Non-U.S. analysts may not be associated persons of 
+Goldman Sachs & Co. LLC and therefore may not be subject to FINRA Rule 2241 or FINRA Rule 2242 restrictions on communications with a subject 
+company, public appearances and trading in securities covered by the analysts.  
+Additional disclosures required under the laws and regulations of jurisdictions other than the United States 
+The following disclosures are those required by the jurisdiction indicated, except to the extent already made above pursuant to United States laws and 
+regulations. Australia: Goldman Sachs Australia Pty Ltd and its affiliates are not authorised deposit-taking institutions (as that term is defined in the 
+Banking Act 1959 (Cth)) in Australia and do not provide banking services, nor carry on a banking business, in Australia. This research, and any access to 
+it, is intended only for “wholesale clients” within the meaning of the Australian Corporations Act, unless otherwise agreed by Goldman Sachs. In 
+producing research reports, members of Global Investment Research of Goldman Sachs Australia may attend site visits and other meetings hosted by 
+the companies and other entities which are the subject of its research reports. In some instances the costs of such site visits or meetings may be met in 
+part or in whole by the issuers concerned if Goldman Sachs Australia considers it is appropriate and reasonable in the specific circumstances relating to 
+the site visit or meeting. To the extent that the contents of this document contains any financial product advice, it is general advice only and has been 
+prepared by Goldman Sachs without taking into account a client’s objectives, financial situation or needs. A client should, before acting on any such 
+advice, consider the appropriateness of the advice having regard to the client’s own objectives, financial situation and needs. A copy of certain 
+Goldman Sachs Australia and New Zealand disclosure of interests and a copy of Goldman Sachs’ Australian Sell-Side Research Independence Policy 
+Statement are available at:  
+.  Brazil: Disclosure information in relation 
+to CVM Resolution n. 20 is available at  
+. Where applicable, the Brazil-registered analyst 
+primarily responsible for the content of this research report, as defined in Article 20 of CVM Resolution n. 20, is the first author named at the beginning 
+of this report, unless indicated otherwise at the end of the text.  Canada: This information is being provided to you for information purposes only and is 
+not, and under no circumstances should be construed as, an advertisement, offering or solicitation by Goldman Sachs & Co. LLC for purchasers of 
+securities in Canada to trade in any Canadian security. Goldman Sachs & Co. LLC is not registered as a dealer in any jurisdiction in Canada under 
+applicable Canadian securities laws and generally is not permitted to trade in Canadian securities and may be prohibited from selling certain securities 
+and products in certain jurisdictions in Canada. If you wish to trade in any Canadian securities or other products in Canada please contact Goldman 
+Sachs Canada Inc., an affiliate of The Goldman Sachs Group Inc., or another registered Canadian dealer.  Hong Kong: Further information on the 
+securities of covered companies referred to in this research may be obtained on request from Goldman Sachs (Asia) L.L.C.  India: Further information 
+on the subject company or companies referred to in this research may be obtained from Goldman Sachs (India) Securities Private Limited, Research 
+Analyst - SEBI Registration Number INH000001493, 10th Floor, Ascent-Worli, Sudam Kalu Ahire Marg, Worli, Mumbai-400 025, India, Corporate 
+Identity Number U74140MH2006FTC160634, Phone +91 22 6616 9000, Fax +91 22 6616 9001. Goldman Sachs may beneficially own 1% or more of 
+the securities (as such term is defined in clause 2 (h) the Indian Securities Contracts (Regulation) Act, 1956) of the subject company or companies 
+referred to in this research report. Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or 
+provide any assurance of returns to investors. Goldman Sachs (India) Securities Private Limited compliance officer and investor grievance contact 
+details, a copy of the annual compliance audit report and other relevant information and disclosures can be found at this link: 
+ 
+.  Japan: See below.  Korea: This research, and any access to it, is intended only for 
+“professional investors” within the meaning of the Financial Services and Capital Markets Act, unless otherwise agreed by Goldman Sachs. Further 
+information on the subject company or companies referred to in this research may be obtained from Goldman Sachs (Asia) L.L.C., Seoul Branch.  New 
+Zealand: Goldman Sachs New Zealand Limited and its affiliates are neither “registered banks” nor “deposit takers” (as defined in the Reserve Bank of 
+New Zealand Act 1989) in New Zealand. This research, and any access to it, is intended for “wholesale clients” (as defined in the Financial Advisers Act 
+2008) unless otherwise agreed by Goldman Sachs. A copy of certain Goldman Sachs Australia and New Zealand disclosure of interests is available at: 
+ 
+.  Russia: Research reports distributed in the Russian Federation are not 
+advertising as defined in the Russian legislation, but are information and analysis not having product promotion as their main purpose and do not 
+provide appraisal within the meaning of the Russian legislation on appraisal activity. Research reports do not constitute a personalized investment 
+recommendation as defined in Russian laws and regulations, are not addressed to a specific client, and are prepared without analyzing the financial 
+circumstances, investment profiles or risk profiles of clients. Goldman Sachs assumes no responsibility for any investment decisions that may be taken 
+by a client or any other person based on this research report.  Singapore: Goldman Sachs (Singapore) Pte. (Company Number: 198602165W), which is 
+regulated by the Monetary Authority of Singapore, accepts legal responsibility for this research, and should be contacted with respect to any matters 
+arising from, or in connection with, this research.  Taiwan: This material is for reference only and must not be reprinted without permission. Investors 
+should carefully consider their own investment risk. Investment results are the responsibility of the individual investor.  United Kingdom: Persons who 
+would be categorized as retail clients in the United Kingdom, as such term is defined in the rules of the Financial Conduct Authority, should read this 
+research in conjunction with prior Goldman Sachs research on the covered companies referred to herein and should refer to the risk warnings that have 
+been sent to them by Goldman Sachs International. A copy of these risks warnings, and a glossary of certain financial terms used in this report, are 
+available from Goldman Sachs International on request.   
+European Union and United Kingdom: Disclosure information in relation to Article 6 (2) of the European Commission Delegated Regulation (EU) 
+(2016/958) supplementing Regulation (EU) No 596/2014 of the European Parliament and of the Council (including as that Delegated Regulation is 
+implemented into United Kingdom domestic law and regulation following the United Kingdom’s departure from the European Union and the European 
+Economic Area) with regard to regulatory technical standards for the technical arrangements for objective presentation of investment 
+recommendations or other information recommending or suggesting an investment strategy and for disclosure of particular interests or indications of 
+conflicts of interest is available at  
+ which states the European Policy for Managing Conflicts of 
+Interest in Connection with Investment Research.   
+Japan: Goldman Sachs Japan Co., Ltd. is a Financial Instrument Dealer registered with the Kanto Financial Bureau under registration number Kinsho 69, 
+and a member of Japan Securities Dealers Association, Financial Futures Association of Japan Type II Financial Instruments Firms Association, and 
+Investment Management Association of Japan. Sales and purchase of equities are subject to commission pre-determined with clients plus consumption 
+tax. See company-specific disclosures as to any applicable disclosures required by Japanese stock exchanges, the Japanese Securities Dealers 
+Association or the Japanese Securities Finance Company.   
+Ratings, coverage universe and related definitions 
+Buy (B), Neutral (N), Sell (S) Analysts recommend stocks as Buys or Sells for inclusion on various regional Investment Lists. Being assigned a Buy or Sell 
+on an Investment List is determined by a stock’s total return potential relative to its coverage universe. Any stock not assigned as a Buy or a Sell on an 
+Investment List with an active rating (i.e., a  stock that is not Rating Suspended, Not Rated, Early-Stage Biotech, Coverage Suspended or Not Covered), is 
+deemed Neutral. Each region manages Regional Conviction Lists, which are selected from Buy rated stocks on the respective region’s Investment Lists 
+and represent investment recommendations focused on the size of the total return potential and/or the likelihood of the realization of the return across 
+their respective areas of coverage.  The addition or removal of stocks from such Conviction Lists are managed by the Investment Review Committee or 
+other designated committee in each respective region and do not represent a change in the analysts’ investment rating for such stocks.    
+Total return potential represents the upside or downside differential between the current share price and the price target, including all paid or 
+anticipated dividends, expected during the time horizon associated with the price target. Price targets are required for all covered stocks. The total 
+return potential, price target and associated time horizon are stated in each report adding or reiterating an Investment List membership.  
+14 December 2026
+  13
+Goldman Sachs
+Global Technology
+ 
+ 
+
+Coverage Universe: A list of all stocks in each coverage universe is available by primary analyst, stock and coverage universe at 
+ 
+.    
+Not Rated (NR). The investment rating, target price and earnings estimates (where relevant) are removed pursuant to Goldman Sachs policy when 
+Goldman Sachs is acting in an advisory capacity in a merger or in a strategic transaction involving this company, when there are legal, regulatory or 
+policy constraints due to Goldman Sachs’ involvement in a transaction, and in certain other circumstances. Early-Stage Biotech (ES). An investment 
+rating and a target price are not assigned pursuant to Goldman Sachs policy when this company has neither a drug, treatment or medical device that 
+has passed a Phase II clinical trial nor a license to distribute a post-Phase II drug, treatment or medical device.  Rating Suspended (RS). Goldman Sachs 
+Research has suspended the investment rating and price target for this stock, because there is not a sufficient fundamental basis for determining an 
+investment rating or target price. The previous investment rating and target price, if any, are no longer in effect for this stock and should not be relied 
+upon.  Coverage Suspended (CS). Goldman Sachs has suspended coverage of this company.  Not Covered (NC). Goldman Sachs does not cover this 
+company.  
+Global product; distributing entities 
+Goldman Sachs Global Investment Research produces and distributes research products for clients of Goldman Sachs on a global basis. Analysts based 
+in Goldman Sachs offices around the world produce research on industries and companies, and research on macroeconomics, currencies, commodities 
+and portfolio strategy. This research is disseminated in Australia by Goldman Sachs Australia Pty Ltd (ABN 21 006 797 897); in Brazil by Goldman Sachs 
+do Brasil Corretora de Títulos e Valores Mobiliários S.A.; Public Communication Channel Goldman Sachs Brazil: 0800 727 5764 and / or 
+contatogoldmanbrasil@gs.com. Available Weekdays (except holidays), from 9am to 6pm. Canal de Comunicação com o Público Goldman Sachs Brasil: 
+0800 727 5764 e/ou contatogoldmanbrasil@gs.com. Horário de funcionamento: segunda-feira à sexta-feira (exceto feriados), das 9h às 18h; in Canada 
+by Goldman Sachs & Co. LLC; in Hong Kong by Goldman Sachs (Asia) L.L.C.; in India by Goldman Sachs (India) Securities Private Ltd.; in Japan by 
+Goldman Sachs Japan Co., Ltd.; in the Republic of Korea by Goldman Sachs (Asia) L.L.C., Seoul Branch; in New Zealand by Goldman Sachs New Zealand 
+Limited; in Russia by OOO Goldman Sachs; in Singapore by Goldman Sachs (Singapore) Pte. (Company Number: 198602165W); and in the United States 
+of America by Goldman Sachs & Co. LLC. Goldman Sachs International has approved this research in connection with its distribution in the United 
+Kingdom.  
+Goldman Sachs International (“GSI”), authorised by the Prudential Regulation Authority (“PRA”) and regulated by the Financial Conduct Authority 
+(“FCA”) and the PRA, has approved this research in connection with its distribution in the United Kingdom. 
+European Economic Area: Goldman Sachs Bank Europe SE (“GSBE”) is a credit institution incorporated in Germany and, within the Single Supervisory 
+Mechanism, subject to direct prudential supervision by the European Central Bank and in other respects supervised by German Federal Financial 
+Supervisory Authority (Bundesanstalt für Finanzdienstleistungsaufsicht, BaFin) and Deutsche Bundesbank and disseminates research within the 
+European Economic Area.  
+General disclosures 
+This research is for our clients only. Other than disclosures relating to Goldman Sachs, this research is based on current public information that we 
+consider reliable, but we do not represent it is accurate or complete, and it should not be relied on as such. The information, opinions, estimates and 
+forecasts contained herein are as of the date hereof and are subject to change without prior notification. We seek to update our research as 
+appropriate, but various regulations may prevent us from doing so. Other than certain industry reports published on a periodic basis, the large majority 
+of reports are published at irregular intervals as appropriate in the analyst’s judgment. 
+Goldman Sachs conducts a global full-service, integrated investment banking, investment management, and brokerage business. We have investment 
+banking and other business relationships with a substantial percentage of the companies covered by Global Investment Research. Goldman Sachs & Co. 
+LLC, the United States broker dealer, is a member of SIPC ( 
+).  
+Our salespeople, traders, and other professionals may provide oral or written market commentary or trading strategies to our clients and principal 
+trading desks that reflect opinions that are contrary to the opinions expressed in this research. Our asset management area, principal trading desks and 
+investing businesses may make investment decisions that are inconsistent with the recommendations or views expressed in this research. 
+The analysts named in this report may have from time to time discussed with our clients, including Goldman Sachs salespersons and traders, or may 
+discuss in this report, trading strategies that reference catalysts or events that may have a near-term impact on the market price of the equity securities 
+discussed in this report, which impact may be directionally counter to the analyst’s published price target expectations for such stocks. Any such 
+trading strategies are distinct from and do not affect the analyst’s fundamental equity rating for such stocks, which rating reflects a stock’s return 
+potential relative to its coverage universe as described herein. 
+We and our affiliates, officers, directors, and employees will from time to time have long or short positions in, act as principal in, make a market or act as 
+liquidity provider in, and buy or sell, any securities, derivatives, or other financial instruments referred to in this research (including any financial 
+instruments issued by the companies referred to herein), unless otherwise prohibited by regulation or Goldman Sachs policy.  
+The views attributed to third party presenters at Goldman Sachs arranged conferences, including individuals from other parts of Goldman Sachs, do not 
+necessarily reflect those of Global Investment Research and are not an official view of Goldman Sachs. 
+Any third party referenced herein, including any salespeople, traders and other professionals or members of their household, may have positions in the 
+products mentioned that are inconsistent with the views expressed by analysts named in this report. 
+This research is not an offer to sell or the solicitation of an offer to buy any security in any jurisdiction where such an offer or solicitation would be illegal. 
+It does not constitute a personal recommendation or take into account the particular investment objectives, financial situations, or needs of individual 
+clients. Clients should consider whether any advice or recommendation in this research is suitable for their particular circumstances and, if appropriate, 
+seek professional advice, including tax advice. The price and value of investments referred to in this research and the income from them may fluctuate. 
+Past performance is not a guide to future performance, future returns are not guaranteed, and a loss of original capital may occur. Fluctuations in 
+exchange rates could have adverse effects on the value or price of, or income derived from, certain investments.  
+Certain transactions, including those involving futures, options, and other derivatives, give rise to substantial risk and are not suitable for all investors. 
+Investors should review current options and futures disclosure documents which are available from Goldman Sachs sales representatives or at 
+ 
+ and  
+. Transaction 
+costs may be significant in option strategies calling for multiple purchase and sales of options such as spreads. Supporting documentation will be 
+supplied upon request.  
+Differing Levels of Service provided by Global Investment Research: The level and types of services provided to you by Goldman Sachs Global 
+Investment Research may vary as compared to that provided to internal and other external clients of GS, depending on various factors including your 
+individual preferences as to the frequency and manner of receiving communication, your risk profile and investment focus and perspective (e.g., 
+marketwide, sector specific, long term, short term), the size and scope of your overall client relationship with GS, and legal and regulatory constraints.  
+As an example, certain clients may request to receive notifications when research on specific securities is published, and certain clients may request 
+14 December 2026
+  14
+Goldman Sachs
+Global Technology
+ 
+ 
+
+that specific data underlying analysts’ fundamental analysis available on our internal client websites be delivered to them electronically through data 
+feeds or otherwise. No change to an analyst’s fundamental research views (e.g., ratings, price targets, or material changes to earnings estimates for 
+equity securities), will be communicated to any client prior to inclusion of such information in a research report broadly disseminated through 
+electronic publication to our internal client websites or through other means, as necessary, to all clients who are entitled to receive such reports. 
+All research reports are disseminated and available to all clients simultaneously through electronic publication to our internal client websites. Not all 
+research content is redistributed to our clients or available to third-party aggregators, nor is Goldman Sachs responsible for the redistribution of our 
+research by third party aggregators. For research, models or other data related to one or more securities, markets or asset classes (including related 
+services) that may be available to you, please contact your GS representative or go to  
+. 
+Disclosure information is also available at  
+ or from Research Compliance, 200 West Street, New York, NY 
+10282. 
+© 2026 Goldman Sachs.  
+You are permitted to store, display, analyze, modify, reformat, and print the information made available to you via this service only for your own use. You 
+may not resell or reverse engineer this information to calculate or develop any index for disclosure and/or marketing or create any other derivative 
+works or commercial product(s), data or offering(s) without the express written consent of Goldman Sachs. You are not permitted to publish, transmit, 
+or otherwise reproduce this information, in whole or in part, in any format to any third party without the express written consent of Goldman Sachs. 
+You may not use, extract, download or retrieve this information, in whole or in part, to train, finetune, adjust, influence the weights or behavior of, or 
+otherwise develop or improve a machine learning or artificial intelligence model or system, or provide or reproduce this information, in whole or in part, 
+as a prompt or input to any such system without the express written consent of Goldman Sachs. Furthermore, you may not bulk download this 
+information, or employ any robot, spider, crawler, scraper, automated agent, or other electronic means to scrape, harvest, extract, or retrieve this 
+information, without the express written consent of Goldman Sachs. A breach of the above terms may result in termination of your right to access this 
+service. 
+14 December 2026
+  15
+Goldman Sachs
+Global Technology
+ 
+ 
