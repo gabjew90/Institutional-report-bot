@@ -1,0 +1,749 @@
+{
+ "brief": "Nvidia missed its original 10-Q deadline after disclosing material weaknesses in internal controls, executive conflicts tied to undisclosed relationships, and a review of Taiwan shipments for export compliance. A five-calendar-day Rule 12b-25 extension expires at 5:30pm ET today with no further extensions possible; anything filed after that is EDGAR-stamped the next business day. A clean, on-time filing preserves Nvidia's Form S-3 shelf registration, letting it raise capital quickly; missing the deadline would likely cost S-3 eligibility for a year, forcing the slower S-1 route or private placements just as Nvidia's balance sheet underwrites a web of AI-customer financing (a $3.1bn chip-loan guarantee being questioned, Nvidia's CDS at a record wide, Nscale dropping a deal after backstop delays). JPMorgan, which rates Nvidia Underweight, says a miss triggers a Nasdaq deficiency notice and complicates the $150bn buyback but would not itself cause a bond default. Goldman calls the filing the binary for the AI complex: no delay brings relief, further delay deepens the export-compliance overhang, and its derivatives desk favors short-dated hedges given dealers' maximum short gamma. A DOJ indictment tied to Megaspeed adds a reason for caution. Premarket gains and surging January call open interest show traders split on the outcome.",
+ "cards": [
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Fed Chair Warsh is widely expected to deliver a 25 basis point rate hike at 2pm ET on Dec 9.",
+   "anchor": "Warsh will deliver his widely expected 25bps at 2pm",
+   "topic": "Fed hike pricing",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "FED",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia's stock fell almost 8% after Semafor reported on Dec 4 that Nvidia would miss its 10-Q deadline.",
+   "anchor": "the stock puked almost 8%",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nvidia",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia cited material weaknesses in internal controls and policy violations tied to executives' undisclosed relationships as reasons for missing its 10-Q deadline.",
+   "anchor": "citing \"material weaknesses\" in internal controls, policy violations tied to executives' undisclosed relationships",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nvidia",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia's Form 12b-25 also cited a review of Taiwan shipments for export compliance as a reason for missing the 10-Q deadline.",
+   "anchor": "a review of Taiwan shipments for export compliance",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nvidia",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia told investors to stop relying on its prior internal-control assessments, including PwC's FY2026 internal-control audit report.",
+   "anchor": "told investors to stop relying on its prior control assessments, PwC's FY2026 internal-control audit report included",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia's finance team was targeting today to file the 10-Q, though some directors preferred to miss the Dec 7 deadline and take more time.",
+   "anchor": "the finance team is targeting today, though some directors would rather blow through the deadline (Dec 7) and take more time",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia's stock was up about 1.5% premarket on Dec 9 after five straight daily declines.",
+   "anchor": "the stock was up about 1.5% premarket after five straight declines",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "EDGAR stamps anything submitted after 5:30pm ET with the next business day's date.",
+   "anchor": "EDGAR stamps anything submitted after 5:30pm ET with the next business day's date",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "In each of its previous nine quarterly and annual reports going back to August 2024, Nvidia filed the 10-Q or 10-K the same day it released results.",
+   "anchor": "in each of its previous nine quarterly and annual reports going back to August 2024, Nvidia filed the 10-Q or 10-K the same day",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia released results on November 17, and the 10-Q was still unfiled 22 days later.",
+   "anchor": "results came out November 17, and the 10-Q is still nowhere to be found 22 days later",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "If filed today, Nvidia's 10-Q would land 45 days after the October 25 quarter-end, about two weeks later than any 10-Q in at least the past four years.",
+   "anchor": "Filed today, it would land 45 days after the October 25 quarter-end, about two weeks later than any 10-Q in at least the past",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Just three other S&P 500 companies missed a quarterly filing deadline this year, and all three filed within the grace period.",
+   "anchor": "just three other S&P 500 companies missed a quarterly filing deadline this year, and all three made it in within the grace period",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Bloomberg Intelligence's Mandeep Singh expects Nvidia will also file its 10-Q within the grace period.",
+   "anchor": "Bloomberg Intelligence's Mandeep Singh thinks Nvidia probably will too",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "A DOJ indictment unsealed Tuesday accuses an executive of working on Megaspeed's behalf to divert Nvidia-powered servers to China.",
+   "anchor": "the DOJ indictment unsealed Tuesday, which accuses an executive of working on Megaspeed's behalf to divert Nvidia-powered servers to China",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia itself is not accused of wrongdoing in the DOJ indictment tied to the Megaspeed-linked executive.",
+   "anchor": "Nvidia itself is not accused of wrongdoing",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg Intelligence",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Bloomberg Intelligence's Mandeep Singh said a DOJ development like the indictment gives Nvidia's finance team reason to look further before filing.",
+   "anchor": "If something like that shows up from the DOJ you have a reason to look further",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Megaspeed issued denials after Supermicro said Megaspeed was never a customer.",
+   "anchor": "Megaspeed, for its part, spent the morning issuing denials, after Supermicro said last night that Megaspeed was never a customer",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia maintains a Form S-3 shelf registration that lets it sell stock or issue debt on short notice without an SEC review.",
+   "anchor": "Nvidia maintains a shelf registration (Form S-3) that lets it sell stock or issue debt on short notice without waiting on an SEC review",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "If Nvidia misses the 10-Q deadline, it would probably lose S-3 shelf eligibility for the next year, leaving it with the slower, costlier S-1 route or private placements.",
+   "anchor": "Miss today, and Nvidia would probably lose S-3 eligibility for the next year, leaving it with the slower and costlier S-1 route or private placements",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "12 months"
+  },
+  {
+   "bank": "Practising Law Institute",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Practising Law Institute's George Wilson said losing S-3 eligibility severely hampers capital-markets access and that Nvidia is burning the candle at both ends to avoid it.",
+   "anchor": "told Bloomberg that losing S-3 eligibility severely hampers capital-markets access, and that Nvidia is surely \"burning the candle at both ends\"",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Mayer Brown",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Mayer Brown's Anna Pinedo said shelf eligibility is far and away the most efficient and effective way to access the capital markets.",
+   "anchor": "It is far and away the most efficient and effective way to access the capital markets",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nvidia",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia holds roughly $53.5 billion in cash, equivalents and marketable debt securities.",
+   "anchor": "a company with roughly $53.5BN in cash, equivalents and marketable debt securities",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia guarantees, backstops and rents capacity to a web of AI customers whose financing increasingly depends on Nvidia's own balance sheet.",
+   "anchor": "Nvidia moonlights as the Bank of Nvidia, guaranteeing, backstopping and renting capacity from a web of customers whose financing increasingly depends on its balance sheet",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Lenders on a $3.1 billion Nvidia-backed chip loan started asking what a Bank of Nvidia guarantee is worth, as of December 3.",
+   "anchor": "Lenders on a $3.1BN Nvidia-backed chip loan have started asking what a Bank of Nvidia guarantee is worth",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia's CDS spread blew out to a record wide on November 25 as S&P threatened a credit downgrade.",
+   "anchor": "Nvidia's own CDS blew out to a record wide as S&P threatened a downgrade",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nscale dropped its $1.65 billion deal for Anyscale to ease a cash crunch after delays in a credit backstop from Nvidia.",
+   "anchor": "Nscale dropped its $1.65BN deal for Anyscale to ease a cash crunch after delays in a crucial credit backstop from",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "JPMorgan reiterated its Underweight rating on Nvidia.",
+   "anchor": "For what it's worth, JPMorgan (which reiterated its Underweight) notes",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "JPMorgan said a missed 10-Q filing would make Nvidia a delinquent filer and typically trigger a Nasdaq deficiency notice with 60 days to submit a compliance plan.",
+   "anchor": "that a miss would make the 10-Q delinquent and typically trigger a Nasdaq deficiency notice with 60 days to submit a compliance",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "JPMorgan said a missed 10-Q filing would not by itself trigger a bond default.",
+   "anchor": "but would not by itself trip a bond default",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Semafor",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Semafor reported that being out of compliance could complicate the extra $150 billion buyback Nvidia announced in September.",
+   "anchor": "Semafor adds that being out of compliance could also complicate the extra $150BN buyback announced in September",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia's stock is down roughly 45% from its October peak.",
+   "anchor": "with its stock down by roughly 45% from the October peak",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's TMT desk said sentiment is still hostage to Nvidia's 10-Q filing, calling it the binary for the AI complex.",
+   "anchor": "Sentiment still hostage to NVDA filing and the 10-Q is the binary for the AI complex",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's TMT desk said no filing delay would bring relief while further delay would deepen the export-compliance overhang.",
+   "anchor": "No delay = relief and further delay risks deepens export-compliance overhang",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Semis lagged the broader market by about 800bps over the past five sessions, and Tokyo Electron was down about 9% overnight.",
+   "anchor": "With semis lagging the broader market by about 800bps over the past five sessions and Tokyo Electron down ~9% overnight",
+   "topic": "Tech and semis technical breakdown",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's Rich Privorotsky said the Nvidia 10-Q filing could provide some relief if filed.",
+   "anchor": "repeated this morning that \"could provide some relief if filed\"",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's derivatives desk said short-dated hedges look attractive into the Nvidia filing event.",
+   "anchor": "thinks short-dated hedges look attractive into the event",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's derivatives desk said dealers are back at their maximum short gamma, so any move in volatility is likely to be amplified.",
+   "anchor": "dealers are back at their maximum short gamma, so any move in vol is likely to be amplified",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Open interest in three January Nvidia call options has swelled to about 775,000 contracts.",
+   "anchor": "open interest in three January Nvidia calls has swelled to about 775,000 contracts",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "January"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's TMT desk said to watch for revenue deferrals, changes in geographic revenue reporting, and any indication that control weaknesses persist once Nvidia's 10-Q is filed.",
+   "anchor": "watch for revenue deferrals, changes in geographic revenue reporting and any indication that control weaknesses persist",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's TMT desk mapped a clean, on-time Nvidia 10-Q filing to a relief rally, preserved S-3 shelf eligibility, and a market focus shift to Broadcom and the Fed's dot plot.",
+   "anchor": "Relief rally, per Goldman's TMT desk; S-3 eligibility preserved; focus shifts to Broadcom and the dots",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "If Nvidia's 10-Q is filed on time but with revenue deferrals, reclassified Megaspeed-related revenue, or new geographic disclosures, that falls short of a restatement but gives Privorotsky's bear case, in which control issues turn into accounting issues, a foot in the door.",
+   "anchor": "Short of a restatement, but Privorotsky's bear case, in which control issues turn into accounting issues, gets a foot in the door",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "If nothing lands on EDGAR with a Dec 9 date, Nvidia becomes a delinquent filer facing a Nasdaq deficiency notice, likely loss of S-3 eligibility for a year, buyback questions, and a deeper export-compliance overhang.",
+   "anchor": "Delinquent filer; Nasdaq deficiency notice; likely loss of S-3 eligibility for a year; buyback questions; a deeper export-compliance overhang, per Goldman",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "high",
+   "timeframe": "12 months"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "PwC must complete its review of Nvidia's interim financials before the 10-Q can be filed.",
+   "anchor": "PwC has to complete its review of the interim financials before anything can be filed",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "PwC, the firm whose own prior controls opinion Nvidia told investors to disregard, has little incentive to rush its review.",
+   "anchor": "the firm whose own controls opinion Nvidia just told investors to disregard has little incentive to rush",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Goldman's Rich Privorotsky thinks a clean Nvidia 10-Q filing is the more likely outcome.",
+   "anchor": "Goldman's Privorotsky thinks a clean filing is the more likely outcome",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bloomberg",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Bloomberg's experts mostly agree Nvidia will make the 10-Q deadline.",
+   "anchor": "Bloomberg's experts mostly agree Nvidia will make it",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Nvidia",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "Nvidia CFO Colette Kress told the UBS conference a week earlier that the 10-Q was nearly done and on track.",
+   "anchor": "a week ago Colette Kress told the UBS conference the 10-Q was nearly done and on track",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "If Nvidia's 10-Q filing lands, the AI complex probably gets a relief bounce.",
+   "anchor": "If it lands, the AI complex probably gets its relief bounce",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Forget The Fed: Nvidia's 5 30pm 10-Q Is Wednesday's Real Main Event",
+   "claim": "If Nvidia misses its 10-Q deadline, it would spend the next 12 months unable to use the fastest route to the capital markets at the moment much of the AI ecosystem depends on its balance sheet.",
+   "anchor": "the world's most valuable chipmaker will spend the next 12 months unable to use the fastest route to the capital markets at exactly",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "12 months"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/32895__forget-the-fed-nvidia-s-5-30pm-10-q-is-wednesday-s-real-main.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 49,
+  "matched": 49,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 4,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
