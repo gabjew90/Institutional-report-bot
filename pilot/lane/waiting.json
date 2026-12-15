@@ -1,27 +1,5 @@
 {
-"written_at": "2026-12-15T18:48:53Z",
+"written_at": "2026-12-15T18:57:24Z",
 "timeout_minutes": 120,
-"waiting": [
-{
-"id": 32792,
-"date": "2026-12-15",
-"priority": "untriaged",
-"deadline": "2026-12-15T18:50:44Z",
-"triage": true
-},
-{
-"id": 32778,
-"date": "2026-12-15",
-"priority": "untriaged",
-"deadline": "2026-12-15T18:50:48Z",
-"triage": true
-},
-{
-"id": 32825,
-"date": "2026-12-15",
-"priority": "untriaged",
-"deadline": "2026-12-15T18:50:53Z",
-"triage": true
-}
-]
+"waiting": []
 }
