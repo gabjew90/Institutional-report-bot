@@ -433,14 +433,12 @@ def _init_schema(conn: sqlite3.Connection) -> None:
         );
         INSERT OR IGNORE INTO ingest_feed_state (id, last_announced_pdf_file_id) VALUES (1, 0);
 
-        -- Per-PDF state machine for the parallel Opus routine ingestion bridge.
-        -- Only HIGH-priority PDFs land here when settings.high_ingestion_backend
-        -- is set to "opus_bridge". Status values:
-        --   pending             — queued, not yet committed to the bridge branch
-        --   committed           — PDF + sidecar pushed to ingest-pending/ on the bridge
-        --   completed           — Opus routine finished; result pulled into pdf_analyses
-        --   fallback_to_gemini  — bridge stalled / failed / oversized → Gemini ran instead
-        --   failed              — both bridge and Gemini fallback failed
+        -- Per-PDF state of the Claude analysis lane (github_bridge/claude_lane.py).
+        --   committed           — handed over, waiting for the lane's record
+        --   completed           — the record is loaded into pdf_analyses
+        --   fallback_to_gemini  — given up on or overdue: Gemini runs it
+        --   gemini_done         — Gemini finished it
+        --   failed              — Gemini failed too
         CREATE TABLE IF NOT EXISTS bridge_ingestion_state (
             pdf_file_id INTEGER PRIMARY KEY,
             status TEXT NOT NULL,
@@ -1896,15 +1894,12 @@ from db_parts.pdf import (  # noqa: E402,F401
     count_pending_queue,
     create_reanalyze_job,
     fail_reanalyze_job,
-    find_timed_out_bridge_committed,
     get_active_reanalyze_job,
     get_analyses_between,
     get_analyses_since,
     get_bridge_state,
-    get_committed_bridge_pdfs,
     get_dropbox_cursor,
     get_failed_pdfs_for_retry,
-    get_fallback_bridge_pdfs,
     get_ingest_feed_last_announced,
     get_latest_dropbox_modified_at,
     get_next_pdf_to_announce,
@@ -1914,7 +1909,6 @@ from db_parts.pdf import (  # noqa: E402,F401
     get_pdf_by_path,
     mark_pdf_not_a_pdf,
     reset_pdf_for_reupload,
-    get_pending_bridge_pdfs,
     get_pending_pdfs,
     get_pipeline_stats,
     get_reanalyze_job,
@@ -1925,7 +1919,6 @@ from db_parts.pdf import (  # noqa: E402,F401
     insert_analysis,
     insert_pdf_file,
     log_event,
-    queue_for_opus_bridge,
     queue_for_claude_lane,
     set_lane_triage,
     get_lane_rows,
@@ -1935,7 +1928,6 @@ from db_parts.pdf import (  # noqa: E402,F401
     run_retention_purge,
     set_ingest_feed_last_announced,
     start_reanalyze_job,
-    update_bridge_status,
     update_dropbox_cursor,
     update_pdf_priority,
     update_pdf_status,

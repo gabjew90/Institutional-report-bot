@@ -5636,18 +5636,6 @@ async def _ask_02_call_model_with_tools(
                     _ask_meta.setdefault("data_blocks", []).append(_mdir.outline(_md_line))
         if _fresh and _pf_tool == _ask_router.T_RESEARCH and _pf_res.get("status") == "ok":
             _pf_res = {**_pf_res, "fresh_print": _fresh}
-        if _pf_tool == _ask_router.T_CHAIN and _pf_res.get("status") == "ok":
-            # Read by the implied-move guard in phase 9.
-            _s = _pf_res.get("summary") or {}
-            if _s.get("implied_move_pct") is not None:
-                _ask_meta["chain_move"] = {
-                    "symbol": _s.get("underlying_symbol") or _pf_args.get("symbol"),
-                    "pct": _s["implied_move_pct"], "dollars": _s.get("implied_move_dollars"),
-                    "expiration": _s.get("expiration_iso")}
-        if _pf_tool == _ask_router.T_PRIMER and _pf_res.get("status") == "ok":
-            # Read by the business-line guard in phase 9.
-            _ask_meta["primer"] = {"symbol": _pf_res.get("symbol"),
-                                   "primer": _pf_res.get("primer") or ""}
         if _pf_tool == "lookup_research" and isinstance(_pf_res, dict):
             _ask_meta.setdefault("research_notes", []).extend(_pf_res.get("notes") or [])
         if _pf_tool == _ask_router.T_FANTASY:
@@ -8620,14 +8608,9 @@ async def _ask_09_rank_and_regen_guards(
         answer = _so.strip_source_tags(answer, set(_ask_meta.get("outline_banks") or []))
     # Phase 9's stock and fantasy checks add a line built from data or
     # strip a sentence; none asks the model to rewrite (2026-10-30 audit).
-    # The print and implied-move guards stand down when the stock body
-    # posted their lines (2026-11-13). They are the net for a turn where
-    # the body failed to build, and go once the body has run live.
-    answer = _fresh_print_guard(answer, _ask_meta)
     if answer and _ask_meta.get("recap_coverage") and "No response came back" not in answer:
         # what the recap actually read, built in code (discord_bot/chat_recap.py)
         answer = answer.rstrip() + "\n\n" + _ask_meta["recap_coverage"]
-    answer = _implied_move_guard(answer, _ask_meta)
     answer = _fantasy_percent_guard(answer, question, _ask_meta)
     # no reminder, timer or ping tool exists: never claim one (2026-10-08)
     from discord_bot import action_claims as _ac
@@ -8744,8 +8727,6 @@ async def _ask_09_rank_and_regen_guards(
                 + (f":dropped-{_rl_info['dropped']}" if _rl_info["dropped"] else ""))
         except Exception as e:
             log.warning(f"/ask: room quotes failed (non-fatal): {e}")
-    # After the lines are in: the label reads the answer the room sees.
-    answer = _business_line_guard(answer, _ask_meta)
     if "outline" in _ask_meta.get("guards", []) and answer:
         # once more after the rewrites, in case one echoed a tag
         answer = _so.strip_source_tags(answer, set(_ask_meta.get("outline_banks") or []))
@@ -8793,170 +8774,6 @@ def _cut_plan_leak(answer, _ask_meta):
         _ask_meta.setdefault("guards", []).append(f"plan-leak:cut:{cut}")
         log.warning(f"/ask: cut {cut} characters of the model's working notes from the answer")
     return kept
-
-
-def _business_line_guard(answer, _ask_meta):
-    """A stock answer names the part of the business that drives its
-    figures (owner, 2026-09-30). The outline built in code carries the
-    primer's DRIVER line for the model to write from (owner, 2026-10-01).
-    An answer that still names no segment is recorded, not rewritten:
-    the rewrite that used to run here put "driven by Google Cloud" on a
-    GOOGL miss that came from the SpaceX mark (2026-10-30 audit A10) and
-    spliced a garbled clause into RDDT (A11)."""
-    from discord_bot import business_line as _bl
-    primer = (_ask_meta.get("primer") or {})
-    if (_rewritable_stock_answer(answer, _ask_meta, _BUSINESS_LINE_SHAPES)
-            # a "why did it move" answer is the price and the cause
-            and not (_ask_meta.get("stock_body") or {}).get("cause")
-            and primer.get("primer")
-            and not _bl.names_business_line(answer, primer["primer"])):
-        _ask_meta["guards"].append("business-line:missing")
-    return answer
-
-
-def _rewritable_stock_answer(answer, _ask_meta, shapes) -> bool:
-    """A real answer on one of `shapes`. A canned fallback ("ran out of
-    room", "no response came back") or banter has no figures; a line added
-    to it would ship a lone figure as the answer."""
-    from discord_bot import data_footer as _df
-    return bool(answer and _ask_meta.get("route_shape") in shapes
-                and not _ask_meta.get("empty_retry") and _df.figures(answer))
-
-
-_FRESH_PRINT_SHAPES = {"ticker_opinion", "options_chain", "news_event", "company_profile",
-                       "earnings_date", "follow_up"}
-
-
-def fresh_print_line(fresh: dict) -> str:
-    """The printed result as one line, from Yahoo's earnings dates."""
-    try:
-        d = datetime.strptime(fresh["date"][:10], "%Y-%m-%d")
-        day = f"{d:%b} {d.day}"
-    except (KeyError, TypeError, ValueError):
-        day = fresh.get("date") or ""
-    session = f" {fresh['session']}" if fresh.get("session") else ""
-    sp = fresh.get("surprise_pct")
-    surprise = f" ({sp:+.1f}%)" if sp is not None else ""
-    sym = fresh.get("symbol")
-    who = f"**${sym}**" if sym else "The company"
-    return (f"→ {who} reported {day}{session}: EPS **{_eps(fresh['actual'])}** against "
-            f"**{_eps(fresh['estimate'])}** expected{surprise}.")
-
-
-def _eps(v: float) -> str:
-    """'$1.25', and '-$0.30' for a loss rather than '$-0.30'."""
-    return f"-${abs(v):,.2f}" if v < 0 else f"${v:,.2f}"
-
-
-def fresh_estimate_line(fresh: dict) -> str:
-    """The estimate the printed EPS is set against, as one line."""
-    a, e = fresh["actual"], fresh["estimate"]
-    est = f"→ Analysts expected EPS of **{_eps(e)}**"
-    if a == e:
-        return est + ", the figure reported."
-    sp = fresh.get("surprise_pct")
-    if sp is None and e:
-        sp = (a - e) / abs(e) * 100
-    pct = f" **{abs(sp):.1f}%**" if sp is not None else ""
-    return est + f", so the result came in{pct} {'above' if a > e else 'below'} it."
-
-
-def _fresh_print_guard(answer, _ask_meta):
-    """A stock answer in the days after a print carries the printed EPS
-    (2026-09-30/10-01: two MU answers given after the report led with the
-    banks' 'into the print' previews). The report date, actual and estimate
-    come from Yahoo's earnings dates in the snapshot, and the line is
-    written here from them; a model rewrite asked to add it could change
-    anything else in the answer (2026-10-30 audit, design note 2)."""
-    from discord_bot import data_footer as _df
-    fresh = _ask_meta.get("fresh_print") or {}
-
-    def _has(text, v):
-        # exact cents only ("$33.42"; "$3.8" for $3.80); a rounded "$33" or
-        # "$4" could be any figure. Unsigned, as numeric_cores reads "-$0.42"
-        v = abs(v)
-        forms = {f"{v:.2f}"} | ({f"{v:.1f}"} if round(v, 1) == round(v, 2) else set())
-        return bool(forms & _df.numeric_cores(text))
-    if (not fresh or fresh.get("actual") is None or fresh.get("estimate") is None
-            # the result lines are posted by code in this turn (stock_body)
-            or _ask_meta.get("stock_body")
-            or not _rewritable_stock_answer(answer, _ask_meta, _FRESH_PRINT_SHAPES)
-            # a next-date lookup ("when does MU report") is not about the
-            # print; the router sends news only to a result question
-            or (_ask_meta.get("route_shape") == "earnings_date"
-                and "ticker_news" not in (_ask_meta.get("route_prefetch") or []))):
-        return answer
-    if not _has(answer, fresh["actual"]):
-        _ask_meta["guards"].append("fresh-print")
-        return fresh_print_line(fresh) + "\n\n" + answer
-    if _has(answer, fresh["estimate"]):
-        return answer
-    # The line with the actual already gives an estimate from another
-    # source a cent or two away ("EPS of $4.16 beating estimates of $4.06"
-    # against Yahoo's $4.05, 2026-11-12): a second estimate beneath it
-    # repeats the point and shows two figures for one thing.
-    est, act = abs(fresh["estimate"]), abs(fresh["actual"])
-    tol = max(0.02, 0.01 * est)
-    for ln in answer.split("\n"):
-        if not _has(ln, fresh["actual"]):
-            continue
-        for core in _df.numeric_cores(ln):
-            try:
-                v = float(core)
-            except ValueError:
-                continue
-            if abs(v - est) <= tol and abs(v - act) > 1e-9:
-                return answer
-    # The printed EPS without the figure it beat (2026-10-31: "MSTR ...
-    # diluted EPS printed $44.75, beating expectations" never gave the
-    # $22.89). The estimate goes in its own line under the one that has
-    # the actual; the model's sentence is left as written.
-    lines = answer.split("\n")
-    at = next((i for i, ln in enumerate(lines) if _has(ln, fresh["actual"])), len(lines) - 1)
-    lines.insert(at + 1, "\n" + fresh_estimate_line(fresh))
-    _ask_meta["guards"].append("fresh-print:estimate")
-    return "\n".join(lines)
-
-
-def _states_move(answer: str, move: dict) -> bool:
-    """The answer gives the straddle's move, as a percent or in dollars."""
-    from discord_bot import data_footer as _df
-    cores = _df.numeric_cores(answer)
-    want = set()
-    for v, fmts in ((move.get("pct"), ("{:.1f}", "{:g}", "{:.0f}")),
-                    (move.get("dollars"), ("{:.2f}", "{:.1f}", "{:g}", "{:.0f}"))):
-        if v is not None:
-            want |= {f.format(v) for f in fmts}     # "about 7%" states a 7.1% move
-    return bool(cores & want)
-
-
-def implied_move_line(move: dict) -> str:
-    """The straddle's move as one line."""
-    dollars = f" (**${move['dollars']:,.2f}**)" if move.get("dollars") else ""
-    exp = move.get("expiration")
-    try:
-        d = datetime.strptime(exp[:10], "%Y-%m-%d")
-        by = f" by the {d:%b} {d.day} expiration"
-    except (TypeError, ValueError):
-        by = ""
-    return (f"→ Options are pricing a move of about **{move['pct']:.1f}%**{dollars} "
-            f"either way{by}, from the at-the-money straddle.")
-
-
-def _implied_move_guard(answer, _ask_meta):
-    """An options question whose chain priced a move must say the move
-    (owner, 2026-10-01: the ACN calls answer dropped it, the one figure an
-    options question turns on). The line is written here from the chain."""
-    move = _ask_meta.get("chain_move") or {}
-    if (_ask_meta.get("stock_body")     # the move is a posted line in this turn
-            or not _rewritable_stock_answer(answer, _ask_meta, {"options_chain"})
-            # a bet on the print; an open-interest or put/call question
-            # did not ask what the straddle prices
-            or "lookup_earnings_date" not in (_ask_meta.get("route_prefetch") or [])
-            or move.get("pct") is None or _states_move(answer, move)):
-        return answer
-    _ask_meta["guards"].append("implied-move")
-    return answer.rstrip() + "\n\n" + implied_move_line(move)
 
 
 def _fantasy_percent_guard(answer, question, _ask_meta):
@@ -9017,7 +8834,6 @@ def _fantasy_percent_guard(answer, question, _ask_meta):
 
 # The shapes that wait for the primer (ask_router._stock_prefetch with
 # research): a view, an options question, a why, a profile.
-_BUSINESS_LINE_SHAPES = {"ticker_opinion", "options_chain", "news_event", "company_profile"}
 
 
 async def _ask_10_log_and_render(
@@ -10519,7 +10335,7 @@ def create_bot() -> commands.Bot:
         from datetime import datetime, timedelta
         bridge_cutoff = (datetime.utcnow() - timedelta(hours=24)).isoformat()
         bridge = db.count_bridge_outcomes_since(bridge_cutoff)
-        if settings.high_ingestion_backend in ("opus_bridge", "claude_lane") or bridge["total"] > 0:
+        if settings.high_ingestion_backend == "claude_lane" or bridge["total"] > 0:
             backend = settings.high_ingestion_backend
             n_total = bridge["total"]
             n_completed = bridge["completed"]

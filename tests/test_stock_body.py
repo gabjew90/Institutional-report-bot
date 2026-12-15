@@ -302,30 +302,9 @@ def test_compose_drops_an_arrow_that_only_restates_the_lines():
         "\n\n".join(body["lines"]), 0)
 
 
-def test_the_old_guards_stand_down_when_the_body_posted_their_lines():
-    """First push: the print and implied-move guards stay as the net for a
-    turn where the body failed to build, and add nothing when it did."""
-    from discord_bot import bot
-    body = B.build("ticker_opinion", "AMD", {R.T_SNAPSHOT: SNAP, R.T_PRICE: PRICE}, fresh=FRESH, today=TODAY)
-    ans = "→ Data Center drove **$7.6B** of it"
-    meta = {"guards": [], "route_shape": "ticker_opinion", "route_prefetch": [], "fresh_print": FRESH,
-            "stock_body": body}
-    assert bot._fresh_print_guard(ans, meta) == ans and meta["guards"] == []
-    meta.pop("stock_body")
-    assert bot._fresh_print_guard(ans, meta) != ans
-    move = {"guards": [], "route_shape": "options_chain",
-            "route_prefetch": ["lookup_options_chain", "lookup_earnings_date"],
-            "chain_move": {"pct": 7.1, "dollars": 13.1, "expiration": "2026-11-06"}, "stock_body": body}
-    assert bot._implied_move_guard(ans, move) == ans
-    move.pop("stock_body")
-    assert "7.1%" in bot._implied_move_guard(ans, move)
-
-
 def test_the_printed_eps_is_a_posted_line_on_every_route_the_print_guard_covers():
     led = ("→ **AMD** reported Nov 2 before the open: EPS **$2.10** beat the **$1.96** estimate by **7.1%** "
            "and rose **75.0%** from a year earlier.")
     for shape in sorted(B.SHAPES):
         body = B.build(shape, "AMD", {R.T_SNAPSHOT: SNAP}, fresh=FRESH, today=TODAY)
         assert body["lines"][0] == led and body["state"] == "print", shape
-    from discord_bot import bot
-    assert bot._FRESH_PRINT_SHAPES == set(B.SHAPES)

@@ -45,9 +45,8 @@ With it on:
     takes what has arrived, sends everything still waiting to Gemini, and
     runs those now, so the pulse never misses a morning note.
 
-The Opus-bridge rows share the table; lane rows are told apart by their
-bridge_filename prefix, and the Opus jobs only run when the backend is
-"opus_bridge".
+The table held the older Opus bridge's rows too (removed 2026-12-15): lane
+rows are told apart by their bridge_filename prefix.
 
 Triage by the lane (2026-11-28, owner: "triage to Claude"). With
 TRIAGE_BACKEND=claude_lane a note is handed over before any Gemini call:
@@ -655,10 +654,34 @@ def pull(now: datetime | None = None) -> dict:
     return out
 
 
+def _gather_local_path(row: dict) -> str | None:
+    """Return a usable local PDF path. Re-downloads from Dropbox if the
+    original local file was already cleaned up after Gemini processing."""
+    candidate = row.get("local_path") or ""
+    if candidate and Path(candidate).exists():
+        return candidate
+
+    # Re-download from Dropbox to a temp path under the configured download dir
+    dropbox_path = row.get("dropbox_path")
+    if not dropbox_path:
+        return None
+    try:
+        from dropbox_client.watcher import download_file
+        download_dir = Path(settings.pdf_download_dir)
+        download_dir.mkdir(parents=True, exist_ok=True)
+        safe_name = (row.get("file_name") or f"bridge-{row['pdf_file_id']}.pdf").replace("/", "_")
+        target = download_dir / f"bridge_{row['pdf_file_id']}_{safe_name}"
+        download_file(dropbox_path, target)
+        if target.exists():
+            return str(target)
+    except Exception as e:
+        log.warning(f"claude lane: re-download failed for pdf_file_id={row['pdf_file_id']}: {e}")
+    return None
+
+
 async def _gemini_one(row: dict) -> bool:
     from ai_analysis.analyzer import analyze_pdf_deep, triage_pdf
     from ai_analysis.models import TriageResult
-    from github_bridge.ingestion import _gather_local_path
     from pdf_processing.extractor import extract_pdf
     pdf_file_id = int(row["pdf_file_id"])
     file_name = row.get("file_name") or ""

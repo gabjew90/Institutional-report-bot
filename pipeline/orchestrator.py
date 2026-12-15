@@ -116,50 +116,6 @@ async def process_single_pdf(pdf_data: dict, use_claude_lane: bool = True) -> Pd
                     # runs as the fallback; the local PDF stays for that.
                     return None
 
-            # HIGH-priority routing fork: when settings.high_ingestion_backend
-            # is set to "opus_bridge", route to the parallel Opus routine via
-            # the GitHub bridge instead of running Gemini deep analysis here.
-            # The dump job (github_bridge/ingestion.py) commits the PDF to
-            # the bridge on its 5-min tick; the pull job ingests the result
-            # back. The fallback sweeper handles cases where Opus times out
-            # or the routine reports failure. See bridge_ingestion_state
-            # state machine for the full flow.
-            if (
-                triage.priority == "high"
-                and settings.high_ingestion_backend == "opus_bridge"
-            ):
-                db.queue_for_opus_bridge(pdf_id)
-                db.log_event(
-                    pdf_id, "bridge", "queued",
-                    f"HIGH → opus_bridge ({triage.source} / {triage.report_type})",
-                )
-                log.info(
-                    f"Bridge: queued pdf_file_id={pdf_id} for Opus deep-analysis "
-                    f"({file_name}, source={triage.source}, type={triage.report_type})"
-                )
-                # Status stays PROCESSING — will flip to PROCESSED when the
-                # pull job ingests the Opus result OR the fallback sweeper
-                # produces a Gemini analysis.
-                # Local file stays on disk — dump job needs it; cleanup
-                # happens after successful bridge commit.
-                #
-                # PILOT INTERACTION (2026-09-01): this branch returns
-                # before the pilot publish hook below, so with the
-                # opus_bridge backend the pilot would receive ZERO
-                # HIGH documents — its entire corpus — silently. The
-                # backend defaults to "gemini" and production does not
-                # override it, so the hook fires today; this warning
-                # exists so a future backend flip during the pilot is
-                # loud instead of a mystery empty branch.
-                if getattr(settings, "pilot_publish_enabled", False):
-                    log.warning(
-                        "pilot: HIGH pdf %s routed to opus_bridge, so it "
-                        "will NOT be published to the pilot branch. With "
-                        "this backend the pilot receives no documents.",
-                        pdf_id,
-                    )
-                return None
-
             # Deep analysis — text-only by default; multimodal triggers
             # selectively for top-bank equity research / vol / derivatives
             # via _should_run_multimodal() in analyzer.py

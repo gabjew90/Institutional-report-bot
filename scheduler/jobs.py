@@ -231,47 +231,6 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
             )
         log.info("Claude lane: pull (5m), fallback (5m), pre-pulse sweep registered")
 
-    # Opus-bridge HIGH ingestion (only registers when backend=opus_bridge AND
-    # GITHUB_TOKEN is set). Job is a no-op otherwise — see opus_bridge_enabled().
-    from github_bridge.ingestion import opus_bridge_enabled
-    if opus_bridge_enabled():
-        scheduler.add_job(
-            _bridge_dump_high_ingestion_job,
-            trigger=IntervalTrigger(minutes=5),
-            id="bridge_dump_high_ingestion",
-            name="Opus bridge: dump pending HIGH ingestions",
-            max_instances=1,
-            misfire_grace_time=300,
-        )
-        scheduler.add_job(
-            _bridge_pull_completed_ingestion_job,
-            trigger=IntervalTrigger(minutes=2),
-            id="bridge_pull_completed_ingestion",
-            name="Opus bridge: pull completed analyses",
-            max_instances=1,
-            misfire_grace_time=120,
-        )
-        scheduler.add_job(
-            _bridge_watchdog_timeout_job,
-            trigger=IntervalTrigger(minutes=5),
-            id="bridge_watchdog_timeout",
-            name="Opus bridge: watchdog (timeout stale committed rows)",
-            max_instances=1,
-            misfire_grace_time=300,
-        )
-        scheduler.add_job(
-            _bridge_fallback_sweeper_job,
-            trigger=IntervalTrigger(minutes=5),
-            id="bridge_fallback_sweeper",
-            name="Opus bridge: run Gemini on fallback_to_gemini rows",
-            max_instances=1,
-            misfire_grace_time=300,
-        )
-        log.info(
-            "Opus-bridge HIGH ingestion: dump (5m), pull (2m), watchdog (5m), "
-            "fallback sweeper (5m) all registered"
-        )
-
     # Daily analyst-trade expire sweep — marks positions whose expiry has
     # passed as 'expired_unknown' so they drop out of the "currently open"
     # view. Posts a summary to the announce channel if anything was marked.
@@ -1071,52 +1030,6 @@ async def _claude_lane_sweep_job():
         await claude_lane.sweep_before_pulse()
     except Exception as e:
         log.error(f"Claude lane pre-pulse sweep failed: {e}", exc_info=True)
-
-
-async def _bridge_dump_high_ingestion_job():
-    """Scheduled job: package pending HIGH PDFs to the GitHub bridge.
-
-    Sync function wrapped in asyncio.to_thread because it does blocking
-    I/O (urllib calls to GitHub API + local PDF reads).
-    """
-    import asyncio
-    try:
-        from github_bridge.ingestion import dump_pending_high_ingestions_job
-        await asyncio.to_thread(dump_pending_high_ingestions_job)
-    except Exception as e:
-        log.error(f"Bridge HIGH-ingestion dump failed: {e}", exc_info=True)
-
-
-async def _bridge_pull_completed_ingestion_job():
-    """Scheduled job: pull completed Opus analyses from the bridge into the DB."""
-    import asyncio
-    try:
-        from github_bridge.ingestion import pull_completed_ingestions_job
-        await asyncio.to_thread(pull_completed_ingestions_job)
-    except Exception as e:
-        log.error(f"Bridge HIGH-ingestion pull failed: {e}", exc_info=True)
-
-
-async def _bridge_watchdog_timeout_job():
-    """Scheduled job: convert stale 'committed' rows into 'fallback_to_gemini'."""
-    import asyncio
-    try:
-        from github_bridge.ingestion import watchdog_timeout_committed_job
-        await asyncio.to_thread(watchdog_timeout_committed_job)
-    except Exception as e:
-        log.error(f"Bridge watchdog failed: {e}", exc_info=True)
-
-
-async def _bridge_fallback_sweeper_job():
-    """Scheduled job: run Gemini deep-analysis on rows tagged fallback_to_gemini.
-
-    The sweeper is itself async (calls async Gemini path) — no asyncio.to_thread.
-    """
-    try:
-        from github_bridge.ingestion import fallback_sweeper_job
-        await fallback_sweeper_job()
-    except Exception as e:
-        log.error(f"Bridge fallback sweeper failed: {e}", exc_info=True)
 
 
 async def _ask_qc_job():

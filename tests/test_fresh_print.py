@@ -49,69 +49,6 @@ PREVIEW_ANSWER = ("→ **$MU** closed at **$1,065.11** heading into the print.\n
 LED = "→ **$MU** reported Sep 30 after the close: EPS **$33.42** against **$31.82** expected (+5.0%)."
 
 
-def test_an_answer_without_the_printed_eps_leads_with_a_line_from_yahoo():
-    """2026-10-30 audit, design note 2: the line is written in code, the
-    rest of the answer is left as the model wrote it."""
-    out, guards = _run(PREVIEW_ANSWER)
-    assert out == LED + "\n\n" + PREVIEW_ANSWER and guards == ["fresh-print"]
-
-
-def test_the_print_check_needs_the_exact_figure_and_stays_off_without_a_fresh_print():
-    ok = "→ MU beat: **$33.42** vs **$31.82**, revenue $54.2B"
-    assert _run(ok) == (ok, [])
-    assert _run(PREVIEW_ANSWER, shape="price") == (PREVIEW_ANSWER, [])
-    rounded = "→ MU earned about **$33** a share, revenue $54.2B"
-    assert _run(rounded)[0].startswith(LED)
-
-
-def test_the_printed_eps_without_its_estimate_gets_the_estimate_beneath_it_2026_10_31():
-    """'diluted EPS printed $44.75, beating expectations' never gave the
-    figure it beat. The line goes under the one with the actual."""
-    ans = ("→ **$MU** reported Q4, EPS printed **$33.42**, beating expectations\n\n"
-           "→ Revenue came in at **$54.2B**")
-    out, guards = _run(ans)
-    assert out == ("→ **$MU** reported Q4, EPS printed **$33.42**, beating expectations\n\n"
-                   "→ Analysts expected EPS of **$31.82**, so the result came in **5.0%** above it.\n\n"
-                   "→ Revenue came in at **$54.2B**")
-    assert guards == ["fresh-print:estimate"]
-    last = "→ Revenue **$54.2B**\n\n→ EPS printed **$33.42**"
-    assert _run(last)[0] == last + "\n\n→ Analysts expected EPS of **$31.82**, so the result came in **5.0%** above it."
-
-
-def test_an_estimate_a_cent_away_from_another_source_counts_as_stated_2026_11_12():
-    """'EPS of $33.42 beating estimates of $31.80' against Yahoo's $31.82
-    got a second estimate line beneath it."""
-    near = "→ **$MU** EPS of **$33.42** beating estimates of **$31.80**\n\n→ Revenue **$54.2B**"
-    assert _run(near) == (near, [])
-    # a figure that is not near the estimate is not one
-    far = "→ **$MU** EPS of **$33.42** on revenue of **$54.2B**"
-    assert _run(far)[1] == ["fresh-print:estimate"]
-
-
-def test_a_loss_already_stated_gets_no_line():
-    from discord_bot import bot
-    meta = {"guards": [], "route_shape": "ticker_opinion", "route_prefetch": [],
-            "fresh_print": {"symbol": "RIVN", "date": "2026-10-29", "actual": -0.42,
-                            "estimate": -0.30, "surprise_pct": -40.0}}
-    ans = "→ **$RIVN** lost **-$0.42** a share against **-$0.30** expected"
-    assert bot._fresh_print_guard(ans, meta) == ans and meta["guards"] == []
-
-
-def test_the_estimate_line_says_below_on_a_miss_and_handles_a_match():
-    from discord_bot import bot
-    miss = {"actual": -0.42, "estimate": -0.30, "surprise_pct": None}
-    assert bot.fresh_estimate_line(miss) == (
-        "→ Analysts expected EPS of **-$0.30**, so the result came in **40.0%** below it.")
-    assert bot.fresh_estimate_line({"actual": 1.0, "estimate": 1.0}).endswith("the figure reported.")
-    assert "%" not in bot.fresh_estimate_line({"actual": 0.05, "estimate": 0.0})
-
-
-def test_a_next_date_lookup_gets_no_print_line_but_a_result_question_does():
-    ans = "→ MU reports next on Dec 17, consensus $61.3B"
-    assert _run(ans, "earnings_date", ["lookup_earnings_date", "lookup_ticker_snapshot"])[1] == []
-    assert _run(ans, "earnings_date", ["lookup_earnings_date", "ticker_news"])[1] == ["fresh-print"]
-
-
 def test_a_release_yahoo_has_not_filled_yet_still_marks_previews():
     from datetime import datetime, timezone
     snap = {"symbol": "ACN", "growth": {

@@ -191,7 +191,6 @@ def test_a_row_moves_once(lane_on):
 
 def _stub_gemini(monkeypatch, calls):
     import ai_analysis.analyzer as an
-    import github_bridge.ingestion as ing
     import pdf_processing.extractor as ex
 
     async def deep(**kw):
@@ -207,7 +206,7 @@ def _stub_gemini(monkeypatch, calls):
     monkeypatch.setattr(an, "analyze_pdf_deep", deep)
     monkeypatch.setattr(an, "triage_pdf", no_triage)
     monkeypatch.setattr(ex, "extract_pdf", lambda *a, **k: SimpleNamespace(full_text="t"))
-    monkeypatch.setattr(ing, "_gather_local_path", lambda row: row.get("local_path"))
+    monkeypatch.setattr(L, "_gather_local_path", lambda row: row.get("local_path"))
 
 
 def test_fallback_runs_gemini_with_the_stored_triage(tmp_path, lane_on, fake_gh, monkeypatch):
@@ -804,7 +803,6 @@ def test_a_medium_triage_goes_to_gemini_when_medium_is_off_the_lane(tmp_path, tr
 
 def _stub_gemini_triage(monkeypatch, priority, deep_calls):
     import ai_analysis.analyzer as an
-    import github_bridge.ingestion as ing
     import pdf_processing.extractor as ex
 
     async def triage(file_name, text, folder_path=""):
@@ -821,7 +819,7 @@ def _stub_gemini_triage(monkeypatch, priority, deep_calls):
     monkeypatch.setattr(an, "analyze_pdf_deep", deep)
     monkeypatch.setattr(ex, "extract_pdf",
                         lambda *a, **k: SimpleNamespace(full_text="the text", total_pages=7))
-    monkeypatch.setattr(ing, "_gather_local_path", lambda row: row.get("local_path"))
+    monkeypatch.setattr(L, "_gather_local_path", lambda row: row.get("local_path"))
 
 
 def test_an_untriaged_note_past_its_deadline_is_triaged_by_gemini(tmp_path, triage_on, fake_gh, monkeypatch):

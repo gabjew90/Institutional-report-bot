@@ -540,15 +540,11 @@ class Settings(BaseSettings):
     ingest_feed_backlog_threshold: int = 20
 
     # HIGH-priority deep analysis backend. Default is the existing Gemini path.
-    # Set to "opus_bridge" to route HIGH PDFs through the parallel Opus routine
-    # bridge (committed to GitHub, processed by an Anthropic-side cron routine,
-    # results pulled back into the same pdf_analyses table). Auto-falls-back to
-    # Gemini per-PDF if the bridge stalls > opus_bridge_timeout_minutes.
     # "claude_lane" (2026-10-06, github_bridge/claude_lane.py) hands HIGH
     # PDFs to the Claude analysis lane on pilot-data instead; Gemini runs
     # when the lane gives up, after claude_lane_timeout_minutes, or at the
     # sweep 30 minutes before the scheduled pulse.
-    # Acceptable values: "gemini" | "opus_bridge" | "claude_lane"
+    # Acceptable values: "gemini" | "claude_lane"
     high_ingestion_backend: str = "gemini"
     # MEDIUM deep analysis backend (2026-10-27, owner): "claude_lane" hands
     # MEDIUM PDFs to the same lane, behind the HIGH notes in each run;
@@ -573,11 +569,6 @@ class Settings(BaseSettings):
     # the nightly profile refresh leaves about 620 MB behind. 0 turns it off.
     batch_recycle_rss_mb: int = 400
     claude_lane_timeout_minutes: int = 120
-    opus_bridge_timeout_minutes: int = 30
-    # PDFs over these limits skip the bridge and go straight to Gemini fallback.
-    # Anthropic's PDF Read tool caps at ~100 pages / ~32MB.
-    opus_bridge_max_pages: int = 80
-    opus_bridge_max_size_mb: int = 30
 
     # Source priority list (comma-separated, highest priority first)
     # Tier 1 sources — always HIGH priority regardless of content
