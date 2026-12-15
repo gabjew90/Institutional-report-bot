@@ -1,0 +1,437 @@
+{
+ "brief": "JPMorgan's credit team keeps its Underweight on Nvidia, a call first made in July, because even after recent widening current spreads do not compensate for what could be months of scrutiny. The trigger: Nvidia's 10-Q is late, due under Rule 12b-25's grace period tonight, after the board found material weaknesses in financial-reporting controls and withdrew reliance on prior management assessments and on PwC's internal-controls sign-off. A missed deadline makes the filing delinquent at the SEC and starts Nasdaq's 60-day cure clock, but bond default needs 90 days uncured past formal notice, so bondholders are not paid out early. Huang admitted under oath that Nvidia chips were smuggled into China, Commerce's Lutnick is accused of stalling diversion probes, and JPM would turn materially more bearish on the credit if the review finds revenue-recognition or cash-collection problems, or export restrictions hit shipments to major customers. Separately, JPM sizes Nvidia's financing role at roughly $236 billion of contingent backstops and, by the publication's own count, $530 billion of total off-balance-sheet commitments, against $710 billion of compute deals from one frontier lab alone, so a pullback in Nvidia's support could slow projects that depend on it for both compute and financing.",
+ "cards": [
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan's IG credit team is sticking with its Underweight rating on Nvidia credit, a call first made in July.",
+   "anchor": "The bank is sticking with its Underweight on Nvidia credit, a call it first made in July:",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan says even after recent spread widening, Nvidia's current credit spreads do not compensate for what could be months of scrutiny and headline risk.",
+   "anchor": "we do not believe current spreads offer enough compensation for what could be months of scrutiny and headline risk.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Nvidia's 10-Q is due by 5:30pm ET tonight under Rule 12b-25's five-day grace period.",
+   "anchor": "a 10-Q that is due by 5:30pm ET tonight.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Jensen Huang heads back to Capitol Hill the day after the 10-Q deadline for a closed session with the House Intelligence Committee.",
+   "anchor": "Tomorrow, Jensen Huang heads back to Capitol Hill for a closed session with the House Intelligence Committee.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "next day"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Huang conceded under Senate questioning that computers containing Nvidia chips were being smuggled into China.",
+   "anchor": "Huang conceded that computers containing Nvidia chips were being smuggled into China, under questioning from Chairman Tim Scott (R-SC).",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Sen. Van Hollen cited a report putting Megaspeed's Nvidia chip purchases at $4.6 billion.",
+   "anchor": "a report putting Megaspeed's Nvidia chip purchases at $4.6 billion, as we noted on Monday.",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "Nvidia needed more time to file its 10-Q after finding material weaknesses in its financial reporting controls.",
+   "anchor": "Nvidia needed more time after finding material weaknesses in its financial reporting controls.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Nvidia's board probe, opened November 8 with Wachtell Lipton running it, started with Huang's relationship with a former Megaspeed executive.",
+   "anchor": "The board probe, which Nvidia's independent directors opened on November 8 with Wachtell Lipton running it, started with Huang's relationship with a former Megaspeed executive.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Nvidia withdrew reliance on prior management assessments of its controls and on the internal-controls part of PwC's FY26 audit report.",
+   "anchor": "it withdrew reliance on prior management assessments of its controls and on the internal-controls part of PwC's FY26 audit report.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "Nvidia's 2016 base indenture gives it 15 days past the SEC deadline to deliver the 10-Q to the trustee, and a missed deadline only becomes a bond default if it stays uncured.",
+   "anchor": "gives Nvidia 15 days past the SEC deadline to deliver the 10-Q to the trustee, and even a breach only becomes a default if it",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "Nasdaq would typically send a deficiency notice and give Nvidia 60 days to submit a plan to regain compliance before any delisting decision.",
+   "anchor": "Nasdaq: would typically send a deficiency notice and give Nvidia 60 days to submit a plan to regain compliance before any delisting decision.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "S&P has Nvidia on CreditWatch Negative at AA, and Moody's rates it Aa1.",
+   "anchor": "S&P still has Nvidia on CreditWatch Negative (AA, Moody's Aa1), and the bank sees",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan sees better value elsewhere in tech given the potential for new findings to push Nvidia's spreads wider.",
+   "anchor": "the bank sees \"better value elsewhere in Tech\" given the potential for new findings to push spreads wider.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Commerce's Howard Lutnick and his deputies are alleged to have stalled dozens of chip-diversion probes and steered investigators away from big customers including Megaspeed.",
+   "anchor": "Howard Lutnick and his deputies allegedly stalled dozens of chip-diversion probes, steered investigators away from big customers including Megaspeed",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Lutnick is expected before Senate Banking on December 17, with a subpoena authorized if he does not show voluntarily.",
+   "anchor": "Lutnick is now expected before Senate Banking on December 17, with a subpoena authorized if he doesn't show voluntarily.",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "Dec 17"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan's chart counts up to $105 billion guaranteed on Nvidia's Ohio lease and up to $125 billion of backstops on Nvidia's financing platforms including Apollo and KKR.",
+   "anchor": "up to $105 billion guaranteed on the Ohio lease, up to $125 billion of backstops on Nvidia's financing platforms (Apollo, KKR et al.), and a",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA",
+    "APO",
+    "KKR"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan counts a $6.3 billion capacity backstop with CoreWeave, bringing Nvidia's total contingent support across its two charts to roughly $236 billion.",
+   "anchor": "a $6.3 billion capacity backstop with CoreWeave. That comes to roughly $236 billion of contingent",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA",
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan estimates Frontier Lab 1 alone has committed roughly $300 billion to Oracle under Stargate, $250 billion to Azure, $138 billion to AWS and $22.4 billion to CoreWeave.",
+   "anchor": "Frontier Lab 1 alone has roughly $300 billion committed to Oracle under Stargate, $250 billion to Azure, $138 billion to AWS and $22.4 billion to",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "ORCL",
+    "MSFT",
+    "AMZN",
+    "CRWV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "By its own count from Nvidia's last 10-Q, total off-balance sheet commitments and guarantees hit $530 billion at the end of July, led by $279 billion of supply and capacity purchases, which more than doubled from $119 billion three months earlier.",
+   "anchor": "Nvidia's total off-balance sheet commitments and guarantees hit $530 billion at the end of July, led by $279 billion of supply and capacity purchases, a",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Huang told a room of neocloud CEOs in Berlin in October that Nvidia's days as an open checkbook were over.",
+   "anchor": "Huang himself told a room of neocloud CEOs in Berlin in October that Nvidia's days as an open checkbook were over",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "October"
+  },
+  {
+   "bank": "ZeroHedge",
+   "document": "Nvidia's $236 Billion Backstop Web",
+   "claim": "Interim CEO Colette Kress, the CFO who had already halved the OpenAI backstop, was expected to shut the checkbook entirely before Huang returned.",
+   "anchor": "Interim CEO Colette Kress, the CFO who had already halved the OpenAI backstop, was expected to shut the checkbook entirely.",
+   "topic": "AI infrastructure financing risk",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan expects sustained shipment delays or a pullback in Nvidia's financial support could slow projects at companies that depend on it for both compute and financing.",
+   "anchor": "sustained shipment delays or a pullback in NVIDIA's financial support could slow projects at companies that depend on it for both compute and financing.",
+   "topic": "AI infrastructure financing risk",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan sees the bigger near-term risk in closer export scrutiny slowing Nvidia's sales elsewhere, since Nvidia already assumes zero China data center compute revenue in its 4Q guide.",
+   "anchor": "Nvidia already assumes zero China data center compute revenue in its 4Q guide, so JPM sees the bigger near-term risk in closer export scrutiny slowing",
+   "topic": "Nvidia chip export scrutiny",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "4Q"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan thinks the Enron comparison to Nvidia goes further than the facts available today.",
+   "anchor": "JPM understands why it keeps coming up, but thinks it \"goes further than the facts available today.\"",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan would become materially more concerned about Nvidia's underlying credit if the board review uncovered revenue recognition or cash collection problems, or if export restrictions interfere with shipments to major customers.",
+   "anchor": "We believe the governance and disclosure failures warrant a wider spread, and we would become materially more concerned about the underlying credit if the review",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan says chip demand is Nvidia's best credit defense since the world's biggest companies are still lining up to deploy its hardware.",
+   "anchor": "chip demand is Nvidia's best defense, since the world's biggest companies are still lining up to deploy its hardware.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "forecast",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "Unfinished Business",
+   "claim": "JPMorgan points out that Reuters found the DOJ had conducted no formal investigation into Huang himself before Trump stepped in to back his reinstatement.",
+   "anchor": "Reuters found DOJ had conducted no formal investigation into Huang himself before Trump stepped in.",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/32896__nvidia-s-236-billion-backstop-web-jpmorgan-maps-the-ai-circl.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 27,
+  "matched": 27,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 3,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
