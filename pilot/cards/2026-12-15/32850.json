@@ -1059,43 +1059,40 @@
    "bank": "Bank J. Safra Sarasin",
    "document": "Market Update US, Europe & Asia",
    "claim": "Core November CPI is expected to rise 0.2% month-over-month after October's 0.4% increase, with consensus at 2.9% year-over-year.",
-   "anchor": "Core is seen rising 0.2% m/m after October's 0.4% increase, with consensus at 2.9% y/y.",
+   "anchor": "Core is seen rising 0.2 % m/m after October's 0.4% increase, with consensus at 2.9% y/y.",
    "topic": "Fed December CPI outlook",
    "status": "forecast",
    "instruments": [],
    "macro_key": "CPI",
    "direction": "neutral",
    "conviction": "medium",
-   "timeframe": "November",
-   "_reason": "anchor not found in source"
+   "timeframe": "November"
   },
   {
    "bank": "Bank J. Safra Sarasin",
    "document": "Market Update US, Europe & Asia",
    "claim": "German exports fell 2.1% in October versus a forecast 0.3% gain, while imports rose 0.4% versus a 0.3% forecast.",
-   "anchor": "Exports fell 2.1% versus a forecast 0.3% gain and a prior 2.2% increase, while imports rose 0.4% versus 0.3% forecast",
+   "anchor": "Exports fell 2.1% versus a f orecast 0.3% gain and a prior 2.2% increase, while imports rose 0.4% versus 0.3% forecast",
    "topic": "misc",
    "status": "released",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bearish",
    "conviction": "medium",
-   "timeframe": "October",
-   "_reason": "anchor not found in source"
+   "timeframe": "October"
   },
   {
    "bank": "Bank J. Safra Sarasin",
    "document": "Market Update US, Europe & Asia",
    "claim": "Melrose Industries received takeover proposals of up to 705.4p per share from Advent International and Bain Capital, in a deal that could be worth up to \u00a38.8 billion.",
-   "anchor": "receives takeover proposals of up to 705.4p per share from Advent International and Bain Capital, deal could be worth up to \u00a38.8B",
+   "anchor": "receives takeover proposals of up to 705.4p per share from Advent International and Bain Capital; deal could be worth up to \u00a38.8B",
    "topic": "misc",
    "status": "released",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bullish",
    "conviction": "low",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "rest",
@@ -1107,8 +1104,8 @@
  },
  "verify": {
   "total": 81,
-  "matched": 78,
-  "failed": 3,
+  "matched": 81,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -1117,6 +1114,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
