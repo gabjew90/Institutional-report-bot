@@ -1,0 +1,155 @@
+ 
+"The Fed Is Fighting The Wrong Battle": Apollo's 
+Slok Lists Six Reasons AI CapEx Rolls Over In 2027 
+ 
+BY TYLER DURDEN 
+WEDNESDAY, DEC 09, 2026 - 04:50 PM 
+Hours before the Fed is expected to hike for the second time this year, Apollo's chief economist 
+has a question for Kevin Warsh: what exactly are you hiking against? 
+Since the Fed began raising rates in March 2022, Torsten Slok writes in today's Daily Spark, 
+office construction has fallen steadily while data center construction has surged. His chart, built 
+on Census data, says it all: private spending on general office buildings has slid from about $66 
+billion (annualized) when the Fed started hiking to roughly $46 billion, while data center 
+spending has gone from around $11 billion to almost $97 billion. That's roughly nine times 
+higher, through a hiking cycle that took fed funds from zero to over 5%! 
+ 
+Slok's three takeaways: 
+1. Higher rates have slowed rate-sensitive sectors but not AI-driven investment.​
+2. Further hikes are therefore unlikely to cool the economy much.​
+3. The Fed's focus should shift toward understanding what drives the AI spending boom and 
+how long it will continue. 
+ 
+
+ 
+In other words, the Fed's main tool works on everything except the one sector actually running 
+the economy. And Slok has been making this point for a while: he has previously written that the 
+monetary policy transmission mechanism simply isn't working for data centers, because 
+hyperscalers judged that AI returns would dwarf the higher cost of capital. 
+Which, as we tweeted this morning, has a very simple explanation: for most of the past three 
+years, the marginal financier of the AI buildout was not a bank pricing off the fed funds rate. It 
+was a chipmaker. 
+When your lender is also your supplier and gets paid back in GPU orders, a 25bp hike is a 
+rounding error. Rate-insensitive maybe... but not unlimited. 
+Six Things The Fed Can't Hike Away 
+Here is where it gets interesting. Slok doesn't argue the AI boom lasts forever. He argues the 
+Fed is watching the wrong dashboard, because "looking into 2027, more and more factors point 
+to a slowdown in AI capex": 
+1.​ The Nvidia situation 
+2.​ The blue wave 
+3.​ Widening hyperscaler spreads 
+4.​ The growing market share of open-source models 
+5.​ Mounting pressure for AI revenue to justify the capex 
+6.​ Power and grid constraints 
+Regular readers will recognize the list, because it reads like our table of contents for the past 
+three months. Let's go through it. 
+The Bank Of Nvidia Is Servicing Existing Loans 
+Start with the lender. As we laid out in "The Bank Of Nvidia Just Lost Its Chairman" (Nov 15), 
+Nvidia ended July with $99 billion in equity investments, $108.5 billion of guarantees and $56 
+billion of AI-cloud buy-backs and leases, on top of $279 billion of supply commitments. Roughly 
+half a trillion dollars of committed and contingent cash, recycled into labs, neoclouds and 
+landlords who then bought... Nvidia chips. 
+Then came November: Huang resigned, Colette Kress took over, the board said he wasn't 
+coming back, the White House called, and he was reinstated. Somewhere in between, Kress 
+made it clear it was last call at the Bank of Nvidia, and UBS's Tim Arcuri estimated that even a 
+ 
+
+ 
+temporary pause could take "~$50B or more out of the system" at precisely the moment rates 
+were rising and credit was getting less liquid. 
+Huang may be back, but the lenders haven't forgotten: just last week a $3.1 billion 
+Nvidia-backed chip loan stalled as banks asked what a Bank of Nvidia guarantee is actually 
+worth. Meanwhile S&P has Nvidia's AA rating on CreditWatch negative. Hard to keep writing 
+$100 billion backstops with the rating agencies reading over your shoulder. 
+A Blue Wave Of Moratoria 
+Next, the politics. The midterms delivered the biggest Democratic wave since 1993, including 
+Texas's first Democratic governor in three decades, elected on a data center moratorium. The 
+morning after the vote, Goldman estimated that state moratoria could freeze about 45% of 
+planned US data center capacity, and two days later the Nasdaq 100 crashed 6.4%, its worst 
+day since March 2020 (as we recapped in "How A Blue Wave, A CEO Scandal, & The Biggest 
+IPO Ever Broke The AI Trade In November"). 
+And it's not just a political science question anymore. JPMorgan asked whether you can build a 
+$2 trillion capex cycle without a permit. (You can't.) 
+Spreads Are Already Doing The Fed's Job 
+Third, credit. This one is close to Slok's heart: earlier this year he warned that the gap between 
+hyperscaler and bank CDS had widened by 60bps since October 2025, and that the market was 
+repricing "a debt-financed AI capex cycle with rising leverage, negative free cash flow and 
+uncertain payback on depreciating assets." Having warned since last October that AI is now a 
+debt bubble too, we'll allow ourselves a modest nod of agreement. 
+Since then, things have only gotten worse for the borrowers: Goldman counts roughly $705 
+billion of AI-related debt sold this year, CCC spreads have blown past 1,200bps, and data 
+center CDS punched through 500bps on election week. Which raises the question we asked a 
+few weeks ago: who funds the data center pipeline now that junk buyers have left the building? 
+Put differently, the market is tightening AI financial conditions on its own, and it is doing so 
+precisely where the Fed's hikes never reached. 
+ 
+
+ 
+Cheaper Tokens, Flat Spend, And A Revenue Gap Nobody Wants 
+To Talk About 
+Items four and five are really one story: what happens when AI gets cheaper faster than it gets 
+adopted. Open-source and open-weight models keep taking share, token prices keep falling, 
+and the revenue that is supposed to justify the capex refuses to keep up. As we discussed in "Is 
+The Fed About To Hike Into An AI CapEx Bust?" (Dec 1), OpenRouter data showed token 
+consumption up 39% over four weeks while spending growth rounded to 0%, and Ramp's 
+co-CEO admitted that "over the last two months, Jevons paradox broke." Goldman's FICC 
+co-head Anshul Sehgal went further, telling clients that token spend has "kind of stalled the last 
+six weeks after growing something like 10% a month." 
+Meanwhile, Goldman's own AI tracker shows over $1 trillion in capex but only 25% of 
+companies actually using AI. Usage up, price down, revenue flat: great news for anyone who 
+uses AI, less so for anyone who financed a data center assuming the opposite. 
+Bragawatts Meet The Grid 
+Finally, power. Bernstein's screen of the US pipeline, which we covered in "Gigawatts vs. 
+Bragawatts," found that only 199GW of the 586GW announced is credible. Wood Mackenzie 
+had already concluded that more than two-thirds of the power sought for US data centers will 
+never materialize. You can finance a GPU in a week (well, you could); you can't finance a 
+transmission line that fast. 
+And Right On Cue, The First Big Downgrade 
+If Slok's list sounds like a forecast, Bloomberg Intelligence just turned it into one. As we detailed 
+in "The Great AI CapEx Downgrade Begins" (Dec 7), BI cut its 2027-2030 neocloud capex 
+forecast by 41%, to $754.8 billion from $1.27 trillion, and took about $1.27 trillion out of total 
+data center spending over the same period. Its explanation could have been lifted from Slok's 
+note: 
+Through mid-2026, conditions supported aggressive neocloud expansion... Nearly every 
+enabling condition has since weakened. Treasury yields are elevated, high-yield credit and 
+credit-default swaps weakened, parent-level unsecured debt is expensive and projects have 
+slipped because of power, supplier and commissioning problems. 
+ 
+
+ 
+More important than the level is the growth rate. On BI's new numbers, total data center capex 
+still grows about 40% in 2027... and then slumps to 13% in 2028 and single digits after that: 
+ 
+Fewer dollars means fewer gigawatts: 
+All of this, of course, just as Goldman's semis team raised its long-term capex forecast to $2 
+trillion. One of the two is going to be very wrong, and probably soon. 
+Hiking Into A CapEx Cliff 
+Which brings us back to this afternoon. The Fed is all but certain to lift rates by 25bps to 
+4.00%-4.25% at 2pm, with markets pricing more in 2027. Goldman's own desks can't agree 
+whether that's wise: chief economist David Mericle wants hikes in December and March, while 
+USD vol trader Arvind Giridhar thinks the Fed is close to a pivot because "tech stocks are 
+signaling a peaking in AI capex." And Mericle himself conceded that AI demand is boosting core 
+PCE "via both genuine cost spillovers and statistical mismeasurement." Nothing says "data 
+dependent" like hiking on data you suspect is mismeasured. 
+Slok's conclusion: 
+The bottom line is that the Fed should look forward at these leading indicators of a coming 
+slowdown in capex rather than backward at elevated inflation. 
+We'd go one step further. The Fed's hikes never touched AI capex on the way up, and they 
+won't be what stops it on the way down: credit, politics, the grid and the end of vendor financing 
+are already doing that, and Bloomberg's model just put a date on it (2028). What the hikes will 
+do is hit everything else (office, housing, small business) right as the one engine that offset them 
+starts to sputter. Every $50 billion of AI capex is worth roughly 1pp of S&P EPS per Goldman, 
+ 
+
+ 
+which is why we already looked at what happens to S&P earnings when AI capex stops 
+growing. 
+So the likeliest path is the uncomfortable one: the Fed hikes today, hikes again in Q1, and 
+"discovers" the capex slowdown in the data two or three prints too late, at which point it will have 
+to reverse course in a hurry. Slok calls it fighting the wrong battle. History calls it the usual Fed 
+timing. 
+Slok's full note is in Apollo's Daily Spark; much more on the AI capex rollover in our Bloomberg 
+downgrade breakdown, available to pro subs. 
+ 
+ 
+ 
+ 
