@@ -9,6 +9,7 @@ import logging
 import re
 
 import db as _db  # noqa: E402
+from data_access import chat_clause  # the asker's channels, on an /ask turn
 
 log = logging.getLogger("db")
 
@@ -26,8 +27,8 @@ def get_recent_user_chat_trades(
         cutoff = (datetime.utcnow() - timedelta(days=max(1, int(days)))).isoformat()
         rows = _db.get_connection().execute(
             "SELECT posted_at, channel_name, content FROM chat_messages "
-            "WHERE author_id = ? AND posted_at >= ? "
-            "ORDER BY posted_at DESC LIMIT 300",
+            "WHERE author_id = ? AND posted_at >= ? " + chat_clause() +
+            " ORDER BY posted_at DESC LIMIT 300",
             (int(user_id), cutoff),
         ).fetchall()
     except Exception as e:
@@ -733,8 +734,8 @@ def chat_window(channel_id: int, start_iso: str, end_iso: str, limit: int = 6000
         """SELECT id, author_id, author_username, author_display, channel_name, content,
                   image_ocr_text, posted_at
              FROM chat_messages
-            WHERE channel_id = ? AND posted_at >= ? AND posted_at <= ?
-            ORDER BY posted_at ASC LIMIT ?""",
+            WHERE channel_id = ? AND posted_at >= ? AND posted_at <= ?"""
+        + chat_clause() + " ORDER BY posted_at ASC LIMIT ?",
         (int(channel_id), start_iso, end_iso, int(limit))).fetchall()
     return [dict(r) for r in rows]
 
@@ -751,7 +752,7 @@ def chat_mentions(words: list[str], since_iso: str, limit: int = 400) -> list[di
         f"""SELECT id, channel_id, author_id, author_username, author_display, channel_name,
                    content, posted_at
               FROM chat_messages
-             WHERE posted_at >= ? AND ({where})
+             WHERE posted_at >= ? AND ({where}){chat_clause()}
              ORDER BY posted_at DESC LIMIT ?""",
         (since_iso, *[f"%{w.lower()}%" for w in words], int(limit))).fetchall()
     return [dict(r) for r in rows]
@@ -1336,7 +1337,7 @@ def search_chat_messages_for_ask(
         where.append("channel_name = ?")
         params.append(channel_name.strip())
 
-    sql_parts.append("WHERE " + " AND ".join(where))
+    sql_parts.append("WHERE " + " AND ".join(where) + chat_clause())
     sql_parts.append("ORDER BY posted_at DESC LIMIT ?")
     params.append(int(limit))
 
@@ -1475,7 +1476,7 @@ def find_user_messages_matching(
             """SELECT discord_message_id, channel_name, content, posted_at,
                       author_display, author_username
                FROM chat_messages
-               WHERE author_id = ? AND content LIKE ? COLLATE NOCASE
+               WHERE author_id = ? AND content LIKE ? COLLATE NOCASE""" + chat_clause() + """
                ORDER BY posted_at DESC LIMIT ?""",
             (int(author_id), pattern, int(limit))).fetchall()
         return [dict(r) for r in rows]
@@ -1484,7 +1485,7 @@ def find_user_messages_matching(
                   author_display, author_username
            FROM chat_messages
            WHERE LOWER(author_username) = LOWER(?)
-             AND content LIKE ? COLLATE NOCASE
+             AND content LIKE ? COLLATE NOCASE""" + chat_clause() + """
            ORDER BY posted_at DESC
            LIMIT ?""",
         (username.strip(), pattern, int(limit)),
@@ -1527,7 +1528,7 @@ def get_recent_user_messages(
                       image_ocr_text, image_ocr_status
                FROM chat_messages
                WHERE LOWER(author_username) = LOWER(?)
-                 AND channel_name = ?
+                 AND channel_name = ?""" + chat_clause() + """
                ORDER BY posted_at DESC
                LIMIT ?""",
             (username.strip(), channel_name, int(limit)),
@@ -1538,7 +1539,7 @@ def get_recent_user_messages(
                       posted_at, has_attachments, attachment_urls, embed_texts,
                       image_ocr_text, image_ocr_status
                FROM chat_messages
-               WHERE LOWER(author_username) = LOWER(?)
+               WHERE LOWER(author_username) = LOWER(?)""" + chat_clause() + """
                ORDER BY posted_at DESC
                LIMIT ?""",
             (username.strip(), int(limit)),
@@ -1862,8 +1863,8 @@ def race_evidence(author_id: int, days: int = RACE_WINDOW_DAYS, n: int = 3) -> l
         "SELECT m.posted_at, m.channel_name, m.content FROM race_tags t "
         "JOIN chat_messages m ON m.id = t.message_id "
         "WHERE t.author_id = ? AND t.race_edged = 1 "
-        "  AND t.posted_at >= ? AND t.posted_at < ? "
-        "ORDER BY t.posted_at DESC LIMIT ?",
+        "  AND t.posted_at >= ? AND t.posted_at < ? " + chat_clause("m.channel_id") +
+        " ORDER BY t.posted_at DESC LIMIT ?",
         (int(author_id), start, end, int(n)),
     ).fetchall()
     return [{"date": (r["posted_at"] or "")[:10],

@@ -708,6 +708,25 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
         max_instances=1,
         misfire_grace_time=3600,
     )
+    # A proven copy outside Railway every night (scripts/db_backup.py,
+    # 2026-12-15). The batch process makes it, and the bot process checks at
+    # noon that a recent one exists, so a job that never ran is noticed.
+    scheduler.add_job(
+        _db_backup_job,
+        trigger=CronTrigger(hour=3, minute=20, timezone=tz),
+        id="db_backup",
+        name="DB: nightly backup to the private repository",
+        max_instances=1,
+        misfire_grace_time=6 * 3600,
+    )
+    scheduler.add_job(
+        _db_backup_watch_job,
+        trigger=CronTrigger(hour=12, minute=0, timezone=tz),
+        id="db_backup_watch",
+        name="Watchdog: newest proven database backup",
+        max_instances=1,
+        misfire_grace_time=3600,
+    )
 
     log.info(
         f"Scheduler configured: "
@@ -2282,6 +2301,32 @@ async def _malloc_trim_job():
         memtrim.trim_and_log("periodic")
     except Exception as e:
         log.debug(f"malloc trim job: {e}")
+
+
+async def _db_backup_job():
+    """Nightly: snapshot, store, download and prove, rotate."""
+    import asyncio as _asyncio
+    from discord_bot.ops_alert import ops_alert
+    try:
+        from scripts import db_backup
+        store = db_backup.ReleaseStore(settings.github_token)
+        res = await _asyncio.to_thread(db_backup.run, settings.db_path, store)
+        log.info(f"database backup proven: {res}")
+    except Exception as e:
+        log.error(f"database backup failed: {e}", exc_info=True)
+        await ops_alert(f"🔴 Tonight's database backup FAILED: {type(e).__name__}: {str(e)[:200]}. "
+                        "Earlier copies are untouched.", dedupe_key="db-backup-failed")
+
+
+async def _db_backup_watch_job():
+    """Noon: page when the newest proven backup is too old, whatever the
+    reason. Runs in the other process, so a dead batch process is caught."""
+    from discord_bot.ops_alert import ops_alert
+    from scripts import db_backup
+    why = db_backup.stale_reason(settings.db_path)
+    if why:
+        log.error(f"database backup watchdog: {why}")
+        await ops_alert(f"🔴 Database backup watchdog: {why}.", dedupe_key="db-backup-stale")
 
 
 async def _db_vacuum_job():

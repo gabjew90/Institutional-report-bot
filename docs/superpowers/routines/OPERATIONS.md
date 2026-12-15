@@ -157,3 +157,13 @@ This is why the GitHub-as-bridge pattern is the only viable channel: GitHub is t
 **Lint reports zero issues but the pulse still reads wrong:** the patterns in `voice_rules.py` are not exhaustive. If you spot a new pattern that should have been caught, add it as a constant entry — both the AUDIT prompt and the linter pick it up automatically on next module load.
 
 **Routine running on stale code:** `git push` happens but the routine fetches old files. Two possible causes: (a) GitHub raw.github.com CDN cache (~5 min TTL — wait or bust), (b) Railway hasn't redeployed yet (railway redeploys on push but takes ~2-3 min). Verify with `curl https://raw.githubusercontent.com/.../synthesis-routine.md | head -10` to confirm the file you expect is actually being served.
+
+## Restoring the database from a backup
+
+Nightly copies are release assets of `gabjew90/institutional-report-bot-private` (`scripts/db_backup.py`). Every copy was restored and checked the night it was made.
+
+1. Look before replacing anything, on your own machine: `py -3.12 scripts/db_backup.py list`, then `restore --out restored.db`. It prints the table and row counts it proved.
+2. On the worker (`railway ssh`): `/opt/venv/bin/python scripts/db_backup.py restore --out /data/restored.db` (add `--name reports-<stamp>` for an older one; the token is in the environment).
+3. Set the current file aside, never delete it: `mkdir /data/replaced && mv /data/reports.db* /data/replaced/ && mv /data/restored.db /data/reports.db`.
+4. Restart at once (`railway redeploy`): the running processes still write to the old file until they restart.
+5. Everything written after the backup is missing. Chat catches up from Discord, Dropbox from its cursor. Delete `/data/replaced` once the bot is confirmed working.

@@ -5199,3 +5199,13 @@ The post drops CPI's shelter, food and energy and PCE's spending, income and sav
 kept in the ledger entry's `facts`, which /ask reads.
 
 Registry: `owner-2026-12-15-ppi-title-ignored-the-revision`, covered in `tests/test_print_alerts.py`.
+
+## 2026-12-15: stabilization, stage 0 (backups, and what /ask may read)
+
+Owner approved a narrow program of five stages after an architecture review: backups and containment, coverage recording, a wider editor pack, the asked thing first in /ask, then deletions. Scope is fixed. Unrelated findings are recorded, not built.
+
+**Backup.** The database had no copy anywhere, and Railway's backups need the Pro plan. First run on the worker at 16:34 UTC: 34 s, 105.9 MB, 32 tables and 978,023 rows proven from the downloaded file, then restored a second time by the command line. A scan of the chat, /ask, processing-log, event and file-error text for Google, GitHub, Discord and OpenAI key patterns and private keys found none. The copy does hold member messages and profiles.
+
+**SQL.** A first version used an authorizer on the live connection and was beaten by its own tests: `WITH chat_messages AS (SELECT * FROM main.chat_messages)` passed as the view, and `COUNT(*)` of a closed table passed with no column named. Attaching the file under a random name ends both. Eight production queries gave the same rows at the same speed.
+
+**Channels.** Read from Discord the same day: every stored channel is visible to every Verified member. The limit changes nothing for them.

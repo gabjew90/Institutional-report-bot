@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from discord_bot.tool_docs import TOOL_DOCS as _TOOL_DOCS
 import world_context as _wc
 import asyncio
+import data_access
 import db
 import discord
 import logging
@@ -1603,9 +1604,8 @@ async def _execute_query_data(args: dict) -> dict:
         import sqlite3 as _sql
         import time as _t
         try:
-            conn = _sql.connect(
-                f"file:{settings.db_path}?mode=ro", uri=True, timeout=3
-            )
+            # read-only, and only the tables and channels this turn may read
+            conn = data_access.open_limited(settings.db_path)
         except Exception as e:
             return {"status": "error",
                     "error": f"cannot open db read-only: {e}"}
@@ -1630,6 +1630,13 @@ async def _execute_query_data(args: dict) -> dict:
                 "row_count": len(data),
                 "truncated": len(data) >= _QUERY_ROW_CAP,
             }
+        except _sql.DatabaseError as e:
+            if "prohibited" in str(e) or "not authorized" in str(e):
+                return {"status": "error",
+                        "error": "that table or column is not available here: use the "
+                                 "tables listed in this tool's description"}
+            return {"status": "error",
+                    "error": f"{type(e).__name__}: {str(e)[:200]}"}
         except Exception as e:
             return {"status": "error",
                     "error": f"{type(e).__name__}: {str(e)[:200]}"}

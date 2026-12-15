@@ -21,8 +21,10 @@ from config import settings
 from discord_bot import chat_context
 from discord_bot import follow_up as _follow_up
 from discord_bot import pnl_claims as _pnl_claims
+from discord_bot import public_fetch as _public_fetch
 from discord_bot import rank_evidence as _rank_evidence
 from discord_bot.sender import send_embeds
+import data_access
 import db
 
 log = logging.getLogger(__name__)
@@ -232,7 +234,7 @@ async def _maybe_fetch_user_urls(question: str) -> str:
         "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
     }
     try:
-        async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
+        async with _public_fetch.session(timeout=timeout, headers=headers) as session:
             for url in urls:
                 if len(fetched) >= _USER_URL_MAX_FETCH:
                     break
@@ -323,7 +325,7 @@ async def _extract_images_from_message(
     # auto-embeds, the image lives at embed.image.url not as an attachment.
     if len(out) < remaining_slots:
         timeout = aiohttp.ClientTimeout(total=_IMAGE_FETCH_TIMEOUT_S)
-        async with aiohttp.ClientSession(timeout=timeout) as session:
+        async with _public_fetch.session(timeout=timeout) as session:
             for embed in msg.embeds:
                 if len(out) >= remaining_slots:
                     break
@@ -10628,6 +10630,8 @@ def create_bot() -> commands.Bot:
         await interaction.response.defer(thinking=True)
         try:
             user_id = interaction.user.id if interaction.user else 0
+            # stored chat this turn may read: the channels the asker sees
+            data_access.set_for(interaction.guild, interaction.user)
             chat_context, chat_author_ids = await _fetch_chat_context(
                 interaction.channel,
                 bot_user_id=bot.user.id if bot.user else None,
@@ -10870,6 +10874,8 @@ def create_bot() -> commands.Bot:
                 return
         try:
             async with message.channel.typing():
+                # stored chat this turn may read: the channels the asker sees
+                data_access.set_for(message.guild, message.author)
                 chat_context, chat_author_ids = await _fetch_chat_context(
                     message.channel,
                     exclude_message_id=message.id,
