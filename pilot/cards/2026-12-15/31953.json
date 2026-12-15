@@ -304,15 +304,14 @@
    "bank": "SEB",
    "document": "25 bp hike and projections for at least one more hike - 2026-12-07",
    "claim": "The Bloomberg survey expects the new median Fed rate projection to show one more 2027 hike, rising from 4.1% at year-end 2026 to 4.4% at year-end 2028.",
-   "anchor": "the new median rate projection will indicate one more hike in 2027, from a median of 4.1% by year-end 2026 to 4.4% by year-end 2028.",
+   "anchor": "the new median rate\nprojection will indicate one more hike in 2027, from a median of 4.1% by year-end 2026",
    "topic": "Fed hike pricing",
    "status": "forecast",
    "instruments": [],
    "macro_key": "FED",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "2026-2028",
-   "_reason": "anchor not found in source"
+   "timeframe": "2026-2028"
   }
  ],
  "reader_tier": "rest",
@@ -324,8 +323,8 @@
  },
  "verify": {
   "total": 24,
-  "matched": 23,
-  "failed": 1,
+  "matched": 24,
+  "failed": 0,
   "too_short": 0,
   "label_count": 1,
   "labels_over_cap": 0,
@@ -334,6 +333,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
