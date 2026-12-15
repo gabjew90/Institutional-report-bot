@@ -282,8 +282,8 @@ def accounting(notes: list[dict], packed: set[int], on_offer: dict[int, list[str
     """One state for every HIGH note. They must add up: a note in no state
     is a note that was lost."""
     wait = {int(w["id"]) for w in waiting}
-    states: dict[str, list[int]] = {k: [] for k in
-                                    ("packed", "deferred", "spent", "expired", "awaiting", "failed", "no_evidence")}
+    from scripts.omnipulse_body import NOTE_STATES
+    states: dict[str, list[int]] = {k: [] for k in NOTE_STATES}
     for n in notes:
         nid, keys = n["id"], [i["_key"] for i in n["items"]]
         if nid in packed:

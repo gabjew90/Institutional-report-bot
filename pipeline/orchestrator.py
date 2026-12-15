@@ -371,6 +371,10 @@ def _load_analyses_from_db(rows: list[dict]) -> list[PdfAnalysis]:
                     output_tokens=data.get("output_tokens", 0),
                     published_at=row.get("dropbox_modified_at"),
                 )
+                # the bank's own day, from the Dropbox day folder: the board
+                # dates a desk's call by it
+                from github_bridge.pilot_publish import note_date_from_path
+                analysis.note_date = note_date_from_path(row.get("dropbox_path") or "")
                 analyses.append(analysis)
         except (json.JSONDecodeError, KeyError) as e:
             log.warning(f"Failed to load analysis for row {row.get('id')}: {e}")

@@ -1541,6 +1541,8 @@ def _analyses_to_json(analyses: list[PdfAnalysis]) -> str:
             "published": (a.published_at or "unknown")[:10],  # YYYY-MM-DD only
             "insights": a.key_insights,
         }
+        if getattr(a, "note_date", None):
+            entry["note_date"] = a.note_date
         # High-conviction summary (added 2026-06-09): conviction is in
         # each mover/trade asdict already, but flat lists bury it — a
         # MEDIUM-conviction reiteration sat visually equal to a HIGH-

@@ -19,7 +19,7 @@ are configured. Empty token = bridge disabled.
 import asyncio
 import json
 import logging
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from config import settings
@@ -715,6 +715,11 @@ async def _process_one_pulse(bot, item: dict[str, Any]) -> None:
                     if today_stamp:
                         hc_calls = (json.loads(today_stamp["state_json"])
                                     .get("hc_calls") or [])
+                        from report.pulse_sections import unpublished_calls
+                        _since = (datetime.utcnow() - timedelta(days=21)).date().isoformat()
+                        hc_calls = unpublished_calls(hc_calls, [
+                            r["report_markdown"] for r in db.recent_daily_reports(_since)
+                            if r["report_date"] != today])
                 except Exception as e:
                     log.warning(f"Bridge: HC-calls fetch failed (non-fatal): {e}")
                 # Churn counts for today's flips — repeat reversals

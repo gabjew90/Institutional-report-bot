@@ -32,6 +32,27 @@ decides it>
 form varied so they do not read as clones>
 ```
 
+## What you have already told the reader
+
+The pack may open with ALREADY RELEASED and ALREADY PUBLISHED. They are
+context, never evidence: cite nothing from them.
+
+- The pack holds evidence no posted edition has cited, from today's notes
+  and from earlier ones. Evidence being unused does not make it news.
+- A theme you have already published comes back only for what changed: a
+  new figure, a bank that moved or disagrees, an event that settled it.
+  Say what changed. Restating the published case is a defect.
+- A forecast for something under ALREADY RELEASED is history. Use it only
+  to say how the result compared.
+- Every brief and card carries its date. When the day matters to the claim
+  (a level, a flow, a position, a view taken before an event), give it:
+  "Goldman, writing on December 4". Never present an older note as this
+  morning's.
+- Banks disagreeing on the same question is the most useful thing the pack
+  holds. Look for it across the whole ledger before choosing themes.
+- Some cards say "view": that is the bank's stance, quoted. Some briefs are
+  short: those notes were read once, not carded. Both are evidence.
+
 ## Citation discipline (machine-verified)
 
 1. Every figure, level, target, date, and attributed call cites the

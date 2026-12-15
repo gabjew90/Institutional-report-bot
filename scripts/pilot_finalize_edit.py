@@ -87,6 +87,10 @@ def main() -> int:
         "given_up_at_edit": a.given_up,
         "pack": {"documents": pack.get("document_count"), "cards": pack.get("card_count"),
                  "max_doc_id": pack.get("max_doc_id")},
+        # one state for every HIGH note (scripts/pilot_evidence.py). Its
+        # presence is what lets an edition ship with notes still unread.
+        **({"accounting": {k: v for k, v in pack["accounting"].items() if k != "ids"}}
+           if pack.get("accounting") else {}),
         "provenance": provenance(a.model, ver, prompt_text),
         "reasked": bool(a.reasked) or bool(meta.get("reasked")),
     })

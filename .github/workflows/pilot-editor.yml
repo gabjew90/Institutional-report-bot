@@ -86,6 +86,11 @@ jobs:
       - name: Wait for the readers
         if: env.STRESS_LC != 'true'
         run: |
+          # The rolling pack uses every note's analysis and needs no reader
+          # to finish: what is not ready stays on offer tomorrow.
+          if [ "$(python -c 'from scripts.pilot_config import ROLLING_PACK as R;print(int(R))')" = "1" ]; then
+            echo "rolling pack: not waiting for the readers"; exit 0
+          fi
           # Wait for the documents that were unread when this job
           # started, not for a moving target: a PDF published after
           # 13:55 is production's coverage gap too, and waiting for the
@@ -142,14 +147,26 @@ jobs:
           # run: publish nothing and end green (2026-11-13, the owner
           # was mailed a failure on every morning without an upload).
           set +e
-          python scripts/pilot_editor_pack.py "pilot-data/$PILOT_ROOT/cards" \
+          ROLLING=$(python -c 'from scripts.pilot_config import ROLLING_PACK as R;print("--rolling" if R else "")')
+          python scripts/pilot_editor_pack.py "pilot-data/$PILOT_ROOT/cards" $ROLLING \
             --date "$DATE" --days "$DAYS" $STALE --out /tmp/ed/pack \
             --unread /tmp/ed/unread.json --given-up /tmp/ed/given_up.json
           PACK_RC=$?
           set -e
           if [ "$PACK_RC" -eq 3 ]; then
             echo "cards=0" >> "$GITHUB_OUTPUT"
-            echo "::notice::No research arrived for $DATE since the last edition ($UNREAD unread). No shadow pulse published."
+            echo "::notice::Nothing to write an edition from on $DATE. No shadow pulse published."
+            if [ -n "$ROLLING" ] && [ "$STRESS_LC" != "true" ]; then
+              # tells the pulse's gate not to wait for an edition
+              mkdir -p "pilot-data/$PILOT_ROOT/shadow"
+              printf '{"date": "%s"}\n' "$DATE" > "pilot-data/$PILOT_ROOT/shadow/$DATE.skip.json"
+              cd pilot-data
+              git config user.name "pilot-editor-bot"
+              git config user.email "actions@users.noreply.github.com"
+              git add "$PILOT_ROOT/shadow/$DATE.skip.json"
+              git commit -q -m "pilot: no edition $DATE" || true
+              git pull --rebase --quiet origin pilot-data && git push --quiet origin pilot-data || echo "::warning::skip marker not pushed"
+            fi
             exit 0
           fi
           if [ "$PACK_RC" -eq 2 ]; then

@@ -231,6 +231,7 @@ def extract_state_from_ctx(ctx: dict) -> dict:
                 # ("disclosed $100bn…", 2026-06-25 QC). Keep the full desk
                 # reasoning; the render does a generous word-boundary clip.
                 "rationale": (mm.get("rationale") or "")[:280],
+                "date": (a.get("note_date") or "")[:10],
             })
 
     # Rank before any cap: the render slices calls[:_HC_SUBSECTION_MAX],
@@ -249,7 +250,7 @@ def extract_state_from_ctx(ctx: dict) -> dict:
         _ACTION_RANK.get((c.get("action") or "").strip().lower(), 2),
         0 if (c.get("rating") and c.get("pt")) else 1,
     ))
-    return {"themes": themes, "hc_calls": hc_calls[:20]}
+    return {"themes": themes, "hc_calls": hc_calls[:HC_STATE_MAX]}
 
 
 # =====================================================================
@@ -546,6 +547,46 @@ def _fmt_since(iso: str) -> str:
 
 
 _HC_SUBSECTION_MAX = 6
+# Kept in the day's state. Calls an earlier board carried are taken out at
+# post time, so a drop's calls are spread over the mornings after it.
+HC_STATE_MAX = 60
+
+
+def _call_day(iso: str | None) -> str:
+    """" (Dec 3)": the day of the note the call is from."""
+    try:
+        from datetime import date as _date
+        d = _date.fromisoformat(iso or "")
+        return f" ({d.strftime('%b')} {d.day})"
+    except ValueError:
+        return ""
+
+
+_BOARD_LINE_RE = re.compile(r"(?m)^- \*\*(.+?)\*\* \$([A-Z.]+)(?: \([A-Z][a-z]{2} \d{1,2}\))?(?: · ([^·\n]*))?")
+
+
+def _call_key(bank: str, ticker: str, tag: str) -> tuple[str, str, str]:
+    return (" ".join(bank.lower().split()), ticker.upper(), re.sub(r"[^a-z0-9.]+", " ", tag.lower()).strip())
+
+
+def unpublished_calls(hc_calls: list[dict] | None, past_pulses: list[str]) -> list[dict]:
+    """The desk calls no earlier board carried (2026-12-15). The board says
+    which calls are being made, and on 12-09, 12-10, 12-11 and 12-14 it
+    printed the same six. A call comes back when its rating or target
+    changed, which makes it a different call."""
+    out_before = set()
+    for md in past_pulses:
+        m = re.search(r"(?ms)^## TRADE BOARD\s*$(.*?)(?=^## |\Z)", md or "")
+        if m:
+            out_before |= {_call_key(*(x or "" for x in g)) for g in _BOARD_LINE_RE.findall(m.group(1))}
+    kept = []
+    for c in hc_calls or []:
+        line = next((ln for ln in _hc_call_lines([c]) if ln.startswith("- ")), "")
+        g = _BOARD_LINE_RE.match(line)
+        if g and _call_key(*(x or "" for x in g.groups())) in out_before:
+            continue
+        kept.append(c)
+    return kept
 
 
 def _hc_call_lines(hc_calls: list[dict] | None) -> list[str]:
@@ -607,7 +648,7 @@ def _hc_call_lines(hc_calls: list[dict] | None) -> list[str]:
         # 170 fits a full sentence, word-boundary + ellipsis only when a
         # rationale is genuinely longer.
         rat = _clip_rationale(c.get("rationale") or "", 170)
-        parts = [f"**{bank}** ${tk}"]
+        parts = [f"**{bank}** ${tk}" + _call_day(c.get("date"))]
         if tag:
             parts.append(tag)
         if rat:

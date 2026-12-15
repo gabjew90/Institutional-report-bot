@@ -350,7 +350,26 @@ def main() -> int:
                          "with no cards and nothing waiting exits 3 instead of 2")
     ap.add_argument("--given-up", default=None,
                     help="pilot_list_unread.py --given-up-out file")
+    ap.add_argument("--rolling", action="store_true",
+                    help="every HIGH note's evidence not yet used, whatever day it "
+                         "arrived (scripts/pilot_evidence.py); --days does not apply")
     a = ap.parse_args()
+    if a.rolling:
+        from scripts.pilot_evidence import rolling_pack
+        r = rolling_pack(os.path.dirname(os.path.normpath(a.cards_root)), a.date)
+        book = {k: v for k, v in r["accounting"].items() if k != "ids"}
+        print(f"research: {json.dumps(book)}")
+        if r["quiet"]:
+            print(f"QUIET: {r['quiet']}", file=sys.stderr)
+            return EXIT_QUIET
+        meta = {**r["meta"], "accounting": r["accounting"]}
+        with open(a.out + ".md", "w", encoding="utf-8") as fh:
+            fh.write(r["md"])
+        with open(a.out + ".json", "w", encoding="utf-8") as fh:
+            json.dump(meta, fh, indent=1)
+        print(f"pack: {meta['document_count']} docs, {meta['card_count']} items "
+              f"-> {a.out}.md ({len(r['md'])} chars)")
+        return 0
     if not a.allow_stale and not has_fresh_cards(a.cards_root, a.date, a.days):
         unread, gave_up = _load_list(a.unread), _load_list(a.given_up)
         if unread is not None and gave_up is not None and nothing_new(

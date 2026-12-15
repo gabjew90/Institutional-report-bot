@@ -93,6 +93,8 @@ DEFAULT_WAIT_S = 600
 # markers because this read the single form only.
 _MARKER_RE = re.compile(r"\[\s*[cd]\d+\b")
 _H2_RE = re.compile(r"^## .*$", re.MULTILINE)
+# Every state scripts/pilot_evidence.accounting gives a note.
+NOTE_STATES = ("packed", "deferred", "spent", "expired", "awaiting", "failed", "no_evidence")
 
 
 def _token() -> str:
@@ -173,6 +175,15 @@ def fetch(date: str, token: str, wait_s: int = DEFAULT_WAIT_S, every_s: int = 60
             except ValueError:
                 LAST_FETCH_REASON = "meta is not JSON"
                 return None
+        if not md:
+            # the editor looked and had nothing worth an edition: no wait
+            try:
+                skip = _get(f"pilot/shadow/{date}.skip.json", token)
+            except Exception:
+                skip = None
+            if skip:
+                LAST_FETCH_REASON = "the editor had nothing to write"
+                return None
         if waited >= wait_s:
             LAST_FETCH_REASON = f"not published after {waited}s"
             return None
@@ -226,7 +237,14 @@ def _themes(body: str) -> list[str]:
 def problems(md: str, meta: dict) -> list[str]:
     """Why this Omnipulse must not go out; empty when it can."""
     out = []
-    if (meta or {}).get("unread_source_files_at_edit"):
+    book = (meta or {}).get("accounting")
+    if book:
+        # Notes nobody read yet are allowed: they stay on offer for the next
+        # edition. Notes nobody can account for are not.
+        stated = sum(int(book.get(k) or 0) for k in NOTE_STATES)
+        if stated != int(book.get("high_notes") or 0):
+            out.append(f"{book.get('high_notes')} HIGH notes and only {stated} accounted for")
+    elif (meta or {}).get("unread_source_files_at_edit"):
         out.append(f"{meta['unread_source_files_at_edit']} source files unread at edit")
     if (meta or {}).get("structural_problems"):
         out.append(f"structural problems: {meta['structural_problems']}")
