@@ -220,11 +220,21 @@ jobs:
           claude -p --model "$MODEL" \
             --permission-mode bypassPermissions --max-turns 6 \
             < /tmp/ed/prompt.txt > /tmp/ed/raw.md 2>/tmp/ed/err.txt || true
+          set +e
           python scripts/pilot_finalize_edit.py --raw /tmp/ed/raw.md \
             --out "$OUTDIR/$EDIT_STEM.md" --meta "$OUTDIR/$EDIT_STEM.meta.json" \
             --model "$MODEL" --unread "$UNREAD_AT_EDIT" --given-up "$GIVEN_UP_AT_EDIT" \
             --prompt docs/superpowers/routines/pilot/editor.md \
             --pack /tmp/ed/pack.json
+          fin=$?
+          set -e
+          if [ "$fin" = "3" ]; then
+            # The editor found nothing worth an edition: the marker tells
+            # the pulse's gate to go light without waiting.
+            printf '{"date": "%s", "declined": true}\n' "$EDIT_STEM" > "$OUTDIR/$EDIT_STEM.skip.json"
+            echo "::notice::The editor wrote no edition for $EDIT_STEM."; exit 0
+          fi
+          [ "$fin" = "0" ] || exit "$fin"
           # Pass 1: verify citations; one in-session re-ask on failures.
           set +e
           python scripts/pilot_verify_citations.py "$OUTDIR/$EDIT_STEM.md" /tmp/ed/pack.json \

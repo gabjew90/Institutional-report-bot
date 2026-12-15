@@ -89,6 +89,9 @@ def reader_tier(source: str) -> tuple[str, str]:
 # one-day card pack, its unread-file rule and the light pulse on every
 # morning without an upload, with no other change.
 ROLLING_PACK = True
+# MEDIUM notes' analyses fill room the HIGH notes leave in that pack
+# (2026-12-15, owner approved). False returns the HIGH-only pack.
+MEDIUM_FILL = True
 
 # Topic-label contract (spec §4 amendment, 2026-09-10). A label is a
 # pulse theme, at most this many per document; the verifier re-asks a

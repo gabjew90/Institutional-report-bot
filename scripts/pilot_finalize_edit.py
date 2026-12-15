@@ -41,6 +41,20 @@ def extract_markdown(raw: str) -> str | None:
     return text.strip() + "\n"
 
 
+# The editor's own "nothing worth an edition" (2026-12-15, owner): the pulse
+# then goes out light. Read only as the whole answer's first line.
+DECLINED = "NO EDITION"
+EXIT_DECLINED = 3
+
+
+def declined(raw: str) -> str | None:
+    """The editor's reason for writing no edition, or None."""
+    first = (raw or "").strip().splitlines()[:1]
+    if first and first[0].strip("*# ").upper().startswith(DECLINED) and extract_markdown(raw) is None:
+        return first[0].strip("*# ")[len(DECLINED):].strip(" :.-")[:300] or "no reason given"
+    return None
+
+
 def structural_problems(md: str) -> list[str]:
     out = []
     for req in REQUIRED:
@@ -66,6 +80,10 @@ def main() -> int:
     a = ap.parse_args()
     with open(a.raw, encoding="utf-8") as fh:
         raw = fh.read()
+    why = declined(raw)
+    if why is not None:
+        print(f"DECLINED: {why}")
+        return EXIT_DECLINED
     md = extract_markdown(raw)
     ver = None
     m = re.search(r"model[_ ]version[\"':\s]+([A-Za-z0-9._-]+)", raw)

@@ -30,6 +30,13 @@ its age.
 newer note, then a hash of the note's own evidence. Nothing looks at the
 bank, the file name or the id. Every note admitted gets the same first
 share, and what space is left goes round by round.
+
+**MEDIUM notes supplement (MEDIUM_FILL, 2026-12-15).** Triage says how much
+work a note deserves and who is served first. It does not say what matters:
+the editor does. HIGH notes are selected as if nothing else existed, then
+the same selection runs over MEDIUM notes for the room that is left, up to
+MEDIUM_MAX_CHARS. Nothing in the pack says which label a note had. Every
+other rule is shared: quotes, shelf lives, showings, duplicates, coverage.
 """
 from __future__ import annotations
 
@@ -45,11 +52,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 from ai_analysis.anchor_check import MIN_ANCHOR_CHARS, normalize  # noqa: E402
-from scripts.pilot_config import CARDS_SUBDIR, SHADOW_SUBDIR, SOURCE_TEXT_SUBDIR  # noqa: E402
+from scripts.pilot_config import CARDS_SUBDIR, MEDIUM_FILL, SHADOW_SUBDIR, SOURCE_TEXT_SUBDIR  # noqa: E402
 
 ANALYSES_SUBDIR = "analyses"
 PUBLISHED = "coverage/published.json"      # written by the worker (report/research_coverage.py)
 WAITING = "lane/waiting.json"
+LANE_NOTES = "lane/notes"                  # the text of every note handed to the lane
 
 # Recording began with the 12-08 arrivals. Everything older is the archive:
 # never offered, never counted as unread.
@@ -66,6 +74,10 @@ BRIEF_CHARS = 320
 # 2026-12-02's edition was written from 540,000 characters (2,380 cards,
 # rebuilt exactly) and 11-11's from more (2,570 cards).
 MAX_PACK_CHARS = 560_000
+# What MEDIUM notes may add. A ceiling on a supplement: with no limit, one
+# upload's MEDIUM notes filled the pack for one morning and were used up by
+# the next. Half of them hold nothing an edition needs.
+MEDIUM_MAX_CHARS = 200_000
 # A day with no new arrival runs only on a real backlog, never on scraps.
 MIN_BACKLOG_NOTES = 10
 MIN_BACKLOG_ITEMS = 60
@@ -144,17 +156,42 @@ def load_note(root: str, meta_path: str) -> dict:
     doc = _json(os.path.join(root, CARDS_SUBDIR, arrived, f"{nid}.json"))
     if doc and doc.get("cards"):
         note.update(tier=doc.get("reader_tier") or "reader", brief=doc.get("brief") or "")
-        items = [c for c in doc["cards"] if isinstance(c, dict) and c.get("anchor")]
-    elif a:
+        return _tagged(note, [c for c in doc["cards"] if isinstance(c, dict) and c.get("anchor")])
+    if a:
         paths = glob.glob(os.path.join(root, SOURCE_TEXT_SUBDIR, arrived, f"{nid}__*.txt"))
-        text = _read(paths[0]) if paths else ""
-        items = items_from_analysis(a, text)
-        brief = " ".join((a.get("key_insights") or [])[:3])
-        note.update(tier="analysis", brief=brief if len(brief) <= BRIEF_CHARS
-                    else brief[:BRIEF_CHARS].rsplit(" ", 1)[0] + " …")
-    else:
-        items = []
-    note["items"] = [{**c, "_key": item_key(c["anchor"]), "_n": n, "_file": f"{nid}.json",
+        return _from_analysis(note, a, _read(paths[0]) if paths else "")
+    return _tagged(note, [])
+
+
+def load_medium(root: str, day: str, known: set[int]) -> list[dict]:
+    """MEDIUM notes the lane analysed, as `load_note` gives them. They have
+    no meta file or claim cards: the analysis says what they are."""
+    oldest = max(START, (date.fromisoformat(day) - timedelta(days=LASTING_DAYS * 2)).isoformat())
+    out = []
+    for folder in sorted(glob.glob(os.path.join(root, ANALYSES_SUBDIR, "20*"))):
+        arrived = os.path.basename(folder)
+        for p in glob.glob(os.path.join(folder, "*.json")) if oldest <= arrived <= day else []:
+            a = (_json(p) or {}).get("analysis") or {}
+            stem = os.path.basename(p).split(".")[0]
+            if a.get("priority") != "medium" or not stem.isdigit() or int(stem) in known:
+                continue
+            sent = _json(os.path.join(root, LANE_NOTES, arrived, f"{stem}.json")) or {}
+            out.append(_from_analysis({"id": int(stem), "arrived": arrived, "note_date": sent.get("note_date") or arrived,
+                                       "bank": a.get("source") or "?", "title": a.get("title") or stem,
+                                       "type": a.get("report_type") or ""}, a, sent.get("text") or ""))
+    return out
+
+
+def _from_analysis(note: dict, a: dict, text: str) -> dict:
+    """`note` with the evidence its analysis carries."""
+    brief = " ".join((a.get("key_insights") or [])[:3])
+    note.update(tier="analysis", brief=brief if len(brief) <= BRIEF_CHARS
+                else brief[:BRIEF_CHARS].rsplit(" ", 1)[0] + " …")
+    return _tagged(note, items_from_analysis(a, text))
+
+
+def _tagged(note: dict, items: list[dict]) -> dict:
+    note["items"] = [{**c, "_key": item_key(c["anchor"]), "_n": n, "_file": f"{note['id']}.json",
                       "_reader_tier": note["tier"]} for n, c in enumerate(items)]
     return note
 
@@ -236,9 +273,10 @@ def _line_chars(item: dict) -> int:
 
 
 def select(notes: list[dict], day: str, shown: dict[str, int], cited: set[str],
-           budget: int = MAX_PACK_CHARS) -> tuple[list[dict], dict[int, list[str]]]:
+           budget: int = MAX_PACK_CHARS, taken: set[str] | None = None) -> tuple[list[dict], dict[int, list[str]]]:
     """(the items to show, note id -> keys still on offer). Items are
-    tagged with nothing that depends on an id or a name."""
+    tagged with nothing that depends on an id or a name. `taken`: passages
+    another selection already offers."""
     pool = []
     for n in notes:
         fresh = not any(i["_key"] in cited or shown.get(i["_key"]) for i in n["items"])
@@ -252,7 +290,7 @@ def select(notes: list[dict], day: str, shown: dict[str, int], cited: set[str],
     # unseen notes first, then the newer one, then a hash of the evidence
     pool.sort(key=lambda p: (not p["fresh"], -date.fromisoformat(p["note"]["note_date"]).toordinal(), p["digest"]))
 
-    owned: set[str] = set()          # a passage two uploads carry is shown once
+    owned: set[str] = set(taken or ())   # a passage two uploads carry is shown once
     for p in pool:
         p["live"] = [i for i in p["live"] if i["_key"] not in owned and not owned.add(i["_key"])]
     pool = [p for p in pool if p["live"]]
@@ -275,6 +313,12 @@ def select(notes: list[dict], day: str, shown: dict[str, int], cited: set[str],
                 out.append(p["live"][depth])
         depth += 1
     return out, on_offer
+
+
+def _size(items: list[dict], by_id: dict[int, dict]) -> int:
+    """What `select` counted these items and their notes' briefs as."""
+    ids = {int(i["_file"].split(".")[0]) for i in items}
+    return sum(len(by_id[i]["brief"]) + len(by_id[i]["title"]) + 90 for i in ids) + sum(map(_line_chars, items))
 
 
 def accounting(notes: list[dict], packed: set[int], on_offer: dict[int, list[str]],
@@ -319,30 +363,46 @@ def rolling_pack(root: str, day: str) -> dict:
     from scripts.pilot_editor_pack import build_pack
     notes = load_notes(root, day)
     shown, cited, pub = history(root)
+    medium = load_medium(root, day, {n["id"] for n in notes}) if MEDIUM_FILL else []
     waiting = (_json(os.path.join(root, WAITING)) or {}).get("waiting") or []
     context = context_block(pub)
     budget = MAX_PACK_CHARS - len(context)
-    by_id = {n["id"]: n for n in notes}
+    by_id = {n["id"]: n for n in notes + medium}
     md, meta, items, on_offer = "", {}, [], {}
-    for _ in range(6):
+    supplement = MEDIUM_MAX_CHARS if medium else 0
+    for _ in range(8):
         items, on_offer = select(notes, day, shown, cited, budget)
+        extra = []
+        if supplement > 0:
+            room = min(supplement, budget - _size(items, by_id))
+            extra, more = select(medium, day, shown, cited, room, {k for ks in on_offer.values() for k in ks})
+            items, on_offer = items + extra, {**on_offer, **more}
         ids = {int(i["_file"].split(".")[0]) for i in items}
         briefs = {f"{i}.json": {"bank": by_id[i]["bank"], "title": by_id[i]["title"], "tier": by_id[i]["tier"],
                                 "brief": by_id[i]["brief"], "date": by_id[i]["note_date"]} for i in ids}
         md, meta = build_pack(items, briefs)
         if len(context) + len(md) <= MAX_PACK_CHARS:
             break
-        # the ledger's own headings and cross-lists are not in the estimate
+        # the ledger's own headings and cross-lists are not in the estimate.
+        # MEDIUM gives way first: it never costs a HIGH note its place.
+        over = len(context) + len(md) - MAX_PACK_CHARS
+        if extra:
+            supplement = int(_size(extra, by_id) - 1.1 * over)
+            continue
         budget = int(budget * 0.97 * (MAX_PACK_CHARS - len(context)) / len(md))
     packed = {int(i["_file"].split(".")[0]) for i in items}
     book = accounting(notes, packed, on_offer, waiting, failed_ids(root), cited, shown)
-    arrived_since = [n for n in notes if n["id"] in packed and not any(
+    if MEDIUM_FILL:
+        m = accounting(medium, packed, on_offer, [], set(), cited, shown)
+        book["medium"] = {"notes": m["high_notes"], **{k: m[k] for k in ("packed", "deferred", "spent", "expired",
+                                                                         "no_evidence")}}
+    arrived_since = [n for n in by_id.values() if n["id"] in packed and not any(
         shown.get(i["_key"]) or i["_key"] in cited for i in n["items"])
         and _trading_days(n["arrived"], day) <= 1]
     unseen = sum(1 for i in items if not shown.get(i["_key"]))
     quiet = ""
     if not items:
-        quiet = "no HIGH note has evidence left to offer"
+        quiet = "no note has evidence left to offer"
     elif not arrived_since and (len(packed) < MIN_BACKLOG_NOTES or unseen < MIN_BACKLOG_ITEMS):
         quiet = f"nothing new arrived and the backlog is thin ({len(packed)} notes, {unseen} unseen items)"
     meta["note_items"] = {str(i): len(by_id[i]["items"]) for i in packed}

@@ -50,6 +50,15 @@ context, never evidence: cite nothing from them.
   morning's.
 - Banks disagreeing on the same question is the most useful thing the pack
   holds. Look for it across the whole ledger before choosing themes.
+- **The pack is what is available, not what must be used.** Most of it
+  belongs in no edition. Choose on consequence alone: who wrote a claim and
+  how much space it has in the pack are not reasons. Write as many briefs as
+  the evidence earns, two at least, and stop. A short edition is a good one.
+- When fewer than three themes would tell this reader something new and
+  still true this morning, write no edition. Answer with one line,
+  `NO EDITION: <why>`, and nothing else. A short market update goes out
+  instead, and the evidence keeps for another day. This is a normal answer
+  on a morning without new research, never a failure.
 - Some cards say "view": that is the bank's stance, quoted. Some briefs are
   short: those notes were read once, not carded. Both are evidence.
 

@@ -28,8 +28,13 @@ class Tree:
         p.write_text(body if isinstance(body, str) else json.dumps(body), encoding="utf-8")
 
     def note(self, nid, bank, title, *, day=MON, note_date=None, n=8, kind="strategy", analysed=True, cards=0,
-             status="target", name=None, words=None):
+             status="target", name=None, words=None, label="high"):
         quotes = [f"{words or title} says item {i} reaches {1000 + i} points by the end of next year" for i in range(n)]
+        if label == "medium":            # what the lane leaves for one: its text and its analysis
+            self.put(f"lane/notes/{day}/{nid}.json", {"pdf_file_id": nid, "text": "\n".join(quotes),
+                                                      "note_date": note_date or day})
+            self.analyse(nid, bank, title, quotes, day=day, kind=kind, status=status, label=label)
+            return quotes
         self.put(f"source-text/{day}/{nid}__{name or 'x'}.txt", "\n".join(quotes))
         self.put(f"source-text/{day}/{nid}.meta.json", {"pdf_file_id": nid, "source": bank, "title": title,
                                                         "note_date": note_date or day, "file_name": name or title})
@@ -41,9 +46,10 @@ class Tree:
                  "conviction": "medium"} for q in quotes[:cards]]})
         return quotes
 
-    def analyse(self, nid, bank, title, quotes, *, day=MON, kind="strategy", status="target"):
+    def analyse(self, nid, bank, title, quotes, *, day=MON, kind="strategy", status="target",
+                label="high"):
         self.put(f"analyses/{day}/{nid}.json", {"pdf_file_id": nid, "analysis": {
-            "source": bank, "title": title, "report_type": kind, "priority": "high", "key_insights": ["One.", "Two."],
+            "source": bank, "title": title, "report_type": kind, "priority": label, "key_insights": ["One.", "Two."],
             "theme_stances": [], "entities_mentioned": [], "key_data_points": [
                 {"metric": f"{title} item {i}", "figure": str(1000 + i), "source_bank": bank, "context": "",
                  "figure_status": status, "anchor": q} for i, q in enumerate(quotes)]}})
@@ -359,3 +365,84 @@ def test_a_call_is_on_the_board_once_until_it_changes():
     # the boards published before calls were dated are read too
     old = "## TRADE BOARD\n\n- **Goldman Sachs** $TA · Buy, PT $100 · why\n\n## 3. WHAT TO WATCH\n"
     assert unpublished_calls(calls[:1], [old]) == []
+
+
+# ------------------------------------------------ MEDIUM notes as a supplement
+
+def _labels(r, medium):
+    ids = {int(c["file"].split(".")[0]) for c in r["meta"]["cards"].values()}
+    return ids - medium, ids & medium
+
+
+def test_medium_fills_room_and_never_takes_a_high_notes_place(tmp_path, monkeypatch):
+    monkeypatch.setattr(E, "START", "2026-12-01")
+    for size in (0, 6_000, 60_000):              # none, less than HIGH needs, plenty
+        t = Tree(tmp_path / str(size))
+        for i in range(30):
+            t.note(i, "GS", f"High {i}")
+        monkeypatch.setattr(E, "MAX_PACK_CHARS", max(size, 1) or 1)
+        monkeypatch.setattr(E, "MEDIUM_FILL", False)
+        before = {c["key"] for c in t.pack(TUE)["meta"].get("cards", {}).values()}
+        for i in range(100, 160):
+            t.note(i, "ING", f"Medium {i}", label="medium")
+        assert {c["key"] for c in t.pack(TUE)["meta"].get("cards", {}).values()} == before      # the switch
+        monkeypatch.setattr(E, "MEDIUM_FILL", True)
+        r = t.pack(TUE)
+        after = {c["key"] for c in r["meta"].get("cards", {}).values()}
+        assert before <= after and _sums(r)
+        assert len(r["md"]) <= max(size, 1) or not r["meta"].get("cards")
+        if size == 60_000:
+            assert len(after) > len(before)
+
+
+def test_the_supplement_has_its_own_ceiling_and_lasts(tree, monkeypatch):
+    monkeypatch.setattr(E, "MEDIUM_MAX_CHARS", 12_000)
+    medium = set(range(100, 160))
+    for i in medium:
+        tree.note(i, "ING", f"Medium {i}", label="medium")
+    r = tree.pack(TUE)
+    first = _labels(r, medium)[1]
+    assert 0 < len(first) < 30                   # room for all of them, and it is not filled
+    tree.edit(TUE, r)
+    assert _labels(tree.pack(WED), medium)[1].isdisjoint(first)      # the next morning reads others
+    book = r["accounting"]["medium"]
+    assert book["notes"] == 60 == sum(v for k, v in book.items() if k != "notes")
+    assert r["accounting"]["high_notes"] == 0 and _sums(r)           # HIGH's own count is untouched
+
+
+def test_medium_evidence_lives_by_the_same_rules(tree):
+    tree.note(1, "GS", "High", n=4)
+    q = tree.note(100, "ING", "Medium", n=4, label="medium")
+    tree.note(101, "SEB", "Twin", n=4, label="medium", words="High")      # HIGH already offers these passages
+    r = tree.pack(TUE)
+    by = {c["anchor"]: (k, c) for k, c in r["meta"]["cards"].items()}
+    assert {c["file"] for _, c in by.values()} == {"1.json", "100.json"}
+    cid, card = by[q[0]]
+    assert "medium" not in r["md"].split("## ")[0].lower() and card["tier"] == "analysis"
+    from scripts.pilot_verify_citations import verify
+    good = "# H\n\n## 2. THE MAIN EVENT\n\n### T\n\nING puts it at 1,000 points [%s].\n" % cid
+    assert not verify(good, r["meta"])["failures"]
+    assert verify(good.replace("1,000", "7,500"), r["meta"])["failures"]
+    tree.edit(TUE, r, cite=lambda cards: [cid], post=False)
+    assert q[0] in {c["anchor"] for c in tree.pack(WED)["meta"]["cards"].values()}       # not posted: not used
+    tree.edit(TUE, r, cite=lambda cards: [cid])
+    assert q[0] not in {c["anchor"] for c in tree.pack(WED)["meta"]["cards"].values()}
+
+
+def test_a_note_is_counted_once_and_low_notes_never_enter(tree):
+    tree.note(1, "GS", "High")
+    tree.put(f"analyses/{MON}/2.json", {"analysis": {"priority": "low", "title": "x"}})
+    tree.put(f"analyses/{MON}/3.json", {"analysis": {"priority": "medium", "title": "no text", "source": "ING"}})
+    r = tree.pack(TUE)
+    assert r["accounting"]["medium"] == {"notes": 1, "packed": 0, "deferred": 0, "spent": 0, "expired": 0,
+                                         "no_evidence": 1}
+
+
+# --------------------------------------------------- the editor may write nothing
+
+def test_the_editor_can_decline_and_prose_is_not_a_refusal():
+    from scripts.pilot_finalize_edit import declined
+    assert declined("NO EDITION: nothing new since Wednesday.") == "nothing new since Wednesday"
+    assert declined("**NO EDITION**\n") == "no reason given"
+    assert declined("# No edition of this rally is like the last\n\n## 2. THE MAIN EVENT\n") is None
+    assert declined("") is None and declined("I could not read the pack.") is None
