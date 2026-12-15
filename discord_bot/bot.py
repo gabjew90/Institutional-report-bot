@@ -6226,6 +6226,12 @@ async def _ask_03_assemble_response(
         log.warning(f"/ask: response.text raised: {e}")
         answer = ""
 
+    # The model's working notes written as answer text (2026-12-15: "Dial 0
+    # (straight, no unprovoked heat). The user posted a Gordon Ramsay gif
+    # ... Keep it direct, concise, and dense. No fluff." was posted in
+    # front of the answer). Cut here so every check reads the answer alone.
+    answer = _cut_plan_leak(answer, _ask_meta)
+
     # Charts rendered by the code-execution sandbox (matplotlib →
     # inline image parts). Collected here off the final response;
     # attached to the reply at the send site. Text still carries
@@ -6388,6 +6394,9 @@ async def _ask_04_clean_answer(
     # the ask-log records it so QC sees ground truth, not just the
     # post-lint version (2026-06-10 review finding #5).
     _raw_answer_pre_clean = answer
+    # with the model's working notes when phase 3 cut any, so the log keeps them
+    if _ask_meta.get("plan_leak_raw"):
+        _raw_answer_pre_clean = _ask_meta["plan_leak_raw"]
     # Must be bound even on the empty-answer path — the register-
     # rewrite gate below reads it unconditionally (2026-07-05
     # UnboundLocalError: a blank Gemini payload skipped the `if
@@ -8730,6 +8739,8 @@ async def _ask_09_rank_and_regen_guards(
     answer, _ac_note = _ac.notify_first(answer, _ac_last(question))
     if _ac_note:
         _ask_meta["guards"].append("action-claim:notify-line")
+    # working notes again: a retry's answer replaces the first one
+    answer = _cut_plan_leak(answer, _ask_meta)
     # block labels and status tokens on every answer ("[LEAGUE STATE]",
     # "`past_no_data`"), 2026-10-18 audit F4/A27
     from discord_bot import internal_labels as _il
@@ -8738,6 +8749,26 @@ async def _ask_09_rank_and_regen_guards(
     if answer != _il_before:
         _ask_meta["guards"].append("internal-labels")
     return (answer, grounding_metadata)
+
+
+def _cut_plan_leak(answer, _ask_meta):
+    """The answer without the model's working notes
+    (discord_bot/plan_leak.py), with the guard label when any were cut.
+    Total: a failure leaves the answer as it was."""
+    if not answer:
+        return answer
+    try:
+        from discord_bot import plan_leak as _pl
+        kept, cut = _pl.cut(answer)
+    except Exception as e:
+        log.warning(f"/ask: working-notes cut failed (non-fatal): {e!r}")
+        return answer
+    if cut:
+        # the text as the model wrote it, for the ask log's raw output
+        _ask_meta.setdefault("plan_leak_raw", answer)
+        _ask_meta.setdefault("guards", []).append(f"plan-leak:cut:{cut}")
+        log.warning(f"/ask: cut {cut} characters of the model's working notes from the answer")
+    return kept
 
 
 def _business_line_guard(answer, _ask_meta):

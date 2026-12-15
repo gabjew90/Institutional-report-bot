@@ -242,10 +242,15 @@ _GOAL_RE = re.compile(r"\b(\d(?:\.\d)?)\s+percent\s+(?:goal|objective)\b", re.I)
 def print_keys(asked: str, question: str = "", posts: dict | None = None) -> list[str]:
     """The stored prints a turn is about: one the question replies to (the
     alert's own headline is in the replied-to text) first, then the ones
-    the asker's words name. Only prints the record holds."""
+    the asker's words name. Only prints the record holds. A reply that is
+    only a reaction (a gif, an emoji, "lol") asks nothing about the print
+    it sits under: on 2026-12-15 a gif under the PPI alert got the alert's
+    figures recited back, in 127 words where such replies had got about 30."""
+    from discord_bot import follow_up
     posts = posts or {}
-    keys = [k for k, e in posts.items()
-            if len(str(e.get("content") or "")) >= 8 and str(e["content"]) in (question or "")]
+    keys = [] if follow_up.reacts(asked) else [
+        k for k, e in posts.items()
+        if len(str(e.get("content") or "")) >= 8 and str(e["content"]) in (question or "")]
     keys += [k for k, rx in _PRINT_RES if k in posts and k not in keys and rx.search(asked or "")]
     return keys[:PRINT_MAX_BLOCKS]
 

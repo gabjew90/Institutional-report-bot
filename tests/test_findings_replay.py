@@ -622,6 +622,39 @@ def test_league_odds_say_a_week_is_in_progress_and_what_is_not_settled():
     assert not any("in progress" in ln for ln in lines)
 
 
+@finding("owner-2026-12-15-working-notes-posted", "owner's screenshot, 12-15 13:32 (a gif under the PPI alert)",
+         fix="the model's working notes are cut from the answer in code (plan_leak.cut), and a reply that is "
+             "only a reaction gets no print figures (dated_facts.print_keys, follow_up.reacts)")
+def test_working_notes_are_cut_and_a_gif_gets_no_print_figures():
+    """The answer opened with the model's notes to itself: the tone
+    directive read back, the asker called "the user", orders to itself,
+    joined to the first arrow with nothing between. The print's figures
+    were then recited to a member who had posted a gif."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from discord_bot import dated_facts as F, plan_leak as P
+    posted = ("Dial 0 (straight, no unprovoked heat). The user posted a Gordon Ramsay gif (\"Bully\") in "
+              "response to the hot PPI print rundown.\nAnswer plainly and accurately from the PPI print data.\n\n"
+              "- Core PPI +0.4% m/m vs +0.2% expected, 4.9% y/y\n- Headline PPI -0.1% m/m vs -0.1% expected, "
+              "5.7% y/y\n\nKeep it direct, concise, and dense. No fluff.\u2192 **Core PPI** rose **+0.4%** on the "
+              "month.\n\n\u2192 **Headline PPI** dropped **-0.1%** matching expectations.")
+    kept, cut = P.cut(posted)
+    assert cut and kept.startswith("\u2192 **Core PPI** rose") and kept.endswith("matching expectations.")
+    assert "Dial" not in kept and "user" not in kept and "fluff" not in kept
+    # an answer with no notes is not touched
+    plain = "\u2192 **Core PPI** rose **+0.4%**.\n\n\u2192 The user base of the app grew 12%."
+    assert P.cut(plain) == (plain, 0)
+    # the gif itself asks nothing about the print
+    posts = {"ppi": {"day": "2026-12-15", "content": "Nov PPI: Hotter than expected",
+                     "lines": ["Core PPI +0.4% on the month vs +0.2% expected"]}}
+    own = "https://klipy.com/gifs/gordon-ramsay-bully"
+    q = ('[MESSAGE BEING REPLIED TO \u2014 from omniwiz \u2014 user_id 1]\n"@everyone Nov PPI: Hotter than expected"'
+         "\n\n[Alex's message to you]\n" + own)
+    at = datetime(2026, 12, 15, 8, 32, tzinfo=ZoneInfo("America/New_York"))
+    assert F.print_note(own, q, at, posts) == ""
+    assert F.print_note("how hot is that", q.replace(own, "how hot is that"), at, posts).startswith("PRINT FACTS")
+
+
 COVERED = [
     ("audit18-M1-one-date-on-two-messages", "audit run 18 M1 (profiles of 12-14 and 12-15)", "2026-12-14",
      "tests.test_profile_guards::test_a_bullet_from_two_days_gives_both_dates"),

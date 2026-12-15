@@ -5132,3 +5132,38 @@ attach the chart image the question replied to.
 
 Registry: A1, A2 and F1 are fixed with tests, M1 is covered by `tests/test_profile_guards.py`. Open from run
 18: A3, A4, A5, A6, F2, P1.
+
+## 2026-12-15: the model's working notes posted as an answer (owner's screenshot)
+
+At 13:32 UTC, two minutes after the November PPI alert, a member replied to it with a gif link and nothing
+else. The bot posted its own notes in front of the answer ("Dial 0 (straight, no unprovoked heat). The user
+posted a Gordon Ramsay gif ... Answer plainly and accurately from the PPI print data ... Keep it direct,
+concise, and dense. No fluff.") and then recited the print's figures in three arrows, 127 words in all.
+
+Two causes, both in code now.
+
+1. The notes. The raw model output in the ask log already carries them, so no later step added them. The
+   model wrote them as ordinary answer text: the SDK drops only parts flagged as thoughts, and no check
+   looked for notes. The last note is joined to the first arrow with nothing between ("No fluff.→"),
+   which reads as two text parts of one response. The response's parts are not logged, so that is my
+   reading and not a measurement. Measured over the 2,446 answers logged since 05-20: this is the only one
+   with a "Dial N" line, the only one that calls the asker "the user", and the only one with an arrow
+   joined to a sentence end. `discord_bot/plan_leak.py :: cut` removes the notes and keeps the answer. It
+   runs where the answer is first read and again before it posts. Replayed over the same 2,446 answers:
+   one is cut, the incident, which keeps its three arrows.
+2. The recital. Since 12-10 any reply under a print alert gets the PRINT FACTS block, whose first line
+   tells the model to quote the figures. A gif asks nothing about the print. The 12 earlier messages that
+   were only a gif, a link or an emoji (05-20 to 11-24) got banter, 30 words at the median.
+   `dated_facts.print_keys`
+   now skips the reply trigger when the asker's words are only a reaction (`follow_up.reacts`). Of the 3
+   logged turns that carried the block, the incident is the one reaction.
+
+Harness, one run on a temporary copy with the change: the same gif under the same alert got "core print
+came out raw and overcooked. +0.4% on the month against 0.2% expected, and sticky on the year at 4.9%.
+market's got zero room for a hot pipeline when yields are already twitching." No notes, no block, 34
+words, and its three figures are the alert's.
+
+Not changed: no /ask prompt text. Not built: logging the response's parts, which would show whether the
+notes arrive as a part of their own. If a second case appears, add that to the ask ledger first.
+
+Registry: `owner-2026-12-15-working-notes-posted`, fixed, with a replay test.

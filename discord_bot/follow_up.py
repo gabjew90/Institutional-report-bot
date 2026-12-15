@@ -114,6 +114,22 @@ def is_correction(text: str) -> bool:
     return bool(_CORRECTION_RE.search(text or ""))
 
 
+_NOT_WORDS_RE = re.compile(r"https?://\S+|<a?:\w+:\d+>|<@!?\d+>")
+
+
+def wordless(own: str) -> bool:
+    """The asker typed no words: a gif or other link, an emoji, a mention, or
+    nothing. A question mark alone still asks something."""
+    text = _NOT_WORDS_RE.sub(" ", own or "")
+    return "?" not in text and not re.search(r"[^\W_]", text)
+
+
+def reacts(own: str) -> bool:
+    """A reaction and nothing else: no words, or one of the stock reactions
+    ("lol", "wow", "damn")."""
+    return wordless(own) or bool(_REACTION_RE.match(_MENTION_RE.sub(" ", own or "").strip()))
+
+
 def kind(own: str, data_words: bool = False) -> str:
     """What the asker's own words are. `data_words`: they name something a
     stock's data can answer (the router's stock_intent)."""

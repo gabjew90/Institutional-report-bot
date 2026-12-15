@@ -165,6 +165,14 @@ def test_a_reply_to_an_alert_gets_that_print_whatever_its_words():
     assert F.print_keys("so are they done", "x Dec FOMC: Hike, mixed signals y", POSTS) == ["fomc"]
 
 
+def test_a_reaction_under_an_alert_gets_no_figures():
+    for own in ("https://klipy.com/gifs/gordon-ramsay-bully", "\U0001F480", "<:kek:123456>", "lol", "wow"):
+        assert F.print_note(own, REPLY + own, AT_833, POSTS) == "", own
+    # a question mark, a word that asks, and a print named in the reply still get them
+    for own in ("?", "explain", "lol what was core cpi"):
+        assert F.print_note(own, REPLY + own, AT_833, POSTS).startswith("PRINT FACTS"), own
+
+
 def test_no_print_named_means_no_block_and_a_print_not_on_record_is_not_made_up():
     assert F.print_note("how is nvda doing", "how is nvda doing", AT_833, POSTS) == ""
     assert F.print_note("what was the jobs report", "", AT_833, POSTS) == ""
