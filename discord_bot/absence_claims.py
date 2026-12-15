@@ -41,12 +41,17 @@ _NOUN = (r"(?:stakes?|ownership|equity|investments?|investors?|shareholders?|own
          r"contracts?|deals?|partnerships?|agreements?|acquisitions?|mergers?|buyouts?|"
          r"offerings?|filings?|announcements?|news)")
 _W = r"(?:[\w'$.-]+\s+)"           # one word and its space
+# "Rather than X" denies X only for a stake or a deal. "Royalties rather
+# than direct store ownership" describes how a franchisor earns, and reading
+# it as a denied stake forced a web-only retry that replaced a right answer
+# (2026-12-14, audit run 18 A2).
+_RATHER_NOUN = _NOUN.replace("ownership|", "").replace("owners?|", "")
 _ANSWER_RE = re.compile(
     r"\b(?:no|zero)\s+" + _W + r"{0,3}" + _NOUN + r"\b"
     r"|\bnot\s+(?:a|an|any)\s+" + _W + r"{0,2}" + _NOUN + r"\b"
     r"|\b(?:has|have|had|did|does|do|is|are|was|were)(?:n't|\s+not|\s+never)\s+" + _W + r"{0,3}"
     + _NOUN + r"\b"
-    r"|\brather\s+than\s+(?:a\s+|an\s+)?" + _W + r"{0,3}" + _NOUN + r"\b"
+    r"|\brather\s+than\s+(?:a\s+|an\s+)?" + _W + r"{0,3}" + _RATHER_NOUN + r"\b"
     r"|\bnever\s+" + _W + r"{0,3}" + _NOUN + r"\b"
     # "the stake was never announced"
     r"|\b" + _NOUN + r"\s+(?:was|were|has|have|had)(?:n't|\s+not|\s+never)\s+(?:been\s+)?"

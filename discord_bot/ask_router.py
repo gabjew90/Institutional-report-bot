@@ -1343,8 +1343,12 @@ _NEWS_RE = re.compile(
     r"|(?:election|runoff|primary|referendum)\s+results?"
     r")\b", re.I)
 # One field of a company's numbers (2026-10-18 audit A20).
-_VALUATION = (r"(?:forward\s+)?p\s*/\s*e\b|(?:forward\s+)?pe(?:\s+ratio)?\b|price[\s-]+to[\s-]+(?:sales|earnings)"
-              r"|p\s*/\s*s\b|valuation|earnings\s+multiple|(?:what|which)\s+multiple")
+# Word-bounded in itself: price_block and stock_body search it bare, and "is
+# Wingstop more of a McDonald's type stock" was read as asking for a P/E
+# ("ty-pe"), so a valuation line was posted (2026-12-14, audit run 18 A1).
+_VALUATION = (r"\b(?:(?:forward\s+)?p\s*/\s*e\b|(?:forward\s+)?pe(?:\s+ratio)?\b"
+              r"|price[\s-]+to[\s-]+(?:sales|earnings)"
+              r"|p\s*/\s*s\b|valuation|earnings\s+multiple|(?:what|which)\s+multiple)")
 _SNAPSHOT_FIELD_RE = re.compile(
     r"\b(?:shares\s+outstanding|share\s+count|(?:shares?\s+|free\s+)?float\b|market\s+cap(?:italization)?|mcap|mkt\s+cap"
     r"|short\s+interest|how\s+many\s+shares|fundamentals?"
@@ -1920,8 +1924,10 @@ def reading_tickers(tickers: list[str], question: str) -> list[str]:
             continue
         first = re.split(r"[\s,.]+", (_listed.name(t) or "").strip())[0]
         named = [k for k, v in COMPANY_TICKERS.items() if v == t]
+        # a phone types the apostrophe of "McDonald's" as a curly one
+        name_rx = re.escape(first).replace("'", "['\u2019]")
         if ((len(first) >= 4 and first.lower() not in _NOT_NAMES
-             and re.search(r"\b" + re.escape(first) + r"\b", text, re.I))
+             and re.search(r"\b" + name_rx + r"\b", text, re.I))
                 or any(re.search(r"\b" + re.escape(k) + r"\b", text, re.I) for k in named)):
             out.append(t)
     return out
@@ -2222,6 +2228,10 @@ _BARE_MENTION_RE = re.compile(
     r"\s*\??\s*$", re.I)
 
 
+# How many companies a comparison's plan fetches.
+MAX_PLAN_COMPANIES = 3
+
+
 def stock_reading_wanted(r: Route) -> bool:
     """Whether phase 0 waits for the structured reading to choose the stock
     plan: the fallback view on a stock, with no reply logic at work."""
@@ -2249,12 +2259,37 @@ def apply_stock_reading(r: Route, question: str, reading: dict | None) -> Route:
         return r
     fact = stock_fact(r, reading)
     sym = r.tickers[0] if r.tickers else ""
-    if not fact or fact == "view" or not is_stock(sym):
+    if not fact or not is_stock(sym):
         return r
     q = _EARN_TYPO_RE.sub("earnings", _last_line(question))
     if _BARE_MENTION_RE.match(q):
         return r
     kind = STOCK_FACT_KIND.get(fact)
+    # Several companies, each named in the message: the question is about
+    # all of them, and the first one the reading names is its subject. "Is
+    # Wingstop more of a McDonald's type stock or more of a cava type stock"
+    # was planned on CAVA alone, the one symbol the patterns read, and the
+    # answer was about Cava (2026-12-14, audit run 18 A1). Each company's
+    # data is fetched and nothing is posted as one stock's rundown: the
+    # one-stock body and outline stand down on more than one snapshot. A
+    # fact with a route of its own keeps that route.
+    named = [t for t in reading_tickers((reading or {}).get("tickers") or [], question) if is_stock(t)]
+    if sym not in named:
+        named.append(sym)
+    if len(named) > 1 and (fact == "view" or (kind is None and fact != "price")):
+        several = named[:MAX_PLAN_COMPANIES]
+        notes = [(T_RESEARCH, {"symbol": t, "days": 14}) for t in several] if fact == "view" else []
+        out = Route(shape=FOLLOW_UP, tickers=several,
+                    prefetch=[(T_PRICE, {"symbols": [price_symbol(t) for t in several]})]
+                    + [(T_SNAPSHOT, {"symbol": t}) for t in several] + notes,
+                    reason=f"reading: {fact}, {len(several)} companies' data and no rundown")
+        out.asked = [a for a in (reading.get("asked") or []) if isinstance(a, str)]
+        out.pattern_shape = r.shape
+        out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
+        out.context_tickers, out.flags = list(r.context_tickers), r.flags
+        return with_market_quotes(out, question)
+    if fact == "view":
+        return r
     if fact == "price":
         # The price kind posts the quote as the answer, so the words must
         # ask for one, as in apply_reading. A bare "what about vst" is read

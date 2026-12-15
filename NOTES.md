@@ -5102,3 +5102,33 @@ each named company, and a code-posted line always names its stock.
 
 Registry: A1, A2 and F1 are open findings with a failing test. A3, A5, F2 and M1 are unbuilt, A4 and A6 the
 model's, P1 process.
+
+## 2026-12-14 (later): four of audit run 18's findings fixed (owner: "Proceed")
+
+My recommendation was A1 and A2 first, then F1 and M1. The owner said "Proceed".
+
+- **A1.** Three causes, all fixed. (1) `apply_stock_reading` took the reading's fact and kept the patterns'
+  ticker. Two or three stocks that the reading and the message both name are now each fetched (price and
+  snapshot, and the notes on a view), the reading's first leads, and nothing is posted as one stock's
+  rundown. (2) `_VALUATION` had no word boundary of its own and two of its three readers search it bare, so
+  "type stock" was read as "pe" and a valuation line was posted. (3) `reading_tickers` did not match
+  "McDonald's" typed with a curly apostrophe. Also: a company line the stock body posts alone names its
+  stock ("→ **CAVA valuation:** ...").
+- **A2.** "Rather than" denies a stake or a deal, not ownership of stores.
+- **F1.** The league's odds print 100% and 0% only where the records decide it and say when a week is in
+  progress. `_path` and `_playoffs` read one count (`_rivals`).
+- **M1.** A profile bullet from two days gives both dates, and the reply context is said to belong to the
+  second message.
+
+Measured: 1,155 logged questions replayed before and after. 3 routes change, each gaining a company the
+question named ("what's the deal with FRMI and Amazon" had fetched Amazon alone). The valuation words no
+longer match inside "HPE", "hype", "hope", "wipe" and "type" (6 questions). One harness run on a copy on the
+worker: the Wingstop question fetched WING, MCD and CAVA, and every figure in the answer names its company
+(13 of 13 sourced). The model's first arrow still garbled one clause ("CAVA, which also owns and operates")
+and kept the word "elevated" on short interest. Those are the model's words.
+
+Not changed: on a several-company view no desk rating or target is posted by code. The harness cannot
+attach the chart image the question replied to.
+
+Registry: A1, A2 and F1 are fixed with tests, M1 is covered by `tests/test_profile_guards.py`. Open from run
+18: A3, A4, A5, A6, F2, P1.

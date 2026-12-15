@@ -199,11 +199,32 @@ def _playoffs(table: dict, question: str) -> list[str]:
              f"{'week' if left == 1 else 'weeks'} left, top {spots} make it. This is my own estimate: "
              "10,000 simulated finishes, each team scoring around its average so far."]
     for t in sorted(teams, key=lambda t: (-t["playoff_odds"], t["seed"])):
-        odds = t["playoff_odds"] * 100
-        shown = "over 99%" if 99 < odds < 100 else "under 1%" if 0 < odds < 1 else f"{odds:.0f}%"
+        # 100% and 0% only where the records alone decide it, as in the
+        # one-team view: "BK 100%" and "Tulch 0%" were posted with a week
+        # to play and nothing settled (2026-12-14, audit run 18 F1)
+        shown = _odds(t["playoff_odds"], settled=_settled(t, table["teams"], spots, left))
         lines.append(f"→ **{t['manager']}** ({_record(t)}, seed {t['seed']}): **{shown}**, "
                      f"about {t['expected_wins']:.1f} wins expected")
+    if table.get("week_in_progress"):
+        lines.append(f"→ Week {table['week_in_progress']} is in progress and is not counted.")
     return lines
+
+
+def _settled(t: dict, teams: list[dict], spots: int, left: int) -> bool:
+    """Whether the records alone decide a team's playoff spot, by the rule
+    `_path` states: clinched when too few teams can match its record if it
+    loses out, lost when enough are already past the most it can reach."""
+    can_match, past = _rivals(t, teams, left)
+    return len(can_match) <= spots - 1 or len(past) >= spots
+
+
+def _rivals(t: dict, teams: list[dict], left: int) -> tuple[list[dict], list[dict]]:
+    """The other teams that can still match a team's record if it loses
+    out, and those already past the most it can reach. One count for the
+    one-team view and the league's odds."""
+    others = [u for u in teams if u is not t]
+    low, high = _eff(t), _eff(t) + left
+    return ([u for u in others if _eff(u) + left >= low], [u for u in others if _eff(u) > high])
 
 
 def _eff(t: dict) -> float:
@@ -279,8 +300,7 @@ def _path(table: dict, focus: list[dict]) -> list[str]:
                          f"{'trails' if gap > 0 else 'leads'} **{top['manager']}** by **{abs(gap):,.2f}**.")
         # a playoff spot
         if spots and spots < n:
-            can_match = [u for u in others if _eff(u) + left >= low]
-            past = [u for u in others if _eff(u) > high]
+            can_match, past = _rivals(t, teams, left)
             if len(can_match) <= spots - 1:
                 lines.append(f"→ **{me}** has clinched a playoff spot: only {len(can_match)} other "
                              f"{'team' if len(can_match) == 1 else 'teams'} can match its record even if it loses out.")

@@ -336,10 +336,27 @@ def quote_line(found: list[tuple], user_id: int) -> str:
             text = q
         parts.append('"' + text.replace('"', "'") + '"')
     newest = items[-1][0]
-    return "- " + " / ".join(parts) + _tag(newest, user_id, with_text=True)
+    # Two messages from different days: the tag gives both dates, and what
+    # was answered is said to belong to the second. One date on both put an
+    # October line under "said Dec 7" (2026-12-14, audit run 18 M1).
+    earlier = _day(items[0][0]) if len(items) == 2 else None
+    return "- " + " / ".join(parts) + _tag(newest, user_id, with_text=True, earlier=earlier)
 
 
-def _tag(msg: dict, user_id: int, with_text: bool = False) -> str:
+def _day(msg: dict):
+    """The New York date a message was posted on, or None."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    try:
+        t = datetime.fromisoformat(msg["posted_at"].replace("Z", "+00:00"))
+    except (ValueError, KeyError, AttributeError):
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t.astimezone(ZoneInfo("America/New_York")).date()
+
+
+def _tag(msg: dict, user_id: int, with_text: bool = False, earlier=None) -> str:
     """' (said Nov 4, replying to X)', the date in New York time: a message
     posted 01:23 UTC on Nov 5 was said on the evening of Nov 4 (run 8 M16)."""
     from datetime import datetime, timezone
@@ -352,13 +369,15 @@ def _tag(msg: dict, user_id: int, with_text: bool = False) -> str:
         t = t.replace(tzinfo=timezone.utc)
     d = t.astimezone(ZoneInfo("America/New_York")).date()
     if with_text:
+        two = bool(earlier and earlier != d)
+        said = f"{earlier:%b} {earlier.day} and {d:%b} {d.day}" if two else f"{d:%b} {d.day}"
         who, what, reply = _answered(msg, user_id)
         to = ""
         if who:
-            to = f", {'replying to' if reply else 'after'} {_clip(who, 40)}"
+            to = f", {'the second ' if two else ''}{'replying to' if reply else 'after'} {_clip(who, 40)}"
             if _clip(what, _ANSWER_MAX):
                 to += f': "{_clip(what, _ANSWER_MAX)}"'
-        return f" (said {d:%b} {d.day}{to})"
+        return f" (said {said}{to})"
     replied_to, _ = _context(msg, user_id)
     to = f", replying to {replied_to}" if replied_to else ""
     return f" (said {d:%b} {d.day}{to})"

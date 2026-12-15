@@ -541,10 +541,11 @@ def test_will_i_get_to_first_place_is_not_a_list_of_every_teams_opponent():
     assert len(every) == 13 and "This ranks each team's opponents, not the standings." in every[0]
 
 
-# ---- audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z): recorded, not fixed ----
+# ---- audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z) ----
 
 @finding("audit18-A1-comparison-planned-on-the-wrong-stock", "audit run 18 A1 (12-14 15:19); room read: mocked",
-         status="open")
+         fix="several companies the reading and the message both name are each fetched, the reading's first "
+             "leads, and the valuation words are word-bounded (ask_router.apply_stock_reading, _VALUATION)")
 def test_a_comparison_question_is_planned_on_the_stock_it_asks_about():
     """"Is Wingstop more of a McDonald's type stock or more of a cava type
     stock" was planned on CAVA alone. The patterns read the one lowercase
@@ -554,12 +555,31 @@ def test_a_comparison_question_is_planned_on_the_stock_it_asks_about():
     q = "is Wingstop more of a McDonald\u2019s type stock or more of a cava type stock"
     r = R.classify(q)
     new = R.apply_stock_reading(r, q, _stock_reading("WING", "valuation", "view", tickers=["WING", "MCD", "CAVA"]))
-    # the stock the question is about is in the plan, with its own snapshot
-    assert "WING" in new.tickers
-    assert "WING" in [a.get("symbol") for a in _args(new, "lookup_ticker_snapshot")]
+    # each company is in the plan with its own snapshot, the one asked about first
+    assert new.tickers == ["WING", "MCD", "CAVA"] and new.shape == R.FOLLOW_UP
+    assert new.reason == "reading: valuation, 3 companies' data and no rundown"
+    assert [a.get("symbol") for a in _args(new, "lookup_ticker_snapshot")] == ["WING", "MCD", "CAVA"]
+    assert _args(new, R.T_PRICE)[0]["symbols"] == ["WING", "MCD", "CAVA"]
+    # a view asked of several also carries each company's notes
+    view = R.apply_stock_reading(r, q, _stock_reading("WING", "view", tickers=["WING", "MCD", "CAVA"]))
+    assert [a.get("symbol") for a in _args(view, R.T_RESEARCH)] == ["WING", "MCD", "CAVA"]
+    # a company the message does not name is not fetched, and one stock keeps the one-stock plan
+    one = R.apply_stock_reading(r, q, _stock_reading("CAVA", "valuation", tickers=["CAVA", "CMG"]))
+    assert one.tickers == ["CAVA"] and one.reason == "reading: valuation, the stock's data and no rundown"
+    # "type" is not "P/E": no valuation line is asked for by these words
+    import re
+    from discord_bot import price_block as PB
+    assert not re.search(R._VALUATION, q, re.I)
+    for words in ("odds HPE beats earnings", "what type of companies would that be", "were hype and zec the same price"):
+        assert not re.search(R._VALUATION, words, re.I), words
+    for words in ("what is the forward pe", "CAVA P/E", "nvda pe ratio", "what multiple does it trade at", "valuation?"):
+        assert re.search(R._VALUATION, words, re.I), words
+    # and a company line posted alone says whose figures it carries
+    assert PB.named("\u2192 **Valuation:** P/E 10x.", "CAVA") == "\u2192 **CAVA valuation:** P/E 10x."
 
 
-@finding("audit18-A2-contrast-read-as-a-denial", "audit run 18 A2 (12-14 15:19)", status="open")
+@finding("audit18-A2-contrast-read-as-a-denial", "audit run 18 A2 (12-14 15:19)",
+         fix="'rather than' denies a stake or a deal, not ownership of stores (absence_claims._RATHER_NOUN)")
 def test_a_contrast_is_not_a_denial():
     """The first draft answered the question. The denial check read "rather
     than direct store ownership" as a denied stake, a web-only retry was
@@ -569,10 +589,13 @@ def test_a_contrast_is_not_a_denial():
              "revenue flows primarily from royalties and ad-fund fees rather than direct store ownership, whereas "
              "Cava owns and operates almost all of its restaurants.")
     assert not A.check(draft, "")[1]
+    # the denial the pattern was written for is still one
+    assert A.check("The Pentagon holds contracts rather than a direct equity stake in the company.", "")[1]
 
 
 @finding("audit18-F1-league-odds-during-a-week-in-progress", "audit run 18 F1 (12-14 00:10); room read: mocked",
-         status="open")
+         fix="the league's odds use the one-team view's rule for 100% and 0% and say when a week is in "
+             "progress (league_lines._playoffs, _settled)")
 def test_league_odds_say_a_week_is_in_progress_and_what_is_not_settled():
     """Asked on the Sunday evening of the last regular-season week: the
     odds were through the week before, no line said the week being played
@@ -587,11 +610,21 @@ def test_league_odds_say_a_week_is_in_progress_and_what_is_not_settled():
     lines = L.block_lines(res, "based on current standings who\u2019s projected to go to playoffs")
     assert lines[0].startswith("\u2192 Playoff odds through week 13")
     assert any("Week 14 is in progress and is not counted" in ln for ln in lines)
-    assert "**100%**" not in next(ln for ln in lines if "**T03**" in ln)
-    assert "**0%**" not in next(ln for ln in lines if "**T10**" in ln)
+    assert "**over 99%**" in next(ln for ln in lines if "**T03**" in ln)
+    assert "**under 1%**" in next(ln for ln in lines if "**T10**" in ln)
+    # where the records alone decide it, it is said plainly
+    done = _league_week_13("T01")
+    for t in done["table"]["teams"]:
+        t["playoff_odds"] = {"T01": 1.0, "T12": 0.0}.get(t["manager"], t["playoff_odds"])
+    lines = L.block_lines(done, "what are everyone's playoff odds")
+    assert "**100%**" in next(ln for ln in lines if "**T01**" in ln)
+    assert "**0%**" in next(ln for ln in lines if "**T12**" in ln)
+    assert not any("in progress" in ln for ln in lines)
 
 
 COVERED = [
+    ("audit18-M1-one-date-on-two-messages", "audit run 18 M1 (profiles of 12-14 and 12-15)", "2026-12-14",
+     "tests.test_profile_guards::test_a_bullet_from_two_days_gives_both_dates"),
     ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "2026-12-13",
      "tests.test_calendar_data::test_with_no_feed_the_monday_sheet_reads_the_agencies_schedule"),
     ("owner-2026-12-13-purge-report-channel", "owner, 2026-12-13 (the purge's count posted in the stocks room)",
@@ -685,7 +718,7 @@ NO_CHECK = [
      "what a share cost net of the warrants sold with it: the event search posts the terms and says no page "
      "states a net price. An estimate of the warrant's value (an option model on the stock's own volatility) "
      "is not built: one incident"),
-    # audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z), recorded and not fixed: the owner picks
+    # audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z): A1, A2, F1 and M1 were fixed on 12-14, these wait
     ("audit18-A3-halt-resumption-time", "audit run 18 A3 (12-14 21:43)", "open", "unbuilt",
      "after a 20% market-wide halt 'trading remains frozen until the market reopens at 9:30 AM ET': the "
      "exchanges' rule filings of September 2026 put the resumption at 4:00 AM ET or later on the next trading "
@@ -705,9 +738,6 @@ NO_CHECK = [
     ("audit18-F2-losers-bracket-format", "audit run 18 F2 (12-14 14:20)", "open", "unbuilt",
      "the league's own consolation bracket is in Sleeper's API and no topic of the league tool fetches it: "
      "the format was described in general terms"),
-    ("audit18-M1-one-date-on-two-messages", "audit run 18 M1 (profiles of 12-14 and 12-15)", "open", "unbuilt",
-     "a profile bullet built from two messages carries one date and one reply context: in 17 of 278 bullets "
-     "the older message is from another day, up to two months earlier"),
     ("audit18-P1-no-research-since-12-08", "audit run 18 P1", "open", "process",
      "no research arrived from 12-09 to 12-14, so the pulses of 12-10, 12-11 and 12-14 were light"),
     ("room-2026-12-14-joke-about-the-question", "room read 12-14 16:40", "fixed", "model",

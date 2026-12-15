@@ -219,9 +219,15 @@ def several_lines(quotes: list[dict], session: str, snapshots: dict, asked: list
         out.append(quote_line(x, session))
         for ln in field_lines(snap, asked, question):
             # "→ **Valuation:** ..." names its stock when there are several
-            out.append(ln.replace("→ **", f"→ **{sym} ", 1).replace(
-                f"**{sym} " + ln[4:5], f"**{sym} " + ln[4:5].lower(), 1))
+            out.append(named(ln, sym))
     return out
+
+
+def named(line: str, sym: str) -> str:
+    """"→ **Valuation:** ..." as "→ **CAVA valuation:** ...": a company line
+    that says whose figures it carries."""
+    return line.replace("→ **", f"→ **{sym} ", 1).replace(
+        f"**{sym} " + line[4:5], f"**{sym} " + line[4:5].lower(), 1)
 
 
 def profile_lines(price: dict, snapshots: dict) -> list[str]:

@@ -265,3 +265,24 @@ def test_quote_tags_follow_the_worker_setting(monkeypatch):
     assert G.quote_tags_on() is True
     monkeypatch.setattr(G, "QUOTE_TAG_BULLETS", False)
     assert G.quote_tags_on() is False
+
+
+def test_a_bullet_from_two_days_gives_both_dates(monkeypatch):
+    """Audit run 18 M1: one date on two messages put an October line under
+    "said Dec 7", with a reply context that belonged to the later message."""
+    monkeypatch.setattr(G, "_answered", lambda msg, uid: ("Wock", "need more legs", True))
+    old = {"id": 1, "channel_id": 5, "posted_at": "2026-10-08T19:21:00+00:00", "content": "it goes to 160 u heard it here first"}
+    new = {"id": 2, "channel_id": 5, "posted_at": "2026-12-07T15:00:00+00:00", "content": "already 130"}
+    line = G.quote_line([(old["content"], old, None), (new["content"], new, None)], 7)
+    assert line == ('- "it goes to 160 u heard it here first" / "already 130" '
+                    '(said Oct 8 and Dec 7, the second replying to Wock: "need more legs")')
+    # the same day, as before: one date, and the context needs no "second"
+    same = dict(old, id=3, posted_at="2026-12-07T14:00:00+00:00")
+    line = G.quote_line([(same["content"], same, None), (new["content"], new, None)], 7)
+    assert line.endswith('(said Dec 7, replying to Wock: "need more legs")')
+    # 01:23 UTC is the evening before in New York: still one day
+    late = dict(old, id=4, posted_at="2026-12-08T01:23:00+00:00")
+    line = G.quote_line([(new["content"], new, None), (late["content"], late, None)], 7)
+    assert "(said Dec 7, replying to Wock" in line
+    # the tag is still a tail the nightly sweep can strip
+    assert G._TAG_RE.search('- "a" / "b" (said Oct 8 and Dec 7, the second after Wock: "x")')

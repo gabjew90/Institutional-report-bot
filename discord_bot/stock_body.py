@@ -325,7 +325,14 @@ def build(shape: str, symbol: str, results: dict, fresh: dict | None = None,
         add("upcoming", up)
     if shape == "options_chain":
         add("options", [options_line(results.get(R.T_CHAIN))])
-    add("company", company_lines(snap, asked))
+    company = company_lines(snap, asked)
+    if company and not sections:
+        # No line above names the stock, so the first of these does. Cava's
+        # multiples were posted as "Valuation:" under a question about
+        # another company (2026-12-14, audit run 18 A1).
+        from discord_bot import price_block as _named
+        company[0] = _named.named(company[0], symbol)
+    add("company", company)
     if date_q and quote:
         # last on a date question. Alone when the feeds have no line for the
         # report (out but not filled, or no date listed): the outline then
