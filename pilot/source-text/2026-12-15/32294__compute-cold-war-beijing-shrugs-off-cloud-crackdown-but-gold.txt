@@ -1,0 +1,255 @@
+ 
+Compute Cold War: Beijing Shrugs Off Cloud 
+Crackdown, But Goldman Says MATCH Act Would 
+Unleash Rare Earth Card 
+ 
+BY TYLER DURDEN 
+MONDAY, DEC 07, 2026 - 01:15 AM 
+The US-China tech war has a new front line, and it runs through the data center. 
+Three weeks after Washington closed the "cloud loophole", with three of the four Trump-Xi 
+meetings scheduled for this year in the books and the "trade truce" set to expire on January 10, 
+Goldman's China economics team (with DC policy guru Alec Phillips riding shotgun) has 
+published a timely primer on where the compute war goes from here. In their latest Asia in 
+Focus note "Compute Controls Take Center Stage in US-China Relations" (available to pro 
+subs), Andrew Tilton, Hui Shan and Phillips deliver two verdicts. On the remote-access rule that 
+is already in force, Goldman says that "we do not expect major retaliation", since cutting 
+Chinese firms off from offshore Nvidia capacity mostly accelerates what Beijing wanted anyway: 
+domestic chips. And the second one is the one that matters: 
+Most significantly, the MATCH Act could potentially restrict both sales and maintenance of 
+foreign semiconductor manufacturing equipment in China. If passed and implemented strictly, 
+this could slow the pace of China's domestic chip sector development (and along with it, AI 
+development). We therefore would expect retaliation by Beijing in the event the MATCH Act is 
+implemented, including but not necessarily limited to tighter restrictions on supplies of rare earth 
+minerals from China. 
+In other words, Beijing will tolerate losing rented GPUs, but not losing the machines (and the 
+repairmen) that make its own chips. And with a must-pass defense bill carrying the MATCH Act 
+set for a vote within days, a Trump-Xi summit in Miami on December 14-15 and the truce cliff on 
+January 10, the next five weeks are probably the most consequential stretch for US-China 
+relations since the rare earth showdown of October 2025. 
+ 
+
+ 
+ 
+The Cloud Loophole Closes, And The Stocks Notice 
+A quick recap for anyone who spent November focused exclusively on Jensen Huang's love life. 
+On November 16, the Commerce Department's Bureau of Industry and Security released an 
+interim final rule, effective November 19, that requires a license to export or sell high-end AI 
+chips and servers to any data center that serves Chinese companies, as well as to data centers 
+in Brazil, Indonesia, Malaysia, Singapore and Thailand. We flagged it the moment it hit: 
+Translation: China's AI labs could no longer rent in Johor or Singapore what they were not 
+allowed to buy at home.Regular readers will recall that just a day before the rule dropped we 
+pointed out that 3.8GW of Malaysian data center capacity, roughly a quarter of the country's 
+entire pipeline, was tied to Chinese operators. Which is why Malaysia became the poster child 
+for the crackdown, and why the financing of the region's China-facing buildout started to freeze 
+within days (more on that below). 
+ 
+
+ 
+ 
+The market got the message just as fast. Goldman shows that between the November 13 close 
+(the rule was widely telegraphed in the media) and November 20, the Hang Seng fell roughly 
+5%, Alibaba (BABA) about 8%, Z.AI about 18% and MiniMax about a third, with the selloff 
+scaling neatly with each company's dependence on compute rented outside China. Or, as we 
+put it at the time, China's AI stocks sank. 
+ 
+
+ 
+ 
+One stale data point worth flagging: MiniMax has since jumped 48% in a single session on a 
+new model (with Z.AI up 20%), and the company now says it will prioritize Huawei chips. Which 
+is a fairly concise summary of Goldman's entire thesis: cut off the rented Nvidias and the money 
+just moves to Shenzhen, something we discussed in detail on Tuesday when Tencent, Alibaba 
+and ByteDance started redirecting their 2027 chip budgets home. 
+The collateral damage has been far less contained in Southeast Asian credit, where Nvidia 
+halted server shipments to four countries and billions in China-linked data center loans are stuck 
+in limbo, which is why both the Malaysian pipeline and the SE Asia loan freeze sit on our 
+running casualty list: 
+ 
+
+ 
+ 
+ 
+
+ 
+Four Bills Riding The Must-Pass Train 
+If the remote-access rule was the opening salvo, the heavy artillery sits on Capitol Hill. Goldman 
+counts no fewer than six additional executive and legislative actions in the pipeline, and the 
+probability of passage has only gone up as Congress digs into how many high-end US chips 
+ended up with Chinese end-users anyway. 
+ 
+On the executive side, the most immediate risk is a revocation of the H200 licenses Nvidia won 
+from Trump in late 2025. As we reported on November 19, the House Foreign Affairs Committee 
+revealed that the administration had approved shipments of 879,868 advanced AI chips to 
+Chinese companies between December 2025 and May 2026, about a third of them to 
+companies on the Pentagon's list of Chinese Military Companies (Alibaba and Tencent among 
+them). Goldman also notes lawmakers' finding that chipmakers' own internal controls had 
+blocked sales to companies that were not on Commerce's Entity List, which tells you that the list 
+itself is probably about to get a lot longer. 
+On the legislative side, the House passed the Remote Access Security Act (RASA) back in 
+January. The difference between RASA and the BIS rule is subtle but important: the rule leans 
+on BIS's existing authority over chip shipments, while RASA would rewrite the Export Control 
+ 
+
+ 
+Reform Act to give BIS explicit statutory power over cloud and network access to controlled US 
+items. Goldman spells out why that combination matters: 
+While the BIS IFR focuses on the shipment of chips to foreign countries and foreign data 
+centers, the RASA would amend the Export Control Reform Act to give BIS explicit statutory 
+authority over cloud and network access to controlled US items. Combined, the IFR and the 
+RASA would create a very restrictive environment for China to access advanced computing that 
+uses US-designed chips and/or US-provided cloud services, and a legislative change (as 
+opposed to executive action) would leave the executive branch limited flexibility in the 
+implementation of the restrictions on China. 
+Put differently, once it's law, Trump can't trade it away in Miami. That is the part Beijing probably 
+cares about most. 
+Then there is the package that we summarized last week as the "US-China chip war of 2027": 
+the i) Deterring American AI Model Theft Act (a blacklist of foreign models that distilled US 
+frontier models), ii) AI Overwatch Act (30-day congressional review of AI chip exports, effectively 
+treating them like arms sales), iii) Chip Security Act (anti-diversion and reporting requirements) 
+and iv) the MATCH Act, which would force Dutch and Japanese toolmakers to match US-level 
+bans on critical equipment such as DUV immersion lithography, and outlaw the repair services 
+that keep the installed base running. 
+All of them have been bolted onto the FY2027 National Defense Authorization Act, which 
+Goldman says could pass within two weeks. That timeline just got a little more concrete: on 
+Thursday Senate Majority Leader John Thune filed cloture on a shell "megabill" that would carry 
+both the NDAA and government funding, with text possibly out this weekend and votes next 
+week ahead of the December 11 funding deadline (Goldman warns this could slip a week). And 
+if it slips into January? Well, Goldman points out that Democratic midterm wins mean these bills 
+are likely to become law next year anyway. Nothing says "bipartisan consensus" like the one 
+issue both parties want to be seen as tougher on. 
+The backdrop is hardly helping the doves either. At Thursday's Senate Banking hearing, under 
+questioning from chairman Tim Scott, Huang conceded what the China hawks have been saying 
+for a year: 
+Goldman, ever diplomatic, files all of this under recent Nvidia developments and stops short of 
+tying the testimony to the Commerce rule (the timing speaks for itself). Then Friday's release of 
+Jensen's 11-hour closed-door House transcript added this gem: 
+...just hours after Foreign Affairs chair Brian Mast said he doesn't want any Nvidia CEO selling 
+chips to China, Nvidia delayed its 10-Q and the Nvidia board opened a probe into its own CEO. 
+ 
+
+ 
+And Huang is due back before the Intel committee, behind closed doors, on December 10, one 
+day before the funding deadline. Not exactly ideal timing for anyone hoping to water down the 
+chip provisions. 
+Reading The MOFCOM Tea Leaves 
+So how will Beijing respond? Goldman does something we wish more sellside desks did: it 
+reads the Chinese Ministry of Commerce's actual statements side by side. 
+ 
+The template is September 29, 2025, when the US unveiled the Affiliates Rule extending export 
+controls to any entity 50%-or-more owned by blacklisted parties. MOFCOM called the move 
+"egregious", warned that it "severely" infringed on Chinese firms' rights and "gravely" 
+undermined supply chains, and then, right after the Golden Week holiday, curbed rare earth 
+supplies on October 9 (which is how the Affiliates Rule ended up paused until January 10 as 
+part of the truce). By contrast, MOFCOM's November 17 response to the remote-access rule 
+dropped the fire-and-brimstone adjectives, and Beijing has done nothing so far, which Goldman 
+takes as a sign that policymakers see the rule as manageable and, frankly, convenient: China 
+itself reportedly blocked Nvidia's H200 from entering the country this year even after 
+Washington had approved the sales. 
+ 
+
+ 
+We'd add one footnote. Count the adjectives and the November statement is indeed the mildest 
+of the three. Read the last sentence, however, and it is also the only one that explicitly promises 
+countermeasures (if the US "persists"), while invoking the "important consensus" of the two 
+heads of state. Fewer adjectives, blunter threat. 
+ 
+That conditional is aimed squarely at what comes next. When the MATCH Act cleared the 
+House Foreign Affairs Committee in April, MOFCOM warned it would "severely" disrupt the 
+trade order and deal "a serious blow" to global semiconductor supply chains. Which is why 
+Goldman reads the MATCH Act very differently: 
+This suggests that the passage of the MATCH Act could trigger meaningful retaliation by the 
+Chinese government, including but not limited to applying its Anti-Foreign Sanctions Law on 
+makers of semiconductor manufacturing equipment and restricting exports of rare earths and 
+other products critical to global supply chains where China dominates. 
+And for those hoping the West has diversified away from that particular weapon over the past 
+year, here's a reality check: Beijing only extended the suspension of its critical minerals export 
+ban on November 24, to preserve the truce, and America's scramble for alternative supply now 
+runs through places like Congo. Even the Pentagon is quietly telling contractors that Chinese 
+minerals waivers will still be available after the January 1 ban, because missiles can't wait for 
+decoupling. The rare earth card is very much still in Beijing's hand. 
+The 20bps Question 
+What does all this mean for Chinese growth? Goldman breaks the transmission into three 
+layers: 
+ 
+
+ 
+●​ Upstream: more restrictions harden Beijing's resolve to build self-reliance in high-end 
+chips, so more semiconductor investment. Though maybe not that much more, since the 
+15th Five-Year Plan already ordered "extraordinary measures" in integrated circuits and 
+the money is already flowing. 
+●​ Midstream: data center construction is capped by domestic chip output, which is growing 
+but still insufficient, and frontier model development slows. Citing industry reports, 
+Goldman says the interval between major Chinese AI model releases could double from 
+six months to a year or longer without access to overseas compute. 
+●​ Downstream: slower model development eventually caps AI productivity gains across 
+the economy, especially over the medium term. 
+Though there's a silver lining for Beijing, in Goldman's view: 
+That said, much of China's AI adoption at the current stage, such as physical AI and AI-enabled 
+manufacturing, does not rely on the most cutting-edge models, and tighter US controls on 
+high-end chips should incentivize Chinese companies to tilt further toward applications that can 
+be implemented using domestic chips. 
+Plugging it all into the bank's earlier estimates (AI-related spending peaking near 0.9pp of GDP 
+in 2027, and AI adoption adding a rising ~0.1-0.4pp to China's trend growth over the next 
+decade), Goldman's napkin math puts the near-term hit to Chinese growth at no more than 
+10-20bps annualized. Note the asymmetry in the two charts below: the capex side may well 
+overshoot Goldman's forecast as China doubles down on self-reliance, while the productivity 
+side is where the damage shows up, and later. 
+ 
+Small, in other words, but only if the leak-proofing works... and if it doesn't, the Huang transcript 
+suggests the hit may be even smaller. 
+ 
+
+ 
+The Huawei Template 
+For a sense of how this plays out over a longer horizon, Goldman revisits the obvious 
+precedent. In May 2019 the US put Huawei on the Entity List; a year later it tightened the 
+screws on Huawei's access to US technology, and Huawei revealed it had stockpiled RMB167 
+billion worth of chips and components. The stockpile bought time, but not much: revenue 
+slumped nearly 30% in 2021. Huawei then raised its R&D intensity, swapped out more than 
+13,000 foreign components for local ones and redesigned more than 4,000 circuit boards. By 
+August 2023, SMIC was making 7nm processors for Huawei's flagship smartphone, and in 
+2024, five years after the blacklisting, Huawei's revenue was back to its 2019 level. 
+ 
+Sound familiar? It should. As we detailed last week, Chinese fabs have quietly amassed roughly 
+340 ASML immersion scanners, about three years' worth, ahead of the coming rules: Huawei's 
+chip stockpile, only on an industrial scale. Which is precisely why Congress is now going after 
+the service contracts, and why The Hague and Veldhoven are furious. Lithography is the 
+chokepoint that matters, because it's what Beijing's AI ambitions are built on: 
+Goldman flags the same tension: media reports suggest Chinese firms have imported hundreds 
+of DUV machines in recent years, and that local chipmakers are starting to build their own. Cut 
+off servicing today and the installed base degrades; wait a few years and there may not be 
+much left to cut off. The bank also notes that, beyond the near-term AI hit, escalating tech 
+ 
+
+ 
+restrictions could push some multinationals to rethink investing in China at all, one of the key 
+risks in its 2027 outlook. 
+Extend And Pretend... Or Escalate First? 
+So where does this leave Miami? Here is Goldman's base case, and the asterisk attached to it: 
+Given the mutual supply chain dependencies between US and China – which both countries are 
+actively trying to mitigate – one potential outcome of upcoming discussions at the G20 is 
+another extension of the "trade truce", which would imply no major new restrictions (at least on 
+equipment provision) by the US. However, there is a possibility of significant escalation in the 
+near term even if that ultimately leads to another negotiated extension, especially as legislative 
+changes by Congress could make it difficult for the executive branch to soften the 
+implementation of various restrictions on China. 
+We think the asterisk is the story. For a year, the trade truce has worked because both sides 
+held a knife to each other's supply chain and agreed not to use it: US equipment and chips on 
+one side, Chinese rare earths on the other. That arrangement depended on a White House that 
+could dial restrictions up or down at the summit table. Now the truce has two steering wheels, 
+and the NDAA hands one of them to Congress. And the Congress that arrives on January 3 
+(with Elizabeth Warren set to run Senate Banking and an appetite for anything that embarrasses 
+Nvidia and the White House) is not going to hand it back. Even the administration's G20 guest 
+list has gotten shorter and pricklier. 
+Which is why, if we had to pick, we'd say the more likely path is the one Goldman lists second: a 
+near-term blowup as the MATCH Act becomes law and Beijing tests whether rare earths still buy 
+what they bought in October 2025, followed (probably, eventually) by another negotiated 
+extension. Escalation first, extension later. Markets have long priced the Trump-Xi summit as 
+the main event; this time the main event may be a Senate cloture vote the week before. 
+Then again, a truce that keeps getting extended is still a truce, right up until the day it isn't. 
+Much more in the full Goldman Asia in Focus note "Compute Controls Take Center Stage in 
+US-China Relations", available to pro subs. 
+ 
+ 
+ 
+ 
