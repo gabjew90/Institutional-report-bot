@@ -1,0 +1,65 @@
+{
+ "unread_source_files_at_edit": 11,
+ "given_up_at_edit": 95,
+ "pack": {
+  "documents": 37,
+  "cards": 1368,
+  "max_doc_id": 32000
+ },
+ "provenance": {
+  "model_requested": "claude-opus-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "76da3fd3b4b8"
+ },
+ "reasked": true,
+ "structural_problems": [],
+ "citations": {
+  "card_citations": 101,
+  "brief_citations": 2,
+  "distinct_cards_cited": 101,
+  "card_count": 1368,
+  "quintiles": [
+   20,
+   20,
+   23,
+   25,
+   13
+  ],
+  "edge_quintile_share": 0.327,
+  "metric4_flag": false,
+  "failures": [
+   {
+    "sentence": "Morgan Stanley and Compass Point disagree on what is actually exposed [d15].",
+    "cite": "d15",
+    "reason": "bank named (['morgan stanley']) is not the bank of any cited card or brief"
+   },
+   {
+    "sentence": "November payrolls fell 6,000 against a 90,000 consensus, and the prior two months were revised down by a combined 78,000 [c1240][c1241].",
+    "cite": "c1240,c1241",
+    "reason": "figures not in cited card(s): ['90000']"
+   },
+   {
+    "sentence": "The Philadelphia Semiconductor Index's 50-day average price closed below its 200-day average last week [c480], a pattern after which semiconductors have traded lower 80% of the time over the following",
+    "cite": "c480,c481,c482",
+    "reason": "figures not in cited card(s): ['8.8%']"
+   }
+  ],
+  "word_count": 1753,
+  "dropped": [
+   {
+    "sentence": "Morgan Stanley and Compass Point disagree on what is actually exposed [d15].",
+    "reason": "bank named (['morgan stanley']) is not the bank of any cited card or brief"
+   },
+   {
+    "sentence": "November payrolls fell 6,000 against a 90,000 consensus, and the prior two months were revised down by a combined 78,000 [c1240][c1241].",
+    "reason": "figures not in cited card(s): ['90000']"
+   },
+   {
+    "sentence": "The Philadelphia Semiconductor Index's 50-day average price closed below its 200-day average last week [c480], a pattern after which semiconductors have traded lower 80% of the time over the following 20 sessions, with a median return of -8.8% [c481] and a median worst fall of around 14% over 60 sessions [c482].",
+    "reason": "figures not in cited card(s): ['8.8%']"
+   }
+  ],
+  "dropped_share": 0.047,
+  "remaining_failures": 0
+ }
+}
