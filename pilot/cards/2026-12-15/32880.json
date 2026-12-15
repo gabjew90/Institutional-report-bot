@@ -661,15 +661,14 @@
    "bank": "UBS",
    "document": "Market outlook remains constructive despite Fed, AI jitters",
    "claim": "UBS's base case is for two 25-basis-point SNB rate hikes in March and June 2027, taking the policy rate to 0.5%.",
-   "anchor": "Our base case remains for two 25-basis-point rate hikes in March and June 2027, taking the policy rate to 0.5%",
+   "anchor": "Our base case remains for two 25-\nbasis-point rate hikes in March and June 2027, taking the policy rate to \n0.5%",
    "topic": "SNB policy outlook",
    "status": "forecast",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "neutral",
    "conviction": "medium",
-   "timeframe": "March and June 2027",
-   "_reason": "anchor not found in source"
+   "timeframe": "March and June 2027"
   }
  ],
  "reader_tier": "rest",
@@ -681,8 +680,8 @@
  },
  "verify": {
   "total": 51,
-  "matched": 50,
-  "failed": 1,
+  "matched": 51,
+  "failed": 0,
   "too_short": 0,
   "label_count": 3,
   "labels_over_cap": 0,
@@ -691,6 +690,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
