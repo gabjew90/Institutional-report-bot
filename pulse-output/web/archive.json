@@ -1,7 +1,24 @@
 {
-  "updated_at": "2026-12-14T14:09:08.612018Z",
+  "updated_at": "2026-12-15T14:24:47.967118Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-15T14-04-18Z",
+      "filename": "2026-12-15T14-04-18Z.md",
+      "title": "AI's bill comes due",
+      "date_utc": "2026-12-15",
+      "pdf_count": 242,
+      "themes": [
+        "AI spending is running into power and funding limits",
+        "Chip export rules that may not bite",
+        "Bitcoin's quantum deadline",
+        "What to own if not AI"
+      ],
+      "archive_sha": "06841be7f3e5d5e16de3ac979886c50d01f9f017",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-15T14-04-18Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-15T14-04-18Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-14T14-04-15Z",
       "filename": "2026-12-14T14-04-15Z.md",
@@ -504,14 +521,6 @@
       "target_channels": "",
       "archive_sha": "740805e109fe9ff95f5415b85949cb92e12214a4",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-21T14-06-17Z.html"
-    },
-    {
-      "ts": "2026-09-18T14-06-50Z",
-      "filename": "2026-09-18T14-06-50Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-18T14-06-50Z.md",
-      "target_channels": "",
-      "archive_sha": "041380a9b7a6477d4d664d4acb2a442d16d67b39",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-18T14-06-50Z.html"
     }
   ]
 }
