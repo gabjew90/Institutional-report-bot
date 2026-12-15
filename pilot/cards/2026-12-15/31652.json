@@ -496,15 +496,14 @@
    "bank": "Goldman Sachs",
    "document": "GS - Garrett - weekend prep - 6 Dec 2026",
    "claim": "If this week's December 9 FOMC decision delivers a 'no whammy' outcome, Garrett thinks incremental discretionary buy tickets can unlock.",
-   "anchor": "if this week\u2019s 9december fomc delivers a \u201cno whammy\u201d outcome, i think incremental buy tickets can unlock",
+   "anchor": "this week\u2019s 9december fomc delivers a \u201cno whammy\u201d outcome, i think incremental discretionary\nbuy tickets can unlock",
    "topic": "CTA year-end squeeze flows",
    "status": "forecast",
    "instruments": [],
    "macro_key": "FED",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "this week",
-   "_reason": "anchor not found in source"
+   "timeframe": "this week"
   }
  ],
  "reader_tier": "top",
@@ -516,8 +515,8 @@
  },
  "verify": {
   "total": 37,
-  "matched": 36,
-  "failed": 1,
+  "matched": 37,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -526,6 +525,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
