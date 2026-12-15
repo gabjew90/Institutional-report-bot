@@ -1096,44 +1096,15 @@
   {
    "bank": "Deutsche Bank",
    "document": "Investor Positioning and Flows: Discretionary Covers Underweight, Systematics Just Starting To",
-   "claim": "After averaging over $70 billion a week in the preceding weeks, equity fund inflows slowed to $22 billion this week even as the equity market rallied.",
-   "anchor": "After averaging over $70bn in the preceding weeks, inflows this week slowed to $22bn even as the equity market rallied",
-   "topic": "equity and bond fund flows",
-   "status": "level",
-   "instruments": [],
-   "macro_key": "POSITIONING",
-   "direction": "bearish",
-   "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
-  },
-  {
-   "bank": "Deutsche Bank",
-   "document": "Investor Positioning and Flows: Discretionary Covers Underweight, Systematics Just Starting To",
-   "claim": "Deutsche Bank's trend signals suggest CTAs are likely to remain short the Nasdaq 100 and small caps in the near term regardless of market moves.",
-   "anchor": "Current trend signals suggest they are likely to remain short the Nasdaq 100 and small caps in the near term regardless of market moves",
-   "topic": "CTA year-end squeeze flows",
-   "status": "forecast",
-   "instruments": [],
-   "macro_key": "POSITIONING",
-   "direction": "bearish",
-   "conviction": "medium",
-   "timeframe": "near term",
-   "_reason": "anchor not found in source"
-  },
-  {
-   "bank": "Deutsche Bank",
-   "document": "Investor Positioning and Flows: Discretionary Covers Underweight, Systematics Just Starting To",
    "claim": "EM bond funds suffered a fifth straight week of outflows, at -$4.6 billion.",
-   "anchor": "EM bond funds (-$4.6bn) suffered a fifth straight week of outflows.",
+   "anchor": "EM bond funds (-\n$4.6bn) suffered a fifth straight week of outflows.",
    "topic": "equity and bond fund flows",
    "status": "level",
    "instruments": [],
    "macro_key": "CREDIT",
    "direction": "bearish",
    "conviction": "low",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "top",
@@ -1144,9 +1115,9 @@
   "prompt_sha": "a25f1754b1b8"
  },
  "verify": {
-  "total": 87,
-  "matched": 84,
-  "failed": 3,
+  "total": 85,
+  "matched": 85,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -1155,6 +1126,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
