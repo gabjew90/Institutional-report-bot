@@ -790,7 +790,7 @@
    "topic": "AI trade rotation",
    "status": "released",
    "instruments": [],
-   "macro_key": "",
+   "macro_key": "OTHER",
    "direction": "bearish",
    "conviction": "low",
    "timeframe": ""
@@ -889,22 +889,21 @@
   {
    "bank": "Bank J. Safra Sarasin",
    "document": "Market Update US, Europe & Asia",
-   "claim": "The S&P 500 fell 1.47% Friday, with the Nasdaq down 2.37% and the Dow down 0.77%, led by AI-linked stocks.",
-   "anchor": "the S&P 500 fell 1.47%, the Nasdaq 2.37%, the Dow 0.77% and the Russell 2000",
+   "claim": "US equities fell across the board Friday, with the S&P 500 down 1.47%, the Nasdaq down 2.37%, the Dow down 0.77% and the Russell 2000 down 0.21%.",
+   "anchor": "the S&P 500 fell 1.47%, the Nasdaq 2.37%, the Dow 0.77% and the Russe ll 2000 0.21%.",
    "topic": "AI trade rotation",
    "status": "released",
    "instruments": [],
    "macro_key": "SPX",
    "direction": "bearish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Bank J. Safra Sarasin",
    "document": "Market Update US, Europe & Asia",
    "claim": "NVIDIA CFO Kress said two days earlier that the company was well into completing its 10-Q and planned to file it on time.",
-   "anchor": "CFO Kress said that company was well into completing its 10-Q, planned to file it on time",
+   "anchor": "CFO Kress said that company was well into completing its 10- Q, planned to file it on time",
    "topic": "Nvidia chip export scrutiny",
    "status": "released",
    "instruments": [
@@ -913,22 +912,20 @@
    "macro_key": "",
    "direction": "neutral",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   },
   {
    "bank": "Bank J. Safra Sarasin",
    "document": "Market Update US, Europe & Asia",
    "claim": "China's state-backed national team bought an estimated $64 billion of ETFs in November, the most since Bloomberg Intelligence data began in 2024.",
-   "anchor": "China's state-backed 'national team' bought an estimated $64B of ETFs in November, the most since Bloomberg Intelligence data began in 2024",
+   "anchor": "led by the sovereign wealth fund, bought an estimated $64B of ETFs in November, the most since Bloomberg Intelligence data began in 2024",
    "topic": "misc",
    "status": "released",
    "instruments": [],
    "macro_key": "OTHER",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
+   "timeframe": ""
   }
  ],
  "reader_tier": "rest",
@@ -940,16 +937,16 @@
  },
  "verify": {
   "total": 68,
-  "matched": 65,
-  "failed": 3,
+  "matched": 68,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
   "misc_cards": 31,
-  "macro_key_invalid": 1,
+  "macro_key_invalid": 0,
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
