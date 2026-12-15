@@ -1,0 +1,1317 @@
+1
+Anthropic (ANT): Initiating Coverage at Overweight
+Software – Equity Research
+Samik Chatterjee, CFA AC
+212-622-0798
+samik.x.chatterjee@jpmorgan.com
+J.P. Morgan Securities LLC
+Internet – Equity Research
+Doug Anmuth AC
+212-622-6571
+douglas.anmuth@jpmorgan.com
+J.P. Morgan Securities LLC
+North America Equity Research
+December 2026
+Jaiden Patel
+212-270-6953
+jaiden.patel@jpmchase.com
+J.P. Morgan Securities LLC
+Dae K Lee, CFA
+415-315-8500
+dae.k.lee@jpmorgan.com
+J.P. Morgan Securities LLC
+Compute efficiency supports revenue ramp and robust LT profitability; 
+Dec-27 PT $175
+See end pages for analyst certification and important disclosures.
+
+2
+Investment Thesis at a Glance
+Overweight, Dec-27 PT $175 on ~12.8x CY28E EV/revenue: we think compute efficiency supports frontier 
+leadership and a revenue ramp faster than the largest technology companies achieved.
+JPMe revenue and margin path
+CY26E
+CY27E
+CY28E
+CY31E
+Revenue ($B)
+$52.7
+$138.0
+$279.5
+$1,035.0
+Revenue growth, y/y
+1,049%
+162%
+102%
+44%
+Compute margin
+28.0%
+8.4%
+25.5%
+45.0%
+PF operating margin
+-2.0%
+-18.7%
+0.4%
+25.2%
+Compute margin: revenue less compute and infrastructure costs, as a % of revenue. PF (pro forma) operating margin 
+excludes SBC, non-cash charitable contributions and one-time costs.
+Key Takeaways
+◼Compute efficiency keeps Claude at the 
+frontier: Cost of revenue fell from 88% of 
+revenue in 1H25 to an estimated ~14% in 
+3Q26, freeing compute for training.
+◼Adoption is broad but still early: 
+11,900+ customers spend $100K+, yet 
+publicly traded Fortune 500 customers at 
+that level spent <0.1% of their expenses 
+with Anthropic on average in 3Q26.
+◼Margins trough in CY27E, then expand: 
+Short-term compute rolls off and Anthropic 
+Direct ramps, lifting PF operating margin to 
+25% by CY31E.
+Source: Company reports, J.P. Morgan estimates.
+
+3
+Investment Thesis at a Glance
+Overweight, Dec-27 PT $175 on ~12.8x CY28E EV/revenue: we think compute efficiency supports frontier 
+leadership and a revenue ramp faster than the largest technology companies achieved.
+◼Compute efficiency supports leadership at the frontier and a faster revenue ramp than we have seen among the largest 
+technology companies
+◼Compute multipliers support training leadership and leadership in serving inference at high profitability
+◼Clear leadership in maintaining frontier model performance despite high competition
+◼Allocates about 4x the compute to training relative to inference to prioritize its leadership at the frontier
+◼Enterprise adoption is early in both breadth and depth, supporting confidence in our medium-term revenue forecasts
+◼Spend equal to <1% of the expenses of the Fortune 500 companies alone would equate to ~$151B, or ~54% of our 
+CY28E revenue forecast
+◼Path to $1T+ of revenue scale is led by broadening use cases and monetization of verticals
+◼Knowledge Workers ($40T TAM)
+◼Financial services near-term; 
+◼Medium-term cyber security (~$250B TAM); 
+◼Long-term healthcare and life sciences (HSD Trillions TAM), and physical AI ($20-$30T TAM). 
+◼Risk from open-weight models looks limited given concentration of monetization at the frontier
+◼Vast majority of spend remains indexed to frontier despite higher token usage with open-weight
+◼Envision other frontier labs as near-term competition; open-weight long-term
+◼Anthropic Direct and compute multipliers are key to profit leadership along with revenue
+◼Expect Anthropic Direct to ramp from ~1.5GW at the end of 2027 to 10GW+ at the end of 2031
+◼Support compute margins of 45% in 2031E 
+
+4
+Agenda: Top 10 Key Questions and Debates
+We frame our Overweight around the ten debates we expect investors to prioritize.
+Key Questions
+1
+Can Anthropic continue to discover compute multipliers & drive outsized compute efficiency?
+2
+How do we build revenue & get confidence in the ramp near-term for 2028 & long-term to $1T+ in 2031? Which 
+will be the biggest verticals in the long-term?
+3
+How are Anthropic customers seeing returns on their spending?
+4
+Will lower token prices and token limits curb Anthropic's growth?
+5
+How long will Anthropic need high-priced short-term compute, and how does Anthropic Direct change the cost 
+structure?
+6
+How much risk do open-source models and competition at the frontier present?
+7
+How will Anthropic’s relationships with Google & Amazon evolve over time?
+8
+How much risk is in the ~$900B of total commitments?
+9
+What risk does growth in Frontier LLMs present to traditional Software?
+10
+Do governance, public benefit shares and lock-ups create an overhang for the shares?
+Followed by: Financial Outlook  ·  Valuation  ·  Risks to Rating and Price Target
+
+5
+Compute Efficiency Underpins Frontier Leadership
+We think getting more intelligence per dollar of compute is what keeps Anthropic at the frontier against better-
+funded rivals.
+KEY QUESTION 1: CAN LEADERSHIP THROUGH COMPUTE MULTIPLIERS SUSTAIN?
+The efficiency chain: each step funds the next
+1
+Compute multipliers
+More output from the same compute.
+2
+Cheaper to serve
+Each task costs less to run.
+3
+More for training
+Freed-up compute trains the next model.
+4
+Frontier models, more revenue
+Revenue from better models funds the next cycle.
+Key Takeaways
+◼Anthropic regains the lead quickly: 
+Rivals briefly matched or passed Claude 
+this fall; Anthropic's next releases followed 
+within 15 and 12 days and put it back in 
+front.
+◼Claude helps build its successors: Over 
+90% of Anthropic's code contributions in 
+Sep-26 were written by Claude; we think 
+discovery accelerates from here.
+◼Four chip families add leverage: 
+Trainium, TPUs, NVIDIA and AMD GPUs 
+let Anthropic negotiate with several 
+suppliers and match workloads to chips.
+Source: Company reports, METR, Artificial Analysis, J.P. Morgan estimates.
+
+6
+Cheaper to Serve, More to Train
+We think serving costs falling from 88% of revenue to an estimated ~15% free compute for training
+KEY QUESTION 1: CAN LEADERSHIP THROUGH COMPUTE MULTIPLIERS SUSTAIN?
+Cost of revenue (customer-serving compute), % of revenue
+88%
+56%
+48%
+15%
+14%
+1H25
+3Q25
+4Q25
+1H26
+3Q26
+Cost of revenue is substantially all customer-serving compute.
+Key Takeaways
+◼Revenue per compute dollar up ~5x: 
+From 0.40x in 1Q25 to 2.08x in 2Q26; 
+3Q26's 1.72x, in our view, reflects costly 
+short-term compute.
+◼Savings go into training: We estimate 
+training rose from 61% of compute in 2025 
+to ~80% in 2026, which we think supports 
+frontier leadership.
+◼No further serving gains modeled: We 
+hold cost to serve at 15% of revenue for 
+our forecast; our CY31E annual revenue 
+per compute dollar ratio of 1.82x stays 
+below the 2.08x quarterly peak, leaving 
+potential upside, in our view.
+Source: Company reports, J.P. Morgan estimates.
+Compute and Infrastructure Expense Allocation, % of compute and infrastructure
+39%
+20%
+16%
+20%
+22%
+24%
+27%
+61%
+80%
+84%
+80%
+78%
+76%
+73%
+CY25
+CY26E
+CY27E
+CY28E
+CY29E
+CY30E
+CY31E
+Cost to serve
+Research and training
+
+7
+More Customers, Each Spending More
+We think CY28E revenue of $279.5B is well supported: $100K+ customers added rapidly, and their spend 
+remains a sliver of their budgets.
+KEY QUESTION 2: BUILD to $1T+ REVENUE?
+Customers with $100K+ of TTM revenue, period-end
+200
+1,563
+2,893
+6,538
+11,900
+17,007
+40,002
+62,652
+YE24
+YE25
+1Q26
+2Q26
+3Q26
+YE26E
+YE27E
+YE28E
+Key Takeaways
+◼Customer breadth is still early: Over 
+50% of the Fortune 500 already spend 
+$100K+. We forecast 62.7K such 
+customers at YE28E; the U.S. alone has 
+~69K firms with $50M+ revenue.
+◼Spend is a small share of budgets: In 
+3Q26, publicly traded Fortune 500 
+customers at $100K+ spent <0.1% of their 
+expenses with Anthropic on average; its 
+ten largest Fortune 500 customers spent 
+<1%.
+◼The Fortune 500 alone is a large pool: 
+At 0.8% of Fortune 500 expenses, spend 
+would be ~$151B, ~54% of our CY28E 
+revenue.
+Source: Company reports, U.S. Census Bureau, Fortune, J.P. Morgan estimates.
+Sources of Annual Revenue Growth, CY27E-CY31E
+$52
+$61
+$80
+$96
+$115
+$17
+$60
+$77
+$109
+$141
+$16
+$20
+$30
+$45
+$63
+CY27E
+CY28E
+CY29E
+CY30E
+CY31E
+Additional $100K+ customers
+Higher spend per $100K+ customer
+Customers below $100K
+
+8
+$1T Needs ~41% of Frontier-Model Revenue
+If frontier models do 25% of CY31E knowledge work by value and capture 20% of the value of that work, 
+Anthropic would need ~41% for $1.035T.
+KEY QUESTION 2: BUILD to $1T+ REVENUE?
+Estimated global knowledge-work labor income by function, 2025 ($T)
+$15.5T
+$6.1T
+$5.8T
+$4.2T
+$3.6T
+$3.5T
+$2.4T
+$1.1T
+Management, office & admin.
+Healthcare practitioners
+Business & financial ops
+Sales
+Computer & mathematical
+Education
+Engineering & science
+Legal
+J.P. Morgan estimates ~$43T of 2025 knowledge-work labor income; the CY31E ~$51T grows the company's >$40T 
+2025 estimate at ~4% a year. Excludes creative, media & comms ($0.9T).
+Key Takeaways
+◼Small relative to knowledge work: $1T is 
+~71% of 2026 software spend (~$1.5T) but 
+only ~2% of the ~$51T CY31E knowledge-
+work value in our scenario.
+◼Coding was the starting point: Computer 
+and mathematical work, incl. developers, is 
+~$3.6T, ~8% of the ~$43T 2025 
+knowledge-work pool; management, office 
+and admin is far larger, which Cowork
+targets.
+◼The hurdle is market share: ~41% of 
+global frontier-model revenue is a 
+leadership share; as a directional 
+benchmark, Anthropic has ~55% of U.S. 
+enterprise model spend (Menlo Ventures).
+Source: Company reports, BLS, ILO, World Bank, Gartner, J.P. Morgan estimates.
+
+9
+Customers Plan to Spend More
+We think customers see enough value to keep expanding, with frontier AI labs topping 2027 spending plans in 
+our CIO survey.
+KEY QUESTION 3: HOW ARE CUSTOMERS SEEING RETURNS?
+2026 CIO Survey: users planning to spend more in 2027
+77%
+64%
+29%
+Frontier AI model labs
+Microsoft (next highest)
+Average of other 25
+software vendors
+54 of 70 respondents using frontier labs plan to spend more; the category covers all frontier labs, not only Anthropic.
+Key Takeaways
+◼Frontier labs rank first of 27: 77% of 
+users plan to increase spending in 2027, 
+vs. 64% for Microsoft and 29% on average 
+for the rest.
+◼Few plan to cut: 37% plan to raise 
+frontier-lab spend by more than 10% and a 
+further 40% by 1-10%; only one 
+respondent plans to cut.
+◼Spend is rising but managed closely: 
+We think customers will route routine work 
+to cheaper models while giving Claude 
+more of the work overall.
+Source: J.P. Morgan 2026 CIO Survey, company reports, J.P. Morgan estimates.
+
+10
+Customers Report Faster Work and Higher Output
+We think returns are clearest in coding and spreading to other functions, but none of the five customers we 
+examined has put a dollar figure on them yet.
+KEY QUESTION 3: HOW ARE CUSTOMERS SEEING RETURNS?
+What five customers are seeing from Claude
+Customer
+What they report
+Dollar impact
+Salesforce
+Merged pull requests per 
+developer +79% y/y
+Not quantified
+Mercado Libre
+2Q26 code submissions 
++110% y/y; monthly close a 
+third shorter
+Not disclosed
+Bristol Myers Squibb
+Evidence query: ~5 minutes 
+vs. up to ~2 months
+Not disclosed
+PayPal
+45 minutes saved per sales 
+user a week
+Not quantified
+Rogo
+Claude built into a product 
+used by 60,000 
+professionals
+Not quantified
+Dollar impact: whether the customer has disclosed savings or revenue from Claude.
+Key Takeaways
+◼The payback bar is low: On our math, the 
+average Claude Enterprise user who 
+doesn't use Claude Code (at a $100K 
+employee cost) needs to save under 22 
+minutes a week to cover its cost.
+◼Heavy coders need more time saved: 
+For the top 5% of Claude Enterprise users 
+of Claude Code, spend of up to ~$18K a 
+year takes up to ~3.6 hours saved a week 
+to cover (at a $200K employee cost).
+◼Watch for dollar returns: We see the 
+clearest revenue path at customers like 
+Rogo that build Claude into products they 
+sell.
+Source: Public customer case studies, company reports, J.P. Morgan estimates.
+
+11
+Caching and Model Mix Drive Lower Token Prices
+We think falling token prices mostly reflect caching and cheaper open-weight models rather than list price cuts, 
+while usage has grown faster than prices have fallen.
+KEY QUESTION 4: IMPACT OF TOKEN PRICES AND TOKEN LIMITS?
+Average price per million tokens on OpenRouter, Jan-26 to Nov-26
+-83%
+Average price paid, $0.84 to 
+$0.15
+47 pts
+Of the 83-pt decline from 
+caching repeated text
+30 pts
+From the shift to open-weight 
+models
+<1 pt
+From list price cuts on 
+existing models
+Remainder: input-heavy traffic -5 pts, discounts -2 pts, newer models +1 pt. Caching: agents re-send the same text, 
+and models charge far less to re-read it.
+Key Takeaways
+◼Usage growth has outpaced price 
+declines: Enterprise tokens on closed 
+models rose ~12x in the year to Sep-26 
+while price fell 24% (Menlo Ventures).
+◼Customers are trading up: Frontier 
+models rose to 42% of enterprise tokens 
+from 18% a year earlier (Menlo Ventures).
+◼Watch the usage response: On 
+OpenRouter, spend has been roughly flat 
+since early October even as token volumes 
+keep growing.
+Source: OpenRouter, Menlo Ventures, J.P. Morgan.
+
+12
+Usage Must Outrun Price Cuts
+Our forecast needs token usage to more than double each year if prices were to fall 30% a year, which we think 
+is achievable.
+KEY QUESTION 4: IMPACT OF TOKEN PRICES AND TOKEN LIMITS?
+Token usage needed to deliver JPMe revenue, as a multiple of prior year
+3.7x
+2.9x
+2.4x
+2.2x
+2.1x
+CY27E
+CY28E
+CY29E
+CY30E
+CY31E
+Illustrative: assumes the average price per token falls 30% a year. JPMe revenue growth 162% in CY27E, fading to 
+44% in CY31E.
+Key Takeaways
+◼Achievable against recent growth: 3.7x 
+in CY27E compares with 12.1x growth in 
+enterprise closed-model tokens over the 
+last year (Menlo Ventures).
+◼Budgets are rising despite limits: CIOs 
+in our 2026 survey expect token spend at 
+8.7% of IT budgets in 2027 from 5.1%; only 
+4% expect a lower share.
+◼Capability matters more than price: We 
+think growth must come from new work 
+better models make possible.
+Source: J.P. Morgan estimates, J.P. Morgan 2026 CIO Survey, Menlo Ventures.
+
+13
+Short-Term Compute Is a Bridge
+We think costly short-term compute is a roughly five-quarter bridge that peaks in 1Q27E and rolls off in 2H27E.
+KEY QUESTION 5: IMPLICATIONS OF SHORT-TERM COMPUTE AND ANTHROPIC DIRECT?
+Short-term compute spend ($B) and compute margin, 2Q26-3Q27E
+$1.5B
+$5.0B
+$11.0B
+$14.0B
+$9.0B
+$7.0B
+51.9%
+41.8%
+1.5%
+-16.2%
+3.9%
+13.7%
+2Q26
+3Q26
+4Q26E
+1Q27E
+2Q27E
+3Q27E
+Short-term compute spend ($B)
+Compute margin
+3Q26 as reported; 2Q26 is our split of the reported ~$1.5B 1H26 total; 4Q26E-3Q27E are J.P. Morgan estimates. 
+Compute margin is negative in 1Q27E (-16.2%).
+Key Takeaways
+◼Peak cost in 1Q27E: We model short-term 
+spend rising from $5.0B in 3Q26 to a peak 
+of ~$14B in 1Q27E.
+◼Base case for short-term compute roll-
+off in 4Q27: Model delays, with roll-off in 
+4Q27E. Risk to compute margins from 
+extension of short-term compute.
+◼Expect majority to be derived from 
+SpaceXAI: We believe the short-term 
+compute requirements for the company to 
+be largely addressed by SpaceXAI, but not 
+all of them, implying that the company will 
+leverage additional relationships. 
+Source: Company reports, SpaceXAI, Broadcom, Bloomberg Finance L.P., J.P. Morgan estimates.
+Sensitivity of CY27E Compute Margin to a Longer Short-Term Bridge
+Scenario
+Added premium 
+($B)
+CY27E compute 
+margin
+Change (pts)
+JPMe base case (premium ends 3Q27E)
+-
+8.4%
+-
+25% of 3Q27E premium persists in 4Q27E
+~1.25
+7.5%
+-0.9%
+50% of 3Q27E premium persists in 4Q27E
+~2.5
+6.6%
+-1.8%
+100% of 3Q27E premium persists in 4Q27E
+~5.0
+4.8%
+-3.6%
+
+14
+Running Its Own Compute Cuts Cost ~20%
+We think Anthropic Direct, compute Anthropic runs itself, is ~20% cheaper than cloud, worth ~6.5pts of CY31E 
+margin after interest.
+KEY QUESTION 5: IMPLICATIONS OF SHORT-TERM COMPUTE AND ANTHROPIC DIRECT?
+Illustrative all-in compute cost, index (term cloud capacity = 100)
+65
+65
+35
+15
+Term cloud
+Anthropic Direct
+Financing and extra operating costs
+Cloud provider's margin
+Delivery costs (chips, networking, data center, power)
+Totals: term cloud 100, Anthropic Direct ~80 (adds ~8 interest and ~7 operating costs).
+Key Takeaways
+◼~20% cheaper for the same capacity: 
+We estimate running its own compute 
+avoids the ~$35 provider margin per $100 
+of cloud spend, but adds ~$15 of interest 
+and operating costs.
+◼~6.5pts of savings after interest: We 
+forecast 45.0% CY31E compute margin vs. 
+~35% if it was all-cloud; of the ~10pts, 
+~6.5pts is savings and ~3.7pts is interest 
+reported below operating income.
+◼The trade-off is longer commitments: 
+Data center leases run up to 20 years and 
+chip commitments five years; timing of 
+capacity going live is key.
+Source: Company reports, J.P. Morgan estimates.
+3P vs. 1P Compute Capacity, 2026E-2031 (in GW)
+2.8
+6.4
+8.2
+9.7
+10.6
+10.7
+1.6
+3.5
+5.8
+7.8
+10.7
+2026E
+2027E
+2028E
+2029E
+2030E
+2031E
+3P (cloud providers, incl. short-term)
+1P (Anthropic Direct)
+
+15
+Model Lead Is Narrow; Spend Lead Is Widening
+We expect Anthropic to stay the enterprise AI leader.
+KEY QUESTION 6: OPEN-WEIGHT MODELS AND FRONTIER COMPETITION
+Share of U.S. enterprise spend on AI models (Menlo Ventures)
+40%
+27%
+21%
+6%
+55%
+31%
+9%
+4%
+Anthropic
+OpenAI
+Google
+Open-weight
+2025
+2026
+Key Takeaways
+◼Spend is trading up to frontier models: 
+Anthropic's share of enterprise model 
+spend rose to 55% from 40% (Menlo 
+Ventures); 77% of CIOs using frontier labs 
+plan to spend more with them in 2027.
+◼The model lead rotates quickly: Claude 
+Fable 5.2 leads the Artificial Analysis 
+Intelligence Index by three points; when 
+rivals tied or passed Claude, Anthropic's 
+next releases followed within 15 and 12 
+days.
+◼Customers are embedding Claude 
+deeper: Over half of $100K+ customers 
+used both its platform and an application in 
+3Q26, up from ~30% in 4Q25.
+Source: Menlo Ventures, Artificial Analysis, Company reports, J.P. Morgan CIO Survey, J.P. Morgan.
+% of respondents; open-ended question with multiple answers; n=168 in 2025 and 157 in 2026; Microsoft excludes answers naming only "Copilot" (8% in 2026).
+CIOs Naming Each Company as a Standout AI Vendor, Jun-25 vs. Nov-26
+3%
+33%
+22%
+17%
+5%
+41%
+34%
+19%
+7%
+7%
+Anthropic
+Microsoft
+OpenAI
+Google
+Amazon
+Jun-25
+Nov-26
+
+16
+Open-Weight Models Gain Usage Faster Than Spend
+We think open-weight models will take a growing share of routine work, but most of the dollars stay with closed 
+models.
+KEY QUESTION 6: OPEN-WEIGHT MODELS AND FRONTIER COMPETITION
+Share of tokens and spend on OpenRouter by model developer, Sep-26
+4%
+14%
+5%
+66%
+6%
+28%
+27%
+12%
+27%
+6%
+Anthropic
+OpenAI (closed) Google (closed)
+Open-weight
+models
+Other closed
+Share of tokens
+Share of spend
+OpenRouter skews to developers and startups: an early read on price-sensitive demand. Token shares exclude free models with no disclosed developer (~5%).
+Index score (y-axis) vs. USD per index task (x-axis, log scale)
+Key Takeaways
+◼Enterprise usage is outpacing spend: 
+Open-weight models handled 19% of 
+enterprise tokens (from 11%) but only 4% 
+of spend (from 6%), per Menlo Ventures.
+◼Routine work is more exposed: Haiku is 
+more exposed than Opus and Fable; over 
+80% of 3Q26 revenue came from models 
+under six months old.
+◼A longer-term risk to watch: CIOs expect 
+open-weight to run 28% of workloads in 
+three years from 12%; risk concerns about 
+Chinese models could slow it.
+Source: OpenRouter, Menlo Ventures, Company reports, J.P. Morgan CIO Survey, J.P. Morgan.
+Intelligence vs. Cost: Artificial Analysis Intelligence Index
+Fable 5.2
+GPT-6.2 Astra
+Gemini 4 Carbon
+Opus 5.5
+GPT-6.2 Sol
+Sonnet 5.5
+GPT-6.1 Terra
+Kimi K3.1 Pro
+Haiku 5.5
+Gemini 4 Hydrogen
+Gemini 4 Argon
+Muse Wonder
+Qwen4 Max
+Muse Ember
+Grok 4.7
+Tencent Hy4
+DeepSeek V4.1 
+Flash
+GLM-5.3
+GPT-6 Luna
+25
+30
+35
+40
+45
+50
+55
+60
+65
+70
+$0.10
+$1.00
+$10.00
+$100.00
+Anthropic
+OpenAI
+Google
+Other labs
+
+17
+Partners First, Competitors Second
+We think Amazon and Google stay partners where incentives align, in compute, capital and distribution, while 
+each side diversifies around the other.
+KEY QUESTION 7: RELATIONSHIPS WITH GOOGLE & AMAZON
+Amazon and Google each play four roles
+Role
+Amazon
+Google
+Investor
+14.6% of capital stock
+13.4% of capital stock
+Compute supplier
+≥$110B on AWS, to Apr-36
+$121.3B on Google Cloud, 
+to Jul-33
+Distributor
+Sells Claude on Bedrock
+Sells Claude on Vertex
+Competitor
+Ergo models; backs OpenAI
+Gemini; sells TPUs to 
+others
+Our view
+Deepest capital partner, 
+most aggressive diversifier
+Most durable chip partner, 
+most direct model rival
+Key Takeaways
+◼Too intertwined to walk away: Both to 
+remain compute suppliers and distributers.
+◼Exposure as investors and competitors 
+could change long-term. 
+◼Amazon: aligned today, diversifying: 
+Competition is more limited today, but 
+OpenAI's Trainium commitment and 
+Trainium sales to others from late 2027 
+reduce its reliance on Anthropic.
+◼Google: more structurally coopetitive: 
+Gemini is the more direct model rival, but 
+TPUs and the Broadcom route keep 
+Google embedded in Anthropic's compute.
+Source: Company reports, J.P. Morgan estimates.
+
+18
+Leverage Shifts Toward Anthropic
+We think Anthropic Direct, four chip families and first-party sales reduce hyperscaler pricing power over time, 
+even as cloud dollars keep rising.
+KEY QUESTION 7: RELATIONSHIPS WITH GOOGLE & AMAZON
+Anthropic's levers
+~26%
+of $900.9B committed spend: 
+AWS and Google Cloud 
+minimums
+4
+chip families: NVIDIA, 
+Google TPU, Trainium, AMD
+56%
+of 9M26 revenue from first-
+party sales
+>50%
+of $100K+ customers use 
+Platform and an app (~30% 
+in 4Q25)
+Key Takeaways
+◼Economic exposure, no control: The 
+partners' Class N shares carry no vote, 
+and the Long-Term Benefit Trust elects a 
+majority of the board.
+◼New spend is the battleground: We 
+expect clouds to compete for uncommitted 
+CY27E-CY28E compute, alongside 
+Anthropic Direct, rather than contracts 
+being exited.
+◼Main risk is self-preferencing: Clouds 
+could steer demand to Gemini and Ergo 
+via routing and placement.
+Source: Company reports, J.P. Morgan estimates.
+
+19
+About Half of the $901B Falls Due After 2030
+We think Anthropic's ~$901B of commitments is manageable: about half falls due over 2031-45, vs. ~$1.0T of 
+revenue we forecast in CY31E alone.
+KEY QUESTION 8: RISK IN THE ~$901B OF COMMITMENTS?
+What makes up the ~$901B ($B)
+Component
+$B
+When it is due
+Scheduled obligations 
+at Sep-26, mainly 
+cloud minimums
+320.0
+$171.6B through 2030
+Leases not yet started
+451.2
+Start 2026-28, ~10-yr term
+New/amended after 
+Sep-26
+105.7
+Start 2026-27
+Short-term minimums
+24.0
+Within a year
+Total
+900.9
+~$451.6B by YE30; rest 
+2031-45
+Excludes ~$150-175B with no fixed dollar amount.
+Key Takeaways
+◼About half lands after 2030: ~$449B is 
+due over 2031-45, ~$30B a year, vs. our 
+~$1.0T CY31E revenue forecast.
+◼Cloud contracts are least flexible: 
+~$279B with Microsoft, Google and 
+Amazon is payable regardless of usage; 
+~$186B of the total carries termination 
+rights or conditions.
+◼The total is likely to grow: We expect the 
+total to keep growing as Anthropic secures 
+capacity for our forecast.
+Source: Company reports, J.P. Morgan estimates.
+
+20
+CY27E-CY28E Is the Pressure Point
+We think committed payments are ~60% and ~42% of revenue in CY27E and CY28E, then fall to ~16% by 
+CY30E, with ample cash to bridge.
+KEY QUESTION 8: RISK IN THE ~$901B OF COMMITMENTS?
+Committed payments vs. revenue ($B)
+$82.3
+$117.2
+$117.2
+$117.2
+$138.0
+$279.5
+$467.5
+$716.4
+CY27E (60%)
+CY28E (42%)
+CY29E (25%)
+CY30E (16%)
+Committed payments (JPMe)
+Revenue (JPMe)
+% = committed payments as share of revenue.
+Key Takeaways
+◼Revenue grows faster than payments: 
+We estimate committed payments of 
+~$117B a year in CY28E-CY30E while we 
+forecast revenue growing ~5x from CY27E 
+to CY30E.
+◼Ample cash to bridge: ~$245B of pro 
+forma cash and short-term investments 
+post-IPO vs. ~$179B cumulative burn 
+through CY30E; cash flow positive in 
+CY31E.
+◼Cushion on CY27E revenue: Revenue 
+could miss by ~18% (~$113B vs. $138B) 
+and still cover commitments and non-
+compute costs, if those costs fall with 
+revenue, by our estimates.
+Source: Company reports, J.P. Morgan estimates.
+
+21
+Risk Is in Seat-Priced Interfaces
+We think the risk is narrower and slower than launch-day sell-offs imply, and concentrated in seat-priced 
+interfaces rather than systems of record.
+KEY QUESTION 9: RISK TO TRADITIONAL SOFTWARE?
+How exposed is each software category to frontier LLMs? (Our View)
+Our view
+Category
+Why
+Most exposed
+Long-tail point tools
+Single task, simple 
+interface; agents and in-
+house builds replace them
+More exposed
+Design and creative
+Value in the interface, 
+priced per seat
+Mixed
+Horizontal productivity
+Seat pressure, offset by AI 
+add-ons and agent usage
+Mixed
+Code and application 
+security
+Scanning moves into the 
+coding agent, but more 
+code needs securing
+Mixed
+Vertical and agreement 
+workflow
+Data, compliance and 
+transactions harder to copy 
+than the interface
+Less exposed
+Systems of record
+Data and action layer 
+behind agents; pricing shifts 
+from seats to work
+Beneficiary
+Infrastructure and data
+More usage as agent 
+workloads scale
+Key Takeaways
+◼Risk sits in the interface and seat: As 
+agents do the work, fewer people log in; 
+design, presentations, dashboards and 
+long-tail point tools look most exposed.
+◼Systems of record become the agent 
+layer: Agents need governed data and 
+permissions to act; the key for incumbents 
+is charging for agent activity as well as 
+storing the record.
+◼Infrastructure gains from agent 
+workloads: Usage-priced names should 
+benefit from more work: Snowflake product 
+revenue +45% y/y (Oct-26), Cloudflare 
+revenue +39% y/y (Sep-26).
+Source: J.P. Morgan; company reports.
+
+22
+Labor Budgets Also Fund AI Spend
+We think AI spend is funded as much from labor as from software, and seat pressure is a 2027-28 question.
+KEY QUESTION 9: RISK TO TRADITIONAL SOFTWARE?
+Where IT decision makers are looking for savings to invest in AI
+57%
+54%
+45%
+41%
+34%
+31%
+19%
+6%
+Software vendor consolidation
+Headcount reduction
+Limited hiring
+IT services / outsourcing (SIs, BPO)
+Internal software R&D
+Fewer seats on existing SaaS
+SG&A
+No savings needed
+% of respondents (n=157); multiple answers allowed.
+Key Takeaways
+◼Labor is cited as often as software: 80% 
+of respondents in our 2026 CIO Survey 
+named a labor or services source vs. 68% 
+naming vendor consolidation or fewer 
+seats; pressure favors scaled platforms 
+that bundle AI.
+◼Pricing is moving from seats to usage: 
+Salesforce, Workday, HubSpot and Figma 
+now sell AI credits; we think vendors must 
+monetize agent tokens to offset fewer 
+human seats.
+◼The risk is timing: Seat cuts can land 
+before usage revenue ramps; we see this 
+as a 2027-28 question for most of our 
+application coverage.
+Source: J.P. Morgan 2026 CIO Survey; company reports; J.P. Morgan estimates.
+
+23
+Control Sits With Founders and Trust
+We think governance limits shareholders' influence but adds no share supply, with the Public Benefit Fund 
+already reflected in our price target.
+KEY QUESTION 10: GOVERNANCE, PUBLIC BENEFIT SHARES AND LOCK-UPS
+Anthropic's governance in plain words
+Feature
+What it means
+Public benefit corporation
+Directors must weigh the stated mission and 
+affected parties, not just shareholder returns
+Founders (Class F share)
+Seven co-founders hold a fixed 50.1% of total 
+votes; no time-based sunset
+Long-Term Benefit Trust (Class 
+T share)
+Up to five trustees with no financial stake; elects 
+4 of 7 directors
+Public Benefit Fund
+846.8M shares (~5% of all-in fully diluted), 
+already in our share count
+Milestone issuance
+Board may issue up to 2% of shares at each 
+successive 50% price increase, after sustained 
+trading above it ($124.50, then $186.75)
+Key Takeaways
+◼Governance concentrates control: 
+Concentrated votes limit public holders' say 
+on the board and commercial trade-offs, 
+but governance adds no shares to the 
+market.
+◼Fund shares are already in our PT: Our 
+PT includes the 846.8M Fund shares.
+◼New issuance requires a higher share 
+price: After sustained trading above 
+$124.50, then $186.75, the board may 
+issue up to 2% of shares at each step.
+Source: Company reports, J.P. Morgan estimates.
+
+24
+Most Lock-Up Supply Arrives After FY26 Results
+We expect supply to weigh around release dates through Nov-27 but would not see that weakness as a change 
+in thesis.
+KEY QUESTION 10: GOVERNANCE, PUBLIC BENEFIT SHARES AND LOCK-UPS
+Lock-up release schedule, M shares (up to)
+1,442
+303
+1,009
+1,700
+2,400
+3,000
+1,788
+3,068
+1,900
+IPO (Nov-26)
+15-Dec-26
+Jan-Feb-27
+FY26 results
+FY26 results +13-69 days
+May release
+1Q27 results +34-76 days
+After 2Q27 results
+November release
+Orange: up to ~7.1B. May release: earlier of 2nd full trading day after 1Q27 results or 17-May-27. ~15.5B locked incl. 
+options, RSUs, Amazon notes.
+Key Takeaways
+◼Up to ~1.4B shares initially free: Against 
+~13.4B outstanding; up to ~7.1B more 
+could become eligible between FY26 
+results and the May release, overlapping 
+the reaction to results.
+◼Watch employees and financial 
+investors: We expect diversification and 
+tax selling by employees and distributions 
+by pre-IPO funds; Amazon and Google are 
+unlikely sellers, in our view.
+◼Index buying should cushion early 
+releases: Russell 1000 (14-Dec) and 
+FTSE All-World (21-Dec) additions bracket 
+the 15-Dec release; S&P 500 waits for 
+GAAP profits, CY31E in our model.
+Source: Company reports, index providers, J.P. Morgan estimates.
+
+25
+Path to $1T+ of Revenue by CY31E
+We forecast revenue of $1.035T in CY31E, with margins troughing in CY27E as compute lands ahead of 
+revenue, then expanding.
+FINANCIAL OUTLOOK
+Revenue ($B) vs. compute and PF operating margin, CY26E-CY31E
+$52.7
+$138.0
+$279.5
+$467.5
+$716.4
+$1,035.0
+28.0%
+8.4%
+25.5%
+31.6%
+38.3%
+45.0%
+-2.0%
+-18.7%
+0.4%
+7.5%
+16.3%
+25.2%
+CY26E
+CY27E
+CY28E
+CY29E
+CY30E
+CY31E
+Revenue ($B)
+Compute margin
+PF operating margin
+Compute margin: revenue less compute and infrastructure costs, % of revenue. PF operating margin excludes SBC, 
+non-cash charitable contributions and one-time costs.
+Key Takeaways
+◼$100K+ customers drive the growth: We 
+forecast 126.2K by YE31E, spending 
+$6.71M each, ~82% of CY31E revenue.
+◼CY27E trough is about compute timing: 
+Pricier short-term compute and new 
+committed capacity land before revenue; 
+short-term compute rolls off from 4Q27E.
+◼Balance sheet funds the build: $244.6B 
+of pro forma cash and short-term 
+investments; that bottoms at $57.9B at 
+YE30E before FCF turns positive at 
+$29.8B in CY31E.
+Source: Company reports, J.P. Morgan estimates.
+
+26
+Path to FCF Generation
+We forecast cash generation in FY31 
+FINANCIAL OUTLOOK
+Source: Company reports, J.P. Morgan estimates.
+CY26E
+CY27E
+CY28E
+CY29E
+CY30E
+CY31E
+Operating cash flow
+$4.9 
+($9.1)
+$42.6 
+$87.4 
+$176.5 
+$327.7 
+Capex
+($3.4)
+($19.4)
+($25.0)
+($46.7)
+($75.2)
+($113.8)
+Operating cash flow less capex
+$1.6 
+($28.5)
+$17.5 
+$40.7 
+$101.3 
+$213.9 
+Prepayments for leased assets
+($7.0)
+($20.1)
+($7.3)
+($16.4)
+($35.8)
+($62.1)
+Finance lease principal
+($0.9)
+($17.5)
+($49.9)
+($63.8)
+($92.7)
+($121.9)
+Free cash flow
+($6.3)
+($66.1)
+($39.7)
+($39.5)
+($27.3)
+$29.8 
+FCF margin
+-12%
+-48%
+-14%
+-8%
+-4%
+3%
+JPMe Cash Flow Summary (in $B)
+Key Takeaways
+◼FCF Positive in CY31E: With compute 
+costs increasing sharply for the company 
+into 2027, we forecast operating cash flow 
+to moderate before recovering in CY28 
+with the roll-off of short-term compute. As 
+we look out to CY31, we expect OCF to 
+improve substantially and the company 
+turning to cash generation of +$30B in 
+CY31E. 
+
+27
+How We Get to $175
+We apply ~12.8x to CY28E revenue, ~0.125x growth-adjusted: a modest premium to NVIDIA, below the peer 
+median.
+VALUATION
+EV/revenue divided by revenue growth, CY28E
+1.19x
+0.75x
+0.46x
+0.35x
+0.31x
+0.24x
+0.20x
+0.15x
+0.15x
+0.13x
+0.09x
+0.07x
+0.07x
+CrowdStrike
+Apple
+Palantir
+Peer average
+Microsoft
+Meta
+Peer median
+Alphabet
+Amazon
+Anthropic at our PT
+NVIDIA
+SpaceX
+Oracle
+Peers on CY28E consensus. Anthropic at our PT uses YE28E shares and net debt.
+Key Takeaways
+◼The math: $279.5B of CY28E revenue at 
+12.8x is ~$3.58T of EV; less $122.1B of 
+YE28E net debt, over 19.82B shares, gives 
+$175.
+◼Why growth-adjusted revenue: We 
+forecast +102% CY28E growth, ~3x the 
++33% peer average, while costs are still 
+settling as Anthropic Direct ramps.
+◼Anchored to NVIDIA: 0.125x is a modest 
+premium to NVIDIA's 0.09x, below the 
+0.20x peer median. 
+Source: Bloomberg Finance L.P., J.P. Morgan estimates.
+
+28
+Normalized Earnings Supports $175 PT
+On long-term margins, CY31E earnings power is ~$8.66 a share, and our PT implies ~28x, in-line with the peer 
+average.
+VALUATION
+Normalized earnings power, CY31E ($B, except per share)
+CY31E base case
+On long-term margins
+Revenue
+$1,035.0
+$1,035.0
+PF operating margin
+25%
+35%
+PF net income after 
+SBC
+$109.3
+$190.8
+PF EPS after SBC 
+(22.0B shares)
+$4.96
+$8.66
+P/E implied by our 
+PT
+49.6x
+28.4x
+Long-term margins are our assumption (50-55% compute margin, 35%+ PF operating margin) at scale above $1T, not 
+our CY31E forecast. PT rolled forward to Dec-30 at a 12% cost of equity.
+Key Takeaways
+◼After SBC, like big-tech peers: We 
+deduct SBC and use 22.0B YE31E shares, 
+the basis on which investors value large 
+technology companies.
+◼~28x peer average: CY28E PF P/E: 28.1x 
+peer average, 16.0x median; faster 
+growers Palantir ~47x and CrowdStrike 
+~112x.
+◼Commitments are in our costs: We do 
+not deduct their ~$525B present value 
+(~$26 per share); that spend is already in 
+our compute cost forecast.
+Source: Bloomberg Finance L.P., J.P. Morgan estimates.
+
+29
+Risks to Rating and Price Target
+The key downside risks include losing the frontier lead, prices falling faster than usage grows, and a revenue 
+shortfall against fixed commitments.
+RISKS TO RATING AND PRICE TARGET
+Key downside risks
+Risk
+What could go wrong
+Frontier competition
+Narrow lead; better-funded rivals
+Price cuts outpace usage
+Cheaper models force price cuts faster than 
+usage grows
+Regulation and litigation
+Could delay releases or restrict use
+~$901B of commitments
+A sustained revenue miss could strain liquidity; 
+~$279B of cloud minimums are payable 
+regardless of usage
+Compute delays and partners
+Longer reliance on premium short-term compute
+Share supply and control
+Up to ~7.1B shares could become eligible 
+across FY26 results and May releases; dilution; 
+founder control and key-person risk
+Key Takeaways
+◼Rival frontier labs represent the near-
+term risk: Similar capability at lower cost; 
+open-weight models are the bigger long-
+term risk.
+◼A sustained miss could force cuts or 
+dilution: Fixed commitments leave less 
+room if revenue misses over several years; 
+capital raising or slower spending would be 
+the likely response.
+◼Lock-ups may weigh through Nov-27: 
+Up to ~7.1B shares could become eligible 
+across the FY26 results and May releases; 
+employee and pre-IPO fund selling could 
+pressure the shares.
+Source: Company reports, J.P. Morgan estimates.
