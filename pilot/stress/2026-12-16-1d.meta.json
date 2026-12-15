@@ -1,0 +1,85 @@
+{
+ "unread_source_files_at_edit": 11,
+ "given_up_at_edit": 95,
+ "pack": {
+  "documents": 335,
+  "cards": 1731,
+  "max_doc_id": 32902
+ },
+ "accounting": {
+  "high_notes": 511,
+  "packed": 335,
+  "deferred": 131,
+  "spent": 0,
+  "expired": 41,
+  "awaiting": 0,
+  "failed": 3,
+  "no_evidence": 1,
+  "not_yet_triaged": 69
+ },
+ "provenance": {
+  "model_requested": "claude-opus-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "5fe17c6d132c"
+ },
+ "reasked": true,
+ "structural_problems": [],
+ "citations": {
+  "card_citations": 65,
+  "brief_citations": 2,
+  "distinct_cards_cited": 64,
+  "card_count": 1731,
+  "quintiles": [
+   18,
+   11,
+   21,
+   6,
+   9
+  ],
+  "edge_quintile_share": 0.415,
+  "metric4_flag": false,
+  "failures": [
+   {
+    "sentence": "Citi's case is that hawkish now forces dovish later, with one more increase in January and then cuts in June, September and November for a net 50 basis points of easing in 2027 [c130], core inflation ",
+    "cite": "c130,c736",
+    "reason": "figures not in cited card(s): ['50bp']"
+   },
+   {
+    "sentence": "Goldman published the opposite the same week, raising its 2028 AI infrastructure figure to $2 trillion, 42% above 2027 [c1211], and seeing 57 gigawatts of data center builds in 2028 against a 35 gigaw",
+    "cite": "c1211,c1212",
+    "reason": "figures not in cited card(s): ['2000000000000']"
+   },
+   {
+    "sentence": "Goldman modelled $95 billion of systematic buying over a month in a flat market [c972], rising to $155 billion to $195 billion if prices rose and volatility fell [c1199], against a range of $15 billio",
+    "cite": "c972,c1199,c1200",
+    "reason": "figures not in cited card(s): ['15000000000', '155000000000']"
+   },
+   {
+    "sentence": "Morgan Stanley keeps SpaceX Overweight at $300, built from its space, connectivity, X and enterprise AI segments [c247] [c248], and values Tesla at $440, of which $160 is network services and $141 rob",
+    "cite": "c247,c248,c215,c216",
+    "reason": "figures not in cited card(s): ['440']"
+   }
+  ],
+  "word_count": 1276,
+  "dropped": [
+   {
+    "sentence": "Citi's case is that hawkish now forces dovish later, with one more increase in January and then cuts in June, September and November for a net 50 basis points of easing in 2027 [c130], core inflation on the Fed's index slowing to 2.4% by the end of that year [c736].",
+    "reason": "figures not in cited card(s): ['50bp']"
+   },
+   {
+    "sentence": "Goldman published the opposite the same week, raising its 2028 AI infrastructure figure to $2 trillion, 42% above 2027 [c1211], and seeing 57 gigawatts of data center builds in 2028 against a 35 gigawatt baseline next year [c1212].",
+    "reason": "figures not in cited card(s): ['2000000000000']"
+   },
+   {
+    "sentence": "Goldman modelled $95 billion of systematic buying over a month in a flat market [c972], rising to $155 billion to $195 billion if prices rose and volatility fell [c1199], against a range of $15 billion of buying to $40 billion of selling if they did not [c1200].",
+    "reason": "figures not in cited card(s): ['15000000000', '155000000000']"
+   },
+   {
+    "sentence": "Morgan Stanley keeps SpaceX Overweight at $300, built from its space, connectivity, X and enterprise AI segments [c247] [c248], and values Tesla at $440, of which $160 is network services and $141 robotaxi mileage [c215] [c216].",
+    "reason": "figures not in cited card(s): ['440']"
+   }
+  ],
+  "dropped_share": 0.132,
+  "remaining_failures": 0
+ }
+}
