@@ -731,7 +731,6 @@ async def _gemini_one(row: dict) -> bool:
             # handed over before triage and the lane never answered
             folder = (row.get("dropbox_path") or "").rsplit("/", 1)[0]
             triage = await triage_pdf(file_name, extraction.full_text, folder_path=folder)
-            db.update_pdf_priority(pdf_file_id, triage.priority)
         if triage.priority == "low":
             from ai_analysis.analysis_build import triage_only_analysis
             analysis = triage_only_analysis(
@@ -743,8 +742,11 @@ async def _gemini_one(row: dict) -> bool:
                 pdf_file_id=pdf_file_id, file_name=file_name, extraction=extraction,
                 priority=triage.priority, source=triage.source, report_type=triage.report_type)
         # 'gemini_done', not 'completed', so /status can tell the lanes apart
+        # Nothing is written before this: when Claude's late record took the
+        # row while Gemini worked, Gemini's result is dropped whole.
         if not db.move_bridge_row(pdf_file_id, "fallback_to_gemini", "gemini_done"):
             return False
+        db.update_pdf_priority(pdf_file_id, triage.priority)
         db.insert_analysis(
             pdf_file_id=pdf_file_id,
             triage_json=json.dumps(asdict(triage)),

@@ -957,3 +957,33 @@ def test_a_late_triage_without_its_analysis_leaves_only_the_analysis_to_gemini(t
         L.pull()
         row = db.get_bridge_state(pid)
         assert row["status"] == "fallback_to_gemini" and json.loads(row["triage_json"])["priority"] == "high"
+
+
+@pytest.mark.parametrize("claude", ["low", "high"])
+def test_claudes_late_record_lands_while_gemini_is_working_on_the_same_note(tmp_path, triage_on, fake_gh,
+                                                                           monkeypatch, claude):
+    """Owner, 2026-12-16: one analysis, one label, whoever finishes last."""
+    pid, _ = _hand_untriaged(tmp_path, f"race-{claude}.pdf")
+    db.get_connection().execute("UPDATE bridge_ingestion_state SET committed_at = datetime('now','-3 hours')")
+    db.get_connection().commit()
+    assert L.pull()["to_gemini"] == 1
+    calls = []
+    _stub_gemini_triage(monkeypatch, "medium", calls)
+    import ai_analysis.analyzer as an
+    gemini_triage = an.triage_pdf
+
+    async def slow(*a, **k):
+        fake_gh.files[L.triage_path(pid, DAY)] = _triage_record(pid, claude)
+        if claude != "low":
+            fake_gh.files[db.get_bridge_state(pid)["bridge_filename"]] = _record(pid)
+        L.pull()                                  # the five-minute job, in the middle of Gemini's call
+        return await gemini_triage(*a, **k)
+    monkeypatch.setattr(an, "triage_pdf", slow)
+    asyncio.run(L.run_fallbacks())
+    L.pull()
+    asyncio.run(L.run_fallbacks())
+    n = db.get_connection().execute("SELECT COUNT(*) FROM pdf_analyses WHERE pdf_file_id=?", (pid,)).fetchone()[0]
+    row = db.get_connection().execute("SELECT status, priority FROM pdf_files WHERE id=?", (pid,)).fetchone()
+    assert n == 1 and tuple(row) == ("PROCESSED", claude)
+    assert _latest(pid)["priority"] == claude and "claude" in _latest(pid)["model_used"]
+    assert db.get_bridge_state(pid)["status"] == "completed"
