@@ -1,7 +1,26 @@
 {
-  "updated_at": "2026-12-15T14:24:47.967118Z",
+  "updated_at": "2026-12-16T14:22:16.475315Z",
   "count": 59,
   "pulses": [
+    {
+      "ts": "2026-12-16T14-04-17Z",
+      "filename": "2026-12-16T14-04-17Z.md",
+      "title": "Dots the bond market doubts",
+      "date_utc": "2026-12-16",
+      "pdf_count": 872,
+      "themes": [
+        "A hawkish Fed and a bond market that disagrees",
+        "The first data center to stop",
+        "Anthropic gets its price targets",
+        "Banks are in a bear market of their own",
+        "Oil gave back the war premium",
+        "The machines bought, then stopped"
+      ],
+      "archive_sha": "61ac7426162433c87b70be77336c2698258a2007",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-16T14-04-17Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-16T14-04-17Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-15T14-04-18Z",
       "filename": "2026-12-15T14-04-18Z.md",
@@ -513,14 +532,6 @@
       "target_channels": "",
       "archive_sha": "d0c45f51b2b3e4d68fe4234116c59673697781b3",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-22T14-06-05Z.html"
-    },
-    {
-      "ts": "2026-09-21T14-06-17Z",
-      "filename": "2026-09-21T14-06-17Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-21T14-06-17Z.md",
-      "target_channels": "",
-      "archive_sha": "740805e109fe9ff95f5415b85949cb92e12214a4",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-21T14-06-17Z.html"
     }
   ]
 }
