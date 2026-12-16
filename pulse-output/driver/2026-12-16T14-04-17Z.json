@@ -1,0 +1,179 @@
+{
+ "gates": {
+  "start": {
+   "decision": "CONTINUE",
+   "detail": "pulse ts 2026-12-16T14-04-17Z",
+   "at": "2026-12-16T14:04:18.602390Z"
+  },
+  "holiday": {
+   "decision": "CONTINUE",
+   "detail": "",
+   "at": "2026-12-16T14:04:20.618064Z"
+  },
+  "volume": {
+   "decision": "CONTINUE",
+   "detail": "pdf_count=872; anchors 6022/6132 matched, 1 empty, 29 too_short (rate=0.982)",
+   "at": "2026-12-16T14:04:23.707015Z"
+  },
+  "omnipulse": {
+   "decision": "OMNIPULSE",
+   "detail": "omnipulse: 2026-12-16 ok, 6 themes -> omnipulse pulse",
+   "at": "2026-12-16T14:07:28.196453Z"
+  },
+  "draft_validate": {
+   "decision": "CONTINUE",
+   "detail": "soft violations only (advisory)",
+   "at": "2026-12-16T14:09:22.232432Z"
+  },
+  "lint": {
+   "decision": "SKIP_SCRUB",
+   "detail": "15 soft issue(s) only (jargon/coverage warnings) \u2014 routine may surface but SCRUB rewrite optional",
+   "at": "2026-12-16T14:10:49.771801Z"
+  },
+  "final_validate": {
+   "decision": "DISPATCH_FIXUP",
+   "detail": "1 EDIT/SCRUB-introduced hard violation(s); violations at /tmp/final_fixup_violations.json; after FIXUP run: gate final_validate --recheck",
+   "at": "2026-12-16T14:10:55.267992Z"
+  },
+  "strip": {
+   "decision": "CONTINUE",
+   "detail": "no internal headers",
+   "at": "2026-12-16T14:11:14.049958Z"
+  },
+  "final_validate_recheck": {
+   "decision": "CONTINUE",
+   "detail": "no EDIT/SCRUB-introduced hard violations",
+   "at": "2026-12-16T14:11:13.984694Z"
+  },
+  "adversarial": {
+   "decision": "DISPATCH_REPAIR",
+   "detail": "1 hard finding(s), 1 soft; repair 1/2; items at adversarial_repair_items.json; after the repair agent, RE-DISPATCH the checker fresh, then run: gate adversarial --recheck",
+   "at": "2026-12-16T14:14:32.546749Z"
+  },
+  "adversarial_recheck": {
+   "decision": "CONTINUE",
+   "detail": "0 hard findings, 1 soft (recorded)",
+   "at": "2026-12-16T14:20:23.306629Z"
+  },
+  "preflight": {
+   "decision": "PASS",
+   "detail": "all gates consulted, artifact sane -- proceed to STEP 6: compose, then push",
+   "at": "2026-12-16T14:20:25.557500Z",
+   "final_sha256": "9d88adb7329ab718a5eede4df5503551829d509eb8ce0bc26142b26217a19897"
+  },
+  "compose": {
+   "decision": "PASS",
+   "detail": "/tmp/final_with_frontmatter.md written, seal 3ee1929c48a296d9, target all configured channels",
+   "at": "2026-12-16T14:20:28.735960Z",
+   "file_sha256": "80d6b33afe71154be953fdb3aed9b8916613f3764cc2c4f88d72fc49b284f59c"
+  }
+ },
+ "budgets": {
+  "adversarial_repairs": 1
+ },
+ "history": [
+  {
+   "step": "fetch_context",
+   "exit": 0,
+   "at": "2026-12-16T14:04:18.602000Z"
+  },
+  {
+   "gate": "start",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:04:18.602390Z"
+  },
+  {
+   "step": "holiday_check",
+   "exit": 0,
+   "at": "2026-12-16T14:04:20.571967Z"
+  },
+  {
+   "gate": "holiday",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:04:20.618064Z"
+  },
+  {
+   "step": "volume_wait",
+   "exit": 0,
+   "at": "2026-12-16T14:04:23.627693Z"
+  },
+  {
+   "gate": "volume",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:04:23.707015Z"
+  },
+  {
+   "gate": "omnipulse",
+   "decision": "OMNIPULSE",
+   "at": "2026-12-16T14:07:28.196453Z"
+  },
+  {
+   "step": "press_time",
+   "exit": 0,
+   "at": "2026-12-16T14:07:32.912631Z"
+  },
+  {
+   "gate": "draft_validate",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:09:22.232432Z"
+  },
+  {
+   "gate": "lint",
+   "decision": "SKIP_SCRUB",
+   "at": "2026-12-16T14:10:49.771801Z"
+  },
+  {
+   "step": "scrub_decision",
+   "exit": 0,
+   "at": "2026-12-16T14:10:54.211730Z"
+  },
+  {
+   "gate": "final_validate",
+   "decision": "DISPATCH_FIXUP",
+   "at": "2026-12-16T14:10:55.267992Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:10:55.382722Z"
+  },
+  {
+   "gate": "final_validate_recheck",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:11:13.984694Z"
+  },
+  {
+   "gate": "strip",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:11:14.049958Z"
+  },
+  {
+   "gate": "adversarial",
+   "decision": "DISPATCH_REPAIR",
+   "at": "2026-12-16T14:14:32.546749Z"
+  },
+  {
+   "gate": "adversarial_recheck",
+   "decision": "CONTINUE",
+   "at": "2026-12-16T14:20:23.306629Z"
+  },
+  {
+   "gate": "preflight",
+   "decision": "PASS",
+   "at": "2026-12-16T14:20:25.557500Z"
+  },
+  {
+   "gate": "compose",
+   "decision": "PASS",
+   "at": "2026-12-16T14:20:28.735960Z"
+  },
+  {
+   "record": "publish_started",
+   "detail": "8 file(s)",
+   "at": "2026-12-16T14:20:28.783256Z"
+  }
+ ],
+ "lint": {
+  "last_hard": 0
+ }
+}
