@@ -1,0 +1,412 @@
+{
+ "brief": "Goldman's financials/REITs desk flags an ongoing cyber-driven selloff in regional banks. Fresh breach/incident disclosures at Athene/APO, HBAN and PFG (12-day outage) have pushed KRE 11 straight days lower and KRE/XLF near 3-year lows, with a hoped-for relief rally (KRE 14-day RSI ~20) fading intraday. The vol desk sees elevated KRE put buying as macro's preferred cyber-risk hedge. The author's personal view is it's too early to fight that tide, expecting it to worsen before buying once sentiment turns 'terrible'. Separately, GIR's Nance argues bear fears about core-processor (JKHY/FIS/FISV) margin pressure from rising cyber capex overstate the risk to JKHY specifically: JKHY has a simpler product/customer base and steadier capex (14-15% of revenue) than FISV/FIS, which have had negative EPS revisions amid M&A distraction. Bears counter that JKHY's richer ~20x multiple (vs FIS/FISV 4-6x) and pared-back conference commentary leave it most exposed. Separately, GIR's banks team notes B3E finalization leaves large banks only ~50bps of excess capital versus targets, likely constraining buybacks even as capital demand stays high from AI-infra-related mix shift toward alternative managers.",
+ "cards": [
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Athene/APO disclosed a potential data breach this week.",
+   "anchor": "with 1) Athene/APO disclosing a potential breach",
+   "topic": "Regional bank cyber selloff",
+   "status": "released",
+   "instruments": [
+    "APO"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "HBAN disclosed a statement about an investigation into a social engineering incident.",
+   "anchor": "HBAN putting out a statement disclosing an investigation into social engineering (LINK to",
+   "topic": "Regional bank cyber selloff",
+   "status": "released",
+   "instruments": [
+    "HBAN"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "PFG's systems have remained offline as its outage enters its 12th day.",
+   "anchor": "some PFG systems remaining offline (LINK to live co updates) as its outage enters its 12th day",
+   "topic": "Regional bank cyber selloff",
+   "status": "released",
+   "instruments": [
+    "PFG"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Regional bank stocks fell for an 11th straight day on December 14, 2026, moving lower with the broader market.",
+   "anchor": "with Regionals now firmly in the red making today 11 straight",
+   "topic": "Regional bank cyber selloff",
+   "status": "released",
+   "instruments": [
+    "KRE"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "KRE's ratio to XLF is now close to its 3-year lows.",
+   "anchor": "KRE vs XLF is now close to the 3yr lows",
+   "topic": "Regional bank cyber selloff",
+   "status": "level",
+   "instruments": [
+    "KRE",
+    "XLF"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "KRE's 14-day RSI of about 20 had suggested a setup for a relief rally today, but by midday the relief was already off its highs.",
+   "anchor": "thought today was set for a relief rally (KRE 14d RSI of ~20), though as we speak said \u2018relief\u2019 is off the highs",
+   "topic": "Regional bank cyber selloff",
+   "status": "level",
+   "instruments": [
+    "KRE"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Goldman's vol desk has seen elevated put option activity in KRE, which has emerged as a preferred way for macro accounts to play cyber risk.",
+   "anchor": "Our vol desk has seen elevated put option activity in KRE, and in my convos it\u2019s emerged as one of",
+   "topic": "Regional bank cyber selloff",
+   "status": "released",
+   "instruments": [
+    "KRE"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "The author's personal view is that it is too early to fight the generalist/macro tide against regional banks on cyber risk, expecting it to get worse before it gets better.",
+   "anchor": "likely a little too early to start fighting against the generalist/macro tide (ie it'll get worse before it gets",
+   "topic": "Regional bank cyber selloff",
+   "status": "forecast",
+   "instruments": [
+    "KRE"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "The desk's view is to buy regional-bank/cyber-risk exposure once sentiment starts to feel 'terrible', rather than now.",
+   "anchor": "better .. but buy it if/when it starts to feel 'terrible' .. reach out for more details on how that may look)",
+   "topic": "Regional bank cyber selloff",
+   "status": "forecast",
+   "instruments": [
+    "KRE"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Bears think JKHY, FIS and FISV will need to invest more in their capabilities, pressuring their margins.",
+   "anchor": "focus as potentially seeing margin pressure as bears think they\u2019ll need to invest more in their capabilities",
+   "topic": "financials cyber cost repricing",
+   "status": "forecast",
+   "instruments": [
+    "JKHY",
+    "FIS",
+    "FISV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Nance/GIR sees project Glasswing as the more meaningful driver of cyber-related budget increases at the bank core processors, more so than the shift to post-quantum encryption.",
+   "anchor": "he sees #1 as being the more meaningful driver in cyber budgets",
+   "topic": "financials cyber cost repricing",
+   "status": "forecast",
+   "instruments": [
+    "JKHY",
+    "FIS",
+    "FISV"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Nance sees the shift to post-quantum encryption for the bank core processors as a modest one-year pull-forward rather than a three-year pull-forward, since the cores were already on track to move to post-quantum well ahead of 2030.",
+   "anchor": "while he sees the shift to post quantum is a more modest \u20181 year pull forward\u2019 rather",
+   "topic": "financials cyber cost repricing",
+   "status": "forecast",
+   "instruments": [
+    "JKHY",
+    "FIS",
+    "FISV"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Nance/GIR pushes back against investors who have zeroed in on JKHY as most at risk from margin deterioration, arguing JKHY is actually the best positioned of the three core processors.",
+   "anchor": "Nance/GIR pushes back against investors that have zero\u2019d in on JKHY as most at risk from margin",
+   "topic": "financials cyber cost repricing",
+   "status": "forecast",
+   "instruments": [
+    "JKHY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "JKHY has a simpler product offering, with 4 core offerings and the majority of revenue from just 2, versus more than 10 each for FISV and FIS.",
+   "anchor": "product offering (4 core offerings with majority on just 2 vs FISV and FIS >10 each) and services a simpler",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "JKHY",
+    "FISV",
+    "FIS"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "JKHY also services a simpler customer base, skewed to smaller regional banks versus super-regionals.",
+   "anchor": "customer base (skews to smaller regional banks vs super regionals), 2) FISV & FIS have undergone",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "JKHY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "FISV and FIS have undergone significant strategic activity over the last 5 years, resulting in an elevated degree of institutional distraction.",
+   "anchor": "significant strategic activity over the last 5 years, resulting in elevated degree of institutional distraction /",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "FISV",
+    "FIS"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Both FISV and FIS have had large negative EPS revisions at some point this year.",
+   "anchor": "ability to execute (both of these have had large negative EPS revisions at some point this year) while JKHY",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "FISV",
+    "FIS"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "JKHY consistently manages tech/capex/R&D spending to 14-15% of revenue.",
+   "anchor": "consistently manages tech/capex/R&D to 14-15% of rev, 3) FIS skews to larger banks that manage their own",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "JKHY"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "FIS skews to larger banks that manage their own tech stacks, and as those banks upgrade their stacks they are delaying other purchases, which has potentially impacted FIS this year.",
+   "anchor": "tech stacks, and as they upgrade said stacks we\u2019re seeing them delay other purchases (which has",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "FIS"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "The street forecasts 60bps of margin improvement at FISV and 1.1% opex growth in 2027, versus 8.7% opex growth in 2026, which may create a high bar.",
+   "anchor": "the street has 60bps of margin improvement at FISV and 1.1% growth",
+   "topic": "financials cyber cost repricing",
+   "status": "forecast",
+   "instruments": [
+    "FISV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Bears think JKHY's recent conference commentary, though somewhat pared back, may have signaled the company is underinvested in post-quantum encryption.",
+   "anchor": "Bear views we\u2019ve gotten on JKHY on this issue = 1) recent conference commentary (which was somewhat",
+   "topic": "financials cyber cost repricing",
+   "status": "released",
+   "instruments": [
+    "JKHY"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "JKHY is the only one of the three bank core processors with a real earnings multiple, trading at about 20x versus 4-6x for FIS and FISV.",
+   "anchor": "this business is the only one that has real multiple (trades at ~20x earnings vs FIS",
+   "topic": "financials cyber cost repricing",
+   "status": "level",
+   "instruments": [
+    "JKHY",
+    "FIS",
+    "FISV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Bears argue the entire bank tech market is structurally more challenging right now.",
+   "anchor": "the entire bank tech market is structurally more challenging right now",
+   "topic": "financials cyber cost repricing",
+   "status": "forecast",
+   "instruments": [
+    "JKHY",
+    "FIS",
+    "FISV"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Under pro forma B3E and the GSIB surcharge, large banks now have only about 50bps of excess capital versus targets, which is likely behind slower buyback activity.",
+   "anchor": "Pro forma B3E and GSIB surcharge the large banks now only have ~50bps of excess capital vs targets",
+   "topic": "Bank capital B3E impact",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS DeGrasse - GS Financials & REITs Sector Specialist Midday update + Cyber focus continues 14 Dec 2026",
+   "claim": "Demand for capital remains high, which may reflect more mix shift in the AI infrastructure buildout toward alternative asset managers.",
+   "anchor": "while the demand for capital remains high (more mix shift in the AI infra",
+   "topic": "Bank capital B3E impact",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/33587__gs-degrasse-gs-financials-reits-sector-specialist-midday-upd.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 25,
+  "matched": 25,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 3,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
