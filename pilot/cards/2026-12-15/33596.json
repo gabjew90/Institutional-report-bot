@@ -1,0 +1,104 @@
+{
+ "brief": "Goldman's futures/CTA desk reports simulated CTA positioning as of 14 Dec 2026. The cohort is currently long about $7bn of global equities after buying $48.5bn of global equities over the past week. Over a 1-month lookback, however, CTAs have net sold $36bn, nearly all of it in SPX, so the past week's buying is a partial reversal within a longer deleveraging move. If prices and volatility hold near current levels, the desk forecasts the cohort will sell $19bn of global equities this week, with no single region or modeled index standing out as the primary driver. Broad trend signals remain negative overall: roughly two-thirds of the desk's 63 modeled trend signals are negative, and most of the remaining pockets of positive trend sit in long-term trend signals rather than short-term ones. The note is a flow/positioning update, not a directional market call.",
+ "cards": [
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS Papandreadis - GS Futures Global Equity CTA Market Update 14 Dec 2026",
+   "claim": "The CTA cohort is currently long around $7bn of global equities.",
+   "anchor": "We currently estimate the cohort is long around $7bn of global\nequities",
+   "topic": "CTA year-end squeeze flows",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS Papandreadis - GS Futures Global Equity CTA Market Update 14 Dec 2026",
+   "claim": "The CTA cohort bought $48.5bn of global equities over the past week.",
+   "anchor": "having bought $48.5bn of global equities this past week",
+   "topic": "CTA year-end squeeze flows",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "past week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS Papandreadis - GS Futures Global Equity CTA Market Update 14 Dec 2026",
+   "claim": "Over a 1-month lookback the CTA cohort has net sold $36bn of global equities, nearly all of it in SPX.",
+   "anchor": "they have net sold $36bn nearly all of which was in SPX",
+   "topic": "CTA year-end squeeze flows",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "1 month"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS Papandreadis - GS Futures Global Equity CTA Market Update 14 Dec 2026",
+   "claim": "If prices and volatility stay in line with current levels, Goldman anticipates the CTA cohort will sell $19bn of global equities this week with no particular region or modeled index standing out as the primary driver.",
+   "anchor": "we anticipate the cohort will sell $19bn of global equities this week with no particular\nregions or modeled indices sticking out as primary drivers",
+   "topic": "CTA year-end squeeze flows",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "this week"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS Papandreadis - GS Futures Global Equity CTA Market Update 14 Dec 2026",
+   "claim": "Roughly two-thirds of Goldman's 63 modeled trend signals are currently negative, so broad trend remains negative.",
+   "anchor": "roughly 2/3rds of our 63 modeled trend signals are negative",
+   "topic": "CTA year-end squeeze flows",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "GS Papandreadis - GS Futures Global Equity CTA Market Update 14 Dec 2026",
+   "claim": "Most of the pockets of positive trend signal remain concentrated in long-term trend signals rather than short-term ones.",
+   "anchor": "Most of the pockets of positive trend remain\nin long term trend signals",
+   "topic": "CTA year-end squeeze flows",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/33596__gs-papandreadis-gs-futures-global-equity-cta-market-update-1.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 6,
+  "matched": 6,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
