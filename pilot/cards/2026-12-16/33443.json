@@ -1,0 +1,627 @@
+{
+ "brief": "Wells Fargo initiates Anthropic (ANT) at Overweight with a $150 price target, derived from 32.5x 2029E adjusted operating income discounted back one year at 15%, a premium to Mag7-ex-TSLA/NVDA (16x 2028 EV/EBIT) but a discount to high-growth consumption software peers (38.5x). The thesis: industry-leading compute monetization funds, and founder-led conviction drives, a 70% CAGR scale-up of training compute to $400B+ by 2031, widening Anthropic's capability-gap moat as recent developments reverse the narrowing of that gap and tighter distillation/export-control policies favor the highest-monetizing bidder for capacity. Capacity scales 10x to 42GW by 2031 from 4GW at YE26 (~75% to training), funded via a leasing model (Anthropic Direct, 1P) rather than self-build, cutting upfront capex ~70% and keeping Anthropic fully funded post-IPO ($220B YE26 liquidity, FCF positive by 2029) despite near-term execution delays at several data-center projects. The addressable market expands from $1.6T (2026) to $3.3T (2031), led by coding ($225B to $525B), then cybersecurity ($250B) and knowledge work ($2.5T). Governance: a Delaware PBC with a Long-Term Benefit Trust controlling 4 of 7 board seats, and a founder Class F share holding 50.1% of stockholder voting power.",
+ "cards": [
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo initiates Anthropic with an Overweight rating and a $150 price target.",
+   "anchor": "We initiate coverage of Anthropic with an Overweight rating and $150 price target",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo values Anthropic at 32.5x its 2029 estimated adjusted operating income, discounted back one year at a 15% discount rate, to derive its $150 price target.",
+   "anchor": "Value ANT at 32.5X our 2029E adjusted OI, discounted back one year at a 15% discount rate, implying a price target of $150.",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2029"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo's target multiple for Anthropic represents a 15% discount to high-growth consumption software peers trading at 38.5x 2028 EV/EBIT.",
+   "anchor": "Target multiple represents a 15% discount to high-growth consumption software peers (38.5X 2028 EV/EBIT).",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo sees 2029 as the key inflection year for Anthropic as adjusted operating income grows approximately 385% year over year to approximately $88 billion.",
+   "anchor": "See 2029 as the key inflection year for ANT as adjusted OI scales meaningfully, growing ~385% y/y to ~$88B.",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2029"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo's upside scenario for Anthropic is a $194 price target applying a 37.5x multiple to a higher 2029 adjusted operating income estimate of $88.1 billion.",
+   "anchor": "Our upside scenario is $194, which applies a 37.5x multiple to a higher 2029 adjusted OI estimate ($88.1B), discounted back 15%.",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2029"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo's downside scenario for Anthropic is a $93 price target applying a 22.5x multiple to a lower 2029 adjusted operating income estimate of $65.1 billion.",
+   "anchor": "Our downside scenario is $93, which applies a 22.5x multiple to a lower 2029 adjusted OI estimate ($65.1B), discounted back 15%.",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2029"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo expects Anthropic to scale compute capacity 10x over the next five years to 42GW by 2031 from 4GW at year-end 2026.",
+   "anchor": "Expect ANT to scale compute by 10X over the next 5yrs to 42GW from 4GW at YE26",
+   "topic": "Anthropic compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo expects Anthropic to maintain a commitment of roughly 75% of compute capacity allocated to R&D and training.",
+   "anchor": "maintain commitment to the vast majority of compute (~75%) allocated to R&D and training.",
+   "topic": "Anthropic compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo expects Anthropic to achieve industry-leading compute monetization of more than $100 billion per gigawatt by 2028.",
+   "anchor": "industry-leading monetization at $100B+/GW by 2028",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo forecasts Anthropic's serviceable addressable market expands to $3.3 trillion in 2031 from $1.6 trillion in 2026.",
+   "anchor": "serviceable addressable market expands to $3.3T in 2031 from $1.6T in 2026",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo expects Anthropic to capture 35% of its addressable market by 2031, up from only 3% today.",
+   "anchor": "with ANT expected to capture 35% by 2031 vs. only 3% today",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo sees the coding addressable market expanding from $225 billion today, against an estimated $55 billion of Anthropic coding-related ARR, to $525 billion by 2031.",
+   "anchor": "Coding most direct use case seen expanding from $225B today (vs. est. $55B ANT coding related ARR) to $525B",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates a $250 billion cybersecurity addressable market for AI by 2031.",
+   "anchor": "with cybersecurity presenting next most natural adoption curve ($250B 2031e SAM)",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates knowledge work presents a $2.5 trillion addressable market opportunity for Anthropic.",
+   "anchor": "w/ knowledge work presenting a $2.5T SAM & call options further out around physical AI, pharma, etc.",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Anthropic's Direct (1P) capacity buildout is a leasing model rather than self-build, reducing upfront capital investments by approximately 70%.",
+   "anchor": "Anthropic Direct (1P) buildout reflects a leasing model, not self-build, reducing upfront capital investments by ~70%.",
+   "topic": "Anthropic compute buildout",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo believes Anthropic does not require additional capital raises given $220 billion of liquidity at year-end 2026 and expects it to turn free cash flow positive by 2029.",
+   "anchor": "Believe ANT does not require addt'l capital raises given $220B YE26 liquidity and expectations to turn FCF positive by '29.",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2029"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo projects Anthropic's capital expenditures at only $17 billion, $21 billion and $26 billion in 2027, 2028 and 2029 respectively.",
+   "anchor": "Anthropic's projected CapEx investments are quite modest at only $17B / $21B / $26B in '27 / '28 / '29.",
+   "topic": "Anthropic compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates operating and finance leases combined will account for 90% of Anthropic's capital investments going forward.",
+   "anchor": "We estimate operating and finance leases combined should account for 90% of the capital investments going forward",
+   "topic": "Anthropic compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Anthropic Direct delivers 60-70% lower cost per GW than its blended third-party leased capacity, at approximately $8 billion per GW versus $20-25 billion per GW through third-party cloud providers.",
+   "anchor": "Anthropic Direct delivers ~60\u201370% lower cost per GW versus its blended 3P leased capacity, at approximately $8B/GW for 1P infrastructure versus $20\u201325B/GW through 3P CSPs.",
+   "topic": "Anthropic compute buildout",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "At Lake Mariner in New York, the initial 42 MW of Anthropic capacity came online in the third quarter of 2026, a quarter behind the original second-quarter 2026 target.",
+   "anchor": "The initial 42 MW came online in 3Q:26, a quarter behind the original 2Q:26 target",
+   "topic": "Anthropic compute buildout",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "NScale is temporarily pausing the Monarch Campus data center project in West Virginia to address project financing.",
+   "anchor": "NScale is \"temporarily\" pausing the Monarch Campus in West Virginia to \"address project financing.\"",
+   "topic": "Anthropic compute buildout",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Anthropic originally purchased 650MW of short-term compute from SpaceX at $31 million per MW and has since expanded to 750MW at $50 million per MW.",
+   "anchor": "We estimate Anthropic originally purchased 650MW of compute at $31M/MW with a 2-month ramp period, and has since expanded to 750MW at $50M/MW.",
+   "topic": "Anthropic compute buildout",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo sees short-term AI compute supply contracts now being written at prices 3-4x higher than long-term cloud contract rates.",
+   "anchor": "we see short-term supply contracts now being written at prices 3-4x higher than long-term cloud contract rates.",
+   "topic": "Anthropic compute buildout",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Amazon AWS remains Anthropic's largest third-party cloud partner, with spend scaling to $261 billion by 2031, 40% above Google GCP's $186 billion.",
+   "anchor": "We estimate Amazon AWS remains Anthropic's largest 3P CSP partner, with spend scaling to $261B by 2031, 40% above Google GCP ($186B)",
+   "topic": "Anthropic compute buildout",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo forecasts Anthropic's revenue grows at a 151% six-year CAGR to $1.15 trillion in 2031 from $5 billion in 2025.",
+   "anchor": "customer acquisition and increasing spend support a 151% six-year revenue CAGR to $1.15T in 2031 from $5B in 2025",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Anthropic's compute margin improves to 28% in 2026 from negative 60% in 2025.",
+   "anchor": "with compute margin improving to 28% in 2026 from -60% in 2025",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo expects Anthropic's compute margin to temporarily moderate to 16% in 2027 before expanding to 51% by 2031.",
+   "anchor": "We believe compute margin temporarily moderates to 16% in 2027 as capacity additions accelerate, before expanding to 51% by 2031",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo forecasts Anthropic's adjusted operating income inflects positive to $18 billion in 2028 from a $14 billion loss in 2027, before reaching $374 billion by 2031.",
+   "anchor": "with adjusted operating income inflecting positive to $18B in 2028 from a $14B loss in 2027, before reaching $374B by 2031.",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Anthropic's free cash flow reaches a $68 billion outflow in 2027 before inflecting positive to $45 billion in 2029 and scaling to $280 billion by 2031.",
+   "anchor": "We estimate FCF reaches a $68B outflow in 2027 before inflecting positive to $45B in 2029 and scaling to $280B by 2031",
+   "topic": "Anthropic profitability outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2031"
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Anthropic's December 2026 ARR declines $7.5 billion month over month to $77.5 billion before reaccelerating to $89 billion in January 2027.",
+   "anchor": "we estimate December ARR declines $7.5B month/month to $77.5B in December, before reaccelerating to $89B in January '27.",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Anthropic's S-1 filing noted that in 2025 customer spend during the last two weeks of December declined 20% compared to the first two weeks of December.",
+   "anchor": "customer spend during the last two weeks of December declined 20% compared to the first two weeks of December.",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Anthropic's Public Benefit Corporation structure requires its board to balance shareholder financial interests with the interests of people affected by its activities.",
+   "anchor": "The PBC structure requires Anthropic's board to balance shareholder financial interests with the interests of people affected by its activities and its mission",
+   "topic": "Anthropic governance structure",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Through its non-economic Class T share, Anthropic's Long-Term Benefit Trust generally controls the appointment and removal of four of seven authorized board seats.",
+   "anchor": "Through its non-economic Class T share, the trust generally controls the appointment and removal of four of seven authorized Anthropic board seats",
+   "topic": "Anthropic governance structure",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Anthropic's Class F Founder share carries 50.1% of total voting power on matters put to stockholders.",
+   "anchor": "The share carries 50.1% of total voting power on matters put to stockholders",
+   "topic": "Anthropic governance structure",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Anthropic's Class F share is canceled if the Founder LLC asks, the LLC dissolves, or at the Class F Sunset date.",
+   "anchor": "The Class F share is canceled if the LLC asks, the LLC dissolves, or at Class F Sunset",
+   "topic": "Anthropic governance structure",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Anthropic's Mythos found a 16-year-old FFmpeg flaw that automated tests missed despite executing the affected code approximately 5 million times.",
+   "anchor": "Mythos found a 16-year-old FFmpeg flaw that automated tests missed despite executing the affected code ~5M times",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Opus 4.5's improvements drove Claude Code's run-rate from more than $500 million in September 2025 to $1 billion in November 2025 and more than $2.5 billion by February 2026.",
+   "anchor": "drove Claude Code\u2019s run-rate from >$500M in Sep \u201925 to $1B in Nov \u201925 and >$2.5B by Feb \u201926, 2.5x in ~3 months.",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates Anthropic's coding-related revenue, including API consumption and the Claude Code product, represents approximately 70% of its approximately $81 billion October run-rate.",
+   "anchor": "We estimate Anthropic's coding-related revenue, including API consumption for coding/software development use cases and the Claude Code product, at ~70% of its ~$81B Oct. run-rate.",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "By May 2026, Claude was authoring more than 80% of code merged at Anthropic.",
+   "anchor": "By May 2026, Claude was authoring >80% of code merged at Anthropic.",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Wells Fargo",
+   "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
+   "claim": "Wells Fargo estimates that if frontier labs capture approximately 45% of each year's incremental security budget, that accumulates to approximately $250 billion of annual spend by 2031.",
+   "anchor": "if frontier labs capture ~45% of each year's budget up for grabs, that accumulates to ~$250B of annual spend by 2031E",
+   "topic": "Anthropic revenue growth outlook",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2031",
+   "_reason": "anchor not found in source"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-16/33443__wells-fargo-gawrelski-anthropic-setting-the-pace-at-the-fron.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 40,
+  "matched": 39,
+  "failed": 1,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": true
+ }
+}
