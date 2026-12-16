@@ -1528,3 +1528,10 @@ Not filing a fresh queue item for the staleness itself, per the
 - **deterministic-fixable** — The draft re-roll and the FIXUP dispatch (1 hard violation) leave no record of the violation or the change. Store both in the driver trail.
 - **prompt-session** — WHAT TO WATCH dropped Friday's funding-deadline and Waller items with no outcome, and lists PPI and retail sales as scheduled. The Dec 18 quarterly options expiry is absent. The oil lead has no size for the move and no desk.
 - **observation** — PPI headline forecast: pulse says a 0.2% fall, the later dump says -0.1%. Check which calendar value the pulse read at publish time.
+
+## 2026-12-15 (headless QC)
+- **deterministic-fixable** — `pulse-context/latest.json` is a post-publish rebuild again (dumped 12-16 07:09Z). RECAP prices cannot be traced. Archive the dump keyed by `QC_PULSE_TS`. Fourteenth day running.
+- **deterministic-fixable** — The Fed decision of 12-09 is missing from the pulse for the fourth run, while WATCH carries pre-meeting Fed forecasts as current. Copy the print-alert ledger row into the context dump and hard-fail a pulse that discusses the Fed path without the decision.
+- **deterministic-fixable** — The draft re-roll and the SCRUB pass (2 hard lint issues) leave no record of the violations or the edits. Store both in the driver trail.
+- **observation** — The Bitcoin brief's NSA/quantum figures (6.5M exposed coins, 2M in old wallets) and "Congress may pull the MATCH Act" were not found in the dump. Verify against the source notes.
+- **observation** — Omnipulse was not ready by the 600s wait, so a classic pulse ran.
