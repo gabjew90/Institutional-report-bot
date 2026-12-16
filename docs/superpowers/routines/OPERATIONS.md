@@ -173,3 +173,29 @@ Nightly copies are release assets of `gabjew90/institutional-report-bot-private`
 `PRIVATE_DATA = False` in `scripts/pilot_config.py`, then push. The worker and the four jobs then use the public `pilot-data` and `pulse-data` again, which stopped at 2026-12-16 01:20 UTC: copy what the private branches received since, or the lane waits for notes it cannot see.
 
 The jobs use the `PRIVATE_DATA_TOKEN` repository secret and the worker its own `GITHUB_TOKEN`. When either expires, the lane's jobs fail at "Checkout pilot-data" and the worker logs 404s on `pilot/` paths.
+
+## Upkeep: what expires, and what a person has to do
+
+Everything else recovers by itself. Checked 2026-12-16.
+
+**Credentials**
+
+| What | Where | Expires | If it does |
+|---|---|---|---|
+| Claude token for the jobs (`CLAUDE_CODE_OAUTH_TOKEN`) | GitHub repository secret | About a year after 2026-08-27. Renew by **2027-08-01**: `claude setup-token`, paste into the secret | Claude jobs fail with "auth failed". Gemini takes the notes, the pulse runs without the Omnipulse |
+| `PRIVATE_DATA_TOKEN` | GitHub repository secret | None reported by GitHub | Jobs fail at their checkout step |
+| `GITHUB_TOKEN` | Railway variable | None reported by GitHub | The worker cannot hand notes to Claude or post the routine's pulse. Gemini takes the notes, the backup pulse runs |
+| Dropbox refresh token, Discord bot token, X keys | Railway variables | No date. They end when revoked | Ops pings |
+| Gemini, Finnhub, FRED, BLS, BEA keys | Railway variables | No date known | The feature that uses the key goes quiet or pings |
+
+**Once a year, in December**, in `world_context.py`: the holidays, early closes and bond closes (covered through 2027) and the release dates (CPI, jobs, PPI, PCE and the Fed through 2027). **ISM's dates end with December 2026**: the live calendar feed is the first source, so a gap shows only when that feed is down.
+
+**When it happens:** a new Fed chair (`FED_CHAIR` in `world_context.py`). A Gemini or Claude model is retired (`config.py`, `scripts/pilot_config.py`, the Railway variables). The fantasy league gets a new id each season (`SLEEPER_LEAGUE_ID`).
+
+**Accounts to keep in credit or within quota:** Claude's weekly allowance, Gemini's prepaid credit and spend cap, Railway, the bot's Dropbox space (over its quota on 2026-12-15).
+
+**Correcting a file that was uploaded wrong:** upload it under a new name. A file at a path the bot already knows is not read again.
+
+**Storage:** the research store grows about 400 MB a month before compression and every job downloads all of it. Look at it when a job's "Checkout pilot-data" step takes over two minutes (8 seconds on 2026-12-15). The worker's disk was 19% full.
+
+**Is it alive?** `https://worker-production-b256.up.railway.app/healthz` answers `{"ok": true}`. GitHub's own check is written for every 30 minutes and really runs every 7 to 21 hours, so an outside monitor has to watch that address.
