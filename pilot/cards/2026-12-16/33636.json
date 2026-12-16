@@ -1,0 +1,427 @@
+{
+ "brief": "JPM's Through the Retail Lens report, data as of CoB December 11, tracks US retail trading sentiment and flows. Overall social media sentiment sits in the 19th percentile of its one-year range. NVIDIA led single-stock mentions (30.2z five-day) while down 8.1% on the week; Micron carried the most bullish mention and sentiment trend, up 4.1%; Tesla and Oracle also ranked in the top five by mentions, down 15.0% and roughly flat respectively. Atlanticus Holdings and Savers Value Village showed the largest relative increases in mentions. Retail gross flows sit in the 89th percentile since January 2020 but only the 50th over the past 12 months; net flows are in the 71st and 42nd percentiles respectively. Retail has recently bought Consumer Discretionary and Cyclicals while selling Industrials and Value Long. SOXL was the most-bought and SPDN the most-sold thematic ETF over the week. Popular retail baskets (Most Shorted, meme-stock longs, sentiment leaders) all underperformed the S&P 500 across every horizon shown. The note also recaps top social-media headlines by sector (Nvidia's delayed 10-Q, Broadcom's AI outlook lift, Tesla-SpaceX merger talks ending, GameStop's share filing) with no further JPM analysis.",
+ "cards": [
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Overall US retail social media sentiment sits in the 19th percentile of its past one-year range.",
+   "anchor": "Social Media Sentiment in 19th percentile over past 1 year, sector breakdown below",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "US retail gross trading flows sit in the 89th percentile and social media posts in the 36th percentile of their range since January 2020.",
+   "anchor": "Gross Flows in 89th percentile and Social Media Posts in 36th percentile since Jan 2020",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "US retail gross trading flows sit in the 50th percentile and social media posts in the 29th percentile of their range over the past 12 months.",
+   "anchor": "Gross Flows in 50th percentile and Social Media Posts in 29th percentile over past 12 months",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "US retail net trading flows sit in the 71st percentile of their range since January 2020.",
+   "anchor": "Net Flows in 71st percentile since Jan 2020 (monthly rolling data)",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "US retail net trading flows sit in the 42nd percentile of their range over the past 12 months.",
+   "anchor": "Net Flows in 42nd percentile over past 12 months",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Retail investors have recently been net buyers of Consumer Discretionary single stocks and net sellers of Industrials single stocks.",
+   "anchor": "Recent buying in Consumer Discretionary vs selling in Industrials (retail net purchases, single stocks only - no ETFs)",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Retail investors have recently been net buyers of Cyclicals single stocks and net sellers of Value Long single stocks.",
+   "anchor": "Recent buying in Cyclicals vs selling in Value Long (retail net purchases, single stocks only - no ETFs)",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "SOXL, the Direxion Daily Semiconductor Bull 3x ETF, was the most-bought thematic ETF among retail investors over the past week.",
+   "anchor": "SOXL US Equity bought most over the past week... (thematic ETFs only \u2013 excluding larger index ETFs)",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [
+    "SOXL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "SPDN, the Direxion Daily S&P 500 Bear 1x ETF, was the most-sold thematic ETF among retail investors over the past week.",
+   "anchor": "SPDN US Equity sold most over the past week (thematic ETFs only \u2013 excluding larger index ETFs)",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [
+    "SPDN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "JPMorgan's Most Shorted basket (JPTASHTE) fell 5.1% over the past week, 7.1% over the past month, 14.9% over three months, and 7.7% year-to-date.",
+   "anchor": "Most Shorted \nJPTASHTE \n-5.1% \n-7.1% \n-14.9% \n-7.7%",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "JPMorgan's Popular Retail Longs basket (JPXXMEME) fell 7.0% over the past week, 6.8% over the past month, 26.3% over three months, and 9.5% year-to-date.",
+   "anchor": "Popular Retail Longs \nJPXXMEME \n-7.0% \n-6.8% \n-26.3% \n-9.5%",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "The US Social Sentiment Leaders basket (BUZZ) fell 6.3% over the past week, 12.1% over the past month, 26.5% over three months, and 14.0% year-to-date.",
+   "anchor": "US Social Sentiment Leaders  \nBUZZ \n-6.3% \n-12.1% \n-26.5% \n-14.0%",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [
+    "BUZZ"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "The S&P 500 fell 3.2% over the past week, 6.6% over the past month and 7.6% over three months, but is up 3.2% year-to-date.",
+   "anchor": "S&P 500 \nSPX \n-3.2% \n-6.6% \n-7.6% \n3.2%",
+   "topic": "retail trading positioning data",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "SPX",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "NVIDIA was the most-mentioned stock on social media over the past week, with a 30.2z five-day mentions z-score, a $3112bn market cap, and an 8.1% weekly share price decline.",
+   "anchor": "NVDA \nNVIDIA  \n-0.2z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n30.2z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n$3112bn \n-8.1%",
+   "topic": "retail trading positioning data",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Micron Technology was the second most-mentioned stock on social media, with a bullish five-day sentiment trend, an 18.4z mentions z-score, a $909bn market cap, and a 4.1% weekly share price gain.",
+   "anchor": "MU \nMICRON \nTECHNOLOGY \n-0.3z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n18.4z \n\u25b2\u25b2\u25b2\u25b2\u25b2 \n$909bn \n4.1%",
+   "topic": "retail trading positioning data",
+   "status": "released",
+   "instruments": [
+    "MU"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Tesla was the third most-mentioned stock on social media, with a 16.3z five-day mentions z-score, a $1406bn market cap, and a 15.0% weekly share price decline.",
+   "anchor": "TSLA \nTESLA \n-0.3z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n16.3z \n\u25ac \u25b2 \u25ac \u25ac \n\u25ac  \n$1406bn \n-15.0%",
+   "topic": "retail trading positioning data",
+   "status": "released",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Oracle's social media mentions carried a bullish five-day sentiment trend, a 13.0z mentions z-score, a $303bn market cap, and a roughly flat weekly share price return of -0.3%.",
+   "anchor": "ORCL \nORACLE  \n0.0z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n13.0z \n\u25ac \u25ac \u25ac \n\u25b2\u25b2 \n$303bn \n-0.3%",
+   "topic": "retail trading positioning data",
+   "status": "released",
+   "instruments": [
+    "ORCL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Atlanticus Holdings (ATLC) had the largest relative increase in social media mentions over the past year, with a 4.7z lookback z-score, a $1bn market cap, and a 4.9% weekly share price gain.",
+   "anchor": "ATLC \nATLANTICUS \nHOLDINGS \n4.7z \n\u25b2\u25b2\u25b2 \u25ac \n\u25b2 \n-0.1z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n$1bn \n4.9%",
+   "topic": "retail trading positioning data",
+   "status": "released",
+   "instruments": [
+    "ATLC"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Savers Value Village (SVV) had the second-largest relative increase in social media mentions over the past year, with a 3.8z lookback z-score, a $1bn market cap, and a 2.8% weekly share price decline.",
+   "anchor": "SVV \nSAVERS VALUE \n3.8z \n\u25b2\u25b2 \u25ac \u25ac \n\u25ac  \n0.1z \n\u25ac \u25ac \u25ac \u25ac \n\u25ac  \n$1bn \n-2.8%",
+   "topic": "retail trading positioning data",
+   "status": "released",
+   "instruments": [
+    "SVV"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Nvidia filed a delayed quarterly report disclosing control weaknesses and faces export-control and probe scrutiny, a top discussed Information Technology social media topic.",
+   "anchor": "Nvidia files a delayed quarterly report and discloses control weaknesses plus export-control \nand probe scrutiny",
+   "topic": "Nvidia 10-Q filing deadline",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Broadcom reported results and lifted its 2027 AI revenue outlook amid rumors of a Google custom AI chip, a top discussed Information Technology social media topic.",
+   "anchor": "Broadcom reports results and lifts its 2027 artificial intelligence (AI) revenue outlook amid Google \ncustom-chip rumors",
+   "topic": "AVGO earnings recap",
+   "status": "forecast",
+   "instruments": [
+    "AVGO"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Microsoft released patches for a critical .NET and Internet Information Services flaw, a top discussed Information Technology social media topic.",
+   "anchor": "Microsoft releases patches for a critical .NET and Internet Information Services flaw",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Apple is developing an AI tabletop robot, a top discussed Information Technology social media topic.",
+   "anchor": "Apple \ndevelops an AI tabletop robot",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "AAPL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Eli Lilly won FDA approval for Foundayo, a once-daily GLP-1 pill for type 2 diabetes, a top discussed Health Care social media topic.",
+   "anchor": "Eli Lilly wins U.S. Food and Drug Administration approval for Foundayo, a once-daily glucagon-like \npeptide-1 pill for type 2 diabetes",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "LLY"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Johnson & Johnson reported IMAAVY data in warm autoimmune hemolytic anemia, a top discussed Health Care social media topic.",
+   "anchor": "Johnson & Johnson reports IMAAVY data in warm autoimmune hemolytic anemia, Cogent Biosciences",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "JNJ"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Cogent Biosciences anticipates a delayed regulatory review after a Risk Evaluation and Mitigation Strategy requirement over potential liver injury, a top discussed Health Care social media topic.",
+   "anchor": "Cogent Biosciences anticipates a delayed review after a Risk Evaluation and Mitigation Strategy requirement over \npotential liver injury",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [
+    "COGT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Tesla ended merger talks with SpaceX and launched Cybercab robotaxi rides in Miami, a top discussed Consumer Discretionary social media topic.",
+   "anchor": "Tesla ends SpaceX merger talks and launches Cybercab robotaxi rides in Miami, Amazon",
+   "topic": "SpaceX-Tesla strategic combination",
+   "status": "released",
+   "instruments": [
+    "TSLA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "Amazon warned that New York City delivery legislation may shift its operations, a top discussed Consumer Discretionary social media topic.",
+   "anchor": "Amazon \nwarns New York City delivery legislation may shift operations, GameStop",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Through the Retail Lens: US Retail Sentiment & Flows",
+   "claim": "GameStop filed to sell up to 600 million shares and exited its Bitcoin exposure while debating a potential eBay deal, a top discussed Consumer Discretionary social media topic.",
+   "anchor": "GameStop files to sell up to 600 million shares and exits \nBitcoin exposure while debating an eBay deal",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "GME"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-16/33636__jpm-global-data-intelligence-through-the-retail-lens-us-reta.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ }
+}
