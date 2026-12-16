@@ -32,6 +32,14 @@ own graders and must not appear in your review or your result line.
    pulse got a FACT wrong must be checked against the context dump's
    FULL entry — or flagged as unverifiable — before it goes in the
    report. A truncated read asserting an error is worse than silence.
+   **On an Omnipulse day the body is not in the dump.** When the pulse's
+   frontmatter says `body_source: omnipulse`, THE MAIN EVENT and BRIEFS are
+   written from several days of notes you do not have, and code has already
+   matched every figure in them to a cited note. A figure there that the
+   dump lacks is not a finding. A figure the dump contradicts is worth a
+   line in your report. On 2026-12-16 four body claims were queued as
+   unsourced and all four were in the notes. Check RECAP and WHAT TO WATCH
+   against the dump as before.
 3. **The self-review is input, not truth.** STEP 7 grades its own
    run. Where your read disagrees with it, say so explicitly — the
    divergence is itself a finding.
@@ -52,7 +60,8 @@ own graders and must not appear in your review or your result line.
 2. **Gate-trail anomalies** — budgets exhausted, residual notes
    shipped, WARNING details in any gate, adversarial soft findings
    that recur across days (compare against earlier driver files).
-3. **Accuracy spot-check** — pick the MAIN EVENT plus two briefs;
+3. **Accuracy spot-check** — pick the MAIN EVENT plus two briefs (on an
+   Omnipulse day: RECAP and WHAT TO WATCH);
    trace their specific figures and attributions into the context
    dump. Rule 2 applies to every claim of error.
 4. **Selection review** — themes in the context with 3+ banks or
