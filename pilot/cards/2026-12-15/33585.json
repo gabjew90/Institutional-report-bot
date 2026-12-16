@@ -1,0 +1,370 @@
+{
+ "brief": "This GS Kickstart digest reports several independent desk views with no single causal chain tying them together. US Kickstart: screens 27 defensive stocks with cheap valuations and improving earnings revisions, and reiterates buyback-heavy names for their low correlation to the AI trade. Europe Kickstart: Energy sees Big Oil cash returns rising to 9.0% of 2027E (from 7.8%) on more buybacks; Luxury recovers gradually on brand execution; Media gets company catalysts; Telecoms stays bullish on earnings and FCF. GS initiates Anthropic (ANT) at Buy, $164 PT, ~2:1 skew, framing it as a vertically integrated AI platform positively levered to enterprise adoption. GS reiterates SpaceX (SPCX) Buy, $245 PT, 6:1 skew, framing space, connectivity and Super Intelligence/compute as potential multi-trillion-dollar markets over 5+ years. Europe Retail favors structural-growth apparel (Buy Inditex/Next/Zalando, Sell H&M/ABF); sporting goods growth holds near +2.3% with JD Sports moved to Neutral and On Holding/Puma Buy; food retail favors M&S/Tesco on rising inflation. Separately GS cuts JD Sports to Neutral and 90p on a weaker FY27-31E EBIT CAGR, lower FY31E margin and PBT below consensus. DHL's EBIT estimates rise for 2026 and 2027, the latter 5% above consensus. Sika stays a preferred Buy on CL.",
+ "cards": [
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs' Exhibit 14 screens 27 defensive-sector stocks with undemanding valuations and recent positive earnings revisions.",
+   "anchor": "Exhibit 14 contains a screen of 27 stocks that trade at undemanding valuations and have recently experienced positive earnings revisions",
+   "topic": "defensive sector rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs continues to recommend high-buyback stocks for their fundamental tailwinds and minimal recent correlation to the AI trade.",
+   "anchor": "stocks with strong buybacks, which have fundamental tailwinds as well as the portfolio diversification benefit of minimal recent correlation to the AI trade",
+   "topic": "defensive sector rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs' Energy analysts expect EU Big Oil total cash returns to rise to 9.0% in 2027E from 7.8% in 2026E on broader buybacks, led by Repsol and Galp.",
+   "anchor": "lifting total cash returns to 9.0% in 2027E (from 7.8% in 2026E), with Repsol and Galp offering the highest returns",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OIL",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs expects a gradual European luxury sector recovery in 2027, driven by brand execution rather than macro tailwinds.",
+   "anchor": "our analysts expect a gradual recovery in 2027, driven by brand execution rather than macro tailwinds",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs sees attractive company-specific catalysts driving opportunities in the European Media sector in 2027.",
+   "anchor": "Company-specific catalysts also dominate in Media, where our analysts see attractive opportunities in 2027",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs' Telecoms analysts remain bullish on European telecoms in 2027, expecting sustained earnings momentum, accelerating free cash flow growth and a sector re-rating.",
+   "anchor": "remain bullish on 2027, expecting sustained earnings momentum, accelerating FCF growth and a sector re-rating",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs initiates coverage of Anthropic PBC (ANT) with a Buy rating and a $164 12-month price target, implying a roughly 2:1 upside/downside skew.",
+   "anchor": "initiating coverage of Anthropic, PBC (ANT) with a Buy rating and a $164 12-month price target (& a ~2:1 skew in our upside/downside valuation framework)",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12-month"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Anthropic's platform spans frontier models, APIs, first-party applications and third-party cloud and software distribution points.",
+   "anchor": "accessed through its vertically-integrated stack spanning frontier models, APIs, first-party applications and platforms and third-party cloud & software distribution points",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs views Anthropic as positively levered to enterprise AI adoption as a secular growth theme.",
+   "anchor": "We view Anthropic as positively levered to enterprise adoption of AI as a secular growth theme",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs reiterates its Buy rating on SpaceX (SPCX) with a 12-month price target of $245.",
+   "anchor": "We reiterate our Buy rating on the shares of SPCX and our 12-month price target of $245",
+   "topic": "SpaceX Super Intelligence segment debate",
+   "status": "target",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12-month"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs frames SpaceX shares as offering a positive, compelling 6:1 upside/downside risk/reward skew against the current stock price.",
+   "anchor": "a positive & compelling risk/reward skew (6:1 upside/downside case) on current shares when measured against the current stock price",
+   "topic": "SpaceX Super Intelligence segment debate",
+   "status": "level",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "12+ months"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs sees SpaceX's space, connectivity and Super Intelligence/compute segments each as potential multi-trillion-dollar opportunities over a 5+ year horizon.",
+   "anchor": "each of these markets having the potential to become multiple trillion-dollar opportunities over a 5+ year time horizon",
+   "topic": "SpaceX Super Intelligence segment debate",
+   "status": "forecast",
+   "instruments": [
+    "SPCX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "5+ year"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs' European retail team favors structural-growth apparel names, rating Inditex, Next and Zalando Buy and H&M and ABF Sell.",
+   "anchor": "Apparel focus on structural growth (Buy Inditex, Next and Zalando; Sell H&M, ABF)",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs rates On Holding Buy within sporting goods, expecting 2027 European sporting goods revenue growth of about +2.3%, flat with 2026.",
+   "anchor": "Buy On Holding and Puma): we expect 2027 revenue growth of c.+2.3% (2026 +2.3%), led by apparel, with search interest in footwear fading",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [
+    "ONON"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs rates M&S and Tesco Buy within food retail, expecting 2027 European food inflation to rise to about +3.6% from +2.1% in 2026 on higher input costs.",
+   "anchor": "Buy M&S and Tesco): 2027 European food inflation is expected to increase to c.+3.6% (2026 +2.1%) given input cost increases",
+   "topic": "misc",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs cuts its JD Sports FY27-31E EBIT CAGR forecast to +0.4%.",
+   "anchor": "We reduce our JD Sports FY27-31E EBIT CAGR to +0.4%",
+   "topic": "JD Sports FY27-31E downgrade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "FY27-31E"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs trims its JD Sports FY27-31E constant-FX revenue growth CAGR to +1.5% from +2%, about 300bp below the global sportswear market growth forecast.",
+   "anchor": "we have trimmed our FY27-31E cFX revenue growth CAGR to +1.5% (from +2%), c.-300bp below the global sportswear market growth forecast",
+   "topic": "JD Sports FY27-31E downgrade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "FY27-31E"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs lowers its JD Sports FY31E EBIT margin forecast to 5.7% from 5.9%, assuming modest operating expense deleverage in the outer years.",
+   "anchor": "This drives a lower FY31E EBIT margin of 5.7% (from 5.9%), assuming modest opex deleverage in the outer years",
+   "topic": "JD Sports FY27-31E downgrade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "FY31E"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs' JD Sports FY28E and FY29E pre-tax profit estimates sit -1.9% and -7.4% below Visible Alpha Consensus Data.",
+   "anchor": "This leaves our FY28E/29E PBT -1.9%/-7.4% vs Visible Alpha Consensus Data",
+   "topic": "JD Sports FY27-31E downgrade",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "FY28E/29E"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs cuts its JD Sports price target to 90p and downgrades the rating to Neutral from Buy.",
+   "anchor": "PT to 90p, rating to Neutral (from Buy)",
+   "topic": "JD Sports FY27-31E downgrade",
+   "status": "target",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs raises its DHL 2026 EBIT estimate by 1% to \u20ac7.2bn, in line with Visible Alpha consensus.",
+   "anchor": "Our 2026 EBIT estimate increases by 1% to E7.2bn, in line with consensus (VA)",
+   "topic": "DHL estimate revisions",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs raises its DHL 2027 EBIT estimate to \u20ac7.9bn from \u20ac7.1bn on a stronger exit rate and expected start to the year.",
+   "anchor": "our EBIT estimate increases to E7.9bn from E7.1bn, reflecting the stronger exit rate and expected start to the year",
+   "topic": "DHL estimate revisions",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs' 2027 DHL EBIT estimate sits 5% ahead of Visible Alpha consensus.",
+   "anchor": "Our estimate is 5% ahead of VA consensus",
+   "topic": "DHL estimate revisions",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs rates Sika Buy on its Conviction List as one of its preferred European Building Materials exposures into 2027.",
+   "anchor": "We continue to see Sika as one of our preferred exposures to the European Building Materials space into 2027 with more defensive end-market exposures",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Goldman Sachs",
+   "document": "US Kickstart / Europe Kickstart / Anthropic (I) / SpaceX / Europe Retail / JD Sports / DHL / Sika / Italy Gaming / US Retail",
+   "claim": "Goldman Sachs rates Ollie's Bargain Outlet, O'Reilly Automotive, Ulta Beauty and Walmart Buy within Americas Specialty Hardlines retail on a still-favorable 2027 macro backdrop.",
+   "anchor": "Still favorable macro backdrop should support discretionary names in 2027; Buy OLLI, ORLY, ULTA, WMT",
+   "topic": "misc",
+   "status": "released",
+   "instruments": [
+    "OLLI",
+    "ORLY",
+    "ULTA",
+    "WMT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/33585__gs-blekos-us-kickstart-europe-kicsktart-anthropic-i-spacex-e.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 25,
+  "matched": 25,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 9,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
