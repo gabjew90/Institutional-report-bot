@@ -1,0 +1,842 @@
+{
+ "brief": "TME argues that with major AI-linked tech stocks down 30-50% from their highs and volatility elevated, investors can get paid to wait for a bigger dip by selling puts, since VXN is elevated enough that strikes no longer sit dangerously close to spot. GS data shows trading activity is surprisingly muted despite last week's moves (client fatigue), even as its Vol Panic Index hit 8.4/10 Thursday and the VIX futures curve inverted to the fourth contract, so options markets still price stress. GS also finds Tech was the most net-sold sector globally last week, driven entirely by shorts, with gross and net Tech allocations in the 3rd and 2nd percentiles versus the past year and the GS Prime Book underweight Tech by 11.2 points versus MSCI World; selling may not be over, but positioning looks very different than months ago. TME's response: be selective, favor AI names with positive free cash flow, and sell puts at levels you'd be happy to own, giving strikes for TSM, GOOGL, MSFT, META and NVDA, while flagging NVDA's governance and investigation overhang as demanding a bigger risk premium.",
+ "cards": [
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "Some of the biggest cash-generating tech stocks are trading 30-50% below their highs while volatility remains elevated.",
+   "anchor": "the biggest cash machines in tech trading 30\u201350% below their highs",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says investors do not need to buy the dip now because they can get paid to wait for a bigger one by selling puts.",
+   "anchor": "You don't necessarily need to buy the dip. You can get paid to wait for a bigger one.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "VXN remains elevated despite the bounce in tech off the late-November lows.",
+   "anchor": "Despite the bounce in tech off the late-November lows, VXN remains elevated.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says the market is no longer in an environment where puts must be sold dangerously close to spot to collect interesting premiums.",
+   "anchor": "environment where you have to sell puts dangerously close to spot to collect potentially interesting",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "GS notes that trading activity remains surprisingly muted, with client fatigue seemingly setting in.",
+   "anchor": "GS notes that trading activity remains surprisingly muted",
+   "topic": "hedge fund positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "The GS Vol Panic Index hit 8.4 out of 10 on Thursday.",
+   "anchor": "the GS Vol Panic Index hit 8.4/10 on Thursday",
+   "topic": "hedge fund positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "The VIX futures curve was inverted out to the fourth contract.",
+   "anchor": "the VIX futures curve inverted out to the",
+   "topic": "hedge fund positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "Investors may be exhausted, but the options market is still pricing plenty of stress.",
+   "anchor": "Investors may be exhausted, but the options market is still pricing plenty of stress.",
+   "topic": "hedge fund positioning",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "GS says Tech was by far the most net-sold sector globally last week, with the selling driven entirely by shorts.",
+   "anchor": "Tech was by far the most net sold sector globally last week, with the net selling driven",
+   "topic": "hedge fund positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "Gross and net allocations to Tech are now in the 3rd and 2nd percentiles, respectively, versus the past year.",
+   "anchor": "Gross and net allocations to Tech are now in the 3rd and 2nd percentiles, respectively, versus the past",
+   "topic": "hedge fund positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "The GS Prime Book is underweight Tech by 11.2 percentage points versus the MSCI World Index.",
+   "anchor": "The GS Prime Book is underweight Tech by a massive 11.2 percentage points versus the MSCI",
+   "topic": "hedge fund positioning",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "GS says the selling may not be over, but the positioning backdrop looks very different from a few months ago.",
+   "anchor": "That doesn't mean the selling is over, but the positioning backdrop looks very different from a few",
+   "topic": "hedge fund positioning",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says not all AI exposure is created equal.",
+   "anchor": "Not all AI exposure is created equal.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME would rather focus on AI businesses generating plenty of free cash flow than try to catch falling knives in companies burning cash.",
+   "anchor": "Rather than trying to catch falling knives in companies burning",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME highlights five AI names, all generating positive free cash flow with established businesses, offering entry levels well below current prices: TSM, GOOGL, MSFT, META and NVDA.",
+   "anchor": "The following five names all generate positive free cash flow, have established businesses and offer",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "TSM",
+    "GOOGL",
+    "MSFT",
+    "META",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME's strategy for the five names is to sell puts at levels where you would actually be happy to get assigned.",
+   "anchor": "The idea is simple: sell puts where you would actually",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "TSM",
+    "GOOGL",
+    "MSFT",
+    "META",
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TSM is down 32% from its highs.",
+   "anchor": "TSM is down 32% from its highs",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TSM generates almost $50bn in annual free cash flow.",
+   "anchor": "generates almost $50bn in annual free cash flow",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TSM trades at around 21x trailing earnings.",
+   "anchor": "trades at around 21x trailing earnings",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says whatever happens in the battle between GPUs and custom ASICs, much of the chip manufacturing still needs TSM.",
+   "anchor": "Whatever happens in the battle between GPUs and custom ASICs, much of it still",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "The first TSM level to watch is $320-330.",
+   "anchor": "The first area to watch is $320\u2013330.",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "Below $320-330, the psychological $300 level on TSM starts looking interesting.",
+   "anchor": "Below that, the psychological $300 level starts looking interesting,",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TSM's 52-week low is around $275.",
+   "anchor": "with the 52-week low around $275.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME flags TSM's $300 puts as worth monitoring.",
+   "anchor": "The $300 puts are worth monitoring.",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "GOOGL is down 34% from its highs.",
+   "anchor": "GOOGL is down 34% from its highs",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "GOOGL trades at just over 14x trailing earnings.",
+   "anchor": "trades at just over 14x trailing earnings",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "GOOGL's stock is flirting with its 52-week lows around $260.",
+   "anchor": "The stock is flirting with its 52-week lows around $260.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says it cannot recall GOOGL trading this far below its 200-day moving average.",
+   "anchor": "we don't recall when GOOGL traded this much below the 200-day MA.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "MSFT has been stuck in a huge range for years.",
+   "anchor": "MSFT has been stuck in a huge range for years",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "MSFT's latest move lower has been unusually aggressive for a stock that is normally very mean-reverting.",
+   "anchor": "but the latest move lower has been rather aggressive for what is normally a very mean-reverting stock.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "MSFT closed Friday below its 200-day moving average.",
+   "anchor": "Note Friday's close below the 200-day MA.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "MSFT has the lowest historical beta of the five names.",
+   "anchor": "MSFT has the lowest historical beta of the five names",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "MSFT generates around $60bn in annual free cash flow.",
+   "anchor": "generates around $60bn in annual free cash flow",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "MSFT is already down more than 20% from its highs.",
+   "anchor": "is already down more than 20% from its highs.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME is watching the $440 area on MSFT in the short term.",
+   "anchor": "Watch the $440 area in the short term",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "short term"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says $400 is where MSFT starts getting interesting for those happy to own it longer term.",
+   "anchor": "but $400 is where things start getting rather interesting for those happy to own the stock longer term.",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "longer term"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "META already has a massive business through which it can monetize AI, unlike many companies spending fortunes on it.",
+   "anchor": "Unlike many companies spending fortunes on AI, META already has a massive business through which it can monetize the technology.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "META generates close to $29bn in annual free cash flow despite its enormous capex bill.",
+   "anchor": "Despite the enormous capex bill, the company still generates close to $29bn in annual free cash flow.",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "META's stock continues to trade within the range it has held since late 2024.",
+   "anchor": "The stock continues to trade within the range that has been in place since late 2024.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME is watching the $680 area on META as the immediate level.",
+   "anchor": "The $680 area is the immediate level to watch",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says getting paid to potentially own META at $600 is a more interesting setup.",
+   "anchor": "getting paid to potentially own META at $600 is a more interesting setup.",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "NVDA is almost 48% off its highs.",
+   "anchor": "Almost 48% off the highs, trading at around",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "NVDA trades at around 13.5x trailing earnings.",
+   "anchor": "trading at around 13.5x trailing earnings",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "NVDA generates close to $149bn in annual free cash flow.",
+   "anchor": "generating close to $149bn in",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says NVDA looks compelling on the numbers alone.",
+   "anchor": "On the numbers alone, NVDA looks rather compelling.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says the problem with NVDA is everything that isn't captured in those numbers.",
+   "anchor": "The problem, of course, is everything that isn't",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says NVDA's ongoing investigations and governance uncertainty make it a very different put-writing proposition than the other four names.",
+   "anchor": "The ongoing investigations and governance uncertainty make this a very different",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says the $124 area on NVDA is critical.",
+   "anchor": "The $124 area is critical. Should that give way,",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "Should NVDA's $124 area give way, TME flags $110/100 as a potential strike to monitor.",
+   "anchor": "$110/100 is a potential strike to monitor",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME would demand a considerably bigger risk premium for selling NVDA puts given the governance uncertainty.",
+   "anchor": "would demand a considerably bigger risk premium here.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "NVDA just hit its very long-term 200-week moving average.",
+   "anchor": "Note the stock just hit the very long term 200 week moving average.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "NVDA"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says the biggest mistake when selling puts is focusing on the premium collected rather than what you could end up owning.",
+   "anchor": "The biggest mistake when selling puts is focusing on how much premium you collect rather than what",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says to size put trades as if buying the shares outright, because that is precisely what could happen.",
+   "anchor": "Size the trades as if you were buying the shares outright, because that is",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME says the premium is a bonus and being comfortable owning the underlying is the trade.",
+   "anchor": "The premium is a bonus. Being comfortable owning the underlying is the trade.",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "VIX",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TSM has not traded this far below its 200-day moving average in a very long time.",
+   "anchor": "the stock hasn't traded this much below the 200-day MA since",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [
+    "TSM"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "",
+   "_reason": "anchor not found in source"
+  },
+  {
+   "bank": "The Market Ear",
+   "document": "how to get paid to buy the ai stocks everyone is dumping",
+   "claim": "TME frames getting paid to potentially own GOOGL at $240-250 as a different proposition from chasing it at $400.",
+   "anchor": "Getting paid to potentially own GOOGL at $240\u2013250 is a rather different proposition from chasing it at $400.",
+   "topic": "AI trade rotation",
+   "status": "target",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "",
+   "_reason": "anchor not found in source"
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/33703__how-to-get-paid-to-buy-the-ai-stocks-everyone-is-dumping.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 56,
+  "matched": 54,
+  "failed": 2,
+  "too_short": 0,
+  "label_count": 2,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 1,
+  "dropped": 0,
+  "needs_reask": true
+ }
+}
