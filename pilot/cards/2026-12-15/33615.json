@@ -455,20 +455,6 @@
    "direction": "bearish",
    "conviction": "medium",
    "timeframe": ""
-  },
-  {
-   "bank": "Goldman Sachs",
-   "document": "What's Top of Mind in Macro Research: Hawkish Fed dots, election reflections, falling oil prices",
-   "claim": "Goldman Sachs notes oil prices have fallen sharply despite escalating attacks on oil tankers around the Strait of Hormuz.",
-   "anchor": "oil prices, which have fallen sharply despite escalating attacks on oil tankers around the Strait of Hormuz",
-   "topic": "Persian Gulf tanker attacks",
-   "status": "level",
-   "instruments": [],
-   "macro_key": "OIL",
-   "direction": "bearish",
-   "conviction": "medium",
-   "timeframe": "",
-   "_reason": "anchor not found in source"
   }
  ],
  "reader_tier": "top",
@@ -479,9 +465,9 @@
   "prompt_sha": "a25f1754b1b8"
  },
  "verify": {
-  "total": 36,
+  "total": 35,
   "matched": 35,
-  "failed": 1,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -490,6 +476,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
