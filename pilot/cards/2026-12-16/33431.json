@@ -1,0 +1,1166 @@
+{
+ "brief": "Bernstein initiates Anthropic (ANT) at Outperform with a $140 price target, valuing it via a 50/50 blend of a 2028E EV/Sales multiple of 10x and a DCF (10% WACC, 4% terminal growth). The thesis: Anthropic's durable moat lies not in raw model intelligence, which commoditizes quickly as rivals release competing frontier models, but in converting that intelligence into embedded enterprise applications (Cowork, Code) that create switching costs, echoing Google's product-factory pattern. Revenue is forecast to grow from ~$4.5B (2025) to ~$52.5B+ (2026E) to ~$275B (2028E), driven by enterprise seat adoption as customer concentration falls (top five customers' revenue share down from 36% to 21%). Near-term profitability is weak because short-term compute leases cost 2.5-3x normal rates, pushing compute costs to ~87% of revenue in FY27 and adjusted operating margin to -14%, before compute, distribution and organizational leverage lift margins toward a 35%+ steady state by 2028+. Roughly $900.9B of compute commitments are seen as fundable through 2030 via IPO proceeds and revenue growth without another capital raise. Key risks flagged: API commoditization, hyperscaler bargaining power, and post-IPO lock-up unlocks reaching 91% of shares within a year.",
+ "cards": [
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein initiates Anthropic (ANT) with an Outperform rating and a $140 price target.",
+   "anchor": "We initiate on Anthropic with an Outperform rating and a price target of $140.",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein values Anthropic using a 50/50 blend of a 2028E EV/Sales multiple of 10x and a DCF with a 10% WACC and 4% terminal growth rate.",
+   "anchor": "a 50/50 combination of a 2028E EV/Sales multiple of 10x and a DCF using a WACC of 10% and a terminal growth rate of 4%",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein forecasts Anthropic's FY26 recognized revenue at roughly $53 billion, up 1,049% year over year.",
+   "anchor": "We forecast ~$53B of FY26 recognized revenue, up 1,049% Y/Y.",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "FY26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates Anthropic's revenue growth continuing to reach approximately $275 billion by 2028.",
+   "anchor": "we expect this unprecedented growth to continue reaching ~$275B by 2028",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates Anthropic grew revenue from about $4.5 billion in 2025 to more than $52.5 billion in 2026.",
+   "anchor": "grow revenues from ~$4.5B last year to $52.5B+ in 2026 by our estimates",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates Anthropic will spend almost $29 billion on R&D-related compute and infrastructure investment in 2026.",
+   "anchor": "we estimate that Anthropic will end up spending almost $29B in R&D-related compute and infrastructure investment",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic said 80% of its 3Q26 revenue came from models released in the prior six months.",
+   "anchor": "80% of revenues generated in 3Q26 came from models released in the past 6 months",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein believes Claude Code accounts for 10-20% of Anthropic's total revenue.",
+   "anchor": "Claude Code has been a huge success, and we believe accounts for 10-20% of total revenues.",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic already counts more than half of the Fortune 500 as customers.",
+   "anchor": "the company already counts more than half of the Fortune 500 companies as customers",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic has significant traction at more than 90% of the top finance and pharma enterprises.",
+   "anchor": "with significant traction at 90%+ of the top Finance and Pharma enterprises",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's top five customers accounted for approximately 21% of total sales in 3Q26.",
+   "anchor": "5 customers accounted for ~21% of total sales in 3Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's top five customers' revenue grew about 2x from 1Q to 3Q26 while revenue from all other customers grew more than 4x over the same period.",
+   "anchor": "revenues from the Five grew ~2X from 1Q to 3Q26, while revenues from everyone grew 4X+ over this same period",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates the coding and knowledge-worker TAM waves represent $1.2-2.6 trillion of annual economic value.",
+   "anchor": "We estimate these first two waves represent $1.2\u20132.6T of annual economic",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "McKinsey estimates $2.8-4.8 trillion of annual economic value across GenAI use cases, which Bernstein treats as a floor.",
+   "anchor": "McKinsey estimates $2.8\u20134.8T of annual economic value across GenAI use cases which we think is the floor",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "By 2028 Bernstein's estimates imply Anthropic reaching about 20% of global SaaS spending and 4-6% of global IT budgets.",
+   "anchor": "our estimates imply Anthropic is reaching ~20% of $1.5T in global SaaS spending and 4\u20136% of the $6-7T in IT budgets",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic disclosed approximately $900.9 billion of contractual commitments and leases, almost all tied to compute and infrastructure.",
+   "anchor": "Anthropic disclosed ~$900.9B of contractual commitments and leases, substantially all tied to compute and infrastructure",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "About $70.7 billion of Anthropic's compute commitments come due within 12 months of September 30, 2026, and $451.6 billion cumulatively by 2030.",
+   "anchor": "~$70.7B comes due within 12 months of September 30, 2026, and $451.6B cumulatively by 2030",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic estimates another $150-175 billion of spending under arrangements with Google and AMD that carry no fixed aggregate commitment.",
+   "anchor": "Anthropic estimates another $150\u2013175B of spending under arrangements without fixed aggregate commitments with Google & AMD",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "OpenAI has announced about $725 billion of compute agreements and expects about $750 billion of spending through 2030, versus Anthropic's $451.6 billion of contractual commitments over the same period.",
+   "anchor": "OpenAI has announced ~$725B of major compute agreements and reportedly expects ~$750B of spending through 2030, versus Anthropic's $451.6B of contractual commitments",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein's cash bridge, starting with $132 billion of cash at 3Q26-end and adding $117 billion of IPO proceeds, leaves Anthropic with about $175 billion of cash by 3Q27-end.",
+   "anchor": "Starting with $132B of cash at 3Q26-end and adding $117B of IPO offering proceeds, our cash bridge leaves Anthropic with ~$175B by 3Q27-end",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3Q27"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein's base case leaves Anthropic with about $211 billion of cash without additional financing from 3Q27-end through 2030.",
+   "anchor": "~$1T of compute costs (vs. $381B announced commitments) from 3Q27-end through 2030, leaving ~$211B of cash without additional financing",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein's base case suggests Anthropic can fund its compute commitments through 2030 without another capital raise.",
+   "anchor": "our base case suggests Anthropic can fund its commitments through 2030 without another capital raise",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": "2030"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic doubled its compute footprint from about 1.4 GW at year-end 2025 to about 2.8 GW currently.",
+   "anchor": "doubling its compute footprint from ~1.4 GW at year-end 2025 to ~2.8 GW today",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein expects Anthropic's compute capacity to reach about 3.5 GW by end-2026, 7 GW in 2027 and 10.5 GW in 2028.",
+   "anchor": "We expect the company to exit 2026 at ~3.5 GW, double that footprint to ~7 GW in 2027 and reach ~10.5 GW in 2028",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026-2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's compute margin reached 52% in 2Q26 when revenue ran ahead of compute capacity.",
+   "anchor": "as we saw in 2Q26 when compute margins reached 52%, profitability can look exceptionally good",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein targets a steady-state adjusted operating margin of 35%+ for Anthropic, up from -2% in 2026 and -14% in 2027.",
+   "anchor": "~-2% adjusted operating margins we expect in 2026 and -14% in 2027 to our steady-state margin target of 35%+",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's gross margin was about 85% across the first three quarters of 2026.",
+   "anchor": "At ~85% across the first three quarters of 2026, Anthropic looks like a pretty attractive software business",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein's effective contribution margin for Anthropic improved from about 65% in 1Q26 to about 73% in 3Q26.",
+   "anchor": "contribution margins that have improved from ~65% in 1Q26 to ~73% in 3Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's compute margin went from -151% in 1Q25 to -44% in 4Q25, peaked at about 52% in 2Q26 and fell to about 42% in 3Q26.",
+   "anchor": "Compute margins went from -151% in 1Q25 to -44% in 4Q25, peaked at ~52% in 2Q26 and subsequently came down to ~42% in 3Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein calculates Anthropic's AI margin at about 29% in 3Q26, up from about 11% in 1Q26.",
+   "anchor": "We get to ~29% in 3Q26, up from ~11% in 1Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Adding back R&D compute costs gets Anthropic's operating margin to about 59% in 3Q26, up from about 41% in 1Q26.",
+   "anchor": "Adding back R&D compute gets us to operating margins of ~59% in 3Q26, up from ~41% in 1Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein underwrites Anthropic's compute costs as a percentage of revenue in the high 40s at steady state.",
+   "anchor": "We underwrite compute costs as a % of revenue in the high 40s in steady state",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein models Anthropic's cloud partner take rates declining from 20-25% today to the high teens by year-end 2028.",
+   "anchor": "model CSP take rates declining from 20-25% today to the high teens by year-end 2028",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic generated about $6.6 million in trailing-twelve-month revenue per employee as of 3Q26.",
+   "anchor": "Anthropic generated ~$6.6M in TTM revenue per employee as of 3Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Claude is leading 26% of measured AI R&D work.",
+   "anchor": "Claude already leading 26% of measured AI R&D work",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "More than 75% of Anthropic's first 100 employees remain at the company.",
+   "anchor": "75%+ of Anthropic's first 100 employees remain at the company",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic reported only about 1% regrettable attrition in the 12 months through 3Q26.",
+   "anchor": "Anthropic reported only approximately 1% regrettable attrition in the 12 months through 3Q26.",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "About 19% of Anthropic employees who had left and were wanted back subsequently returned to the company.",
+   "anchor": "~19% of regretted departures have subsequently returned",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic has seven co-founders with roughly equal voting power collectively controlling more than 50% of the vote.",
+   "anchor": "seven co-founders with roughly equal voting power, collectively controlling 50%+ of the vote",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's founders have committed about 80% of their personal equity to philanthropy.",
+   "anchor": "founders committing ~80% of their personal equity to philanthropy",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "The share of Anthropic's revenue flowing through CSP marketplaces grew to nearly 48% in 1H26 before retreating to about 40% in 3Q26.",
+   "anchor": "growing to nearly half of revenues (48%) in 1H26 before retreating to ~40% in 3Q26",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein expects Anthropic's CSP marketplace revenue share to hover around 40% going forward.",
+   "anchor": "We expect the share of revenues from CSPs to hover in this ~40% range",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Amazon is a Claude customer, distribution partner and a 14.6% shareholder of Anthropic.",
+   "anchor": "it's a customer of Claude, a major distribution partner, a 14.6% shareholder",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Amazon has secured $110 billion in minimum compute spend commitments from Anthropic.",
+   "anchor": "has secured $110B in minimum compute spend commitments from Anthropic",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic is scheduled to join the Nasdaq-100 on December 21, 2026.",
+   "anchor": "Anthropic is scheduled to join the Nasdaq-100 on December 21, 2026",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "Dec 21, 2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Only 13.4% of Anthropic's fully diluted shares will be eligible for trading through Day 76 post-IPO.",
+   "anchor": "only 13.4% of fully diluted shares will be eligible for trading through Day 76",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "80.6% of Anthropic's fully diluted shares become eligible to trade after the staged 1Q27 lock-up releases, rising to 91% within the first year.",
+   "anchor": "80.6% following the staged 1Q27 releases and 91% within the first year",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein views 8-12x forward revenue as a fair valuation range for Anthropic.",
+   "anchor": "8-12X Forward revenues a fair range to land on",
+   "topic": "Anthropic coverage initiation",
+   "status": "target",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "high",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates external API calls represent 50-60% of Anthropic's FY26 revenue.",
+   "anchor": "We estimate external API calls represent 50\u201360% of FY26 revenue",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "FY26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's recognized revenue rose from $4.7 billion in 1Q26 to $11.6 billion in 2Q26 and $17 billion in 3Q26, about 47% quarter over quarter growth.",
+   "anchor": "delivering $4.7B in 1Q26 to $11.6B in 2Q26 and $17B in 3Q26, good for ~47% Q/Q growth",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's annualized run-rate revenue rose to $81 billion in October from $71 billion in September, a 14% month-over-month increase.",
+   "anchor": "annualized run-rate revenue rose to $81B in October, up from $71B in September or 14% M/M",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "October"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Lower prices on newer models and contractual discounts created a roughly $600 million headwind to Anthropic's sequential revenue growth in 3Q26 after OpenAI cut token pricing.",
+   "anchor": "created a ~$600M headwind to sequential revenue growth in 3Q26 in response to OpenAI cutting token pricing",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's compute cost was $9.8 billion in 3Q26, growing 77% quarter over quarter versus revenue growth of 47%.",
+   "anchor": "Compute cost was $9.8B in 3Q26 growing 77% Q/Q vs. revenue growing 47% Q/Q",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Customers later found to have violated Anthropic's usage policy accounted for 5-7% of its year-to-date revenue.",
+   "anchor": "customers subsequently identified as violating its usage policy or commercial terms accounted for 5\u20137% of YTD revenue",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein believes competitive distillation of Claude by rivals has historically contributed up to 10% of Anthropic's revenue.",
+   "anchor": "competitive distillation - effectively competitors using Claude to train up their own models - historically contributed up to 10% revenue contribution",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's customer spend fell about 20% in the last two weeks of December versus the first two weeks of December last year.",
+   "anchor": "customer spend fell ~20% in the last two weeks of December vs. first 2 weeks of December",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "December"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's enterprise API share rose from 12% in 2023 to 55% in 2026 according to Menlo Ventures.",
+   "anchor": "rising from 12% in 2023 to 55% in 2026, according to Menlo Ventures",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2023-2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates Platform/API will account for 40-50% of Anthropic's 2028E revenue.",
+   "anchor": "We estimate Platform/API will account for 40\u201350% of Anthropic\u2019s 2028E revenue",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein forecasts Platform/API growth of more than 100% in 2027 and about 80% in 2028, adding roughly $90 billion of revenue from 2026 to 2028.",
+   "anchor": "We forecast growth of more than 100% in 2027 and ~80% in 2028, adding roughly $90B of revenue from 2026 to 2028",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027-2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Computer and mathematical tasks accounted for approximately 46% of Anthropic's first-party API traffic in November 2025.",
+   "anchor": "computer and mathematical tasks, a broader category than coding alone, accounted for approximately 46% of first-party API traffic in November 2025",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "November 2025"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's September 2025 research found approximately 77% of sampled API usage followed automation patterns.",
+   "anchor": "Anthropic\u2019s September 2025 research found that approximately 77% of sampled API usage followed automation patterns",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "September 2025"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "OpenRouter reported agentic workloads represented approximately 76% of tokens on its platform in October 2026.",
+   "anchor": "OpenRouter reported that agentic workloads represented approximately 76% of tokens on its platform in October 2026",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "October 2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Google's models overtook Anthropic's in daily spending on OpenRouter following Google's latest model launches.",
+   "anchor": "Google\u2019s models overtook Anthropic\u2019s in daily spending following Google\u2019s latest model launches",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates Anthropic generated more than $100 billion of annualized revenue per GW of compute dedicated to serving customers, based on the 3Q26 run rate.",
+   "anchor": "we estimate Anthropic generated $100B+ of annualized revenue per GW of compute dedicated to serving customers",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Including compute used to develop intelligence, Anthropic's revenue per GW of compute falls to about $24 billion.",
+   "anchor": "Throw in all the compute used to develop intelligence, and that number comes down to ~$24B",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic's inference gross margin of about 85% more than halves to about 42% once total compute expenditure is included.",
+   "anchor": "inference gross margins of ~85% more than halve to ~42% once we account for total compute expenditure",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein flags a risk that token consumption keeps rising without a commensurate increase in Anthropic's API revenue or gross profit as models commoditize.",
+   "anchor": "token consumption could continue to rise without a commensurate increase in API revenue or gross profit",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein warns that if Anthropic fails to move beyond a raw API provider it will face intense API-layer competition and a massive multiple de-rating.",
+   "anchor": "it will have to face the intense competition in the API layer, causing massive multiple derating",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein estimates Anthropic's run-rate revenue crossed OpenAI's, adjusted for channel fees, around May 2026.",
+   "anchor": "Estimated crossover with OpenAI: May 2026, after adjusting Anthropic\u2019s run rate for channel fees",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "May 2026"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein guesses Anthropic's five largest customers could include Microsoft/GitHub, Cursor/xAI, Meta, Amazon and Palantir.",
+   "anchor": "Microsoft/GitHub, Cursor/xAI, Meta, Amazon, Palantir, and others could all be on the short list",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "About 20% of Anthropic's open job roles are sales-related, rising to about 30% once Applied AI / Forward Deployment Engineer roles are included.",
+   "anchor": "Around 20% of open roles are sales-related, while including the Applied AI teams (e.g., customer facing Forward Deployment Engineers) gets us to ~30%",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "More than 50% of Anthropic's customers spending $100K or more already use two or more Anthropic products in 3Q26, up from 30% in 4Q25.",
+   "anchor": "50%+ of customers spending $100K+ already use 2+ Anthropic products in 3Q26, up from 30% in 4Q25",
+   "topic": "Anthropic coverage initiation",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "3Q26"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein expects Anthropic to exit 2028 with more than 60,000 customers spending $100K or more, averaging $3.5-3.7 million on a trailing-twelve-month basis.",
+   "anchor": "We expect Anthropic to exit 2028 with 60K+ $100K+ customers spending ~$3.5-3.7M on a TTM basis",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein models 2027 growth as mostly driven by new logo additions of about 5,000-6,000 per quarter hitting the $100K+ spend threshold.",
+   "anchor": "2027 growth is mostly driven by new logo adds of ~5-6K per quarter hitting the $100K+ spend threshold",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Bernstein expects Anthropic's compute costs to land at about 87% of revenue in FY27.",
+   "anchor": "compute costs landing at ~87% of revenues for FY27",
+   "topic": "Anthropic coverage initiation",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "FY27"
+  },
+  {
+   "bank": "Bernstein",
+   "document": "Bernstein - Anthropic PBC 20261214",
+   "claim": "Anthropic has been paying 2.5-3x the going rate for short-term compute to capture its revenue opportunity.",
+   "anchor": "paying 2.5-3X the going rate for compute to capture the revenue opportunity",
+   "topic": "Anthropic coverage initiation",
+   "status": "level",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  }
+ ],
+ "reader_tier": "rest",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-16/33431__bernstein-anthropic-pbc-20261214.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 76,
+  "matched": 76,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
