@@ -32,7 +32,7 @@ PRIVATE_PATHS = ("pilot", "ask-logs", "ask-qc", "profile-snapshots")
 # notes (step 2, 2026-12-16). The routine reads and pushes them through its
 # own checkout of the private repository. False sends them back to the public
 # one and changes nothing else.
-PRIVATE_PULSE_FILES = False
+PRIVATE_PULSE_FILES = True
 PULSE_FILE_DIRS = ("pulse-context", "pulse-output")
 # What a reader of the pulse is meant to see. Everything else under
 # pulse-output/ is private, a folder added later included.
