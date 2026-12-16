@@ -2,47 +2,37 @@
 pulse-data) to /tmp/ctx.json. Run by `pulse_driver.py start`, which writes
 the failure marker when this exits non-zero.
 
-The raw host, with no Authorization header: the repository is public, and
-the raw host answers 404 to a token it rejects (2026-09-29, all three
-attempts 404'd with a token while the same URL returned 200 without one)."""
+With git, through the checkout of the repository that holds the file
+(scripts/pulse_push.py :: home). Until 2026-12-16 it was an unauthenticated
+download from the public repository."""
 import json
 import sys
 import time
 import traceback
-import urllib.error
-import urllib.request
 
-URL = 'https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-context/latest.json'
+from scripts import pulse_push
+
+PATH = 'pulse-context/latest.json'
 
 
-def fetch_with_retry(url: str, attempts: int = 3) -> bytes:
-    """Fetch with backoff. A 404 can be transient when the bridge has just
-    committed the context and the raw cache has not caught up."""
-    delays = [5, 15, 30]
-    last_err = None
+def fetch_with_retry(attempts: int = 3) -> bytes:
+    """Fetch with backoff."""
+    delays = [5, 15]
     for i in range(attempts):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url), timeout=20) as resp:
-                return resp.read()
-        except urllib.error.HTTPError as e:
-            last_err = e
-            print(f'attempt {i+1}/{attempts}: HTTP {e.code} {e.reason}')
-            if i < attempts - 1 and e.code in (404, 502, 503, 504):
-                time.sleep(delays[i])
-                continue
-            raise
+            body = pulse_push.fetch_file(PATH)
+            if body is None:
+                raise RuntimeError(f'{PATH} is not on the branch')
+            return body
         except Exception as e:
-            last_err = e
             print(f'attempt {i+1}/{attempts}: {type(e).__name__}: {e}')
-            if i < attempts - 1:
-                time.sleep(delays[i])
-                continue
-            raise
-    raise RuntimeError(f'fetch_with_retry exhausted: {last_err}')
+            if i == attempts - 1:
+                raise
+            time.sleep(delays[i])
 
 
 try:
-    body = fetch_with_retry(URL)
+    body = fetch_with_retry()
     ctx = json.loads(body)
     with open('/tmp/ctx.json', 'wb') as f:
         f.write(body)

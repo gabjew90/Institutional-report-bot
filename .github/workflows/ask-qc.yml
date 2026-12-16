@@ -57,7 +57,11 @@ jobs:
         id: data
         # scripts/pilot_config.py decides: bank text and member data are in
         # the private repository since 2026-12-16
-        run: python3 -c "from scripts.pilot_config import DATA_REPO as R, PRIVATE_DATA as P;print(f'repo={R}\nprivate={int(P)}')" >> "$GITHUB_OUTPUT"
+        run: |
+          python3 -c "from scripts.pilot_config import DATA_REPO as R, PRIVATE_DATA as P;print(f'repo={R}\nprivate={int(P)}')" >> "$GITHUB_OUTPUT"
+          # The folder that holds the pulse's working files (the gate trail,
+          # the context, the reviews). The posted pulse is always in pulse-data/.
+          python3 -c "from scripts.pilot_config import is_private as p;print('PULSE_FILES=' + ('member-data' if p('pulse-output/driver') else 'pulse-data'))" >> "$GITHUB_ENV"
 
       - name: Checkout member data
         uses: actions/checkout@v4
@@ -137,6 +141,9 @@ jobs:
 
       - name: Wait for today's pulse artifacts
         id: pulse
+        env:
+          TOKEN: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
+          REPO: ${{ steps.data.outputs.repo }}
         run: |
           # Runs BEFORE the ask grade so the pull-loop touches a
           # PRISTINE tree — phase 1 writes uncommitted files into
@@ -170,7 +177,10 @@ jobs:
           fi
           for i in $(seq 1 21); do
             cd pulse-data && git pull --quiet origin pulse-data && cd ..
-            TS=$(ls pulse-data/pulse-output/driver/ 2>/dev/null                  | grep "^$TODAY" | sort | tail -1)
+            if [ "$PULSE_FILES" = "member-data" ]; then
+              git -C member-data pull --quiet "https://x-access-token:${TOKEN}@github.com/${REPO}.git" pulse-data || true
+            fi
+            TS=$(ls "$PULSE_FILES/pulse-output/driver/" 2>/dev/null                  | grep "^$TODAY" | sort | tail -1)
             if [ -n "$TS" ]; then
               echo "QC_PULSE_TS=${TS%.json}" >> "$GITHUB_ENV"
               echo "found pulse run ${TS%.json}"
@@ -271,7 +281,7 @@ jobs:
             tail -40 pulse_qc_run.log > "member-data/ask-qc/pulse-$QC_PULSE_TS.run-failed.log"
             exit 1
           fi
-          test -f "pulse-data/pulse-output/qc-headless/$QC_PULSE_TS.md" || {
+          test -f "$PULSE_FILES/pulse-output/qc-headless/$QC_PULSE_TS.md" || {
             echo "::error::pulse report file missing"; exit 1; }
 
       # always(): a LATER phase's failure must not discard an EARLIER
@@ -280,7 +290,7 @@ jobs:
       # pathspec (2026-08-29), then when the pulse judge missed its
       # result line (2026-09-01). The run still FAILS in both cases,
       # loudly; it just no longer costs the work that succeeded.
-      - name: Commit the /ask grades
+      - name: Commit the grades
         if: always() && steps.data.outcome == 'success'
         working-directory: member-data
         env:
@@ -291,6 +301,11 @@ jobs:
           git config user.name "ask-qc-bot"
           git config user.email "actions@users.noreply.github.com"
           git add ask-qc/
+          if [ "$PULSE_FILES" = "member-data" ]; then
+            for p in pulse-output/qc-headless pulse-output/findings-queue.md; do
+              if [ -e "$p" ]; then git add "$p"; fi
+            done
+          fi
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
           git -c core.hooksPath=/dev/null commit -q -m "daily-qc: claude judge $QC_DATE"
@@ -302,8 +317,9 @@ jobs:
           echo "::error::could not push the /ask grades after 3 attempts"
           exit 1
 
+      # Only with PRIVATE_PULSE_FILES off (scripts/pilot_config.py).
       - name: Commit to pulse-data
-        if: always()
+        if: always() && env.PULSE_FILES == 'pulse-data'
         working-directory: pulse-data
         run: |
           git config user.name "ask-qc-bot"

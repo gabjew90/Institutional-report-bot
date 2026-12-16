@@ -9,9 +9,10 @@ running the deterministic tools instead of trusting anyone's account,
 including the routine's own STEP 7 self-review.
 
 Environment: `QC_PULSE_TS` env var holds today's run timestamp
-(e.g. `2026-08-28T14-10-34Z`). Artifacts, all under `pulse-data/`:
+(e.g. `2026-08-28T14-10-34Z`). The published pulse is
+`pulse-data/pulse-output/archive/$QC_PULSE_TS.md`. Everything else is
+under the folder the `PULSE_FILES` env var names:
 
-- `pulse-output/archive/$QC_PULSE_TS.md` — the PUBLISHED pulse
 - `pulse-output/driver/$QC_PULSE_TS.json` — the gate trail
 - `pulse-output/adversarial/$QC_PULSE_TS.json` — pre-commit verdict
 - `pulse-output/qc-reviews/$QC_PULSE_TS.md` — STEP 7's self-review
@@ -64,11 +65,11 @@ own graders and must not appear in your review or your result line.
 
 ## Outputs
 
-1. `pulse-data/pulse-output/qc-headless/$QC_PULSE_TS.md` — the
+1. `$PULSE_FILES/pulse-output/qc-headless/$QC_PULSE_TS.md` — the
    report: gate-trail summary, spot-check results (verified quotes),
    selection findings, and an explicit agree/disagree line against
    STEP 7's self-review.
-2. Append to `pulse-data/pulse-output/findings-queue.md` under a
+2. Append to `$PULSE_FILES/pulse-output/findings-queue.md` under a
    `## <date>` heading: one entry per ACTIONABLE finding with a
    bucket — `deterministic-fixable` (a script/gate change would
    prevent it), `prompt-session` (needs a DRAFT/AUDIT edit with the

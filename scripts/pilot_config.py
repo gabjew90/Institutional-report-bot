@@ -28,14 +28,26 @@ PUBLIC_REPO = "gabjew90/Institutional-report-bot"
 PRIVATE_REPO = "gabjew90/institutional-report-bot-private"
 DATA_REPO = PRIVATE_REPO if PRIVATE_DATA else PUBLIC_REPO
 PRIVATE_PATHS = ("pilot", "ask-logs", "ask-qc", "profile-snapshots")
-# The finished edition alone, on the public pulse-data branch: the pulse
-# routine has no credential for the private repository.
+# The pulse's input and the routine's working files, which quote the bank
+# notes (step 2, 2026-12-16). The routine reads and pushes them through its
+# own checkout of the private repository. False sends them back to the public
+# one and changes nothing else.
+PRIVATE_PULSE_FILES = False
+PULSE_FILE_DIRS = ("pulse-context", "pulse-output")
+# What a reader of the pulse is meant to see. Everything else under
+# pulse-output/ is private, a folder added later included.
+PUBLIC_PULSE_DIRS = ("pulse-output/archive", "pulse-output/web")
+# The finished Omnipulse, on the public pulse-data branch.
 PUBLIC_EDITION_DIR = "omnipulse"
 
 
 def is_private(path: str) -> bool:
     """Does this path belong in the private repository?"""
-    return PRIVATE_DATA and path.strip("/").split("/")[0] in PRIVATE_PATHS
+    parts = path.strip("/").split("/")
+    if parts[0] in PULSE_FILE_DIRS:
+        return (PRIVATE_DATA and PRIVATE_PULSE_FILES
+                and "/".join(parts[:2]) not in PUBLIC_PULSE_DIRS)
+    return PRIVATE_DATA and parts[0] in PRIVATE_PATHS
 
 
 # Where the pilot tree lives. Owner decision 2026-09-01 (option B):

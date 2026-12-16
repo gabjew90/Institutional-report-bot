@@ -39,6 +39,8 @@ import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:      # run as a file, not as a module
+    sys.path.insert(0, str(REPO_ROOT))
 BRANCH = "pulse-data"
 REMOTE = "origin"
 # A ref of our own for the fetched head: FETCH_HEAD is shared with every
@@ -78,6 +80,31 @@ def _repo(repo) -> Path:
     """The checkout to work in: the caller's, else PULSE_REPO (tests and
     the driver's step runner set it), else this repository."""
     return Path(repo or os.environ.get("PULSE_REPO") or REPO_ROOT)
+
+
+def home(path: str, *, repo=None) -> Path:
+    """The checkout whose remote holds `path` (scripts/pilot_config.py).
+
+    The pulse's input and working files are in the private repository. The
+    routine's session has a checkout of it beside this one, since the
+    routine lists both as its sources. PULSE_PRIVATE_REPO names another."""
+    from scripts.pilot_config import PRIVATE_REPO, is_private
+    if not is_private(path):
+        return _repo(repo)
+    given = os.environ.get("PULSE_PRIVATE_REPO")
+    name = PRIVATE_REPO.split("/")[1]
+    places = [Path(given)] if given else [_repo(repo).resolve().parent / name, Path.home() / name]
+    for p in places:
+        if (p / ".git").exists():
+            return p
+    raise PushError(f"{path} is in {PRIVATE_REPO} and this session has no checkout of it "
+                    f"(looked in {', '.join(map(str, places))})")
+
+
+def fetch_file(path: str, *, branch: str = BRANCH, repo=None) -> bytes | None:
+    """The newest bytes of `path`, from the repository that holds it."""
+    place = home(path, repo=repo)
+    return read_file(fetch_head(branch, repo=place), path, repo=place)
 
 
 def fetch_head(branch: str = BRANCH, *, repo=None, remote: str = REMOTE) -> str:
@@ -136,8 +163,8 @@ def push(files: dict[str, bytes], message: str, *, repo: Path | str | None = Non
 
     Returns {"sha", "attempts", "paths", "unchanged"}. Raises PushError
     when the push is refused for a reason other than the branch having
-    moved, or when it loses the race `attempts` times."""
-    repo = _repo(repo)
+    moved, or when it loses the race `attempts` times. The files go to the
+    repository that holds their paths, and one push is one repository."""
     if not files:
         raise PushError("nothing to push")
     for path, content in files.items():
@@ -145,6 +172,10 @@ def push(files: dict[str, bytes], message: str, *, repo: Path | str | None = Non
             raise PushError(f"{path}: content must be bytes")
         if path.startswith("/") or ".." in Path(path).parts or "\\" in path:
             raise PushError(f"{path}: not a path inside the branch")
+    homes = {home(p, repo=repo) for p in files}
+    if len(homes) != 1:
+        raise PushError("these files belong to two repositories: push them apart")
+    repo = homes.pop()
     last = ""
     for n in range(1, attempts + 1):
         # depth 1: the branch's history is every context dump since May

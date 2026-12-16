@@ -1,13 +1,13 @@
 """STEP 2.2: when the context holds under MIN_PDFS notes, wait and fetch it
 again (the bridge dumps every ~15 minutes) before the volume gate decides.
 Run with `pulse_driver.py step volume_wait`."""
-import json, time, urllib.request
+import json, time
+
+from scripts import pulse_push
 
 MIN_PDFS = 10
 MAX_WAITS = 9          # x 600s = 90 minutes max delay
 WAIT_SECS = 600
-
-URL ='https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-context/latest.json'
 
 ctx = json.load(open('/tmp/ctx.json'))
 count = ctx.get('pdf_count') or 0
@@ -17,9 +17,7 @@ while count < MIN_PDFS and waited < MAX_WAITS:
     print(f"volume gate: pdf_count={count} < {MIN_PDFS} — wait {waited}/{MAX_WAITS} ({WAIT_SECS}s), then re-fetch")
     time.sleep(WAIT_SECS)
     try:
-        req = urllib.request.Request(URL)  # public repo, no token (see fetch_with_retry)
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            body = resp.read()
+        body = pulse_push.fetch_file('pulse-context/latest.json')
         new_ctx = json.loads(body)
         new_count = new_ctx.get('pdf_count') or 0
         # The bridge only re-dumps when there are analyses in the window;

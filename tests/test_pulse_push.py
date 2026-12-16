@@ -44,9 +44,12 @@ def _commit_to(remote, work, name, body, message):
 
 
 @pytest.fixture
-def repos(tmp_path):
+def repos(tmp_path, monkeypatch):
     """(remote, checkout): a bare remote with a pulse-data branch, and the
-    routine's checkout of another branch with that remote as origin."""
+    routine's checkout of another branch with that remote as origin. The
+    private repository is the same one here, so these tests hold with
+    PRIVATE_PULSE_FILES on or off."""
+    monkeypatch.setenv("PULSE_PRIVATE_REPO", str(tmp_path / "checkout"))
     remote = tmp_path / "remote.git"
     subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
     seed = tmp_path / "seed"
@@ -91,6 +94,54 @@ def test_the_bytes_that_reach_the_branch_are_the_source_bytes(repos):
     # nothing was checked out in the routine's working copy
     assert _git(checkout, "status", "--porcelain") == b""
     assert _git(checkout, "rev-parse", "--abbrev-ref", "HEAD").strip() == b"work"
+
+
+@pytest.fixture
+def two(repos, tmp_path, monkeypatch):
+    """The session as it is since 2026-12-16: the private repository's
+    checkout sits beside the public one, each with its own remote."""
+    from scripts import pilot_config as C
+    monkeypatch.setattr(C, "PRIVATE_PULSE_FILES", True)
+    monkeypatch.delenv("PULSE_PRIVATE_REPO")
+    monkeypatch.setattr(PP.Path, "home", lambda: tmp_path / "nobody")
+    remote, checkout = repos
+    private = tmp_path / "private.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(remote), str(private)], check=True)
+    _git(tmp_path, "clone", "-q", "--branch", "work", "--single-branch", str(private),
+         str(tmp_path / C.PRIVATE_REPO.split("/")[1]))
+    return remote, private, checkout
+
+
+def test_working_files_reach_the_private_repository_alone(two, tmp_path):
+    public, private, checkout = two
+    before = _git(public, "rev-parse", "pulse-data")
+    d, _work = _driver(tmp_path, checkout)
+    assert d.publish() == "PASS"
+    assert _on_branch(private, f"pulse-output/pending/{TS}.md")
+    assert _on_branch(private, f"pulse-output/driver/{TS}.json")
+    assert _git(public, "rev-parse", "pulse-data") == before
+    PP.push({"omnipulse/a.md": b"finished"}, "omnipulse", repo=checkout, sleep=lambda s: None)
+    assert _on_branch(public, "omnipulse/a.md") == b"finished" and _on_branch(private, "omnipulse/a.md") is None
+    with pytest.raises(PP.PushError, match="two repositories"):
+        PP.push({"omnipulse/a.md": b"x", "pulse-output/drafts/a.md": b"x"}, "m", repo=checkout)
+
+
+def test_the_context_is_read_from_the_private_repository(two, tmp_path):
+    public, _private, checkout = two
+    _commit_to(public, tmp_path / "bridge", "pulse-context/latest.json", b'{"pdf_count": 99}', "stale public copy")
+    assert json.loads(PP.fetch_file("pulse-context/latest.json", repo=checkout)) == {"pdf_count": 3}
+
+
+def test_a_session_without_the_private_checkout_says_so_and_pushes_nowhere(repos, tmp_path, monkeypatch):
+    from scripts import pilot_config as C
+    monkeypatch.setattr(C, "PRIVATE_PULSE_FILES", True)
+    monkeypatch.setenv("PULSE_PRIVATE_REPO", str(tmp_path / "absent"))
+    public, checkout = repos
+    before = _git(public, "rev-parse", "pulse-data")
+    d, _work = _driver(tmp_path, checkout)
+    assert d.publish() == "BLOCK"
+    assert "no checkout of it" in d.state["gates"]["publish"]["detail"]
+    assert _git(public, "rev-parse", "pulse-data") == before
 
 
 def test_a_push_that_loses_the_race_with_the_bridge_is_rebuilt(repos, tmp_path, monkeypatch):

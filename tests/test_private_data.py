@@ -20,9 +20,13 @@ FLOWS = {p.name: p.read_text(encoding="utf-8") for p in Path(".github/workflows"
     ("pilot/source-text/2026-12-15/1.meta.json", True), ("pilot/lane/waiting.json", True),
     ("ask-logs/2026-12-15.md", True), ("ask-qc/2026-12-15.md", True), ("/ask-qc", True),
     ("profile-snapshots/user-profiles-snapshot.md", True),
-    ("pulse-context/latest.json", False), ("pulse-output/archive/x.md", False), ("omnipulse/2026-12-16.clean.md", False),
-    ("pulse-output/pilot/x", False)])
+    ("pulse-context/latest.json", True), ("pulse-output/pending/x.md", True), ("pulse-output/drafts/x.md", True),
+    ("pulse-output/archive-adjudications/x.json", True), ("pulse-output/findings-queue.md", True),
+    ("pulse-output/a-folder-added-later/x", True),
+    ("pulse-output/archive/x.md", False), ("pulse-output/web/fragments/x.html", False), ("pulse-output/web/latest.json", False),
+    ("omnipulse/2026-12-16.clean.md", False)])
 def test_every_request_goes_to_the_repository_that_holds_the_path(monkeypatch, path, private):
+    monkeypatch.setattr(C, "PRIVATE_PULSE_FILES", True)
     asked = []
     monkeypatch.setattr(client, "_request", lambda m, p, body=None: asked.append((m, p)) or {"sha": "s"})
     client.get_file(path, ref="b")
@@ -50,6 +54,21 @@ def test_a_folder_of_more_than_a_thousand_files_is_listed_whole(monkeypatch):
 def test_the_switch_sends_everything_back(monkeypatch):
     monkeypatch.setattr(C, "PRIVATE_DATA", False)
     assert C.PUBLIC_REPO.lower() in client._repo_path("ask-logs/x.md").lower()
+
+
+def test_one_constant_sends_the_pulse_files_back_and_nothing_else(monkeypatch):
+    monkeypatch.setattr(C, "PRIVATE_PULSE_FILES", False)
+    assert not C.is_private("pulse-context/latest.json") and not C.is_private("pulse-output/pending/x.md")
+    assert C.is_private("pilot/x") and C.is_private("ask-logs/x.md")
+
+
+def test_the_daily_review_reads_and_writes_the_working_files_where_they_are():
+    flow = FLOWS["ask-qc.yml"]
+    assert "pulse-data/pulse-output/driver" not in flow and "pulse-data/pulse-output/qc-headless" not in flow
+    public = next(s for s in _steps("ask-qc.yml") if s.get("name") == "Commit to pulse-data")
+    assert "env.PULSE_FILES == 'pulse-data'" in public["if"]
+    judge = Path("docs/superpowers/routines/pulse-qc-headless.md").read_text(encoding="utf-8")
+    assert set(re.findall(r"pulse-data/[\w./$-]+", judge)) == {"pulse-data/pulse-output/archive/$QC_PULSE_TS.md"}
 
 
 def test_no_writer_of_member_or_bank_files_goes_round_the_client():

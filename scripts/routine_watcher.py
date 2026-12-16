@@ -28,8 +28,11 @@ import sys
 import time
 import urllib.request
 import urllib.error
+from pathlib import Path
 
-REPO = "gabjew90/Institutional-report-bot"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.pilot_config import PRIVATE_REPO, PUBLIC_REPO, is_private  # noqa: E402
+
 BRANCH = "pulse-data"
 POLL_INTERVAL_SECONDS = 45
 
@@ -57,9 +60,16 @@ def _auth_headers() -> dict[str, str]:
     }
 
 
+def _url(path: str) -> str:
+    """The contents URL of a path, in the repository that holds it. GH_TOKEN
+    has to be able to read the private one."""
+    repo = PRIVATE_REPO if is_private(path) else PUBLIC_REPO
+    return f"https://api.github.com/repos/{repo}/contents/{path}?ref={BRANCH}"
+
+
 def _list_dir(path: str) -> set[str]:
     """Return the set of filenames in a GitHub directory. Empty on 404 or error."""
-    url = f"https://api.github.com/repos/{REPO}/contents/{path}?ref={BRANCH}"
+    url = _url(path)
     try:
         req = urllib.request.Request(url, headers=_auth_headers())
         with urllib.request.urlopen(req, timeout=10) as resp:
@@ -69,6 +79,8 @@ def _list_dir(path: str) -> set[str]:
         return {item.get("name", "") for item in data if isinstance(item, dict) and item.get("name")}
     except urllib.error.HTTPError as e:
         if e.code == 404:
+            if is_private(path):
+                sys.stderr.write(f"watcher: {path} not found, or GH_TOKEN cannot read {PRIVATE_REPO}\n")
             return set()
         sys.stderr.write(f"watcher: list_dir({path}) HTTP {e.code}\n")
         return set()
@@ -92,7 +104,7 @@ def _latest_progress_event() -> tuple[str, str] | None:
     if not files:
         return None
     latest = sorted(files)[-1]  # ts-named, lexical sort = chronological
-    url = f"https://api.github.com/repos/{REPO}/contents/pulse-output/progress/{latest}?ref={BRANCH}"
+    url = _url(f"pulse-output/progress/{latest}")
     try:
         req = urllib.request.Request(url, headers=_auth_headers())
         with urllib.request.urlopen(req, timeout=10) as resp:

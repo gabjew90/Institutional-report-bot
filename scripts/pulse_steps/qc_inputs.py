@@ -259,7 +259,7 @@ try:
         prev_ts = base
         break
     if prev_ts:
-        raw = _pp.read_file(head, f'pulse-output/qc-reviews/{prev_ts}.md')
+        raw = _pp.fetch_file(f'pulse-output/qc-reviews/{prev_ts}.md')
         prev_qc_review = (raw.decode('utf-8', errors='replace') if raw is not None
                           else '(prior pulse found but its QC review is missing)')
 except Exception as e:

@@ -5,7 +5,7 @@
 >
 > **If you need to change the bootstrap itself**, edit `routine-bootstrap.md` and update the live routine prompt (the RemoteTrigger API `update` with `{"prompt": ...}`). That's the only time you touch the live prompt.
 >
-> **Secrets:** there are none. The routine reads public files and writes to `pulse-data` with `git push` through the session's own checkout (`scripts/pulse_push.py`). No token is read, stored or needed.
+> **Secrets:** there are none. The routine reads and writes `pulse-data` with git through the session's own checkouts (`scripts/pulse_push.py`): the pulse's input and every working file are in the private repository, which the routine lists as its second source. No token is read, stored or needed.
 
 **Routine surface assumptions (verified before this prompt was written):**
 - Bash + Python 3 available.
@@ -35,7 +35,7 @@ Files committed during the run:
 
 **Constants**
 ```
-REPO: gabjew90/Institutional-report-bot
+REPO: gabjew90/institutional-report-bot-private (working files), gabjew90/Institutional-report-bot (the posted pulse)
 BRANCH: pulse-data
 ```
 
@@ -52,7 +52,7 @@ Every write this routine makes to the `pulse-data` branch is a driver command. T
 | STEP 2.1, on a holiday | `python3 scripts/pulse_driver.py commit skip` | the skip marker |
 | a step that cannot continue | `python3 scripts/pulse_driver.py commit fail "<stage>" "<reason>"` | a failure marker with the log tail |
 
-Each prints `DECISION: PASS -- commit <sha>: <path>` or `DECISION: BLOCK -- <reason>`. They push with `git` through this checkout's `origin` remote, send each file's own bytes, and retry when the bridge commits to the branch first.
+Each prints `DECISION: PASS -- commit <sha>: <path>` or `DECISION: BLOCK -- <reason>`. They push with `git` through the `origin` remote of the checkout that holds the path (the private repository's, beside this one), send each file's own bytes, and retry when the bridge commits to the branch first.
 
 **Do not write to the repository any other way.** No GitHub tool call, no `gh api`, no `curl` or `urllib` PUT, no `git push` of your own, no script of your own. If a command says BLOCK, do what its text says. If it BLOCKs again, stop and report that text. The worker posts a backup pulse at 10:45 ET on a day this routine does not publish, so a refused push is a reported failure, never a reason to improvise a route.
 
@@ -97,7 +97,7 @@ Follow the prompts verbatim. Particularly important rules to triple-check before
 
 ## STEP 2 — Fetch context (with retry + failure reporting)
 
-`start` gives the fire a fresh driver trail and its timestamp (`/tmp/pulse_ts.txt`, the `<ts>` every artifact of this fire is named by), then fetches the context the bridge dumped to `/tmp/ctx.json`, retrying a slow raw cache. Note `tee` without `-a` here: it starts `/tmp/routine.log` for this fire.
+`start` gives the fire a fresh driver trail and its timestamp (`/tmp/pulse_ts.txt`, the `<ts>` every artifact of this fire is named by), then fetches the context the bridge dumped to `/tmp/ctx.json`, retrying a failed read. Note `tee` without `-a` here: it starts `/tmp/routine.log` for this fire.
 
 ```bash
 python3 scripts/pulse_driver.py start 2>&1 | tee /tmp/routine.log
