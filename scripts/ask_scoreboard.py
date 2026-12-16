@@ -9,12 +9,12 @@ restriction, so its share and its questions say which shape to add next.
 
 Reads the markdown logs `db.append_ask_interaction` writes, one file per
 UTC day. Nothing is written and `db` is never imported, so it runs on the
-worker against /data/ask-logs or locally against the copy on the
-pulse-data branch:
+worker against /data/ask-logs or locally against the copy in the
+private repository:
 
-    git fetch origin pulse-data
-    mkdir -p /tmp/asklogs && for f in $(git ls-tree -r --name-only origin/pulse-data ask-logs); do
-        git show "origin/pulse-data:$f" > /tmp/asklogs/$(basename $f); done
+    git fetch https://github.com/gabjew90/institutional-report-bot-private.git +pulse-data:refs/remotes/private/pulse-data
+    mkdir -p /tmp/asklogs && for f in $(git ls-tree -r --name-only private/pulse-data ask-logs); do
+        git show "private/pulse-data:$f" > /tmp/asklogs/$(basename $f); done
     py -3.12 scripts/ask_scoreboard.py --dir /tmp/asklogs --days 14
 
 Shape: entries logged since 2026-10-28 carry the router's shape on their

@@ -86,6 +86,15 @@ def _repo_path(path: str) -> str:
     return f"/repos/{repo}/contents/{path.lstrip('/')}"
 
 
+LISTING_LIMIT = 1000      # files the contents API returns for one folder
+
+
+def _tree_path(path: str, branch: str) -> str:
+    """The git-tree URL of a folder, which lists up to 100,000 entries."""
+    repo = _repo_path(path).split("/contents/")[0]
+    return f"{repo}/git/trees/{urllib.parse.quote(f'{branch}:{path.strip(chr(47))}', safe='')}"
+
+
 def get_file(path: str, ref: str | None = None) -> dict | None:
     """Get a single file's metadata + base64 content. Returns None on 404."""
     branch = ref or settings.github_bridge_branch
@@ -120,9 +129,16 @@ def list_dir(path: str, ref: str | None = None) -> list[dict]:
         if e.status == 404:
             return []
         raise
-    if isinstance(result, list):
+    if not isinstance(result, list):
+        return []
+    if len(result) < LISTING_LIMIT:
         return result
-    return []
+    # The contents API stops at 1,000 files and does not say so. On
+    # 2026-12-15 a folder held 2,170 notes: the lane had finished them, the
+    # worker never saw the records and sent hundreds to Gemini.
+    tree = _request("GET", _tree_path(path, branch))
+    return [{"name": t["path"], "path": f"{path.strip('/')}/{t['path']}", "sha": t["sha"],
+             "size": t.get("size"), "type": "dir" if t["type"] == "tree" else "file"} for t in tree.get("tree") or []]
 
 
 def put_file(path: str, content: str, message: str, ref: str | None = None) -> dict:

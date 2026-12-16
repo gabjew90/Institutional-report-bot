@@ -33,6 +33,20 @@ def test_every_request_goes_to_the_repository_that_holds_the_path(monkeypatch, p
     assert len(asked) >= 6 and all(p.lower().startswith(f"/repos/{repo}/contents/".lower()) for _, p in asked)
 
 
+def test_a_folder_of_more_than_a_thousand_files_is_listed_whole(monkeypatch):
+    names = [f"{i}.json" for i in range(2170)]
+
+    def request(method, url, body=None):
+        if "/git/trees/" in url:
+            assert url.startswith(f"/repos/{C.PRIVATE_REPO}/git/trees/pilot-data%3Apilot%2Flane%2Ftriage%2F2026-12-15")
+            return {"tree": [{"path": n, "type": "blob", "sha": "s", "size": 1} for n in names]}
+        return [{"name": n, "path": n, "type": "file"} for n in names[:1000]]      # what the contents API does
+    monkeypatch.setattr(client, "_request", request)
+    got = client.list_dir("pilot/lane/triage/2026-12-15", ref="pilot-data")
+    assert [g["name"] for g in got] == names and got[0]["path"] == "pilot/lane/triage/2026-12-15/0.json"
+    assert {g["type"] for g in got} == {"file"}
+
+
 def test_the_switch_sends_everything_back(monkeypatch):
     monkeypatch.setattr(C, "PRIVATE_DATA", False)
     assert C.PUBLIC_REPO.lower() in client._repo_path("ask-logs/x.md").lower()

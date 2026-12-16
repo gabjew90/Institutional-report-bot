@@ -5233,3 +5233,15 @@ Owner approved a narrow program of five stages after an architecture review: bac
 **Showing twice retires evidence nobody picked.** In the rehearsal's state 25% of HIGH items had been shown twice and not picked, 67% had aged out and 2% were cited. The retired ones are mostly forecasts. No consequential loss has been shown in production yet (one edition recorded), so the rule stands.
 
 **Wrong contents in the 12-15 upload.** At least 150 files in Dropbox hold another report than their name says (four downloaded again to confirm). From the text: bank, title, tickers, figures, rating. From the uploader: the note's date (its day folder) and, when a document never names its issuer, the bank (the folder). About ten notes got a wrong bank that way, five of them HIGH or MEDIUM. Byte-level duplicate detection misses copies that differ by a few bytes; the editor's pack catches them by passage. Bank counts in the classic pulse's themes can rise by one or two for such a copy. The earnings consensus comes from Yahoo and is not touched. The editor's pack now titles a note from its text.
+
+## 2026-12-16: bank text and member data leave the public repository (step 1)
+
+`pilot-data` (about 515 MB of notes, analyses and cards) and the /ask logs, their grades and the profile snapshot now live in the private repository. Copied as git trees, so equal hashes prove equal files. Four ways out that were not files: the daily /ask review printed its report into a public job log with members' names and questions; a failed reader printed the head of its output; the triage test kept its results as a public artifact; the analysis step could print an error carrying document text. Rehearsed on a test branch with a stand-in for the CLI, no model call.
+
+**A mistake on the way:** `git add scripts` took in the owner's untracked `rotate_railway_secrets.py` and it was on a public test branch for about two minutes. It holds no secret.
+
+**Not moved:** the pulse's input file and working files, the old copies, the history, job logs from before the switch (GitHub keeps them 90 days), and member names in code, tests and docs.
+
+**Attribution of note 32585.** Stored as UBS, text of Raymond James. Corrected in the research store and the database. The other four notes named on 12-15 were right already: the deep analysis had read the issuer, only the triage record was wrong.
+
+**The lane's records went unseen on 12-15, found during the switch.** Two uploads put 2,170 notes in one day's folder and the contents API lists 1,000. The lane finished the notes, the worker never saw their records, and after two hours each went to Gemini. `client.list_dir` now reads the git tree when a folder reaches the limit. Not a loss of research: both models' analyses exist, and the worker's copy is Gemini's for those notes.

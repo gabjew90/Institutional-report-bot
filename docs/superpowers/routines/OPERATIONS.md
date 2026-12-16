@@ -167,3 +167,9 @@ Nightly copies are release assets of `gabjew90/institutional-report-bot-private`
 3. Set the current file aside, never delete it: `mkdir /data/replaced && mv /data/reports.db* /data/replaced/ && mv /data/restored.db /data/reports.db`.
 4. Restart at once (`railway redeploy`): the running processes still write to the old file until they restart.
 5. Everything written after the backup is missing. Chat catches up from Discord, Dropbox from its cursor. Delete `/data/replaced` once the bot is confirmed working.
+
+## Sending data writes back to the public repository
+
+`PRIVATE_DATA = False` in `scripts/pilot_config.py`, then push. The worker and the four jobs then use the public `pilot-data` and `pulse-data` again, which stopped at 2026-12-16 01:20 UTC: copy what the private branches received since, or the lane waits for notes it cannot see.
+
+The jobs use the `PRIVATE_DATA_TOKEN` repository secret and the worker its own `GITHUB_TOKEN`. When either expires, the lane's jobs fail at "Checkout pilot-data" and the worker logs 404s on `pilot/` paths.
