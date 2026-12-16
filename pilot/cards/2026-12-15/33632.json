@@ -1,0 +1,311 @@
+{
+ "brief": "Anthropic (ANT) is working through a post-IPO lock-up schedule that progressively frees up shares. Because major indices weight on float-adjusted market cap, each release can raise ANT's index weight and draw incremental passive buying, but the five providers differ sharply in timing. JPM estimates roughly 70% of Class A shares could eventually count as free float, though it flags this and the resulting flow estimates as illustrative and sensitive to undisclosed ownership. Using SpaceX as precedent, JPM expects S&P's first IWF increase at the March 2027 quarterly rebalance; S&P 500 inclusion itself is still blocked by seasoning and trailing-12-month GAAP profitability rules. MSCI, which left SpaceX's free float unchanged at its first eligible review, may defer ANT's increase by up to 12 months post-IPO, into late 2027 or February 2028. Morningstar's revised methodology lets it update free float each quarterly rebalance within 180 days of listing, so JPM expects its increase in March 2027 too. Russell added ANT to the Russell 1000 in December 2026 and expects phased incorporation starting March 2027. Nasdaq-100 already reflects about 4.3bn shares via its 3x-free-float-capped-at-100% framework, with the next weight increase expected in March.",
+ "cards": [
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "JPMorgan estimates approximately 70% of Anthropic's Class A shares could ultimately qualify as free float following the relevant lock-up expirations.",
+   "anchor": "approximately 70% of Class A shares could ultimately qualify as free float following the relevant lock-up expirations",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Since its IPO, Anthropic has been added to the S&P Total Market Index, Russell 1000, MSCI USA Standard Index, and Morningstar indices.",
+   "anchor": "ANT has been added to the S&P Total Market Index, Russell 1000, MSCI USA Standard Index, and Morningstar indices",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Anthropic is scheduled to enter the Nasdaq-100 Index on December 18, 2026.",
+   "anchor": "is also scheduled to enter the Nasdaq-100 Index on December 18, 2026",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "December 18, 2026"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "JPMorgan expects March 2027 to be the first major opportunity for multiple index providers to recognize Anthropic's increasing free float.",
+   "anchor": "We expect March 2027 to represent the first major opportunity for multiple providers to recognize ANT\u2019s increasing free float",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "March 2027"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Anthropic entered S&P indices with an initial Investable Weight Factor of approximately 13%, reflecting roughly 986 million shares sold through the IPO.",
+   "anchor": "ANT entered S&P indices with an initial Investable Weight Factor (IWF) of approximately 13%, reflecting roughly 986 million shares sold through the IPO.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "JPMorgan expects S&P to adopt the SpaceX precedent for Anthropic, with the first potential IWF increase effective at the March 2027 quarterly rebalance.",
+   "anchor": "we expect S&P to adopt a similar approach for ANT, with the first potential IWF increase effective at the March 2027 quarterly rebalance",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "March 2027"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "S&P's formula for incremental investable shares from lock-up releases is shares released from lock-up multiplied by the post-lock-up IWF.",
+   "anchor": "Incremental investable shares = Shares released from lock-up \u00d7 Post-lock-up IWF",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Anthropic remains subject to S&P 500 IPO seasoning and profitability requirements, including positive GAAP earnings in both the most recent quarter and over the trailing twelve months.",
+   "anchor": "subject to the applicable IPO seasoning and profitability requirements, including positive GAAP earnings in both the most recent quarter and over the trailing 12",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Anthropic entered the MSCI USA Standard Index on November 30, 2026 with an initial free-float factor of approximately 13%.",
+   "anchor": "ANT entered the MSCI USA Standard Index on November 30, 2026, with an initial free-float factor of approximately 13%.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "MSCI did not increase SpaceX's free-float factor at the November 2026 Index Review, the first review at which released lock-up shares could have been incorporated.",
+   "anchor": "MSCI did not increase SPCX\u2019s free-float factor at the November 2026 Index Review, which represented the first review at which the released shares could potentially",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "MSCI may defer a substantial free-float increase for Anthropic until approximately 12 months after its November 2026 IPO, pushing the adjustment into late 2027 or February 2028.",
+   "anchor": "will defer a substantial free-float increase until approximately 12 months after ANT\u2019s November 2026 IPO, potentially pushing the adjustment into late 2027 or February 2028.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "late 2027 or February 2028"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Under its revised methodology, Morningstar will review the free float of mid-cap and mega-cap IPOs like Anthropic at each quarterly rebalance during the first 180 calendar days after listing.",
+   "anchor": "Morningstar will review the free float of mid-cap and mega-cap IPOs, such as ANT, at each quarterly ranking or index rebalance during the first 180",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "JPMorgan expects Morningstar to increase Anthropic's free float during the March 2027 rebalance.",
+   "anchor": "we expect Morningstar to increase the free float during the March rebalance.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "March 2027"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Russell added Anthropic to the Russell 1000 index during the inaugural December 2026 Semi-Annual Reconstitution, effective after the close on December 11, 2026.",
+   "anchor": "Russell added ANT to the Russell 1000 index during the inaugural December 2026 Semi-Annual Reconstitution, effective after the close on December 11, 2026.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "JPMorgan expects FTSE Russell to progressively incorporate Anthropic's lock-up expirations beginning with the March 2027 review.",
+   "anchor": "We expect FTSE Russell to progressively incorporate ANT\u2019s lock-up expirations beginning with the March 2027 review",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "March 2027"
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Nasdaq applies a modified free-float framework using approximately three times the reported free-float percentage, subject to a maximum cap of 100%.",
+   "anchor": "Nasdaq currently applies a modified free-float framework, using approximately three times the reported free-float percentage subject to a maximum cap of 100%.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Anthropic's inclusion in the December 2026 Nasdaq-100 review reflected roughly 4.3 billion shares, based on an estimated free float of approximately 1.44 billion shares.",
+   "anchor": "ANT\u2019s inclusion in the December 2026 review reflected roughly 4.3 billion shares, based on an estimated free float of approximately 1.44 billion shares as of",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "Nasdaq counted the IPO offering size, including the greenshoe, and the 316 million-share lock-up expiration on November 19 in Anthropic's free-float calculation.",
+   "anchor": "Nasdaq counted the IPO offering size, including the greenshoe, and the 316M-share lock-up expiration on 11/19.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "released",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "J.P. Morgan",
+   "document": "Anthropic lock-up expirations: Potential Index Impact",
+   "claim": "JPMorgan expects the subsequent Nasdaq-100 index weight increase for Anthropic to be realized in March 2027.",
+   "anchor": "We expect the subsequent index weight increase in the Nasdaq-100 Index to be realized in March.",
+   "topic": "Anthropic index inclusion flows",
+   "status": "forecast",
+   "instruments": [
+    "ANT"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "March"
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/33632__jpm-anthropic-lock-up-expirations-potential-index-impact-202.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 19,
+  "matched": 19,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 1,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
