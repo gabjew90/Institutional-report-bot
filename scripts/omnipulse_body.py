@@ -32,6 +32,10 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from scripts.pilot_config import PRIVATE_DATA, PUBLIC_EDITION_DIR  # noqa: E402
+
 # The switch. False = the classic pulse, byte for byte. The routine
 # clones the working branch at every fire, so a push flips the next
 # 10 AM run.
@@ -39,6 +43,8 @@ ENABLED = True
 
 REPO = "gabjew90/Institutional-report-bot"
 BRANCH = "pilot-data"
+PUBLIC_BRANCH = "pulse-data"        # where the finished edition is readable since 2026-12-16
+EDITION_DIR = PUBLIC_EDITION_DIR if PRIVATE_DATA else "pilot/shadow"
 BODY_PATH = "/tmp/omnipulse_body.md"
 HEADLINE_PATH = "/tmp/omnipulse_headline.txt"
 INSIGHTS_HEADER = "## 2. INSIGHTS & ALPHA"
@@ -123,7 +129,7 @@ def _raw_get(url: str, token: str) -> str | None:
 
 
 def fetch_text(path: str, token: str) -> str | None:
-    """A file from pilot-data, or None when it does not exist yet.
+    """A file of the edition, or None when it does not exist yet.
 
     raw.githubusercontent.com, not api.github.com: the routine's agent
     proxy rejects every api.github.com request with 403 (the routine's
@@ -134,7 +140,7 @@ def fetch_text(path: str, token: str) -> str | None:
     inert there: on 2026-09-28 the Omnipulse was published at 14:01 UTC
     and the gate polled 404s for its whole 20 minutes. The token is
     tried second, only for a private fork."""
-    url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
+    url = f"https://raw.githubusercontent.com/{REPO}/{PUBLIC_BRANCH if PRIVATE_DATA else BRANCH}/{path}"
     got = _raw_get(url, "")
     if got is None and token:
         got = _raw_get(url, token)
@@ -157,8 +163,8 @@ def fetch(date: str, token: str, wait_s: int = DEFAULT_WAIT_S, every_s: int = 60
     errors = 0
     while True:
         try:
-            md = _get(f"pilot/shadow/{date}.clean.md", token)
-            meta_raw = _get(f"pilot/shadow/{date}.meta.json", token)
+            md = _get(f"{EDITION_DIR}/{date}.clean.md", token)
+            meta_raw = _get(f"{EDITION_DIR}/{date}.meta.json", token)
             errors = 0
         except Exception as e:
             # a 404 is "not yet" and returns None above; an exception is
@@ -178,7 +184,7 @@ def fetch(date: str, token: str, wait_s: int = DEFAULT_WAIT_S, every_s: int = 60
         if not md:
             # the editor looked and had nothing worth an edition: no wait
             try:
-                skip = _get(f"pilot/shadow/{date}.skip.json", token)
+                skip = _get(f"{EDITION_DIR}/{date}.skip.json", token)
             except Exception:
                 skip = None
             if skip:
@@ -280,6 +286,31 @@ BACKLOG_LINE = ("*No new bank research arrived this morning. The research below 
                 "was not used in earlier editions.*")
 
 
+def public_copy(src_dir: str, date: str, out_dir: str) -> list[str]:
+    """Write what the pulse routine needs of an edition, and nothing else,
+    and return the file names. The full record stays in the private
+    repository: its meta quotes sentences and names the notes."""
+    os.makedirs(out_dir, exist_ok=True)
+
+    def save(name: str, text: str) -> str:
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        return name
+    stem = os.path.join(src_dir, date)
+    if not os.path.exists(stem + ".clean.md"):
+        return [save(f"{date}.skip.json", json.dumps({"date": date}))] if os.path.exists(stem + ".skip.json") else []
+    md, meta = read_local(src_dir, date)
+    cit, book = meta.get("citations") or {}, meta.get("accounting") or {}
+    out = {"unread_source_files_at_edit": meta.get("unread_source_files_at_edit") or 0,
+           "structural_problems": meta.get("structural_problems") or [],
+           "accounting": {k: book[k] for k in ("high_notes", *NOTE_STATES) if k in book},
+           "pack": {"from_backlog": bool((meta.get("pack") or {}).get("from_backlog"))},
+           "citations": {"failures": [{}] * len(cit.get("failures") or []),
+                         **({"dropped": [{}] * len(cit["dropped"])} if "dropped" in cit else {}),
+                         **{k: cit[k] for k in ("remaining_failures", "dropped_share") if k in cit}}}
+    return [save(f"{date}.clean.md", md), save(f"{date}.meta.json", json.dumps(out))]
+
+
 def to_insights(md: str, meta: dict | None = None) -> tuple[str, str]:
     """(headline line, INSIGHTS section) in production's draft format."""
     headline = md.lstrip().splitlines()[0].strip()
@@ -336,6 +367,10 @@ def _miss_day(date: str, why: str, body_path: str, headline_path: str) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("public", help="write the edition's public copy, print the file names")
+    c.add_argument("--src", required=True)
+    c.add_argument("--date", required=True)
+    c.add_argument("--out", required=True)
     f = sub.add_parser("fetch")
     f.add_argument("--date", required=True)
     f.add_argument("--wait", type=int, default=DEFAULT_WAIT_S)
@@ -351,6 +386,9 @@ def main(argv=None) -> int:
         p_.add_argument("--body", default=None)
         p_.add_argument("--headline", default=None)
     a = ap.parse_args(argv)
+    if a.cmd == "public":
+        print("\n".join(public_copy(a.src, a.date, a.out)))
+        return 0
     body_path = a.body or BODY_PATH
     headline_path = a.headline or HEADLINE_PATH
 

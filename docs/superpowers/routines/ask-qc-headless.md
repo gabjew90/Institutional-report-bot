@@ -9,15 +9,15 @@ You were invoked by `.github/workflows/ask-qc.yml`. The environment
 gives you:
 
 - `QC_DATE` env var — the UTC date being graded (yesterday)
-- `pulse-data/ask-logs/$QC_DATE.md` — the day's interaction log
-  (checked out at `pulse-data/`)
+- `member-data/ask-logs/$QC_DATE.md` — the day's interaction log
+  (checked out at `member-data/`)
 - the full bot repo at the working directory root
 
 ## Ground rules — read first
 
 1. **You queue; sessions ship.** You NEVER edit the bot's prompt,
    validators, fixtures, or any production code. Your output is two
-   markdown files in `pulse-data/`. Nothing else. This line keeps the
+   markdown files in `member-data/`. Nothing else. This line keeps the
    validator sweep discipline intact — every enforcement change goes
    through a session with a corpus sweep, not a nightly grader.
 2. **UNGRADED beats guessed.** An interaction you cannot parse or
@@ -54,7 +54,7 @@ criteria, not your memory of them.
 
 ## Step 2 — parse and grade
 
-Read `pulse-data/ask-logs/$QC_DATE.md`. Grade every interaction on all
+Read `member-data/ask-logs/$QC_DATE.md`. Grade every interaction on all
 six dimensions. Overall verdict = worst dimension (FAIL > CONCERN >
 CLEAN), with INFRA and UNGRADED outside that ladder.
 
@@ -98,13 +98,13 @@ Buckets:
 
 ## Step 4 — write the two outputs
 
-1. `pulse-data/ask-qc/$QC_DATE.claude.md` — the graded report:
+1. `member-data/ask-qc/$QC_DATE.claude.md` — the graded report:
    per-interaction verdict table (time, asker trimmed to first name,
    question trimmed to 60 chars, per-dimension verdicts, overall),
    then a details section for every non-CLEAN interaction with the
    evidence quoted. Keep the `.claude.md` suffix — the Gemini job
    writes `$QC_DATE.md` and the two run in parallel for comparison.
-2. `pulse-data/ask-qc/findings-queue.md` — append (never rewrite) one
+2. `member-data/ask-qc/findings-queue.md` — append (never rewrite) one
    entry per FAIL under a `## $QC_DATE` heading: bucket, one-line
    finding, and for regex-able ones the drafted fixture. If the day
    has no FAILs, append the heading with "no findings". This file is

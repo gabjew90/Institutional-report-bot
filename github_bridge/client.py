@@ -77,8 +77,10 @@ def _request(method: str, path: str, body: dict | None = None) -> dict:
 
 
 def _repo_path(path: str) -> str:
-    """Return owner/repo URL fragment for github_repo setting like 'owner/repo'."""
-    repo = settings.github_repo.strip().strip("/")
+    """The contents URL of `path`, in the repository that holds it: bank text
+    and member data are in the private one (scripts/pilot_config.py)."""
+    from scripts.pilot_config import PRIVATE_REPO, is_private
+    repo = PRIVATE_REPO if is_private(path) else settings.github_repo.strip().strip("/")
     if not repo or "/" not in repo:
         raise RuntimeError(f"Invalid GITHUB_REPO setting: {repo!r}")
     return f"/repos/{repo}/contents/{path.lstrip('/')}"

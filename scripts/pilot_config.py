@@ -19,6 +19,25 @@ from __future__ import annotations
 import hashlib
 import os
 
+# Which repository holds what (2026-12-16, owner). The code and the jobs stay
+# in the public repository, where Actions are free. Bank research text and
+# member data live in the private one, at the same paths on branches of the
+# same names. False sends every write back to the public repository.
+PRIVATE_DATA = True
+PUBLIC_REPO = "gabjew90/Institutional-report-bot"
+PRIVATE_REPO = "gabjew90/institutional-report-bot-private"
+DATA_REPO = PRIVATE_REPO if PRIVATE_DATA else PUBLIC_REPO
+PRIVATE_PATHS = ("pilot", "ask-logs", "ask-qc", "profile-snapshots")
+# The finished edition alone, on the public pulse-data branch: the pulse
+# routine has no credential for the private repository.
+PUBLIC_EDITION_DIR = "omnipulse"
+
+
+def is_private(path: str) -> bool:
+    """Does this path belong in the private repository?"""
+    return PRIVATE_DATA and path.strip("/").split("/")[0] in PRIVATE_PATHS
+
+
 # Where the pilot tree lives. Owner decision 2026-09-01 (option B):
 # a dedicated ORPHAN branch, not the production pulse-data branch, so
 # the pilot cannot touch production artifacts even by accident, the

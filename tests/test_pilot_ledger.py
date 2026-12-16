@@ -322,7 +322,7 @@ def test_ops_record_survives_a_corrupt_or_partial_file():
 # JSON" and nothing else. The CLI reports usage limits, auth and
 # max-turns on STDOUT; the workflow tailed stderr, so the cause was
 # unrecoverable. finalize_read now shows what actually came back.
-def test_finalize_read_failure_shows_the_head_of_what_the_reader_said():
+def test_finalize_read_failure_prints_nothing_of_what_the_reader_said():
     import os
     import subprocess
     import sys as _sys
@@ -339,7 +339,7 @@ def test_finalize_read_failure_shows_the_head_of_what_the_reader_said():
         capture_output=True, text=True)
     assert r.returncode == 1
     assert "not parseable JSON" in r.stdout
-    assert "usage limit reached" in r.stdout, r.stdout
+    assert "usage limit" not in r.stdout + r.stderr   # a public log: the reason is in the private record
     assert not os.path.exists(os.path.join(d, "cards.json"))
 
 if __name__ == "__main__":

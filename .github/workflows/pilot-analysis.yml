@@ -69,9 +69,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Which repository holds the data
+        id: data
+        # scripts/pilot_config.py decides: bank text and member data are in
+        # the private repository since 2026-12-16
+        run: python3 -c "from scripts.pilot_config import DATA_REPO as R, PRIVATE_DATA as P;print(f'repo={R}\nprivate={int(P)}')" >> "$GITHUB_OUTPUT"
+
       - name: Checkout pilot-data
         uses: actions/checkout@v4
         with:
+          repository: ${{ steps.data.outputs.repo }}
+          token: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
           ref: pilot-data
           path: pilot-data
           sparse-checkout: pilot/triage-test
@@ -94,12 +102,21 @@ jobs:
           python scripts/pilot_triage.py bundle --bundle "pilot-data/$BUNDLE"             --out "$RUNNER_TEMP/triage_results.jsonl" --runs "$RUNS" --workers "$WORKERS"             --budget-minutes 40
 
       - name: Keep the results
+        # beside the bundle, not as an artifact: anyone can download an
+        # artifact of a public repository
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: triage-results
-          path: ${{ runner.temp }}/triage_results.jsonl
-          if-no-files-found: warn
+        env:
+          BUNDLE: ${{ inputs.triage_bundle }}
+        working-directory: pilot-data
+        run: |
+          [ -f "$RUNNER_TEMP/triage_results.jsonl" ] || { echo "::warning::no results"; exit 0; }
+          cp "$RUNNER_TEMP/triage_results.jsonl" "$(dirname "$BUNDLE")/results-${{ github.run_id }}.jsonl"
+          git config user.name  'pilot-analysis-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add "$(dirname "$BUNDLE")/results-${{ github.run_id }}.jsonl"
+          git commit -q -m "triage test results"
+          git pull -q --rebase origin pilot-data || true
+          git push -q origin pilot-data
 
   analyze:
     if: ${{ inputs.triage_bundle == '' }}
@@ -109,9 +126,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Which repository holds the data
+        id: data
+        # scripts/pilot_config.py decides: bank text and member data are in
+        # the private repository since 2026-12-16
+        run: python3 -c "from scripts.pilot_config import DATA_REPO as R, PRIVATE_DATA as P;print(f'repo={R}\nprivate={int(P)}')" >> "$GITHUB_OUTPUT"
+
       - name: Checkout pilot-data
         uses: actions/checkout@v4
         with:
+          repository: ${{ steps.data.outputs.repo }}
+          token: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
           ref: pilot-data
           path: pilot-data
 

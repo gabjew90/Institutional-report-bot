@@ -48,9 +48,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Which repository holds the data
+        id: data
+        # scripts/pilot_config.py decides: bank text and member data are in
+        # the private repository since 2026-12-16
+        run: python3 -c "from scripts.pilot_config import DATA_REPO as R, PRIVATE_DATA as P;print(f'repo={R}\nprivate={int(P)}')" >> "$GITHUB_OUTPUT"
+
       - name: Checkout pilot-data
         uses: actions/checkout@v4
         with:
+          repository: ${{ steps.data.outputs.repo }}
+          token: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
           ref: pilot-data
           path: pilot-data
 
@@ -229,9 +237,8 @@ jobs:
           fin=$?
           set -e
           if [ "$fin" = "3" ]; then
-            # The editor found nothing worth an edition: the marker tells
-            # the pulse's gate to go light without waiting.
-            printf '{"date": "%s", "declined": true}\n' "$EDIT_STEM" > "$OUTDIR/$EDIT_STEM.skip.json"
+            # The editor found nothing worth an edition. The marker it left
+            # tells the pulse's gate to go light without waiting.
             echo "::notice::The editor wrote no edition for $EDIT_STEM."; exit 0
           fi
           [ "$fin" = "0" ] || exit "$fin"
@@ -299,3 +306,16 @@ jobs:
           git commit -m "pilot: ${EDIT_OUTDIR##*/} pulse $EDIT_STEM"
           git pull --rebase --quiet origin pilot-data || true
           git push origin pilot-data
+
+      # The pulse routine reads the finished edition from the public
+      # pulse-data branch. Only its text and the counts the pulse's gate
+      # checks go there. Also on a day with no edition: the skip marker.
+      - name: Publish the finished edition
+        if: ${{ success() && env.STRESS_LC != 'true' && steps.data.outputs.private == '1' }}
+        run: |
+          mkdir -p /tmp/pub
+          ARGS=()
+          while read -r f; do [ -n "$f" ] && ARGS+=("omnipulse/$f=/tmp/pub/$f"); done \
+            < <(python scripts/omnipulse_body.py public --src "$EDIT_OUTDIR" --date "$EDIT_STEM" --out /tmp/pub)
+          [ "${#ARGS[@]}" -gt 0 ] || { echo "no edition and no marker to publish"; exit 0; }
+          python scripts/pulse_push.py -m "omnipulse $EDIT_STEM" "${ARGS[@]}"

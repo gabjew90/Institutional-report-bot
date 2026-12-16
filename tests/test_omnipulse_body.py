@@ -88,8 +88,8 @@ def test_fetch_polls_until_the_file_lands_then_gives_up():
     def sleep(s):
         sleeps.append(s)
         if len(sleeps) == 2:        # the editor finishes during the wait
-            files["pilot/shadow/2026-09-28.clean.md"] = "# h"
-            files["pilot/shadow/2026-09-28.meta.json"] = "{}"
+            files[O.EDITION_DIR + "/2026-09-28.clean.md"] = "# h"
+            files[O.EDITION_DIR + "/2026-09-28.meta.json"] = "{}"
     got = O.fetch("2026-09-28", "t", wait_s=600, every_s=60, _sleep=sleep, _get=get)
     assert got == ("# h", {}) and len(sleeps) == 2
     assert O.fetch("2026-09-29", "t", wait_s=120, every_s=60,
@@ -136,7 +136,7 @@ def test_the_fetch_tries_without_the_token_first(monkeypatch):
         seen.append(token)
         return None if token else "# ok"      # a rejected token reads as 404
     monkeypatch.setattr(O, "_raw_get", raw)
-    assert O.fetch_text("pilot/shadow/x.clean.md", "inert-token") == "# ok"
+    assert O.fetch_text(O.EDITION_DIR + "/x.clean.md", "inert-token") == "# ok"
     assert seen == [""]
 
 

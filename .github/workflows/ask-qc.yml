@@ -53,6 +53,23 @@ jobs:
           ref: pulse-data
           path: pulse-data
 
+      - name: Which repository holds the data
+        id: data
+        # scripts/pilot_config.py decides: bank text and member data are in
+        # the private repository since 2026-12-16
+        run: python3 -c "from scripts.pilot_config import DATA_REPO as R, PRIVATE_DATA as P;print(f'repo={R}\nprivate={int(P)}')" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout member data
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.data.outputs.repo }}
+          token: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
+          ref: pulse-data
+          path: member-data
+          # the judge reads members' messages with every tool allowed: the
+          # token is handed to the commit step alone
+          persist-credentials: false
+
       - name: Resolve date and check the log exists
         id: date
         run: |
@@ -74,7 +91,7 @@ jobs:
           if [ "${{ github.event.inputs.phase }}" = "pulse" ]; then
             echo "phase=pulse — skipping the ask grade"
             echo "skip=true" >> "$GITHUB_OUTPUT"
-          elif [ ! -f "pulse-data/ask-logs/$QC_DATE.md" ]; then
+          elif [ ! -f "member-data/ask-logs/$QC_DATE.md" ]; then
             echo "no ask-log for $QC_DATE — nothing to grade"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
@@ -195,11 +212,15 @@ jobs:
             --model sonnet \
             --permission-mode bypassPermissions \
             --max-turns 80 \
-            2>&1 | tee qc_run.log
+            > qc_run.log 2>&1 || true
+          # Only the counts are printed. This log is public, and the judge's
+          # report quotes members (found 2026-12-16).
+          grep -oE 'QC RESULT: [0-9][0-9a-z/, ]*' qc_run.log | tail -1 || true
           # Tolerate markdown decoration: on 2026-09-05 the judge wrote
           # `**QC RESULT: ...**`, a complete grading was marked failed,
           # and the pulse phase was skipped behind it.
           grep -qE '^[*#> ]*QC RESULT:' qc_run.log || {
+            tail -40 qc_run.log > "member-data/ask-qc/$QC_DATE.run-failed.log"
             echo "::error::judge finished without the QC RESULT line — \
           treating as a failed run (an erroring gate is a failed gate)";
             exit 1; }
@@ -207,9 +228,9 @@ jobs:
       - name: Verify ask outputs exist
         if: steps.date.outputs.skip != 'true'
         run: |
-          test -f "pulse-data/ask-qc/$QC_DATE.claude.md" || {
+          test -f "member-data/ask-qc/$QC_DATE.claude.md" || {
             echo "::error::report file missing"; exit 1; }
-          test -f "pulse-data/ask-qc/findings-queue.md" || {
+          test -f "member-data/ask-qc/findings-queue.md" || {
             echo "::error::findings queue missing"; exit 1; }
 
       # !cancelled(): the two phases are independent, so a failed ask
@@ -230,7 +251,8 @@ jobs:
           # first pulse after a four-day gap (Thursday to Tuesday over
           # Labor Day), which is the shape that recurs after every long
           # weekend. Unused turns cost nothing.
-          claude -p "$(cat docs/superpowers/routines/pulse-qc-headless.md)"             --model sonnet             --permission-mode bypassPermissions             --max-turns 120             2>&1 | tee pulse_qc_run.log
+          claude -p "$(cat docs/superpowers/routines/pulse-qc-headless.md)"             --model sonnet             --permission-mode bypassPermissions             --max-turns 120             > pulse_qc_run.log 2>&1 || true
+          grep -oE 'PULSE QC RESULT: [0-9a-zA-Z][0-9a-zA-Z/,:=() -]*' pulse_qc_run.log | tail -1 | cut -c1-200 || true
           # Show the judge's tail on failure. The 2026-09-01 run died
           # on this grep and the log carried nothing about WHY, so the
           # cause had to be inferred. An unexplained gate failure is
@@ -244,9 +266,9 @@ jobs:
           — the whole review was discarded. Raise --max-turns.";
             else
               echo "::error::pulse judge finished without its result line \
-          — treating as a failed run. Its last output follows:";
+          — treating as a failed run. Its last output is in ask-qc/ in the data repository.";
             fi
-            tail -25 pulse_qc_run.log
+            tail -40 pulse_qc_run.log > "member-data/ask-qc/pulse-$QC_PULSE_TS.run-failed.log"
             exit 1
           fi
           test -f "pulse-data/pulse-output/qc-headless/$QC_PULSE_TS.md" || {
@@ -258,6 +280,28 @@ jobs:
       # pathspec (2026-08-29), then when the pulse judge missed its
       # result line (2026-09-01). The run still FAILS in both cases,
       # loudly; it just no longer costs the work that succeeded.
+      - name: Commit the /ask grades
+        if: always() && steps.data.outcome == 'success'
+        working-directory: member-data
+        env:
+          TOKEN: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
+          REPO: ${{ steps.data.outputs.repo }}
+        run: |
+          [ -d ask-qc ] || exit 0
+          git config user.name "ask-qc-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ask-qc/
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          git -c core.hooksPath=/dev/null commit -q -m "daily-qc: claude judge $QC_DATE"
+          for attempt in 1 2 3; do
+            git -c core.hooksPath=/dev/null pull --rebase --quiet "$URL" pulse-data || true
+            if git -c core.hooksPath=/dev/null push --quiet "$URL" HEAD:pulse-data; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push the /ask grades after 3 attempts"
+          exit 1
+
       - name: Commit to pulse-data
         if: always()
         working-directory: pulse-data
@@ -269,7 +313,6 @@ jobs:
           # and an unconditional git add on a missing pathspec is
           # FATAL — the first Saturday run discarded a perfectly good
           # ask-phase grading over it (2026-08-29).
-          git add ask-qc/
           if [ -d pulse-output/qc-headless ]; then
             git add pulse-output/qc-headless/
           fi

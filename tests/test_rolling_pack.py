@@ -337,7 +337,7 @@ def test_a_morning_without_an_upload_uses_the_backlog_or_goes_light(tmp_path, mo
 
 
 def test_a_day_the_editor_skipped_is_not_waited_for():
-    files = {f"pilot/shadow/{TUE}.skip.json": "{}"}
+    files = {f"{O.EDITION_DIR}/{TUE}.skip.json": "{}"}
     slept = []
     assert O.fetch(TUE, "", wait_s=600, _sleep=slept.append, _get=lambda p, t: files.get(p)) is None
     assert slept == [] and "nothing to write" in O.LAST_FETCH_REASON

@@ -82,7 +82,12 @@ def main() -> int:
         raw = fh.read()
     why = declined(raw)
     if why is not None:
-        print(f"DECLINED: {why}")
+        # the reason stays in the record: this run's log is public
+        stem = os.path.basename(a.out).removesuffix(".md")
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        with open(a.out.removesuffix(".md") + ".skip.json", "w", encoding="utf-8") as fh:
+            json.dump({"date": stem, "declined": True, "why": why}, fh)
+        print("DECLINED")
         return EXIT_DECLINED
     md = extract_markdown(raw)
     ver = None

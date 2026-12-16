@@ -737,7 +737,7 @@ def main(argv: list[str]) -> int:
         try:
             rec = finalize(a.raw, a.text, a.meta, a.out, a.model)
         except Exception as e:
-            print(f"finalize failed: {e}", file=sys.stderr)
+            print(f"finalize failed: {type(e).__name__}", file=sys.stderr)   # a public log
             return 1
         ac = rec["analysis"].get("anchor_check") or {}
         print(f"ok {rec['pdf_file_id']}: {len(rec['analysis'].get('key_insights') or [])} insights, "

@@ -66,8 +66,8 @@ fi
 
 # Every failure path records an attempt. After MAX_READ_ATTEMPTS
 # (pilot_config) the document leaves the unread list (2026-09-05).
-fail () {  # reason
-  echo "::warning::$1 for $ID"
+fail () {  # reason: kept in the record, never printed (this log is public, 2026-12-16)
+  echo "::warning::reader failed for $ID, reason in read-failures/"
   [ "$DRY" = "1" ] && exit 3
   note () {
     out=$(python scripts/pilot_read_failure.py --root "$ROOT" --id "$ID" --date "$DATE" --reason "$1") || true
@@ -119,9 +119,11 @@ if ! python scripts/pilot_finalize_read.py \
     --raw "$WORK/reader_out.txt" --out "$OUT" \
     --source "$TEXT" --tier "$TIER" --model "$MODEL" \
     --prompt "$READER_PROMPT"; then
-  # stdout too: the CLI reports usage limits, auth and max-turns there (2026-09-04).
-  echo "reader stdout head:"; head -c 300 "$WORK/reader_out.txt" || true; echo
-  tail -3 "$WORK/reader_err.txt" || true
+  # The CLI's own errors (usage limit, auth, max turns) come on stdout. Say
+  # which kind it was: the text itself can be the document's.
+  for kind in "usage limit" "weekly limit" "rate limit" "max turns" "authentication" "API Error"; do
+    grep -qi "$kind" "$WORK/reader_out.txt" "$WORK/reader_err.txt" 2>/dev/null && echo "cause: $kind"
+  done
   fail "reader: $(head -c 120 "$WORK/reader_out.txt" | tr '\n' ' ')"
 fi
 
