@@ -207,25 +207,6 @@ def test_probe_diagnostics_and_forcing():
     _ok("probe: search-first forcing + outcome-diagnostic stamps")
 
 
-def test_qc_parser_tolerates_meta_line():
-    from ask_qc.parser import parse_ask_log
-    txt = (
-        "# /ask interactions — 2026-07-09\n\n"
-        "## 2026-07-09 14:00:00 UTC\n\n"
-        "**Asker:** SV (`sv77788`) in #stonks\n\n"
-        "**Route:** `WEB/FACT` · grounded ✅ (2 sources) · guards: —\n\n"
-        "**Q:** is warsh speaking today\n\n"
-        "**A:**\n\n"
-        "No, the Fed dropped the June minutes at 2 PM ET.\n\n"
-        "---\n\n"
-    )
-    got = parse_ask_log(txt)
-    assert len(got) == 1, f"parser must survive the Route line: {got}"
-    assert got[0].question == "is warsh speaking today"
-    assert "minutes" in got[0].answer
-    _ok("QC parser: Route stamp line doesn't break parsing")
-
-
 if __name__ == "__main__":
     print("=== /ask FACT-register + bare-probe + audit-stamp smoke ===")
     test_mockery_detector_fires_on_the_warsh_shapes()
@@ -236,5 +217,4 @@ if __name__ == "__main__":
     test_ask_log_meta_stamp()
     test_question_only_filter_rung()
     test_probe_diagnostics_and_forcing()
-    test_qc_parser_tolerates_meta_line()
     print("\nALL FACT-REGISTER SMOKE TESTS PASS")

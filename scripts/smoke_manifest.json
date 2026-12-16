@@ -83,42 +83,6 @@
   "tier": "fast",
   "baseline_seconds": 7
  },
- "smoke_ask_qc_aggregator": {
-  "tier": "fast",
-  "baseline_seconds": 1
- },
- "smoke_ask_qc_blocked": {
-  "tier": "fast",
-  "baseline_seconds": 6
- },
- "smoke_ask_qc_end_to_end": {
-  "tier": "fast",
-  "baseline_seconds": 7
- },
- "smoke_ask_qc_grader": {
-  "tier": "fast",
-  "baseline_seconds": 6
- },
- "smoke_ask_qc_infra_bucket": {
-  "tier": "fast",
-  "baseline_seconds": 7
- },
- "smoke_ask_qc_judge_prompt": {
-  "tier": "fast",
-  "baseline_seconds": 1
- },
- "smoke_ask_qc_models": {
-  "tier": "fast",
-  "baseline_seconds": 1
- },
- "smoke_ask_qc_parser": {
-  "tier": "fast",
-  "baseline_seconds": 1
- },
- "smoke_ask_qc_scheduler_wired": {
-  "tier": "fast",
-  "baseline_seconds": 11
- },
  "smoke_ask_rank_trajectory": {
   "tier": "fast",
   "baseline_seconds": 6

@@ -74,9 +74,9 @@ def test_the_daily_review_reads_and_writes_the_working_files_where_they_are():
 def test_no_writer_of_member_or_bank_files_goes_round_the_client():
     """Everything on the worker that names one of these folders writes with the client."""
     jobs = Path("scheduler/jobs.py").read_text(encoding="utf-8")
-    for folder in ("ask-logs", "ask-qc", "profile-snapshots"):
+    for folder in ("ask-logs", "profile-snapshots"):
         assert re.search(rf'path=f?"{folder}/', jobs)
-    assert jobs.count("gh_client.put_file(") == 3
+    assert jobs.count("gh_client.put_file(") == 2
 
 
 # ------------------------------------------------------------------ the jobs
