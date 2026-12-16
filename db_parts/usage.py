@@ -22,6 +22,15 @@ def record_gemini_call(*, caller: str, model: str, input_tokens: int = 0,
     return int(cur.lastrowid)
 
 
+def gemini_tokens_today(callers: tuple[str, ...]) -> int:
+    """Input and output tokens of these callers since UTC midnight."""
+    marks = ",".join("?" * len(callers))
+    row = _db.get_connection().execute(
+        f"""SELECT COALESCE(SUM(input_tokens + output_tokens), 0) FROM gemini_calls
+            WHERE called_at >= date('now') AND caller IN ({marks})""", tuple(callers)).fetchone()
+    return int(row[0])
+
+
 def gemini_spend(days: int = 7) -> list[dict]:
     """Per caller over the last `days`: calls, tokens and estimated USD
     (priced per model and day, see usage_ledger.PRICES_PER_M and

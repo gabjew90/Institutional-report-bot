@@ -46,22 +46,23 @@ usage from `usage_metadata`.
 
 STATE
 =====
-Counter resets at UTC midnight. **PROCESS-MEMORY ONLY** (docstring
-corrected 2026-08-20 — it previously claimed DB persistence that was
-never implemented): a worker restart mid-day resets the counter to
-zero, and a separately-spawned process gets its own fresh budget.
-Only hard-stop rejections are written to `pipeline_events`, as an
-audit trail, not as shared state. Treat this as a soft cap against
-runaway single-process loops, NOT a durable daily spend ceiling —
-the real ceiling is the spend cap at ai.studio/spend.
+Counter resets at UTC midnight. **It starts from the day's spend on
+record** (2026-12-16): every Gemini call is already a row in `gemini_calls`
+(ai_analysis/usage_ledger.py), so a process that starts mid-day adds up the
+rows of its pool's callers. Until then a restart began at zero. The batch
+process replaces itself every 21 minutes on a heavy day, so a 4M cap let
+10.9M through on 2026-11-02 and refused 323 notes on a day without restarts.
+Two processes spending at once each see the other's spend only as of their
+own start: the hard ceiling is the spend cap at ai.studio/spend.
 
 The budget is configurable via env var `GEMINI_DAILY_TOKEN_BUDGET`
-(default: 4_000_000 tokens — ~$1.60/day at Flash Lite input prices,
-generous enough for normal operation while still blocking a 400-page
-PDF runaway).
+(default: 12_000_000 tokens, about $5). It is sized on the record: the days
+Gemini did all the deep analysis took up to 10.9M ($4.34). A lower cap that
+counts properly would hold research back on a day Claude is out. Notes over
+it wait, and go on by themselves after UTC midnight.
 
 POOLS (2026-10-27). /ask has its own pool, `get_budget("ask")`, sized by
-`GEMINI_ASK_DAILY_TOKEN_BUDGET` (same 4M default). Until then PDF analysis
+`GEMINI_ASK_DAILY_TOKEN_BUDGET` (default 4M). Until then PDF analysis
 and /ask shared one counter: Dropbox delivered a week of backlog (1,270
 PDFs) at once, PDF triage and deep analysis used the whole 4M by 1:06 PM
 PT, and every /ask after that was refused until UTC midnight. A pool's
@@ -91,6 +92,19 @@ class BudgetExceeded(Exception):
     """Raised when reserving tokens would exceed the daily budget."""
 
 
+def _spent_today(callers: tuple[str, ...]) -> int:
+    """Tokens these callers used since UTC midnight, from the ledger. 0 when
+    it cannot be read: a cap that starts low is better than no analysis."""
+    if not callers:
+        return 0
+    try:
+        import db
+        return db.gemini_tokens_today(callers)
+    except Exception as e:
+        log.warning(f"token budget: today's spend not read, starting at zero: {e}")
+        return 0
+
+
 class TokenBudget:
     """Process-wide daily token counter.
 
@@ -98,10 +112,10 @@ class TokenBudget:
     (Gemini calls are async and don't fire at >10/sec from one process).
     """
 
-    DEFAULT_BUDGET = 4_000_000  # tokens/day (~$1.60 at Flash Lite input)
+    DEFAULT_BUDGET = 12_000_000  # tokens/day for PDF analysis, see STATE above
 
-    def __init__(self, daily_budget: int | None = None,
-                 env_var: str = "GEMINI_DAILY_TOKEN_BUDGET"):
+    def __init__(self, daily_budget: int | None = None, env_var: str = "GEMINI_DAILY_TOKEN_BUDGET",
+                 callers: tuple[str, ...] = (), default: int = DEFAULT_BUDGET):
         env_budget = os.environ.get(env_var)
         if daily_budget is None:
             if env_budget:
@@ -110,19 +124,18 @@ class TokenBudget:
                 except ValueError:
                     log.warning(
                         f"Invalid {env_var}={env_budget!r}; "
-                        f"falling back to {self.DEFAULT_BUDGET}"
+                        f"falling back to {default}"
                     )
-                    daily_budget = self.DEFAULT_BUDGET
+                    daily_budget = default
             else:
-                daily_budget = self.DEFAULT_BUDGET
+                daily_budget = default
         self._daily_budget = int(daily_budget)
         self._lock = threading.Lock()
         # Tuple of (UTC date string, reserved_so_far, recorded_actual).
         # When the date rolls over, reset both counters.
         today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         self._state_date = today
-        self._reserved = 0
-        self._actual = 0
+        self._reserved = self._actual = _spent_today(callers)
 
     def _rollover_if_needed(self) -> None:
         """Reset counters at UTC midnight. Caller MUST hold `_lock`."""
@@ -274,6 +287,9 @@ class TokenBudget:
 
 # One instance per pool; every caller of a pool in the process shares it.
 _POOL_ENV = {"default": "GEMINI_DAILY_TOKEN_BUDGET", "ask": "GEMINI_ASK_DAILY_TOKEN_BUDGET"}
+# The ledger callers whose calls each pool reserves for.
+_POOL_CALLERS = {"default": ("pdf_deep",), "ask": ("ask",)}
+_POOL_DEFAULT = {"default": TokenBudget.DEFAULT_BUDGET, "ask": 4_000_000}    # /ask peaks near 2M
 _pools: dict[str, TokenBudget] = {}
 _singleton_lock = threading.Lock()
 
@@ -287,7 +303,8 @@ def get_budget(pool: str = "default") -> TokenBudget:
         with _singleton_lock:
             b = _pools.get(pool)
             if b is None:
-                b = _pools[pool] = TokenBudget(env_var=_POOL_ENV[pool])
+                b = _pools[pool] = TokenBudget(env_var=_POOL_ENV[pool], callers=_POOL_CALLERS[pool],
+                                                default=_POOL_DEFAULT[pool])
     return b
 
 

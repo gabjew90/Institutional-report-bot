@@ -924,3 +924,36 @@ def test_reanalyze_never_hands_a_note_over_for_triage(tmp_path, triage_on, monke
         {"id": pid, "file_name": "tr-re.pdf", "local_path": str(local),
          "dropbox_path": "/Current/UBS/re.pdf"}, use_claude_lane=False))
     assert out.priority == "low"
+
+
+def test_a_record_that_comes_late_is_taken_and_gemini_is_not_paid(tmp_path, triage_on, fake_gh):
+    """2026-12-16: most of 377 notes queued for Gemini had a record by then."""
+    low, _ = _hand_untriaged(tmp_path, "late-low.pdf")
+    refused, _ = _hand_untriaged(tmp_path, "late-refused.pdf")
+    absent, _ = _hand_untriaged(tmp_path, "late-absent.pdf")
+    db.get_connection().execute(
+        "UPDATE bridge_ingestion_state SET committed_at = datetime('now','-3 hours')")
+    db.get_connection().commit()
+    assert L.pull()["to_gemini"] == 3                       # nobody answered in time
+    for pid in (low, refused):
+        fake_gh.files[L.triage_path(pid, DAY)] = _triage_record(pid, "low")
+    db.get_connection().execute("UPDATE bridge_ingestion_state SET fallback_reason = 'lane triage invalid: x' "
+                                "WHERE pdf_file_id = ?", (refused,))
+    db.get_connection().commit()
+    for _ in range(2):                                       # and it settles: no row goes round and round
+        L.pull()
+        state = {p: db.get_bridge_state(p)["status"] for p in (low, refused, absent)}
+        assert state == {low: "completed", refused: "fallback_to_gemini", absent: "fallback_to_gemini"}
+
+
+def test_a_late_triage_without_its_analysis_leaves_only_the_analysis_to_gemini(tmp_path, triage_on, fake_gh):
+    pid, _ = _hand_untriaged(tmp_path, "late-high.pdf")
+    db.get_connection().execute(
+        "UPDATE bridge_ingestion_state SET committed_at = datetime('now','-3 hours')")
+    db.get_connection().commit()
+    L.pull()
+    fake_gh.files[L.triage_path(pid, DAY)] = _triage_record(pid, "high")
+    for _ in range(3):
+        L.pull()
+        row = db.get_bridge_state(pid)
+        assert row["status"] == "fallback_to_gemini" and json.loads(row["triage_json"])["priority"] == "high"

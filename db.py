@@ -1977,5 +1977,6 @@ from db_parts.summaries import (  # noqa: E402,F401
 )
 from db_parts.usage import (  # noqa: E402,F401
     gemini_spend,
+    gemini_tokens_today,
     record_gemini_call,
 )

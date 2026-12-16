@@ -578,6 +578,35 @@ def _given_up(path: str, max_attempts: int) -> bool:
         return False
 
 
+# Why a row is on Gemini's list though nothing was wrong with it.
+_LATE = ("no lane record after", "pre-pulse sweep")
+
+
+def _take_back_late() -> int:
+    """Rows that were sent to Gemini for lateness and whose record has come
+    since go back to the lane's list, where the pull takes them. On
+    2026-12-16 most of 377 notes queued for Gemini had a record by then. A row
+    that was refused for its content has another reason and stays."""
+    from github_bridge import client as gh
+    from scripts.pilot_analyze import TRIAGE
+    branch, root, analyses, _f, _m = _pilot()
+    by_date: dict[str, list[dict]] = defaultdict(list)
+    for r in db.get_lane_rows("fallback_to_gemini", _prefix(), limit=LANE_ROWS):
+        if str(r.get("fallback_reason") or "").startswith(_LATE):
+            by_date[_date_of(r["bridge_filename"])].append(r)
+    back = 0
+    for date, rows in by_date.items():
+        names = {kind: {it.get("name") for it in gh.list_dir(f"{root}/{kind}/{date}", ref=branch)}
+                 for kind in (analyses, TRIAGE)}
+        for r in rows:
+            name = f"{int(r['pdf_file_id'])}.json"
+            if name in names[TRIAGE if _untriaged(r) else analyses]:
+                back += db.move_bridge_row(r["pdf_file_id"], "fallback_to_gemini", "committed")
+    if back:
+        log.info(f"claude lane: {back} late record(s) taken back from Gemini's list")
+    return back
+
+
 def pull(now: datetime | None = None) -> dict:
     """One tick: ingest arrived records, route given-up and overdue
     documents to Gemini. Blocking (GitHub API); run it in a thread."""
@@ -587,6 +616,7 @@ def pull(now: datetime | None = None) -> dict:
     from github_bridge import client as gh
     branch, root, analyses, failures, max_attempts = _pilot()
     now = now or datetime.now(timezone.utc)
+    _take_back_late()
     # Every note of a day can be waiting at once now that triage is the
     # lane's too: the largest day on record is 792 notes.
     rows = db.get_lane_rows("committed", _prefix(), limit=LANE_ROWS)

@@ -90,6 +90,10 @@ async def process_single_pdf(pdf_data: dict, use_claude_lane: bool = True) -> Pd
                 # fallback. The local PDF stays for that.
                 return None
 
+        from ai_analysis.token_budget import BudgetExceeded, get_budget
+        if get_budget().exhausted():
+            raise BudgetExceeded("daily Gemini token budget spent")      # back in the queue, no retry used
+
         # Step 2: Triage with Gemini (folder_path lets it identify source reliably)
         triage = await triage_pdf(file_name, full_text, folder_path=folder_path)
         db.update_pdf_priority(pdf_id, triage.priority)
@@ -232,9 +236,12 @@ async def process_pending_queue() -> list[PdfAnalysis]:
         log.error(f"Stale-PROCESSING reaper failed: {e}", exc_info=True)
 
     # Nothing starts while the PDF budget is spent: triage spends tokens
-    # before the deep-analysis reservation would refuse (2026-10-27).
+    # before the deep-analysis reservation would refuse (2026-10-27). Claude's
+    # lane needs none of it, so with the lane on notes are still handed over
+    # (2026-12-16), and one it does not take waits before any Gemini call.
     from ai_analysis.token_budget import get_budget
-    if get_budget().exhausted():
+    from github_bridge import claude_lane
+    if get_budget().exhausted() and not claude_lane.triage_enabled():
         log.info("Processing queue: daily Gemini token budget spent; waiting for the UTC reset")
         return []
 

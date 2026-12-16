@@ -117,10 +117,8 @@ def test_retry_reserves_budget():
 def test_budget_docstring_honest():
     import ai_analysis.token_budget as tb
     doc = tb.__doc__ or ""
-    assert "PROCESS-MEMORY ONLY" in doc
-    assert "Persists in DB via" not in doc.replace(
-        "previously claimed DB persistence", "")
-    _ok("token_budget: docstring no longer claims DB persistence")
+    assert "starts from the day's spend on" in doc and callable(tb._spent_today)
+    _ok("token_budget: the docstring and the code agree on where the count starts")
 
 
 def test_rate_limiter_rechecks_window():
