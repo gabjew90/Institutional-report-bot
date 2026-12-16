@@ -1,0 +1,3464 @@
+ 
+As we turn our focus to 2027, we publish our annual outlook by framing what we see 
+as the 10 most important industry themes for US-based Internet companies over the 
+coming ~12-18 months. Exiting 2026, we see our coverage universe at an interesting 
+inflection point. Investor focus has narrowed to only a handful of names, measured 
+against potential outcomes for the AI economy (frontier vs open source/weight 
+models; supply vs demand compute imbalances; overall industry pricing; & visibility 
+into capex levels and ROIC). In addition, the industry is facing a series of debates 
+about the role of agentic AI, including adoption rates (small today but growing), 
+horizontal vs vertical agentic behavior and the potential impact on traditional paths 
+of consumer engagement and marketing efficacy (digital advertising funnels and 
+mobile app adoption). In many ways, we see parallels to the 2008-2013 time frame, 
+when the industry underwent a technology shift from desktop to mobile computing. 
+A concentration of industry debates around these themes has crowded out investor 
+focus on much else across the last 6-12 months and, absent more clarity in either a 
+positive or negative direction, we expect this narrow focus to largely continue in the 
+coming 12 months.  
+To that point, while the secular growth opportunities across our coverage remain 
+very solid (relative to global GDP growth), we believe investor debates have 
+increasingly centered on the relationship between the magnitude and duration of 
+investment cycles, the visibility into incremental revenue and returns on invested 
+capital, and the potential for AI-driven disruption across established Internet 
+business models. 
+Reflective of these debates, we have organized our 2027 thematic work around 
+several key areas: 
+The AI investment cycle, return on capital and balance between growth, 
+operating margins and capital returns (Theme #1). 
+As the largest tech platforms continue to deploy unprecedented levels of capital 
+n
+ 
+ 
+Eric Sheridan 
++1(917)343-8683 | 
+eric.sheridan@gs.com 
+Goldman Sachs & Co. LLC 
+Alex Vegliante, CFA 
++1(212)934-1878 | 
+alex.vegliante@gs.com 
+Goldman Sachs & Co. LLC 
+Julia Fein-Ashley 
++1(212)902-5070 | julia.fein-
+ashley@gs.com 
+Goldman Sachs & Co. LLC 
+Aarshiya Sachdeva 
++1(212)855-6184 | 
+aarshiya.sachdeva@gs.com 
+Goldman Sachs & Co. LLC 
+Achal Gupta 
++1(332)245-7973 | achal.gupta@gs.com 
+Goldman Sachs India SPL 
+Emma Huang 
++1(212)902-7229 | 
+emma.huang@gs.com 
+Goldman Sachs & Co. LLC 
+Sarah Boulos 
++1(212)357-4205 | 
+sarah.boulos@gs.com 
+Goldman Sachs & Co. LLC 
+Isabel Gomez 
++1(212)357-1213 | 
+isabel.gomez@gs.com 
+Goldman Sachs & Co. LLC
+14 December 2026 | 12:31AM EST
+ 
+Goldman Sachs does and seeks to do business with companies covered in its research reports. As a result, investors 
+should be aware that the firm may have a conflict of interest that could affect the objectivity of this report. 
+Investors should consider this report as only a single factor in making their investment decision. For Reg AC 
+certification and other important disclosures, see the Disclosure Appendix, or go to 
+www.gs.com/research/hedge.html. Analysts employed by non-US affiliates are not registered/qualified as research 
+analysts with FINRA in the U.S. 
+Equity Research
+AMERICAS: TECHNOLOGY: INTERNET & INTERACTIVE ENTERTAINMENT 
+10 Industry Themes for 2027 & Focus Stocks Going Forward
+ 
+ 
+
+10 Themes for 2027 - Summary 
+ 6 
+Theme #1: The AI Capex & ROIC Equation: Sizing Required Returns, Custom Silicon & Hyperscaler Margin 
+Defense
+ 9 
+Theme #2: Agentic Commerce & Universal Transaction Protocols
+ 12 
+Theme #3: Digital Advertising Evolution: AI Automation of Creative, Placement & Measurement
+ 16 
+Theme #4: Local Commerce & Hyperlocal Logistics: The Battle for Non-Restaurant Delivery & Online Grocery 
+TAM 
+ 20 
+Theme #5: Autonomous Mobility: Scaling Commercial Robotaxis & Hybrid Fleet Monetization 
+ 23 
+Theme #6: How Will Local Experiences Expand the Online Travel Opportunity? 
+ 26 
+Theme #7: The (R)evolution of Interactive Entertainment: Synthetic Content Proliferation vs. High-Moat Live 
+Experiences 
+ 29 
+Theme #8: Spatial Computing, Smart Glasses & Wellness Wearables: The Rise of Ambient AI Hardware 
+ 32 
+Theme #9: Physical AI & World Models: Compute Acceleration (AWS/GCP), Frontier Model Dynamics & AMZN 
+Margin Upside 
+ 36 
+Theme #10: Enterprise AI Adoption, Labor Market Realignment & Operating Margin Optimization 
+(Productivity to Growth) 
+ 39 
+Valuation/Risks
+ 42 
+Disclosure Appendix
+ 45 
+14 December 2026
+ 2
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+Table of Contents 
+ 
+ 
+
+toward AI infrastructure, investor attention is increasingly shifting from the 
+magnitude of spending and near-term demand signals toward the timing, durability, 
+and ultimate return profile of these investments. We expect 2027 to mark an 
+important period in which investors increasingly evaluate the relationship between 
+capital deployed and the revenue and profitability generated from that investment.  
+We point to accelerating cloud revenues, expanding customer backlogs and 
+n
+continued compute supply constraints for the hyperscalers/CSPs as supportive of 
+the underlying demand environment. That said, we recognize that several debates 
+remain unresolved: medium/long term capital intensity, 3-5 year forward 
+infrastructure monetization, custom silicon economics, competition with current 
+frontier model partners, the potential need for additional external capital (and the 
+resultant cost of that capital), etc. 
+Given these dynamics (elevated infrastructure spending, rising depreciation 
+n
+expenses and a volatile global macroeconomic environment), we expect investors to 
+increasingly differentiate between companies capable of translating AI adoption into 
+incremental revenue growth and operating efficiencies and those where investment 
+requirements continue to outpace visible monetization opportunities. We believe 
+the ability to demonstrate sustained operating leverage, disciplined capital 
+allocation and a credible path toward stronger free cash flow generation will remain 
+central to equity performance. 
+The evolution of consumer computing and digital advertising through agentic AI 
+(Themes #2-3). 
+While early days in terms on consumer adoption and consumer purchasing volumes, 
+n
+we see the emergence of agentic workflows, AI-enabled commerce and increasingly 
+sophisticated consumer applications as potentially reshaping the way users discover 
+information, engage with content, and transact across the Internet. 
+At the same time, adoption and scaling of consumer/agentic AI remain capped by 
+n
+high cost of compute (relative to near-term monetization), broad hesitation by 
+consumers to share critical personal and application data and a lack of fully scaled 
+integrations between agentic platforms and end supply (industries and/or 
+marketplaces). 
+The key investor debate, in our view, will increasingly center on where economic 
+n
+value accrues across the consumer funnel, particularly as horizontal AI platforms 
+compete with established marketplaces, advertising networks and consumer 
+applications for control of user intent, distribution and monetization. 
+Overall, we see agentic commerce and AI-enabled advertising as two of the most 
+n
+important emerging opportunities — with the potential to reshape consumer 
+discovery, transaction execution, and advertising effectiveness — and believe 
+companies with scaled distribution, proprietary data, established consumer 
+relationships, and integrated monetization capabilities remain particularly well 
+positioned. 
+Strong secular growth opportunities across local commerce, mobility and travel 
+(Themes #4-6). 
+14 December 2026
+  3
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+We see solid opportunities for Internet platforms to capture incremental consumer 
+n
+spending through the continued migration of offline activities toward digital 
+channels. 
+Within local commerce, we expect expanding product selection, faster fulfillment, 
+n
+improving affordability, and broader subscription ecosystems to support increased 
+consumer engagement and transaction frequency. 
+Within mobility, we see the commercialization of autonomous vehicles as a 
+n
+multi-year opportunity, with hybrid networks and strategic partnerships likely to 
+shape industry economics during the transition. 
+In online travel, we highlight the growing opportunity in local experiences, where 
+n
+relatively low online penetration and fragmented supply create opportunities for 
+scaled platforms to expand consumer relationships and capture incremental wallet 
+share. 
+The evolution of content creation, distribution and consumer computing form 
+factors (Themes #7-8). 
+We believe the proliferation of generative AI tools will continue to lower barriers to 
+n
+content creation across video, audio, and interactive entertainment, potentially 
+increasing the importance of differentiated intellectual property, live experiences, 
+scaled distribution, and consumer discovery capabilities. 
+In parallel, we see the continued development of spatial computing, smart glasses, 
+n
+and health/wellness wearables as representing a longer-duration opportunity to 
+reshape consumer engagement beyond the smartphone. 
+While meaningful mainstream adoption will likely require further improvements in 
+n
+hardware economics, software ecosystems, and consumer utility, we believe AI 
+increasingly represents a critical enabling technology for the next generation of 
+computing interfaces. 
+The emergence of physical AI and the opportunity for structural operating 
+efficiencies in the physical world (Theme #9). 
+We see physical AI and world models as potentially representing an incremental 
+n
+source of compute demand beyond traditional generative AI and agentic workloads. 
+Within our coverage, we highlight the potential for cloud infrastructure providers to 
+n
+benefit from increasingly compute-intensive physical simulations, robotics, and 
+autonomous systems. 
+We also see opportunities for AI-enabled automation to drive meaningful 
+n
+productivity improvements across physical operations, particularly within logistics 
+and fulfillment networks, creating the potential for structural operating margin 
+expansion over time. 
+The transition from AI-driven productivity improvements toward sustainable 
+revenue growth and operating leverage (Theme #10). 
+As enterprise AI adoption continues to broaden, we expect companies to 
+n
+increasingly move beyond isolated productivity initiatives toward more fundamental 
+14 December 2026
+  4
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+changes in product development, organizational structures, and operating models. 
+While the near-term benefits of AI adoption are likely to remain most visible in 
+n
+software engineering, customer support, and administrative functions, we see 
+longer-term opportunities for companies to leverage AI to accelerate innovation, 
+expand addressable markets and improve monetization. 
+We believe the balance between incremental AI compute costs, labor productivity 
+n
+and the reinvestment of efficiency gains will be a central determinant of operating 
+margin trajectories in the coming years. 
+Against the backdrop of the themes discussed in this report, we highlight a collection of 
+companies where we believe the combination of secular revenue growth opportunities, 
+differentiated competitive positioning and potential for improving profitability creates 
+attractive longer-term investment setups. Among our large cap universe (defined as 
+$50b+ of market capitalization), we would highlight the following Buy rated stocks in 
+order of their relative upside/downside skew (based on our base case fundamental work 
+and flexed operating and valuation assumptions in each scenario from current pricing 
+levels): UBER, SPCX, AMZN, GOOGL, ANT, NFLX, META, and SPOT. Among these ideas, 
+the most contrarian positions that we currently hold are being constructive on GOOGL 
+(overweighting the scaled AI leadership relative to current investor concerns about 
+search), UBER (our view that AV scaling and economic impact is a longer duration 
+dynamic than current investor expectations and that UBER will play a greater role in that 
+landscape than current investor assumptions) and NFLX (we see sustained double-digit 
+topline growth and margin expansion alongside capital returns with the potential for 
+investor sentiment to shift quickly if content fortunes reverse in 2027).
+14 December 2026
+  5
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+10 Themes for 2027 - Summary  
+ 
+ 
+ 
+ 
+Exhibit 1: US Internet: 10 Themes for 2027 - Summary 
+#
+Theme
+Most Exposed
+1
+The AI Capex & ROIC Equation: Sizing Required Returns, Custom Silicon & Hyperscaler Margin Defense
+AMZN, GOOGL, META, SPCX
+2
+Agentic Commerce & Universal Transaction Protocols
+AMZN, GOOGL, META, Advertising Platforms & Marketplace Aggregators
+3
+Digital Advertising Evolution: AI Automation of Creative, Placement & Closed Loop Measurement
+GOOGL, AMZN, META, APP, U, RDDT, PINS, SNAP, LFTO
+4
+Local Commerce & Hyperlocal Logistics: The Battle for Non-Restaurant Delivery & Online Grocery TAM 
+AMZN, UBER, DASH, CART, LYFT
+5
+Autonomous Mobility: Scaling Commercial Robotaxis & Hybrid Fleet Monetization
+UBER, LYFT, GOOGL
+6
+How Will Local Experiences Expand the Online Travel Opportunity?
+BKNG, ABNB, EXPE, YOU, TRIP
+7
+The (R)evolution of Interactive Entertainment: Synethetic Content Proliferation vs. High-Moat Live Experiences
+AMZN, NFLX, SPOT, TTWO, RBLX, U, DKNG
+8
+Spatial Computing, Smart Glasses & Wellness Wearables: The Rise of Ambient AI Hardware
+META, GOOGL, AMZN, NFLX, SNAP, RBLX, TTWO, U, DKNG, PTON
+9
+Physical AI & World Models: Compute Acceleration (AWS/GCP), Frontier Model Dynamics & AMZN Margin Upside
+AMZN, GOOGL
+10
+Enterprise AI Adoption, Labor Market Realignment & Operating Margin Optimization (Productivity to Growth)
+Majority of coverage universe
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+ 
+Goldman Sachs
+Americas: Technology: Internet & 
+ 
+ 
+
+ 
+ 
+Exhibit 2: Risk/Reward Matrix - Large & Mega-Cap 
+Stocks >$10bn market cap in US Internet coverage 
+GOOGL
+AMZN
+META
+SPCX
+APP
+U
+BSP
+RDDT
+PINS
+BKNG
+ABNB
+EXPE
+UBER
+NFLX
+SPOT
+W
+CHWY
+TTWO
+RBLX
+ANT
+1.0x
+2.0x
+3.0x
+4.0x
+5.0x
+-60%
+-40%
+-20%
+0%
+20%
+40%
+60%
+80%
+100%
+ 
+As of 12/10/2026. Upside/downside skew represents the upside valuation scenario / downside valuation scenario of selected companies. Our price targets are 12-month 
+timeframes. 
+ 
+Source: FactSet, Goldman Sachs Global Investment Research
+14 December 2026
+ 
+Goldman Sachs
+Americas: Technology: Internet & 
+ 
+ 
+
+ 
+Exhibit 3: Risk/Reward Matrix - SMID Cap  
+Stocks <$10bn market cap in US Internet Coverage 
+SNAP
+LIFE
+LFTO
+IBTA
+OPRA
+YELP
+MAX
+NXDR
+YOU
+TRIP
+LYFT
+LIME
+ETSY
+PTRN
+DKNG
+GENI
+SRAD
+MTCH
+DUOL
+COUR
+XMTR
+PPLI
+PTON
+UPWK
+GDRX
+FVRR
+ZIP
+GRND
+1.5x
+2.0x
+2.5x
+3.0x
+3.5x
+4.0x
+-60%
+-10%
+40%
+90%
+140%
+ 
+As of 12/10/2026. Upside/downside skew represents the upside valuation scenario / downside valuation scenario of selected companies. Excludes PLTK (10), ANGI (7.7), STUB 
+(6.3), GRPN (4.7) & WBTN (2.5) 
+ 
+Source: FactSet, Goldman Sachs Global Investment Research
+14 December 2026
+ 
+Goldman Sachs
+Americas: Technology: Internet & 
+ 
+ 
+
+Theme #1: The AI Capex & ROIC Equation: Sizing Required Returns, Custom Silicon & Hyperscaler 
+Margin Defense 
+ 
+ 
+Most Exposed: AMZN, GOOGL, META, SPCX 
+ 
+Against rising compute needs, US hyperscaler investments into AI capex remain 
+elevated given the ongoing build-out phase. In our view, these investments are being 
+made against a combination of: a) real-time demand signals (given the current 
+supply/demand imbalance); & b) multi-year compute needs of key customers. 
+Specifically, across the three major US-based public cloud companies (AWS [AMZN], 
+Azure [MSFT, covered by Gabriela Borges], and Google Cloud [GOOGL]), growing 
+enterprise demand for both AI training and inference workloads has driven a notable 
+uptick in reported revenues and backlog commitment, with capacity constraints limiting 
+the ability to serve AI-related demand — a trend that we expect to persist into 2027.  
+To support growing demand, AI infrastructure investments have continued to 
+increase, both on a YoY basis and relative to prior Street expectations. Since the 
+beginning of the year, while our own capex estimates remain above Visible Alpha 
+consensus estimates (for CY27), CY26/27 Street capex estimates across AMZN, GOOGL, 
+META, MSFT, and ORCL have risen by an average of 46/87% (or a combined 
+$258/$548bn for both years across the respective companies).  
+With respect to real-time demand signals, the three CSPs (AMZN, MSFT & GOOGL) 
+reported a combined backlog of $1.82trn during CQ3’26 (+190% YoY and 1.6x since 
+the start of the year). Despite the growing backlog commitment, we expect that the 
+debate will increasingly shift toward understanding the returns generated on CY26/27 
+investments across CY28-30. Assuming a baseline 15% annualized return on invested 
+capital on CY26/27 capex across the three CSPs (which we estimate to have a 
+cumulative capex of $1.2trn across CY26/27) would imply that the three must generate 
+a combined $1trn of cumulative CY28-30 revenues (or $11.6bn of annual revenue per 
+GW), representing a ~55% conversion rate of their existing reported backlog. For 
+additional details, please see our prior hyperscaler ROIC deep dive (link). 
+Despite what we believe to be our conservative backlog conversion assumptions 
+(given the double-digit sequential backlog growth in recent quarters), debates will 
+likely persist around how to think through monetization rates (on a per GW basis) 
+and the mix of revenues derived from foundational model companies (operating at 
+the frontier, e.g. ANT) relative to open source/open weight models. In our view, the 
+scope of the market opportunity over the next 3-5 years is supportive of delivering a 
+Against rising compute needs, US hyperscaler investments into AI capex remain elevated given the ongoing 
+build-out phase, supported by real-time demand signals & multi-year compute needs of key customers 
+(combined backlog of $1.82trn during CQ3’26, +190% YoY). We see the debate shifting toward returns on 
+CY26/27 investments across CY28-30: a 15% annualized return on invested capital on $1.2trn of capex 
+implies $1trn of cumulative CY28-30 revenues (~55% conversion of existing backlog). Debates persist 
+around monetization rates (per GW), custom silicon defending gross margins & equity dilution from raises 
+across GOOGL, META and SPCX.
+14 December 2026
+  9
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+solid return profile on the capital deployed in the coming 18+ months — and we believe 
+that custom silicon solutions will enable companies to defend their gross margins 
+(against 3P merchant margins). Specifically across end demand trends and custom 
+silicon solutions: 
+AMZN. Management indicated that capacity coming online continues to be 
+n
+absorbed and believes that AWS revenues can grow north of 40% across both 2027 
+and 2028, while also making Trainium hardware available outside of AWS beginning 
+in late 2027. Beyond Trainium, AI service revenues reached a $25bn+ annualized run 
+rate during Q2’26 (which we expect to ramp further in 2027+). With respect to 
+margins, although margins associated with AI revenues are structurally lower (vs. 
+core AWS) today, we expect the gap between the two to narrow as utilization 
+increases and the revenue mix shifts toward higher-value services (i.e. Bedrock) 
+being paired with lower-cost compute through Trainium.  
+GOOGL. Similar to AMZN, Cloud growth remains solid, with management noting that 
+n
+TPU system sales are (and will continue) becoming more a meaningful contributor to 
+Cloud revenue. We expect this to further expand Google’s opportunity set beyond 
+internal compute consumption and reinforce custom silicon as a strategic 
+differentiator.  
+META. We expect Meta’s Training and Inference Accelerator (MTIA) deployment to 
+n
+scale toward multiple gigawatts of capacity in the coming years, supporting lower 
+inference costs across its recommendation engines. 
+SPCX. We expect SpaceX to scale nameplate terrestrial compute capacity from 
+n
+~2.7GW in 2026 to ~10GW in 2027 across several compute clusters, and ramp 
+further in 2028+. Longer term, we expect that investments in Terafab, its custom 
+chip fabrication initiative (developed with Tesla) will drive lower compute costs 
+(particularly ahead of the multi-gigawatt deployment of orbital compute capacity in 
+2029+).  
+From an industry growth perspective, we expect that the secular growth 
+opportunity driving the next era of Cloud growth will remain anchored around 
+consumer and enterprise adoption of LLMs, generative AI and broader AI/ML tools. 
+We believe that global adoption and utilization remains in the early innings of scaling, as 
+the GS GIR macro team notes that ~25% of enterprise firms are using artificial 
+intelligence solutions, which is expected to ramp to 28% in the next 6 months (link). 
+Beyond user/firm adoption, we expect agentic workloads to drive a 30x increase in 
+token volumes by 2030. For additional details on how ASICs will continue to process, 
+please see the 2027 Semiconductor Sector Outlook from GS analyst James Schneider 
+(link).  
+While we remain optimistic around the secular growth opportunity and current 
+demand signals, we believe hyperscalers across our coverage universe (GOOGL, 
+AMZN, META and SPCX) will need to continue to refine their answers around the 
+opportunity set to build investor confidence. This includes: a) Where is there a right to 
+win and why (across both consumer and enterprise moats)?; b) What are the platform 
+and product initiatives needed (at scale) to capitalize on the market opportunity?; c) 
+What is the depth/duration of the investment cycle (even if given in broader terms)?; & 
+d) What is the strategic and financial framework that supports a positive return on these 
+14 December 2026
+  10
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+investments over the next 2-5 years? 
+In addition to these debates and following the recent announcements of equity and debt 
+raises across GOOGL, META and SPCX, we’d also point to a growing concern among 
+investors that a number of public companies might raise additional capital in the 
+near/medium term, primarily given the level of capex spend and FCF profile. These 
+announcements have collectively led to further short-term volatility among stocks within 
+our broader coverage universe given the potential for near-term equity dilution. 
+Ultimately, while the sheer volume of capital being raised and deployed may create 
+short-term headwinds and potential multiple compression, we remain constructive on 
+the long-term opportunity set.  
+ 
+ 
+Exhibit 4: Cumulative CY26/27 Capex Estimates Have 
+Increased by ~$800bn Since The Beginning of The Year… 
+Visible Alpha Consensus Cumulative CY26-27 Capex Estimates by 
+Date ($bn) 
+ 
+Exhibit 5: …With Little Visibility Into Capital Intensity 
+Returning to Pre-AI Levels in 2027 and Beyond 
+Visible Alpha Consensus Capital Intensity (Capex as a % of Sales) 
+$228 
+$348 
+$301 
+$530 
+$253 
+$527 
+$230 
+$357 
+$126 
+$175 
+ $-
+ $500
+ $1,000
+ $1,500
+ $2,000
+ $2,500
+December 2025 Ests.
+Current Ests.
+META
+GOOGL
+AMZN
+MSFT
+ORCL
+$1,138
+$1,937
+9%
+27%
+32%
+25%
+10%
+40%
+51%
+38%
+20%
+54%
+70%
+48%
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026E
+2027E
+2028E
+2029E
+2030E
+META
+GOOGL
+AMZN
+ 
+“Capex” refers to additions to PP&E 
+ 
+Source: Visible Alpha Consensus Data, Data compiled by Goldman Sachs Global 
+Investment Research
+ 
+“Capex” refers to additions to PP&E; % of consolidated gross revenues for 
+GOOGL; % of total net revenues for META & AMZN 
+ 
+Source: Visible Alpha Consensus Data, Data compiled by Goldman Sachs Global 
+Investment Research
+ 
+Exhibit 6: Growing Enterprise Demand for AI Workloads 
+(Training & Inference) Is Driving Accelerating Cloud 
+Revenue Growth… 
+Public Cloud Revenues ($bn) 
+ 
+Exhibit 7: …And Scaling Revenue Backlogs For The Major 
+US Cloud Hyperscalers 
+Cloud Revenue Backlog ($bn) 
+24% 25% 24% 23% 22% 25% 29%
+33%
+39%
+48%
+56% 59%
+0%
+15%
+30%
+45%
+60%
+75%
+ $-
+ $30,000
+ $60,000
+ $90,000
+ $120,000
+ $150,000
+Q1'24
+Q2'24
+Q3'24
+Q4'24
+Q1'25
+Q2'25
+Q3'25
+Q4'25
+Q1'26
+Q2'26
+Q3'26
+Q4'26E
+AWS (AMZN)
+Azure (MSFT)
+Google Cloud (GOOGL)
+Total % y/y growth
+23% 21% 24% 26% 28% 33%
+47%
+96%
+144% 151%
+142%
+0%
+35%
+70%
+105%
+140%
+175%
+ $-
+ $400,000
+ $800,000
+ $1,200,000
+ $1,600,000
+ $2,000,000
+Q1'24
+Q2'24
+Q3'24
+Q4'24
+Q1'25
+Q2'25
+Q3'25
+Q4'25
+Q1'26
+Q2'26
+Q3'26
+AWS (AMZN)
+Azure (MSFT)
+Google Cloud (GOOGL)
+Total % y/y growth
+ 
+Azure (MSFT) is covered by Gabriela Borges and reflects GS estimates for all 
+periods 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+ 
+Backlog figures include non-cloud revenue commitments (“Total 
+Commitments” for AMZN; “Commercial RPOs” for MSFT; “Remaining 
+Performance Obligations (RPO)” for GOOGL) and are used as a proxy for future 
+cloud demand 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  11
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #2: Agentic Commerce & Universal Transaction Protocols 
+ 
+ 
+Most Exposed: AMZN, GOOGL, META, Advertising Platforms & Marketplace 
+Aggregators 
+ 
+We see the rise of agentic commerce as a potentially transformative development, 
+with implications for how consumers discover, evaluate and ultimately purchase 
+goods and services. As discussed in our prior research (link), we view the shift toward 
+an increasingly interactive web as the third major phase of the consumer internet, with 
+AI agents increasingly moving beyond product discovery and recommendations toward 
+autonomous transaction execution. We expect this transition to both accelerate 
+eCommerce penetration (by reducing friction in the purchasing process) and reshape 
+competitive dynamics across the consumer funnel, particularly as AI platforms 
+increasingly compete with traditional eCommerce marketplaces for ownership of 
+consumer discovery, purchase intent, and transaction activity. 
+We see a significant addressable market for agentic commerce, particularly across 
+high-frequency, low-complexity categories where consumer preferences are 
+relatively predictable and automation offers a clear convenience benefit. Our analysis 
+(link) identifies approximately $2.6tn in near-term addressable US consumer spending 
+across high-likelihood categories (including household essentials, grocery and 
+commoditized replenishment purchases), expanding to $12.3tn+ when incorporating 
+medium-likelihood categories. We expect adoption to initially skew toward 
+standardized, recurring purchases before expanding into more discretionary categories 
+as agent capabilities improve, and we see agentic commerce as having the potential to 
+accelerate the broader offline-to-online transition. Our analysis suggests that every 2% 
+of card-present spending in high-likelihood categories migrating to agentic commerce 
+could accelerate total eCommerce growth by ~100bps. 
+We believe the development of standardized commerce and payment protocols 
+represents a critical enabler of broader agentic adoption, facilitating the transition 
+from conversational shopping recommendations toward autonomous purchasing. 
+Emerging protocols aim to reduce friction by allowing AI agents to interact directly with 
+merchant inventory, payment infrastructure and transaction endpoints. We view the 
+developing ecosystem as spanning three layers: 1) Catalog & Context, including Model 
+Context Protocol (MCP) and Google’s Universal Commerce Protocol (UCP), which enable 
+agents to access merchant data and facilitate interoperable commerce workflows; 2) 
+Transaction & Checkout, including Google’s Agent Payments Protocol (AP2) and 
+standardized checkout interfaces, which support consumer-authorized transactions 
+We see the rise of agentic commerce as a potentially transformative development, with AI agents moving 
+beyond product discovery and recommendations toward autonomous transaction execution. We see 
+~$2.6tn in near-term addressable US consumer spending (expanding to $12.3tn+); every 2% of 
+card-present spending in high-likelihood categories migrating could accelerate eCommerce growth by 
+~100bps. Protocols span 1) Catalog & Context (MCP, UCP); 2) Transaction & Checkout (AP2); & 3) Payment, 
+Identity & Trust (Visa’s Trusted Agent Protocol, Mastercard Agent Pay). Agentic commerce approaches 
+include a mix of closed (AMZN Alexa for Shopping) & open (GOOGL UCP/AP2, META Muse AI) models.
+14 December 2026
+  12
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+across AI surfaces; and 3) Payment, Identity & Trust, including Visa’s Trusted Agent 
+Protocol and Mastercard Agent Pay, which leverage authentication and tokenization 
+infrastructure to facilitate secure agent-initiated purchases. While these protocols lay 
+the foundation for broader adoption, we see several remaining hurdles, including 1) 
+reducing model inference and task execution costs; 2) building consumer trust and 
+willingness to share personal data and authorize transactions; & 3) integrating agents 
+with existing web applications and merchant infrastructure. Importantly, we believe the 
+ability to more directly connect Internet supply (inventory, services and availability) with 
+real-time consumer demand and purchase intent will be critical to unlocking the full 
+potential of agentic commerce. 
+Within our coverage, we are seeing diverging strategic approaches to agentic commerce, 
+with companies pursuing a mix of closed, first-party ecosystems and open, 
+interoperable commerce models. We highlight several key developments: 
+Amazon (AMZN): AMZN is leaning into a relatively closed, first-party ecosystem 
+n
+through Alexa for Shopping (formerly Rufus), which reached ~300mn users in 2025 
+and generated nearly $12bn in management-estimated incremental annualized 
+sales. Our illustrative analysis (link) suggests ~$16bn in incremental 2026 sales 
+(+33% YoY), assuming 400mn users, 16% conversion and $250 in incremental 
+spending per converted user. AMZN has also expanded its addressable inventory 
+through Shop Direct and Buy for Me, while restricting unauthorized third-party 
+agents from accessing its marketplace, highlighting its focus on retaining ownership 
+of consumer discovery and transactions. 
+Alphabet (GOOGL): GOOGL is positioning itself across both the consumer interface 
+n
+and underlying transaction infrastructure, leveraging Gemini’s expanding 
+task-execution capabilities alongside its broader ecosystem of consumer 
+applications, merchant relationships and payment products (link). Through UCP and 
+AP2, GOOGL is helping to establish standards for interoperable agentic transactions, 
+while Gemini 4 Neon’s improvements in multi-step task execution further support 
+the company’s ability to facilitate autonomous consumer workflows. 
+Meta Platforms (META): META has emerged as a potential participant through 
+n
+Muse AI, which reached ~2.8mn downloads within two weeks of launch. We see an 
+opportunity for META to leverage its scaled consumer distribution, social graph and 
+messaging ecosystem to move further downstream in the purchasing funnel, with 
+third-party commerce and wallet integrations potentially enabling transaction 
+execution without owning underlying merchant inventory or fulfillment (link | link). 
+More broadly, we see agentic commerce creating both offensive opportunities and 
+defensive risks across consumer internet, particularly as horizontal AI agents 
+increasingly compete with vertical-specific agents embedded within existing platforms. 
+Platforms can leverage proprietary data and consumer relationships to drive 
+incremental engagement and transactions, while those that fail to adapt risk losing 
+discovery and purchase intent to third-party agents. Within advertising, we believe scale 
+(across impressions, advertisers and effective implementation tools) will remain critical 
+to capturing monetization opportunities as consumer discovery shifts toward AI 
+interfaces. 
+14 December 2026
+  13
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Looking forward, we expect the central investor debate to increasingly shift from AI 
+shopping assistant adoption toward the allocation of economic value across the 
+consumer transaction. While standardized protocols could expand the overall 
+eCommerce market by reducing purchase friction, they may also shift consumer 
+discovery and purchasing decisions toward third-party AI interfaces. We view companies 
+with scaled consumer relationships, differentiated inventory, proprietary transaction 
+data and integrated fulfillment capabilities as relatively well positioned, although the 
+degree to which these advantages persist in an increasingly open ecosystem remains to 
+be seen. Key variables to monitor include 1) consumer adoption and agentic transaction 
+conversion rates; 2) merchant participation and protocol interoperability; 3) incremental 
+versus cannibalized eCommerce spending; & 4) the evolution of monetization across 
+discovery, checkout and fulfillment. 
+ 
+ 
+Exhibit 8: We See a ~$2.6tn in Near-Term Addressable Market for Agentic Commerce Expanding to ~$12.3tn Longer-Term 
+0
+5,000
+10,000
+15,000
+20,000
+25,000
+2020
+2021
+2022
+2023
+2024
+2025
+Low In-person Retail
+Low eCom Retail
+Low Services
+Med. In-person Retail
+Med. eCom Retail
+Med. Services
+High In-person Retail
+High eCom Retail
+High Services
+High Likelihood: 
+$2.6tn
+Medium Likelihood: 
+$9.7tn
+Low Likelihood: 
+$9.1tn
+ 
+ 
+Source: Census Bureau, Goldman Sachs Global Investment Research
+14 December 2026
+  14
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Exhibit 9: Phase 3, The “Interactive Web” (Powered by AI) Brings Debates Around Platform Structures, Monetization 
+Models and Competitive Dynamics 
+Three Phases of Consumer Internet 
+ 
+ 
+Source: Goldman Sachs Global Investment Research
+14 December 2026
+  15
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #3: Digital Advertising Evolution: AI Automation of Creative, Placement & Measurement 
+ 
+ 
+Most Exposed: GOOGL, AMZN, META, APP, U, RDDT, PINS, SNAP, LFTO 
+ 
+Over the past few years, we have highlighted AI implementation as a defining secular 
+theme across the digital advertising landscape, consistently noting the subsector as 
+among the earliest and furthest along within our Internet coverage (link) in terms of AI 
+product development, integration, and end-user adoption (both users and advertisers). 
+Heading into 2027, a key evolution in our view/thesis is how AI has moved beyond a 
+product development opportunity and toward an increasingly measurable driver of 
+advertising performance, budget allocation, and competitive differentiation. Said 
+differently, 2026 has provided further evidence of AI’s ability to improve advertising 
+outcomes across the full advertising funnel, alongside early signals in consumer AI and 
+adoption of agentic commerce (a connected theme to digital ads).  
+We expect global (ex-China) digital advertising spend to grow at a ~9% 5-year 
+CAGR, from $663bn in 2025 to $728bn in 2026E, $863bn in 2028E, and 
+approximately $1trn by 2030E. Our outlook is supported by several underlying drivers: 
+a) continued share gains in digital channels from traditional advertising; b) AI-driven 
+improvements in productivity (i.e. campaign automation, targeting and creative 
+optimization, etc.); c) growth in emerging formats (retail media, CTV, creator 
+partnerships, etc.); & d) expansion of performance-oriented advertising.  
+Looking to 2027, we expect AI to remain an important driver of digital advertising 
+growth and competitive differentiation, with continued improvements in campaign 
+efficiency and monetization supporting advertising budget shifts toward digital 
+channels. At the same time, we see the potential for competitive advantages to 
+increasingly accrue to platforms combining scaled consumer distribution, proprietary 
+first-party data, advanced AI capabilities and closed-loop measurement. While AI could 
+ultimately democratize advertising technology and expand opportunities for smaller 
+platforms, developments to date suggest larger scaled incumbents (namely GOOGL and 
+META in our coverage) have benefited disproportionately. At the same time, we see the 
+developing role of AI agents/consumer AI in discovery and commerce as introducing 
+a new set of competitive consideration for the digital advertising landscape — to 
+the extent agents increasingly intermediate consumer discovery and purchasing 
+decisions presents a challenge to existing first-party advertising models by shifting 
+engagement/commercial intent toward new agentic interfaces. Conversely, we see 
+opportunities for AI platforms to unlock incremental advertising budgets through 
+third-party monetization, although the magnitude of the opportunity will likely depend 
+on the extent to which these platforms expand the overall addressable market (further 
+Heading into 2027, AI has moved beyond a product development opportunity toward an increasingly 
+measurable driver of advertising performance, budget allocation, and competitive differentiation. We 
+expect global (ex-China) digital advertising spend to grow at a ~9% 5-year CAGR to ~$1trn by 2030E. 
+Areas of impact include: 1) Creative Generation; 2) Placement & Bidding Optimization; & 3) Closed-Loop 
+Attribution & ROAS. We see AMZN as a beneficiary of retail media growth (advertising revenue ~16% CAGR 
+to $143bn by 2030E), as UBER & LYFT also build ad businesses.
+14 December 2026
+  16
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+penetration of eCommerce/digital, new ad formats, pricing tied to conversion, etc.). 
+Against this backdrop, we discuss below two key trends shaping the evolution of 
+digital advertising: the continued shift toward full-funnel campaign automation 
+and the growing role of retail media networks. 
+The Full-Funnel Automation of Advertising 
+We continue to see AI as transforming historically fragmented advertising processes into 
+more integrated, automated workflows (i.e. campaign planning, creative development, 
+bidding and performance measurement). In our view, continued advancements in 
+AI-driven automation should support improvements in campaign efficiency and 
+advertiser returns, while reinforcing the competitive advantages of platforms with 
+scaled distribution, proprietary data, and advanced AI capabilities. Below, we highlight 
+three areas where we see AI having an increasingly meaningful impact across the 
+advertising landscape:  
+Creative Generation - We view AI as an increasingly important driver of creative 
+n
+efficiency, with platforms including Meta (Advantage+), Google (Performance Max), 
+Pinterest (Performance+), and AppLovin (Axon 2.0) leveraging AI to streamline 
+creative development and campaign optimization. We believe these platforms’ 
+ability to generate and test (text/image/video) assets at scale should lower creative 
+production costs and accelerate campaign iteration, ultimately supporting 
+improvements in advertiser engagement and conversion. 
+Placement & Bidding Optimization - Improvements in model capabilities have 
+n
+allowed advertisers to dynamically allocate budgets across formats and surfaces (i.e. 
+search, social, short-form video, and emerging AI-powered conversational 
+interfaces), more effectively matching advertising inventory with consumer intent in 
+real time. We therefore view these capabilities as supportive of improved campaign 
+performance and monetization efficiency over time. 
+Closed-Loop Attribution & ROAS - Against the backdrop of evolving privacy 
+n
+restrictions and traffic landscape, we believe the ability to connect advertising 
+exposure with downstream consumer transactions is becoming an increasingly 
+important source of competitive differentiation. In our view, platforms combining 
+proprietary first party data, scaled consumer engagement, and closed-loop 
+measurement capabilities are well positioned to capture incremental advertising 
+budgets — supported by improved attribution, more efficient customer acquisition, 
+and greater visibility into advertiser returns. 
+14 December 2026
+  17
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+The Rise of Retail Media Networks (RMNs) 
+We view retail media as an increasingly important growth driver within the broader 
+digital advertising ecosystem, supported by advertisers’ growing emphasis on 
+measurable performance and the ability to leverage first-party transaction data to reach 
+consumers closer to the point of purchase. According to industry forecasts (Statista), US 
+retail media advertising spend is expected to reach ~$69bn in 2026 (+18% YoY), while 
+global retail media spend is projected to account for ~25% of total digital advertising 
+expenditures by 2028 (from ~$170bn in 2025). We believe the continued expansion of 
+retail media networks should create incremental monetization opportunities for 
+platforms with scaled consumer transaction activity, while potentially intensifying 
+competition for performance-oriented advertising budgets. 
+We highlight AMZN as a leading beneficiary of the growth in retail media — supported 
+by its scaled commerce ecosystem, proprietary purchase-intent data, and expanding 
+advertising inventory. We forecast Amazon’s advertising revenue to grow at a ~16% 
+CAGR through 2030, from $56bn in 2024 and $69bn in 2025 to $82bn in 2026E and 
+$143bn by 2030E (~11% of consolidated revenue). We believe monetization of 
+sponsored advertising, alongside incremental opportunities across Prime Video and live 
+sports programming (including NFL, NBA, and NASCAR), should support sustained 
+advertising growth and diversification over time. 
+Beyond traditional eCommerce platforms, we see growing opportunities for 
+transaction-oriented consumer platforms (namely UBER and LYFT) to capture 
+incremental advertising budgets by leveraging proprietary first-party data and 
+high-intent consumer engagement. We believe these emerging advertising businesses 
+can provide an attractive source of incremental revenue and margin expansion, given 
+their relatively asset-light characteristics and potential for meaningful operating 
+leverage as advertiser adoption scales. 
+ 
+Exhibit 10: Current Landscape of AI in Digital Advertising 
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  18
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Exhibit 11: Amazon Continues to Grow its Digital Ad 
+Business (GSe ~16% ‘25-’30 CAGR) and Take Share of Total 
+Digital Ad Spend 
+GSe AMZN Advertising Services Revenues ($bn, 2020-2030E) 
+$20 
+$31 
+$38 
+$47 
+$56 
+$69 
+$82 
+$97 
+$112 
+$128 
+$143 
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+ $-
+ $20
+ $40
+ $60
+ $80
+ $100
+ $120
+ $140
+ $160
+2020
+2021
+2022
+2023
+2024
+2025
+2026E
+2027E
+2028E
+2029E
+2030E
+AMZN Advertising Revenues
+% YoY Growth
+% of Sales
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  19
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #4: Local Commerce & Hyperlocal Logistics: The Battle for Non-Restaurant Delivery & Online 
+Grocery TAM  
+ 
+ 
+Most Exposed: AMZN, UBER, DASH, CART, LYFT 
+ 
+As consumer expectations around selection, convenience and delivery speed 
+continue to increase, we expect investments across the ecosystem to increase and 
+the lines between traditional eCommerce and local commerce to blur further. We 
+expect companies to become increasingly focused on driving frequency, engagement 
+and user retention through expanding their product/category offerings. Beyond driving 
+solid user engagement/retention trends across existing users, we also view expanded 
+product offerings/solutions as providing the opportunity for platforms to expand/gain 
+exposure into adjacent addressable markets. Specifically: 
+Supply. Gig delivery platforms have increased grocery, retail (and other) supply — 
+n
+both through 3P platform partnerships and through scaling supply (also through 
+partnerships) on their 1P platform. In our view, converting single-use-case users into 
+utilizing other offerings remains an underappreciated opportunity. For example, 
+UBER MAPCs who engage in cross-platform offerings have 35% higher retention 
+rates and spend triple the amount relative to single-use consumers. DASH has also 
+highlighted cross-selling across restaurants and grocery as being a driver of overall 
+user retention improvements. 
+1P supply. Across platform offerings, supply across a number of categories 
+o
+(incl. grocery and retail - Exhibit 14) has continued to increase. Similar to 
+eCommerce, we expect that the breadth of selection (across both essentials 
+and discretionary categories), competitive prices and ecosystem value (via 
+subscriptions) is likely to drive further growth. As a result, Uber and other local 
+commerce companies have announced a host of partnerships across grocery, 
+apparel, home improvement, and other companies to scale supply.  
+Strategic partnerships beyond core service/product offerings. Away from 
+o
+core service solutions, UBER and LYFT are increasingly looking to scale their 
+offerings across a wider array of use cases. For example, Uber and Expedia 
+(link) announced a partnership, enabling Uber to provide travel offerings for 
+consumers. While Lyft does not offer delivery services on its platform, the 
+company partners with DoorDash to offer benefits across mobility/delivery 
+offerings.  
+As consumer expectations around selection, convenience & delivery speed increase, we expect the lines 
+between traditional eCommerce and local commerce to further blur, with companies focused on driving 
+frequency, engagement & user retention. Key areas include: 1) supply, where UBER MAPCs who engage in 
+cross-platform offerings have 35% higher retention rates and spend triple the amount (Uber One members 
+spend ~3x more vs. non-members); 2) online grocery, which remains underappreciated with one of the 
+lowest online penetration rates; & 3) faster delivery, with AMZN offering 1 and 3-hour options and 
+expanding Amazon Now (<30 minute delivery). 
+14 December 2026
+  20
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+With respect to scaling supply, we continue to see the online grocery opportunity as 
+remaining underappreciated. In our view, the category has one of the lowest online 
+penetration rates (Exhibit 12) and a large amount of white space to operate within 
+(across both large and small basket sizes). In our view, players who have invested into the 
+channel are likely beneficiaries of two key secular trends: a) the shift from offline to 
+online grocery sales; & b) shifting consumer spend toward more convenient offerings. 
+Beyond grocery and retail, we view gig platform subscription offerings (UBER - Uber 
+One, DASH - DashPass and CART - Instacart+) as driving increased user frequency (and 
+order volume), retention and overall LTVs, as seen with Uber One members (who spend 
+~3x more vs. non-members). Going forward, scaling category penetration will likely be 
+driven by: a) additional fulfillment network improvements and automation; b) a blurring 
+of the lines between physical stores and online purchasing channels; & c) promotional 
+activity and price-parity with in-person stores.  
+Away from supply offerings, the competitive dynamics across local commerce 
+players and eCommerce have resulted in companies becoming increasingly focused 
+on driving faster delivery speeds. Specifically, AMZN now offers 1 and 3-hour delivery 
+options and continues to expand Amazon Now (<30 minute delivery times) — while 
+other local commerce players continue to scale specialized logistics operations (e.g. 
+Uber Eats Fulfillment Solutions & Uber Direct & DASH‘s DashMart Fulfillment Services). 
+Going forward and similar to eCommerce growth and penetration trends, we expect 
+local commerce growth to be driven by: a) scaling selection; b) improving logistics 
+solutions (across both accuracy and delivery times); c) affordability; & d) ease of use.  
+ 
+ 
+Exhibit 12: We Expect Grocery Spend From Online 
+Channels to Increase as a % of Total Spend  
+US, % Penetration ($bn)  
+ 
+Exhibit 13: Uber One Adoption Has Continued to Increase 
+in Recent Quarters 
+Uber One Members (mm) 
+$208 
+$225 
+$238 
+$264 
+$292 
+$324 
+$359 
+$398 
+12.1%
+12.9%
+13.4%
+14.6%
+15.9%
+17.3%
+18.9%
+20.6%
+0.0%
+5.0%
+10.0%
+15.0%
+20.0%
+25.0%
+30.0%
+35.0%
+40.0%
+ $-
+ $50
+ $100
+ $150
+ $200
+ $250
+ $300
+ $350
+ $400
+ $450
+2023
+2024
+2025
+2026
+2027
+2028E
+2029E
+2030E
+US Online Grocery
+% Total Grocery
+21
+23
+25
+30
+32
+34
+36
+46
+50
+51
+55
+0
+4
+8
+12
+16
+20
+0
+11
+22
+33
+44
+55
+Q1'24
+Q2'24
+Q3'24
+Q4'24
+Q1'25
+Q2'25
+Q3'25
+Q4'25
+Q1'26
+Q2'26
+Q3'26
+ Uber One Members
+ y/y net adds (RHS)
+ 
+ 
+Source: Euromonitor, Goldman Sachs Global Investment Research
+ 
+Q1/Q2 2024 and 2025 GSe 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  21
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Exhibit 14: On-Demand Platforms Are Growing Their Ecosystem of Grocery and Retail Partners 
+Select Grocery and Retail Partnerships and Offerings 
+ 
+Not considered an exhaustive list of partnerships/offerings 
+ 
+Source: Company data, Data compiled by Goldman Sachs Global Investment Research
+14 December 2026
+  22
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #5: Autonomous Mobility: Scaling Commercial Robotaxis & Hybrid Fleet Monetization  
+ 
+ 
+Most Exposed: UBER, LYFT, GOOGL 
+ 
+The rise of autonomous vehicles remains a central debate across the rideshare and 
+mobility subsector, with investor focus centered around the industry’s potential end 
+state, evolving competitive dynamics, AV partnerships, and the pace of deployment 
+across existing and new markets. We view the broader industry as still early within a 
+multi-year transition toward broader deployment, reaching operating scale, and 
+ultimately more attractive unit economics. Within this evolving landscape, we remain 
+constructive on UBER and LYFT for three reasons:  
+1) The adoption of autonomous vehicles is expected to play out in the next 5-7+ 
+n
+years. Our GS Global Autos team expects that widescale AV adoption is at least a 
+few years away as a base case, with 8% of global new vehicles sold in 2030E being 
+level 3-5 advanced driver assist system (ADAS) enabled vehicles. While we expect 
+the North American AV rideshare market to grow over time (from $376mm in 2025 
+to $1.27bn in 2026E, $2.92bn in 2027E, and $18.73bn by 2030E), we note that this 
+still represents a mid-to-high-single-digit percentage of total rideshare bookings 
+(Exhibit 15).  
+2) The ridesharing industry will gradually evolve toward adopting hybrid 
+n
+networks. We continue to see a compelling role for hybrid networks in the 
+near-to-medium term, where rideshare platforms serve as demand aggregators and 
+operational anchors across human drivers and AVs. With widespread AV adoption 
+expected to be a number of years away, we believe that this timeline highlights how 
+the industry will likely transition to hybrid networks (utilizing a mixture of both 
+humans and AVs), given the fact that AVs alone are unlikely to be able to handle the 
+global demand for the ridesharing industry in the near-term (i.e. meet ETA 
+expectations of riders). This supports our view of there being low risk to near-term 
+consensus estimates at both UBER and LYFT. We also believe that the two 
+companies will play an important role in helping the broader ecosystem with the 
+potential emergence of new business models with various types of fleet operators 
+(e.g. Lyft and Waymo in Nashville) and financing partners (e.g. Uber’s strategic 
+partnerships, while increasingly looking to third-party financing partners as fleets 
+scale beyond 2027). 
+The rise of autonomous vehicles remains a central debate across the rideshare and mobility subsector. We 
+view the industry as still early within a multiyear transition, and remain constructive on UBER & LYFT for 
+three reasons: 1) we expect adoption of AVs to play out in the next 5-7+ years (North American AV 
+rideshare market from $376mm in 2025 to $18.73bn by 2030E, still a mid-to-high single digit % of 
+rideshare bookings); 2) the industry will evolve toward hybrid networks (human drivers & AVs); & 3) UBER & 
+LYFT will participate via partnerships (UBER has 25+ AV partnerships and expects driverless vehicles rising 
+from ~700 at YE2026 to 2,000+ by YE2027). Waymo (GOOGL) remains the leading US AV operator (now in 
+15 cities & having reached 500k+ weekly paid rides).
+14 December 2026
+  23
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+3) UBER and LYFT will participate in the growth of the broader AV industry via 
+n
+partnerships. Today, UBER has 25+ AV partnerships globally (incl. with Waymo, May 
+Mobility, Volkswagen, WeRide), and the company expects fully driverless vehicles on 
+its network to increase from ~700 at YE2026 to 2,000+ by YE2027. LYFT also has a 
+number of partnerships (incl. with Waymo, May Mobility, Nexar, Baidu) and 
+commercialized its Waymo integration in Nashville in September. We expect that 
+more AV partnerships and expansion plans will be announced in the future, as AV 
+operators have an incentive to partner with existing rideshare networks for demand 
+generation and operational support. 
+Today, Waymo (GOOGL) remains the leading AV operator in the US, with the company 
+now operating in 15 cities across the country and having reached 500k+ weekly paid 
+rides (March 2026). During the last few months, Waymo has made a number of 
+announcements (Exhibit 17) on launching autonomous rides in Denver, Las Vegas, San 
+Diego, and Tampa, with plans to enter into both new US cities and internationally 
+(Munich launch expected late 2027 and Singapore in 2028). We expect Waymo to 
+continue to expand both in current markets (through both frequency of trips taken by 
+consumers and the number of unique riders) and new markets over time.  
+We also note Tesla’s (TSLA) progress in scaling its Robotaxi network, which is 
+demonstrating accelerating deployment - with its estimated autonomous mileage 
+12mm+ miles (as of 12/11/26) vs. ~6mm two weeks prior, on the back of expanding 
+serviceable cities. While we believe Tesla’s vertically integrated approach could present a 
+differentiated competitive model over time and is likely to remain a focal point of 
+investor debate in the near-to-medium term, we would also emphasize that its network 
+remains relatively early in scale and commercialization.  
+We forecast the costs of AVs to come down over time, enabled by purpose-built 
+hardware and scale, putting the industry on a path to where costs per vehicle are well 
+under the historical >$100k range. In addition to AV costs, we also believe that the 
+driving costs per mile (operated by an autonomous vehicle) will fall, driven by: a) lower 
+depreciation costs per mile; b) insurance cost declines (albeit remaining at a premium to 
+human driven rideshare costs in the medium term); & c) wages for remote operators per 
+mile declines (driven by a higher ratio of vehicles per operator). On the back of this, 
+given affordability improvements, we expect the market for rideshare filled by robotaxis 
+will continue to scale (as a % of the total rideshare market).  
+LYFT and UBER have emphasized a barbell strategy across affordable and premium 
+offerings, leaning into affordable products (shared mobility, multi-modal transit) to drive 
+user growth and frequency while expanding higher-end experiences (i.e. Uber 
+Black/Reserve, Lyft’s Alcove) to capture incremental consumer spend. We expect these 
+offerings to drive increased penetration into the addressable user market and as a 
+percentage of total vehicle trips taken. 
+14 December 2026
+  24
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+ 
+Exhibit 15: We Forecast the North America AV Rideshare 
+Market Will Represent a MSD-HSD % of the Total 
+Rideshare Market in the Near-Term  
+$mm 
+ 
+Exhibit 16: Players Outside of Tesla/Waymo Could Emerge 
+in the US 
+Addressable Commercial Fleet (US) 
+$376 
+$1,272 
+$2,916 
+$5,288 
+$10,803 
+$18,726 
+0%
+1%
+2%
+3%
+4%
+5%
+6%
+7%
+8%
+9%
+10%
+ $-
+ $2,000
+ $4,000
+ $6,000
+ $8,000
+ $10,000
+ $12,000
+ $14,000
+ $16,000
+ $18,000
+ $20,000
+2025
+2026E
+2027E
+2028E
+2029E
+2030E
+North America AV Market
+As % of Total Rideshare
+2,032
+12,532
+38,350
+91,750
+156,250
+208,638
+0
+50,000
+100,000
+150,000
+200,000
+250,000
+2025
+2026
+2027
+2028E 2029E 2030E 2031E 2032E 2033E 2034E 2035E
+Waymo
+Tesla
+Other
+ 
+ 
+Source: Goldman Sachs Global Investment Research
+ 
+ 
+Source: SensorTower, Data compiled by Goldman Sachs Global Investment 
+Research
+ 
+Exhibit 17: Waymo Major Announcements Timeline 
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  25
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #6: How Will Local Experiences Expand the Online Travel Opportunity?  
+ 
+ 
+Most Exposed: BKNG, ABNB, EXPE, YOU, TRIP 
+ 
+As we have highlighted in prior research (link | link), we view local experiences as a 
+growing market opportunity for the travel companies within our coverage to drive 
+incremental bookings growth, expand consumer engagement and capture a greater 
+share of overall travel spending. Against a backdrop of evolving travel discovery and 
+distribution dynamics driven by generative AI and the emergence of horizontal and 
+vertical agents, we believe expansion into Experiences represents an opportunity for 
+OTAs and alternative accommodation platforms to extend their consumer relationships 
+beyond the initial accommodation transaction. 
+While the broader online travel market continues to mature, we expect the Experiences 
+category to outgrow the industry over the coming years, supported by increasing online 
+market penetration, evolving consumer preferences and continued digitization of a 
+highly fragmented supplier base. We estimate the global tours, activities and 
+attractions market will reach ~$375bn by 2031, with online bookings representing 
+~$170bn, or ~45% of total industry bookings. This compares with broader online 
+travel penetration of ~72% in 2025, highlighting the significant opportunity for 
+continued offline-to-online migration within Experiences. 
+From a geographic standpoint, we expect emerging regions to remain the primary 
+drivers of online Experiences growth, with APAC and Latin America bookings growing at 
+a ~13% 2025-2031E CAGR, compared with ~11% in EMEA and ~9% in North America. 
+We believe this geographic divergence reflects a combination of lower existing online 
+penetration, expanding digital infrastructure and increasing adoption of online booking 
+platforms across emerging travel markets. 
+We view local experiences as a growing market opportunity for online travel, extending consumer 
+relationships beyond the initial accommodation transaction. We estimate the global tours, activities & 
+attractions market will reach ~$375bn by 2031, with online bookings ~45% of total vs. ~72% online 
+penetration for broader online travel in 2025. The fragmented supplier landscape (~1m+ operators) favors 
+scaled OTAs, with OTA share of online TAA bookings rising from ~19% in 2019 to ~31% in 2031. 
+ABNB/EXPE/BKNG are increasingly targeting the Experiences category, while TRIP has distinct exposure 
+(~12% ‘26-’31E Experiences revenue CAGR).
+14 December 2026
+  26
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+The Experiences segment of travel can be characterized as under-penetrated on the 
+online demand side and fragmented on the supply side relative to other travel end 
+markets. The majority of the ~1m+ operators of tours, activities and attractions 
+generate less than $250,000 a year in gross bookings. Further, small operators that serve 
+less than 5,000 guests per year make up 86% of all tours and activities outposts, 
+according to Skift. 
+In our view, this fragmented supplier landscape creates a competitive advantage for 
+scaled OTAs, which can aggregate inventory, provide distribution and marketing 
+capabilities, facilitate payments and offer customer support across a large number of 
+smaller operators. We expect OTA share of total TAA bookings to increase from ~3% 
+in 2019 to ~14% in 2031. Further, we expect OTA share of online TAA bookings to 
+increase from ~19% in 2019 to ~31% in 2031. 
+As it relates to OTA competition, we expect the larger OTAs in our coverage 
+(ABNB/EXPE/BKNG) to increasingly target the Experiences category as an opportunity 
+to drive growth and further market penetration (incl. ABNB scaling its recently launched 
+Experiences offering, EXPE integrating its recent acquisition of Tiqets, and BKNG 
+expanding its attractions offering). We also highlight TRIP‘s distinct exposure to the 
+Experiences category, which we expect to benefit from secular growth tailwinds and 
+outgrow the broader online Experiences market (with our forecasts implying that 
+Experiences segment revenues grow at a ~12% ‘26-’31E CAGR). 
+ 
+Exhibit 18: Global Experiences Segment Bookings 
+$m, ‘19-’31E 
+ 
+Exhibit 19: Experiences Segment Growth by Region 
+‘25-’31E CAGR 
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+$0
+$50,000
+$100,000
+$150,000
+$200,000
+$250,000
+$300,000
+$350,000
+$400,000
+2019
+2020
+2021
+2022
+2023
+2024
+2025E
+2026E
+2027E
+2028E
+2029E
+2030E
+2031E
+Global Experiences Gross Bookings
+Global Online Experiences Bookings
+% Online Penetration
+8%
+13%
+18%
+7%
+13%
+18%
+5%
+11%
+15%
+3%
+9%
+13%
+Total Growth
+Online Growth
+OTA Growth
+APAC
+Latin America
+EMEA
+North America
+ 
+ 
+Source: Phocuswright, Arival, Goldman Sachs Global Investment Research
+ 
+ 
+Source: Phocuswright, Arival, Goldman Sachs Global Investment Research
+14 December 2026
+  27
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Looking ahead to 2027, we view the continued rise of generative AI and agentic 
+commerce as having the potential to reshape travel discovery, distribution and 
+booking, with the launch of several action-based consumer agents (including Instinct, 
+META‘s Muse AI, SPCX‘s Grok Bot and GOOGL‘s Tasks in Gemini) creating an 
+opportunity for travel agents and AI tools to evolve toward end-to-end booking and 
+execution capabilities. However, while the adoption of agentic tools continues to 
+increase, usage remains primarily concentrated in trip discovery, destination inspiration, 
+and research today, with actual bookings through AI-native interfaces remaining early 
+(relative to consumer interest). At the November 2026 Phocuswright Conference (link), 
+industry research indicated that, while ~43% of travelers would book within an AI 
+platform, only ~2% have done so to date. 
+As a result, we believe the longer-term debate will increasingly shift from who facilitates 
+the transaction to who controls consumer intent. Even if incumbent travel platforms 
+continue to provide the underlying supply and booking infrastructure, the emergence of 
+consumer agents could shift value toward the interface through which consumers 
+initiate and refine travel searches. Consequently, we continue to see greater potential 
+disruption at the consumer interface and demand acquisition layers than within the 
+underlying transaction infrastructure. 
+With respect to Experiences, we believe the fragmented nature of Experiences 
+supply could make the category particularly attractive for scaled online travel 
+platforms seeking to differentiate their offerings in an increasingly AI-driven 
+discovery environment. Further, Experiences provides an opportunity for OTAs to 
+expand beyond the initial accommodation transaction and capture incremental 
+consumer engagement throughout the travel journey. We see three primary 
+opportunities: 1) incremental wallet share, as cross-selling Experiences alongside 
+accommodations could increase transaction values and customer lifetime value; 2) 
+consumer engagement and loyalty, with additional opportunities to interact with 
+travelers before and during trips; & 3) supply aggregation and fulfillment, potentially 
+strengthening OTA differentiation relative to general-purpose AI platforms.
+ 
+Exhibit 20: Share of Online TAA Bookings 
+OTA vs. Supplier Direct, ‘19-31E 
+ 
+Exhibit 21: Share of Online Travel Bookings (ex-TAA and 
+AA) 
+OTA vs. Supplier Direct, ‘19-’31E 
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+2015
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025E
+2026E
+2027E
+2028E
+2029E
+2030E
+2031E
+Supplier Direct Share of Online Bookings (ex. AA & TAA)
+OTA Share of Online Bookings (ex. AA & TAA)
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+2019
+2020
+2021
+2022
+2023
+2024
+2025E
+2026E
+2027E
+2028E
+2029E
+2030E
+2031E
+OTA Share of TAA Bookings
+Supplier Direct Share of TAA Bookings
+ 
+ 
+Source: Phocuswright, Arival, Goldman Sachs Global Investment Research
+ 
+ 
+Source: Phocuswright, Goldman Sachs Global Investment Research
+14 December 2026
+  28
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #7: The (R)evolution of Interactive Entertainment: Synthetic Content Proliferation vs. 
+High-Moat Live Experiences  
+ 
+ 
+Most Exposed: AMZN, NFLX, SPOT, TTWO, RBLX, U, DKNG 
+ 
+Interactive entertainment companies have continued to expand beyond their core 
+offerings (and into new mediums) to drive increased interactions/touchpoints with 
+consumers. With users engaging with fresh content (through both current and new 
+mediums), paired with the shift toward live entertainment and services, companies 
+continue to turn to AI tools to drive content development, reduce time to market and 
+drive operational efficiencies more broadly. We see these developments creating two 
+somewhat countervailing forces across the entertainment landscape: 1) an increasing 
+supply of AI-enabled and user-generated content as AI democratizes creation; & 2) a 
+potential scarcity premium for differentiated content, particularly unscripted live events, 
+sports and established interactive IP. Against this backdrop, scaled platforms continue to 
+broaden their offerings across formats and verticals to increase engagement, retention 
+and monetization. 
+Synthetic content proliferation & UGC democratization 
+Enabling content development and operational efficiencies through AI. 
+n
+Companies continue to use AI to accelerate content development (e.g., RBLX 
+Assistant and Build), improve personalization (e.g., SPOT playlist creation), support 
+monetization (e.g., RBLX dynamic pricing) and broader operating efficiencies. On its 
+3Q26 call, RBLX noted that >80% of its top 100 experiences by hours played had 
+used AI in creation over the preceding month, while the volume of games leveraging 
+AI increased 50% QoQ. Longer term, we view AI as being used as a supplement to 
+developer content creation and driving a number of amateur users into the creator 
+ecosystem (as AI tools enable UGC creation). Additionally, an expanding supply of 
+content makes finding high-quality experiences increasingly difficult. We therefore 
+see discovery algorithms, proprietary user data and scaled distribution/audiences 
+becoming more important strategic assets in an AI-native content environment. 
+Growing amount of content derived from user generated content. As previously 
+n
+highlighted (link), generative AI tools are lowering barriers to entry across creator 
+ecosystems and enabling more content from amateur creators, (e.g. RBLX 
+experiences, WBTN web comics and novels). Early adoption of RBLX‘s Build product 
+provides evidence of this democratization, with >500K users creating >70K 
+Interactive entertainment companies continue to expand beyond their core offerings (and into new 
+mediums) to drive increased touchpoints with consumers. We see two somewhat countervailing forces: 1) 
+an increasing supply of AI-enabled and user-generated content as AI democratizes creation (RBLX: >80% 
+of top 100 experiences by hours played used AI in creation over the preceding month; WBTN web comics & 
+novels); & 2) a potential scarcity premium for unscripted live events, sports and established IP (NFLX & 
+AMZN live slates, TTWO’s GTA VI, SRAD’s emBET & DKNG’s Predictions). New mediums and verticals also 
+drive engagement (NFLX gaming/Clips, SPOT audiobooks, RBLX Moments). 
+14 December 2026
+  29
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+published games during testing. Platforms continue to invest in creator tools, 
+infrastructure, and discovery aimed at improving both the quality and quantity of 
+content surfaced (targeted DevEx increases at RBLX to incentivize creators, SPOT 
+entering licensing agreements with rights holders/labels to enable licensed, artist 
+opt-in AI covers/remixes). Given this dynamic, we expect there to be a rising number 
+of amateur creators (and growth within the broader creator economy) and increased 
+interaction with user generated content.  
+The scarcity premium on unscripted live entertainment. With continued emphasis 
+surrounding the balance of margins and growth investments, focus remains on 
+supporting content that optimizes overall platform unit economics. We believe this has 
+become increasingly relevant in 2026 as AI lowers barriers to content creation, 
+potentially increasing the relative scarcity premium accruing to live, unscripted 
+broadcasts/sports and established IP. NFLX continues to broaden its live slate across 
+NFL, WWE, boxing and other events, while AMZN continues investing across live sports 
+including NFL, NBA, NASCAR and UEFA Champions League. Similarly, publishers continue 
+to prioritize proven IP, with TTWO‘s GTA VI illustrating the ability of scaled franchises to 
+create broader cultural moments and capture engagement across gaming, streaming 
+and UGC. In addition, products such as SRAD‘s emBET and DKNG‘s Predictions are 
+driving further integration of live sports, betting and real-time interactive experiences, 
+supporting incremental engagement/monetization. 
+Driving engagement through new mediums and verticals. To broaden reach and 
+support retention, interactive entertainment platforms continue to expand beyond their 
+core offerings into adjacent verticals (e.g., NFLX gaming and SPOT audiobooks) and 
+short-form formats (e.g., NFLX Clips and RBLX Moments). We also continue to see a 
+blurring of lines between audio and video, with the SPOT/NFLX video podcast 
+partnership expanding distribution for creators. In our view, these formats complement 
+live programming and major franchise releases by giving users more reasons to return 
+between events. 
+Looking longer-term, we expect large-scaled platforms to be the best positioned to 
+capitalize on the above trends given their: a) scale of consumer reach; b) depth of 
+proprietary/licensed content library; c) rising pricing power supported by relatively low 
+content consumption cost/hour offered to consumers; & d) access to data, compute, 
+and distribution. 
+14 December 2026
+  30
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+ 
+Exhibit 22: Number of Qualified and Registered 
+Developers in Roblox’s Developer Exchange Program 
+% 
+ 
+Exhibit 23: Monthly Product Offerings Highlight Low 
+Content Cost/Hour Engaged to Consumers 
+$ Monthly Subscription Price 
+18,000+20,000+
+22,500+24,500+
+26,900+
+29,000+
+32,000+
+35,500+
+38,000+
+42,000+
+45,000+
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+0+
+5,000+
+10,000+
+15,000+
+20,000+
+25,000+
+30,000+
+35,000+
+40,000+
+45,000+
+50,000+
+1Q24
+2Q24
+3Q24
+4Q24
+1Q25
+2Q25
+3Q25
+4Q25
+1Q26
+2Q26
+3Q26
+Qualified & Registered in DevEx Program
+% YoY
+ $-
+ $5.00
+ $10.00
+ $15.00
+ $20.00
+ $25.00
+Playstation Plus
+Xbox Games Pass
+Apple Arcade
+Google Play Pass
+Deezer
+Spotify
+YouTube Music
+Apple Music
+Netflix
+HBO Max
+Disney (Premium)
+YouTube Premium
+Apple TV+
+Amazon Prime Video
+Hulu+
+Peacock
+Audible
+Scribd
+Kindle Unlimited
+Gaming
+Selected monthly:
+$4.99-11.99
+Music 
+Selected monthly:
+$11.99-12.99
+Video 
+Selected monthly:
+$13.98-21.49
+Book
+Selected monthly:
+$11.99-14.95
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+ 
+ 
+Source: Company data, Data compiled by Goldman Sachs Global Investment 
+Research
+ 
+Exhibit 24: Number of Games Released on Steam 
+2018 - 2026 (YTD) 
+8,080
+7,728
+9,371
+10,086
+11,906
+14,750
+19,984
+24,110
+29,535
+-10%
+-5%
+0%
+5%
+10%
+15%
+20%
+25%
+30%
+35%
+40%
+0
+5,000
+10,000
+15,000
+20,000
+25,000
+30,000
+35,000
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+YTD
+Total Games
+% YoY
+ 
+ 
+Source: SteamSpy, Data compiled by Goldman Sachs Global Investment Research
+14 December 2026
+  31
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #8: Spatial Computing, Smart Glasses & Wellness Wearables: The Rise of Ambient AI Hardware  
+ 
+ 
+Most Exposed: META, GOOGL, AMZN, NFLX, SNAP, RBLX, TTWO, U, DKNG, PTON 
+ 
+Spatial computing and the ‘Metaverse’ has remained a key theme for investors (since 
+2021) as the two, paired with the concept of closing the gap between the physical and 
+virtual world, highlight a few of the key elements needed for the shift from Web 2.0 to 
+the Interactive Web. While narratives (incl. generative AI) have driven a re-allocation of 
+resources, scaled players continue to invest into the theme — albeit with companies 
+continuing to focus on driving operational efficiencies and right-sizing organizational 
+structures.  
+Scaled companies, including META, GOOGL, AAPL, and MSFT, continue to allocate 
+investments to building out the next phase of computing, marking the major shift from 
+mobile devices (Web 2.0) to a more interactive and immersive way of computing. In 
+2026, the build out of the broader hardware ecosystem has continued — with 
+advancements in multimodal AI, spatial computing, and wearable electronics — 
+expanding the range of potential consumer use cases. Notably, META (link) formally 
+established glasses as the primary form factor for personal superintelligence at Meta 
+Connect 2026 (spanning Ray-Ban Meta Audio, Ray-Ban Meta Gen 3, Meta VR Glasses 
+and Muse Charm), GOOGL is advancing its smart glasses roadmap in partnership with 
+Samsung (powered by Android XR and multimodal Gemini integration) and SNAP is 
+expanding its developer ecosystem with the commercial launch of standalone Specs 
+smart glasses (link). 
+Beyond spatial computing and smart glasses, we see the continued evolution of health 
+and wellness wearables as an important component of the broader consumer hardware 
+ecosystem. Improvements in consumer hardware technology (smartphones, fitness 
+trackers, smartwatches, smart rings, and connected fitness equipment), paired with the 
+proliferation of consumer applications, have driven increased adoption and interest in 
+personalized health and fitness insights. We see the integration of AI across these 
+devices as potentially accelerating the shift toward more ambient, always-on consumer 
+computing, with hardware increasingly serving as an interface for collecting information 
+and delivering personalized, context-aware experiences. 
+We continue to see a multi-year period of investment as necessary to drive more 
+meaningful consumer adoption in the technology and highlight the following as key 
+investment areas: 
+Hardware — Scaled companies continue to invest to build out various form factors 
+n
+Scaled companies including META, GOOGL, AAPL, and MSFT continue to invest in the next phase of 
+computing, with glasses as the primary form factor (META Ray-Ban Meta, GOOGL/Samsung Android XR, 
+SNAP Specs) and AI increasingly integrated into health and wellness wearables (PTON, GOOGL Fitbit). Key 
+investment areas: 1) hardware (smart glasses/headsets, smartwatches, smart rings); 2) software, with 
+developer tools (U, SNAP, META) and AI assistants at the OS layer; & 3) broadband connectivity (5G). We 
+expect US AR adoption to outpace VR adoption through 2029, with gaming (RBLX, TTWO), social 
+commerce & online gambling (DKNG) poised to benefit.
+14 December 2026
+  32
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+that could complement or, in some cases, replace the smartphone, with leading 
+categories including smart glasses/headsets, smartwatches, smart rings, and fitness 
+trackers. While there has been significant improvement over the years, we continue 
+to view ease of use, comfort, affordability, battery life, and seamless integration into 
+daily life as key factors in driving mainstream consumer adoption. 
+Software — There is a limited ecosystem in terms of content, applications, 
+o
+and services that can drive mass appeal for both consumers and enterprises. 
+Going forward, focus for hardware providers will likely revolve around 
+providing easier solutions/tools for developers to build apps for products. 
+Developer tools for content creation on platforms has continued to improve 
+(e.g. with U‘s Unity 6.1 support for Android XR/Meta Quest, SNAP‘s 
+Cloud/Commerce kit and META‘s smart glasses SDK). We also see the rise of AI 
+as playing a critical role in the OS layer of spatial computing, with AI assistants 
+helping drive increased utility/completing a broad range of tasks while driving 
+consumer adoption (e.g. META‘s Meta Ray-Ban Smart Glasses integrated with 
+Meta AI, Android XR integrated with GOOGL Gemini). Within health and 
+wellness wearables, we see AI increasingly enabling hardware providers to 
+move beyond passive data collection toward more personalized and 
+actionable consumer insights (e.g. PTON‘s Peloton IQ, GOOGL AI-powered 
+health and fitness capabilities through its Fitbit ecosystem and 
+Gemini-integrated health coaching functionality). 
+Broadband connectivity — We believe continued improvements and access to 5G 
+n
+connectivity will be key in driving seamless integration and widespread adoption on 
+a global basis.  
+On the hardware front, given different use cases for products (e.g. AAPL’s Vision Pro vs. 
+META’s Ray Ban Smart Glasses), the adoption of AR products (given the ease of 
+integration into daily consumer activities) is expected (according to eMarketer) to scale 
+more meaningfully relative to VR products in 2027+. Across the broader wearable 
+hardware ecosystem, we see a widening range of consumer applications, from immersive 
+entertainment and commerce to personalized health and fitness monitoring. We still 
+view virtual reality products as driving new/increased levels of engagement within key 
+sectors (particularly gaming, eCommerce and online gambling).  
+More specifically, the gaming industry is likely poised to benefit as a mix of VR/AR 
+(Metaverse) experiences are most advanced in gaming environments and the industry is 
+already well positioned to connect creators and fans in more direct consumption models 
+in the years ahead. 
+Within the shopping/social commerce space, we have started to see a blurring of lines 
+between eCommerce and social platforms (including both digital advertising and gaming 
+platforms such as RBLX) and view these companies as well-positioned to benefit from 
+increasing AR/VR adoption (with more recent examples including virtual storefronts and 
+3D digital twins). 
+With respect to online gambling, we view the potential convergence of sports content, 
+technology and online gambling across new form factors and augmented broadcasts to 
+present a number of opportunities for B2C sports betting platforms (e.g. DKNG) and 
+14 December 2026
+  33
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+media companies and data/technology providers (e.g. GENI).  
+We also see the proliferation of wearable electronics as potentially introducing new 
+opportunities for consumer engagement and social connectivity. Similar to the 
+emergence of mobile devices driving increased engagement with social media platforms, 
+wearable devices could support new forms of social interaction through sharing fitness 
+activity, sleep and recovery metrics, and participation in connected fitness communities 
+(e.g., PTON live classes). We see these features as potentially reinforcing engagement 
+across hardware and software ecosystems. 
+As META (Meta Quest and Ray-Ban/Oakley Smart Glasses) and SNAP (Specs) continue 
+to invest in both XR hardware and software, we see the two as being key beneficiaries of 
+the theme. In addition, GOOGL is likely to benefit from the transition to spatial 
+computing given software integration capabilities with Alphabet products (Gemini, 
+YouTube, Google TV, Google Photos, etc.) and the launch of smart glasses in partnership 
+with Samsung. 
+ 
+ 
+Exhibit 25: Gaming and Interactive Media and 
+Entertainment Lead the Way in Preferred VR Use Cases 
+% 
+ 
+Exhibit 26: We Expect US AR Adoption to Outpace VR 
+Adoption Through 2029 
+AR/VR Users as a % of US Population 
+72%
+63%
+54%
+32%
+25%
+21%
+21%
+1%
+0%
+20%
+40%
+60%
+80%
+100%
+Playing
+Games
+Watching
+Videos
+Attending
+Virtual
+Events
+TravellingDesigning
+Work
+Related
+Activities
+Education
+Other
+Gaming
+Interactive Media
+&
+Entertainment
+Online
+Travel
+eComm
+edTech
+27% 
+29% 
+30% 
+32% 
+34% 
+35% 
+37% 
+22% 
+23% 
+24% 
+25% 
+25% 
+26% 
+27% 
+20%
+24%
+28%
+32%
+36%
+40%
+2023
+2024
+2025
+2026
+2027
+2028
+2029
+AR Users
+VR Users
+ 
+Use cases ranked among top 3 by VR headset owners — 2022 survey 
+ 
+Source: Newzoo, Data compiled by Goldman Sachs Global Investment Research
+ 
+AR/VR users includes individuals (any age) experiencing AR/VR content via any 
+device at least once per month 
+ 
+Source: eMarketer, Data compiled by Goldman Sachs Global Investment 
+Research
+14 December 2026
+  34
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Exhibit 27: The Consumer Wearables & Connected Fitness Ecosystem 
+ 
+Selected products shown for illustrative purposes. Product categorization based primarily on form factor and intended consumer use cases. 
+ 
+Source: Company data, Data compiled by Goldman Sachs Global Investment Research
+14 December 2026
+  35
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #9: Physical AI & World Models: Compute Acceleration (AWS/GCP), Frontier Model Dynamics & 
+AMZN Margin Upside  
+ 
+ 
+Most Exposed: AMZN, GOOGL 
+ 
+We see the emergence of physical AI and generative world models as a potentially 
+significant incremental driver of AI compute demand, while also introducing 
+opportunities for operating efficiency across physical industries. Building on the 
+evolution of generative AI and agentic workflows, physical AI represents the next phase 
+of AI development, extending model capabilities beyond digital reasoning and task 
+execution toward understanding, simulating and interacting with the physical world. We 
+see two primary implications for our coverage: 1) an incremental compute 
+opportunity for hyperscaler cloud providers (AMZN/GOOGL) as increasingly complex 
+spatial and physical models drive demand for training and inference; & 2) potential 
+structural margin upside for AMZN, where the integration of robotics and AI across its 
+fulfillment network could meaningfully reduce the cost-to-serve and support further 
+retail margin expansion. 
+We believe the development of physical AI and world models could introduce a 
+meaningful step-up in compute intensity, layering on top of an already expanding 
+demand environment for generative AI and agentic workloads. While our broader 
+agentic AI framework contemplates a ~24x increase in enterprise token consumption 
+over the next five years (link), physical AI introduces additional computational 
+requirements associated with processing high-resolution video, continuous sensory 
+inputs and real-time physical simulations. Unlike traditional language models, physical AI 
+systems must learn from significantly larger volumes of data to understand how physical 
+environments evolve over time; illustrative estimates suggest that a single autonomous 
+robot could generate ~64TB of raw video and action data daily (~24PB annually). While 
+data compression, filtering and synthetic training techniques can reduce the amount of 
+compute required, we believe the increasing complexity of physical AI workloads could 
+provide an additional structural tailwind to cloud infrastructure demand. 
+Within our coverage, we view AMZN and GOOGL as particularly well positioned to 
+capture this opportunity given their scaled cloud infrastructure, proprietary AI 
+accelerators and expanding exposure to frontier AI workloads. We see AWS’s scaled 
+storage infrastructure, high-bandwidth networking capabilities and proprietary 
+Trainium clusters as potential competitive advantages in supporting the data-intensive 
+training and simulation requirements of physical AI. Similarly, Google Cloud is advancing 
+We see physical AI and generative world models as a potentially significant incremental driver of AI 
+compute demand, with two implications: 1) an incremental compute opportunity for hyperscaler cloud 
+providers (AMZN/GOOGL), layering on a ~24x increase in enterprise token consumption over five years (a 
+single robot could generate ~64TB of raw video and action data daily), with AWS’s Trainium clusters and 
+DeepMind’s Genie 4 as advantages; & 2) potential structural margin upside for AMZN, with 1mm+ robots 
+across 300+ facilities: cost-to-serve per unit could decline from ~$6.38 in 2026 to ~$5.52 by 2030E, with 
+~$89bn in cumulative savings & ~250bps of consolidated EBIT margin benefit.
+14 December 2026
+  36
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+proprietary world models through DeepMind’s Genie 4, which enables the generation of 
+interactive, persistent virtual environments. We believe these developments could 
+position GOOGL to benefit from both the infrastructure requirements and model 
+development associated with physical AI, although the timing and magnitude of 
+incremental cloud monetization remain uncertain. 
+We view world models as complementary to frontier language models rather than a 
+replacement, with the potential for increasingly integrated architectures to expand 
+overall AI compute consumption. While frontier LLMs are optimized for language 
+understanding, reasoning, coding and high-level task planning, world models focus on 
+learning representations of physical environments and predicting how those 
+environments evolve in response to actions. We expect increasingly sophisticated 
+physical AI systems to combine these capabilities, with frontier reasoning models 
+interpreting user intent and decomposing complex objectives into discrete tasks, while 
+world models support spatial reasoning, trajectory planning and physical simulation.  
+Beyond cloud infrastructure, we see AMZN as a primary potential beneficiary of 
+physical AI adoption through the integration of robotics and automation across its 
+fulfillment network. Amazon has deployed more than 1mn robots across 300+ 
+facilities, with increasingly sophisticated systems (i.e., Vulcan, Sequoia, Proteus, and 
+DeepFleet). We view these developments as part of a broader transition from isolated 
+warehouse automation toward integrated physical AI systems capable of improving 
+inventory movement, storage density, labor productivity and fulfillment throughput.  
+Our illustrative analysis suggests that physical AI and automation could contribute 
+meaningful operating margin upside for AMZN through 2030. As previously outlined 
+(link), we estimate that Amazon’s retail cost-to-serve per unit could decline from ~$6.38 
+in 2026 to ~$5.52 by 2030E (~16% reduction), with automation and associated 
+operational efficiencies contributing approximately $89bn in cumulative savings through 
+2030. Assuming these efficiencies are realized, our framework suggests the potential for 
+~250bps of consolidated EBIT margin benefit (~50bps from gross margin expansion and 
+~200bps from operating expense leverage), with a more pronounced impact on 
+underlying retail profitability. Specifically, we estimate North America and 
+International EBIT margins (excluding Devices and Services losses) could expand by 
+~400bps, supporting a path toward structurally higher margins as fulfillment 
+density and productivity improve. This reduction in cost to serve would reduce 
+Amazon’s breakeven average selling price (ASP) on low-price consumables (grocery, 
+household staples), allowing Amazon to profitably expand everyday essentials while 
+building a last-mile logistics moat. We would note that the magnitude of this 
+opportunity remains dependent on the pace of robotics deployment, incremental 
+capital investment and the extent to which productivity gains are reinvested into lower 
+prices and faster delivery. 
+Looking forward, we view physical AI as an emerging investment theme with the 
+potential to drive value creation across both cloud infrastructure and real-world 
+operating models. For AMZN and GOOGL, we believe the key debate will center on the 
+extent to which world models and physical AI generate incremental demand for 
+compute infrastructure beyond existing generative AI workloads, particularly against a 
+backdrop of elevated capital intensity. For AMZN’s retail business, we see the pace of 
+robotics adoption, realized cost-to-serve reductions and incremental margin 
+flow-through as the primary variables to monitor.  
+14 December 2026
+  37
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+ 
+Exhibit 28: North America and International Margins 
+(Ex-D&S Losses) are Approaching Double-Digits 
+mm, % 
+ 
+Exhibit 29: Cost to Serve Could Come Down by ~16% by 
+2030 
+4%
+3%
+-1%
+4%
+7%
+8%
+9%
+11%
+12%
+14%
+17%
+12%
+15%
+17%
+21%
+-5%
+0%
+5%
+10%
+15%
+20%
+25%
+-$40,000
+$0
+$40,000
+$80,000
+$120,000
+$160,000
+$200,000
+2020
+2021
+2022
+2023
+2024
+2025 2026E 2027E 2028E 2029E 2030E
+EBIT (NA & Int.) excl D&S Losses
+EBIT Margin (NA & Int.) Excl D&S Losses
+EBIT Margin (NA & Int.) w/ automation
+$5.99 
+$5.52 
+$5.70 
+$6.57 
+$6.25 
+$6.38 
+$6.42 
+$6.30 
+ $-
+ $1.00
+ $2.00
+ $3.00
+ $4.00
+ $5.00
+ $6.00
+ $7.00
+2020
+2021
+2022
+2023
+2024
+2025
+2026E 2027E 2028E 2029E 2030E
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+ 
+Exhibit 30: Most of The Expected Leverage Would Come 
+from the Fulfilment Side 
+bps of Leverage on Consolidated EBIT with Automation 
+86bps
+153bps
+206bps
+246bps
+0bps
+50bps
+100bps
+150bps
+200bps
+250bps
+300bps
+2027E
+2028E
+2029E
+2030E
+GM Tailwind
+Opex Tailwind
+ 
+ 
+Source: Company data, Data compiled by Goldman Sachs Global Investment 
+Research
+14 December 2026
+  38
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Theme #10: Enterprise AI Adoption, Labor Market Realignment & Operating Margin Optimization 
+(Productivity to Growth)  
+ 
+ 
+Most Exposed: Majority of coverage universe 
+ 
+As enterprise AI adoption continues to scale, we see several key themes shaping the 
+growth and profitability outlook heading into 2027: a) the evolution of AI from driving 
+near-term productivity gains and cost efficiencies toward enabling longer-term 
+innovation and top-line growth; b) labor market realignment and shifting corporate cost 
+structures as companies increasingly leverage digital labor; & c) continued focus on 
+leveraging AI and non-AI operating efficiencies to optimize margins, support operating 
+income growth, and drive FCF generation.  
+The enterprise AI adoption curve is evolving from near-term productivity 
+improvements toward becoming a longer-term engine for product innovation and 
+revenue growth. In the short/medium-term, we see AI adoption driving cost deflection 
+across core business functions, including software development, customer support, and 
+administrative processing. According to the November 2026 Goldman Sachs Economics 
+AI Adoption Tracker (link), studies suggest an average productivity uplift of 23% from 
+generative AI, while company-reported efficiency gains average 32%. The increasing 
+adoption of agentic coding tools (such as Cursor and automated developer agents) is 
+accelerating product development cycles, while AI-powered customer support solutions 
+are improving issue resolution rates and lowering servicing costs, creating opportunities 
+for incremental operating leverage. Beyond these functions, AI-driven automation of 
+financial and legal document processing presents additional opportunities to reduce 
+administrative costs and improve productivity across enterprise operations. 
+Over the medium/long-term, we see enterprises increasingly leveraging AI foundation 
+models to accelerate product innovation, enhance existing offerings, and unlock new 
+addressable markets. Emerging applications include hyper-personalized consumer 
+experiences (META AI-driven recommendations to improve engagement and advertising 
+monetization, and AMZN AI shopping assistants to enhance product discovery), 
+real-time dynamic pricing, and automated B2B services (ANT - link - expanding Claude 
+beyond coding into sales, finance, and administrative workflows ). AI is also shortening 
+product development cycles (ABNB leveraging AI to ship 50+ products/features in 
+Q3’26, +70% YoY), creating opportunities for incremental monetization, TAM expansion 
+and sustained top-line growth.  
+The increasing adoption of agentic workflows is driving a broader realignment of 
+The enterprise AI adoption curve is evolving from near-term productivity improvements toward a 
+longer-term engine for product innovation and revenue growth (ANT expanding Claude beyond coding; 
+ABNB shipped 50+ products/features in Q3’26, +70% YoY). Agentic workflows are driving a realignment of 
+corporate cost structures: token governance (UBER, AMZN) and the opex mix shifting from labor toward 
+digital automation (META ~15% YoY reduction in headcount; SPOT keeping headcount flat). AI-driven and 
+non-AI efficiencies should offset rising depreciation and support double-digit operating income growth, 
+FCF and share repurchases.
+14 December 2026
+  39
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+corporate cost structures, as companies reassess the balance between labor costs 
+and investment in AI-driven automation. As adoption scales, we expect management 
+attention to center around two key considerations: a) managing rising AI compute costs 
+through greater token governance and cost optimization; & b) navigating the evolving 
+opex mix as spending shifts from traditional labor toward digital automation.  
+Rising AI compute consumption is placing greater emphasis on token economics and 
+cost governance, as companies seek to manage inference expenses without limiting AI 
+usage. Recent examples include UBER (agentic coding adoption driving compute usage 
+beyond initial budgets), AMZN (discouraging excessive token consumption and 
+developing internal AI models), and META (increasingly shifting toward proprietary AI 
+tools). Looking ahead, we expect more selective model deployment to become another 
+lever for cost optimization, with companies matching model capabilities to task 
+complexity rather than relying exclusively on frontier models, balancing performance 
+requirements with inference costs.  
+Beyond managing AI compute costs, companies are also reassessing the balance 
+between labor expenses and technology investments, with AI-driven automation 
+potentially reducing the need for incremental hiring. Goldman Sachs Economics 
+Research (link) suggests that technology-driven labor efficiencies have historically 
+resulted in more pronounced headcount reductions rather than hiring slowdowns, 
+highlighting the potential for AI automation to drive more structural changes in 
+corporate costs. This shift is already reflected in META (~15% YoY reduction in 
+headcount alongside continued elevated AI spending) and SPOT (increased investment 
+in AI-driven product development alongside efforts to reduce inference costs). As AI 
+becomes more embedded in core workflows, we see opportunities for companies to 
+reinvest AI-driven efficiency gains into product innovation and longer-term growth 
+initiatives.  
+Heading into 2027, we expect companies across our coverage universe to 
+increasingly focus on both AI-driven and non-AI structural cost initiatives to offset 
+rising infrastructure depreciation and macroeconomic volatility, and to support 
+margin expansion. On AI-driven operating leverage, companies are streamlining 
+software engineering overheads, automating translation and content tagging, deploying 
+autonomous agents for vendor invoice matching, and automating ad-sales workflows. 
+In parallel, companies are pushing non-AI efficiencies through corporate real estate 
+rationalization, procurement consolidation, logistics network optimization, and 
+reductions in non-core spending (AMZN improving inventory placement, shortening 
+shipping distances, and consolidating packages to lower fulfillment costs). We view 
+companies that successfully leverage these complementary efficiency initiatives as 
+better positioned to sustain double-digit operating income and EBITDA dollar growth, 
+supporting robust FCF generation and greater capital return through expanded share 
+repurchase programs into 2027 and beyond.  
+14 December 2026
+  40
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Exhibit 31: Key Investment Commentary for Select Companies 
+Company
+Key Investment Commentary 
+ABNB
+Leveraging AI across product development and customer service to increase product velocity and lower support costs, while continuing to 
+invest behind international expansion, new businesses/services and development of its AI-native travel agent
+AMZN
+Sustaining significant AI/AWS infrastructure investment, with CapEx expected to increase meaningfully in 2027, while fulfillment efficiencies 
+lower cost-to-serve per unit and robotics/automation drive further productivity gains; mgmt. sees improving CapEx paybacks and attractive 
+long-term FCF/ROIC
+GOOGL
+AI-driven coding is increasing engineering productivity and product velocity, while continued compute constraints require elevated 
+infrastructure investment; mgmt. expects CapEx to increase significantly in 2027 to support AI/cloud demand, with technical infrastructure 
+investment and TPU inventory build pressuring near-term FCF
+LYFT
+Cost discipline and insurance efficiencies are creating capacity to reinvest behind rider incentives & growth initiatives incl. AVs, international 
+expansion and product, while supporting FCF generation and capital returns
+META
+Continuing to invest aggressively behind AI infrastructure and product scaling (Muse); infrastructure and serving costs (depreciation, third-
+party cloud, AI tokens) are rising as capacity ramps, with model and inference optimization central to improving Muse unit economics
+RBLX
+Investing behind AI-enabled creation and platform infrastructure, with AI driving significant creation velocity while increasingly fixed nature 
+of model-training costs create potential operating leverage as the platform continues to scale
+SPOT
+Sustaining elevated AI investment while keeping headcount flat, with agentic development tools accelerating product velocity; actively 
+optimizing model routing/token costs as incremental opex growth moderates into 2027
+UBER
+Leveraging AI across consumer workflows and algorithmic optimization across marketplace, while maintaining a framework for margin 
+expansion alongside targeted supply investments & continued investment in AVs
+ 
+ 
+Source: Company data, Goldman Sachs Global Investment Research
+14 December 2026
+  41
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Valuation/Risks 
+ 
+ 
+AMZN (Buy, CL): Our 12-month PT of $370 for AMZN is based on a sum-of-the-parts of 
+EV/EBIT applied to North America and AWS segments, and EV/Sales applied to the 
+International segment, all based on NTM+1 estimates. Key risks include: (-) Any impact 
+to eCommerce or Cloud growth from competition; lack of success in scaling high margin 
+businesses including Advertising, Cloud, third-party selling and the subscription 
+business; investments across any array of initiatives creating a headwind to gross or 
+operating margin; any product or platform changes necessary to comply with changes to 
+the global regulatory environment; exposure to the volatility caused by the global 
+macroeconomic environment and investor risk appetite for growth stocks. 
+DASH (NR): We are not rated on DoorDash (DASH). 
+GOOGL (Buy): Our 12-month PT of $385 is based on an equal blend of (1) an EV/GAAP 
+EBIT multiple applied to our NTM + 1 year estimates and (2) a modified DCF using an 
+EV/FCF-SBC multiple applied to our NTM + 4 years estimates discounted back 3 years. 
+Key risks include: a) competition of product utility levels and advertising dollars; b) 
+headwinds to monetizable (product) search from industry disruption; c) shifting media 
+consumption habits; d) heavy investments depress operating margins for longer than our 
+forecasts; e) no/low levels of incremental shareholder returns going forward; & f) 
+regulatory scrutiny and industry practices altering the business model’s prospects. In 
+addition, Alphabet is exposed to the volatility caused by the global macroeconomic 
+environment and investor risk appetite for growth stocks. 
+LYFT (Buy): Our 12-month PT of $20 is based on an equal blend of (1) EV/GAAP EBITDA 
+applied to our NTM + 1 year estimates and (2) a modified DCF using an EV/FCF-SBC 
+multiple applied to our NTM + 4 years estimates discounted back 3 years. Key risks 
+include: Active rider growth or frequency below our forecasts (losing market share, 
+slower consumer adoption of Mobility); Unfavorable changes in consumer behavior 
+(autonomous vehicle adoption away from LYFT, work from home, office commute, 
+airport travel, expanded use cases, etc.); Impact of introduction and adoption of new 
+products/solutions; Worse return earned on micromobility investments (bikes & 
+scooters); Higher levels of consumer/driver incentives; Impact of higher insurance costs 
+on unit economics; Regulation of driver classification (incl. compensation, benefits, etc.). 
+In addition, Lyft is exposed to the volatility caused by the global macroeconomic 
+environment and investor risk appetite for growth stocks. 
+META (Buy): Our 12-month PT of $885 is based on an equal blend of (1) an EV/GAAP 
+EBIT multiple applied to our NTM + 1 year estimates and (2) a modified DCF using an 
+EV/FCF-SBC multiple applied to our NTM + 4 years estimates discounted back 3 years. 
+Key risks include: a) competition for user growth, user engagement and advertising 
+dollars across an array of incumbent and emerging Internet, media and commerce 
+companies; b) large investments in long-tailed initiatives depress operating margins for 
+longer than our forecasts; c) no/low levels of incremental shareholder returns going 
+forward; d) regulatory scrutiny and industry practices altering the business model’s 
+prospects; e) potential antitrust scrutiny could prove to be a headwind to M&A 
+aspiration (to add talent and product innovation inorganically) and/or result in a 
+break-up or dis-synergies of prior period M&A activity; and f) inability to monetize 
+upside optionality opportunities (messaging layer, social commerce/shopping, 
+14 December 2026
+  42
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Oculus/Metaverse). In addition, Meta is exposed to volatility caused by the global 
+macroeconomic environment and investor risk appetite for growth stocks. 
+NFLX (Buy): Our 12-month PT of $84 is based on an equal blend of (1) EV/GAAP EBITDA 
+applied to our NTM + 1 year estimates and; (2) a modified DCF using EV/FCF-SBC 
+multiple applied to our NTM + 4 years estimates discounted back 3 years. Key risks 
+include: subscriber growth (disappointing to the downside vs. our estimates); timing and 
+magnitude of price increases and resulting impact on churn levels could result in lower 
+operating estimates; slower than expected execution on ad-supported tier initiative; 
+M&A and related risks (integration, execution, regulatory, etc.); and levels of industry 
+competition & impact on subscriber growth, original content and consumer attention. 
+RBLX (Buy): Our 12-month PT of $55 is based on an equal blend of (1) EV/Bookings 
+applied to our NTM+1 estimates and; (2) a modified DCF using an EV/FCF-SBC multiple 
+applied to our NTM+4 estimates discounted back 3 years. Key risks include: User 
+engagement and monetization trends on the platform - worse than-expected execution 
+on user engagement trends could result in meaningfully lower revenue growth than 
+expected. Additionally, any deviations in our average bookings per DAU estimates 
+resulting from shifts in demographics could impact our revenue estimates; Execution on 
+advertising opportunity - should Roblox underperform expectations on its long-term 
+advertising opportunity, total bookings could be lower than expected; Operating 
+leverage - should Roblox see less operating leverage than expected (esp. infrastructure, 
+research and development), combined with higher than-expected developer exchange 
+fees, the resulting impact could be worse than-expected margin expansion. In addition, 
+Roblox is exposed to the volatility caused by the global macroeconomic environment & 
+investor risk appetite for growth stocks. 
+SPOT (Buy): Our 12-month PT of $700 is based on an equal blend of (1) EV/GAAP 
+EBITDA applied to our NTM + 1 year estimates and; (2) a modified DCF using 
+EV/FCF-SBC multiple applied to our NTM + 4 years estimates discounted back 3 years. 
+Key risks include: a) a heightened competitive environment that would negatively impact 
+our premium subscriber and MAUs estimates as well as potential headwinds to 
+engagement and retention; b) recent and upcoming price increases driving 
+higher-than-expected churn; c) inability to execute on the advertising opportunity 
+(especially around opening up the long-tail of advertising through self-serve products 
+and direct response advertising), resulting in slower growth rates than currently 
+modeled; d) a reversal in gross margin momentum on the back of slower marketplace 
+growth than expected, less favorable music content costs, incremental levels of 
+investments for audiobooks and podcasts, and overall revenue mix skewing to lower 
+margin segments; & e) increased investments into the platform (overall user experience, 
+advertising, audiobooks) as well as higher levels of sales & marketing investments (on 
+the back of a potentially heightened competitive environment) could weigh on operating 
+margins. 
+UBER (Buy): Our 12-month PT of $110 is based on an equal blend of (1) EV/GAAP 
+EBITDA applied to our NTM + 1 year estimates and (2) a modified DCF using an 
+EV/FCF-SBC multiple applied to our NTM + 4 years estimates discounted back 3 years. 
+Key risks include: a) Slower growth in Mobility due to demand elasticity, maturation, 
+competition from Autonomous Vehicles, etc.; b) Regulatory environment around driver 
+classification (incl. compensation, benefits, etc.), merchant commission caps, ESG, etc.; 
+c) Competitive forces in both Mobility and Delivery (incl. local commerce/logistics); d) 
+14 December 2026
+  43
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Normalization of consumer discretionary spend habits within Delivery; and e) volatility 
+caused by the global macroeconomic environment and investor risk appetite for growth 
+stocks.
+14 December 2026
+  44
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Disclosure Appendix 
+ 
+ 
+Reg AC 
+We, Eric Sheridan, Alex Vegliante, CFA, Julia Fein-Ashley, Aarshiya Sachdeva, Achal Gupta, Emma Huang, Sarah Boulos and Isabel Gomez, hereby certify 
+that all of the views expressed in this report accurately reflect our personal views about the subject company or companies and its or their securities. 
+We also certify that no part of our compensation was, is or will be, directly or indirectly, related to the specific recommendations or views expressed in 
+this report. 
+Unless otherwise stated, the individuals listed on the cover page of this report are analysts in Goldman Sachs’ Global Investment Research division. 
+Contributing Authors: Eric Sheridan Goldman Sachs & Co. LLC, Alex Vegliante, CFA Goldman Sachs & Co. LLC, Julia Fein-Ashley Goldman Sachs & Co. 
+LLC, Aarshiya Sachdeva Goldman Sachs & Co. LLC, Achal Gupta Goldman Sachs India SPL, Emma Huang Goldman Sachs & Co. LLC, Sarah Boulos 
+Goldman Sachs & Co. LLC, Isabel Gomez Goldman Sachs & Co. LLC. 
+Unless otherwise stated, the individuals listed in the Contributing Authors disclosure of this report are analysts in Goldman Sachs’ Global Investment 
+Research division. 
+GS Factor Profile 
+The Goldman Sachs Factor Profile provides investment context for a stock by comparing key attributes to the market (i.e. our universe of rated stocks) 
+and its sector peers. The four key attributes depicted are: Growth, Financial Returns, Multiple (e.g. valuation) and Integrated (a composite of Growth, 
+Financial Returns and Multiple). Growth, Financial Returns and Multiple are calculated by using normalized ranks for specific metrics for each stock. The 
+normalized ranks for the metrics are then averaged and converted into percentiles for the relevant attribute. The precise calculation of each metric may 
+vary depending on the fiscal year, industry and region, but the standard approach is as follows: 
+Growth is based on a stock’s forward-looking sales growth, EBITDA growth and EPS growth (for financial stocks, only EPS and sales growth), with a 
+higher percentile indicating a higher growth company. Financial Returns is based on a stock’s forward-looking ROE, ROCE and CROCI (for financial 
+stocks, only ROE), with a higher percentile indicating a company with higher financial returns. Multiple is based on a stock’s forward-looking P/E, P/B, 
+price/dividend (P/D), EV/EBITDA, EV/FCF and EV/Debt Adjusted Cash Flow (DACF) (for financial stocks, only P/E, P/B and P/D), with a higher percentile 
+indicating a stock trading at a higher multiple. The Integrated percentile is calculated as the average of the Growth percentile, Financial Returns 
+percentile and (100% - Multiple percentile). 
+Financial Returns and Multiple use the Goldman Sachs analyst forecasts at the fiscal year-end at least three quarters in the future. Growth uses inputs 
+for the fiscal year at least seven quarters in the future compared with the year at least three quarters in the future (on a per-share basis for all metrics). 
+For a more detailed description of how we calculate the GS Factor Profile, please contact your GS representative.  
+M&A Rank 
+Across our global coverage, we examine stocks using an M&A framework, considering both qualitative factors and quantitative factors (which may vary 
+across sectors and regions) to incorporate the potential that certain companies could be acquired. We then assign a M&A rank as a means of scoring 
+companies under our rated coverage from 1 to 3, with 1 representing high (30%-50%) probability of the company becoming an acquisition target, 2 
+representing medium (15%-30%) probability and 3 representing low (0%-15%) probability. For companies ranked 1 or 2, in line with our standard 
+departmental guidelines we incorporate an M&A component into our target price. M&A rank of 3 is considered immaterial and therefore does not 
+factor into our price target, and may or may not be discussed in research. 
+Quantum 
+Quantum is Goldman Sachs’ proprietary database providing access to detailed financial statement histories, forecasts and ratios. It can be used for 
+in-depth analysis of a single company, or to make comparisons between companies in different sectors and markets.  
+Disclosures 
+Logo Disclosure 
+Please note: Third party brands used in this report are the property of their respective owners, and are used here for informational purposes only. The 
+use of such brands should not be viewed as an endorsement, affiliation or sponsorship by or for Goldman Sachs or any of its products/services. 
+Rating and pricing information 
+Alphabet Inc. (Buy, $268.85), Amazon.com Inc. (Buy, $252.39), Anthropic PBC (Buy, $121.64), Meta Platforms Inc. (Buy, $687.34), Netflix Inc. (Buy, 
+$61.89), Space Exploration Technologies Corp. (Buy, $144.76), Spotify Technology S.A. (Buy, $633.95) and Uber Technologies Inc. (Buy, $60.37) 
+Financial advisory disclosure 
+Goldman Sachs and/or one of its affiliates is acting as a financial advisor in connection with an announced strategic matter involving the following 
+company or one of its affiliates: DOORDASH INC, UBER TECHNOLOGIES, INC. 
+The rating(s) for Alphabet Inc., Amazon.com Inc., Lyft Inc., Meta Platforms Inc., Netflix Inc., Roblox, Spotify Technology S.A. and Uber 
+Technologies Inc. is/are relative to the other companies in its/their coverage universe: Airbnb Inc., Alphabet Inc., Amazon.com Inc., Angi Inc., 
+Anthropic PBC, AppLovin Corp., Bending Spoons S.p.A., Booking Holdings Inc., Chewy Inc., Clear Secure Inc., Coursera Inc., DraftKings Inc., Duolingo 
+Inc., Ethos Technologies Inc., Etsy Inc., Expedia Group, Fiverr International Ltd., Genius Sports Ltd., GoodRx Holdings Inc., Grindr Inc., Groupon Inc., 
+Ibotta Inc., Liftoff Mobile Inc., Lyft Inc., Match Group, MediaAlpha Inc., Meta Platforms Inc., Netflix Inc., Neutron Holdings Inc., Nextdoor Holdings, 
+Opera Ltd., Pattern Group Inc., Peloton Interactive Inc., People Inc., Pinterest Inc., Playtika, Reddit Inc., Roblox, Snap Inc., Space Exploration 
+Technologies Corp., Sportradar Group, Spotify Technology S.A., StubHub Holdings, Take-Two Interactive Software Inc., Tripadvisor Inc., Uber 
+Technologies Inc., Unity Software Inc., Upwork Inc., Wayfair Inc., Webtoon Entertainment Inc., Xometry Inc., Yelp Inc., ZipRecruiter Inc.  
+Company-specific regulatory disclosures 
+Compendium report: please see disclosures at  
+. Disclosures applicable to the companies included in this 
+compendium can be found in the latest relevant published research  
+14 December 2026
+  45
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+Distribution of ratings/investment banking relationships 
+Goldman Sachs Investment Research global Equity coverage universe 
+ 
+As of October 1, 2026, Goldman Sachs Global Investment Research had investment ratings on 3,094 equity securities. Goldman Sachs assigns stocks as 
+Buys and Sells on various regional Investment Lists; stocks not so assigned are deemed Neutral. Such assignments equate to Buy, Hold and Sell for the 
+purposes of the above disclosure required by the FINRA Rules. See ‘Ratings, Coverage universe and related definitions’ below. The Investment Banking 
+Relationships chart reflects the percentage of subject companies within each rating category for whom Goldman Sachs has provided investment 
+banking services within the previous twelve months.     
+Price target and rating history chart(s) 
+Compendium report: please see disclosures at  
+. Disclosures applicable to the companies included in this 
+compendium can be found in the latest relevant published research  
+Target price history table(s) 
+ 
+ 
+Rating Distribution
+Investment Banking Relationships
+Buy
+Hold
+Sell
+Buy
+Hold
+Sell
+Global
+50%
+34%
+16%
+65%
+58%
+43%
+Amazon.com Inc. (AMZN)
+Roblox (RBLX)
+Date of report
+Target price ($)
+Closing price ($)
+Date of report
+Target price ($)
+Closing price ($)
+30-Oct-26
+370.00
+240.35
+30-Oct-26
+55.00
+42.99
+31-Jul-26
+375.00
+271.58
+31-Jul-26
+60.00
+35.60
+08-Jul-26
+335.00
+243.62
+01-May-26
+65.00
+45.13
+30-Apr-26
+325.00
+265.06
+22-Apr-26
+125.00
+59.64
+13-Apr-26
+275.00
+239.89
+06-Feb-26
+140.00
+66.42
+06-Feb-26
+280.00
+210.32
+31-Oct-25
+180.00
+113.72
+13-Jan-26
+300.00
+242.60
+31-Jul-25
+155.00
+137.79
+31-Oct-25
+290.00
+244.22
+22-Jul-25
+110.00
+120.20
+03-Oct-25
+275.00
+219.51
+13-May-25
+80.00
+77.02
+01-Aug-25
+240.00
+214.75
+07-Feb-25
+63.00
+66.28
+21-Apr-25
+220.00
+167.32
+01-Nov-24
+55.00
+51.44
+07-Feb-25
+255.00
+229.15
+02-Aug-24
+45.00
+39.04
+01-Nov-24
+240.00
+197.93
+10-May-24
+38.00
+31.45
+02-Aug-24
+230.00
+167.90
+08-Feb-24
+48.00
+44.87
+15-Jul-24
+250.00
+192.72
+19-Jan-24
+35.00
+38.69
+01-May-24
+225.00
+179.00
+02-Feb-24
+220.00
+171.81
+10-Jan-24
+200.00
+153.73
+Lyft Inc. (LYFT)
+Alphabet Inc. (GOOGL)
+Date of report
+Target price ($)
+Closing price ($)
+Date of report
+Target price ($)
+Closing price ($)
+06-Nov-26
+20.00
+17.09
+29-Oct-26
+385.00
+283.82
+19-Jul-26
+22.00
+15.52
+23-Jul-26
+435.00
+317.69
+08-May-26
+24.00
+14.35
+08-Jul-26
+440.00
+361.92
+11-Feb-26
+25.00
+13.99
+30-Apr-26
+450.00
+384.80
+06-Nov-25
+26.00
+21.25
+05-Feb-26
+400.00
+331.25
+07-Aug-25
+21.00
+14.21
+12-Jan-26
+375.00
+331.86
+09-May-25
+20.00
+16.65
+30-Oct-25
+330.00
+281.48
+21-Apr-25
+19.00
+10.94
+14-Oct-25
+288.00
+245.45
+07-Nov-24
+20.00
+17.69
+24-Jul-25
+234.00
+192.17
+08-Aug-24
+19.00
+10.07
+10-Jul-25
+225.00
+177.62
+07-Jun-24
+21.00
+15.60
+25-Apr-25
+220.00
+161.96
+08-May-24
+19.00
+17.78
+11-Apr-25
+205.00
+157.14
+14-Feb-24
+16.00
+16.39
+05-Feb-25
+220.00
+191.33
+11-Jan-24
+15.00
+13.30
+13-Jan-25
+215.00
+191.01
+30-Oct-24
+210.00
+174.46
+14-Oct-24
+208.00
+164.96
+24-Jul-24
+217.00
+172.63
+08-Jul-24
+211.00
+189.03
+26-Apr-24
+195.00
+171.95
+15-Apr-24
+185.00
+154.86
+31-Jan-24
+171.00
+140.10
+10-Jan-24
+164.00
+142.28
+14 December 2026
+  46
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+ 
+Uber Technologies Inc. (UBER) 
+Netflix Inc. (NFLX)
+Spotify Technology S.A. (SPOT)
+Date of report
+Target price ($)
+Closing price ($)
+Date of report
+Target price ($)
+Closing price ($)
+21-Oct-26
+84.00
+65.04
+22-Oct-26
+700.00
+583.66
+05-Oct-26
+90.00
+67.50
+15-Oct-26
+645.00
+533.37
+17-Jul-26
+94.00
+68.95
+19-Jul-26
+655.00
+478.14
+06-Jul-26
+110.00
+76.02
+28-Apr-26
+600.00
+434.20
+06-Apr-26
+120.00
+98.93
+10-Feb-26
+670.00
+476.02
+21-Jan-26
+100.00
+85.36
+22-Jan-26
+700.00
+498.64
+09-Jan-26
+112.00
+89.46
+04-Nov-25
+735.00
+629.60
+29-Sep-25
+1,300.00
+120.64
+30-Sep-25
+770.00
+698.00
+18-Jul-25
+1,310.00
+120.92
+29-Jul-25
+765.00
+620.01
+02-Jul-25
+1,140.00
+128.49
+02-Jul-25
+775.00
+709.50
+21-Apr-25
+1,000.00
+98.79
+11-Apr-25
+680.00
+543.66
+11-Apr-25
+955.00
+91.83
+05-Feb-25
+695.00
+626.00
+22-Jan-25
+960.00
+95.40
+08-Jan-25
+550.00
+479.73
+08-Jan-25
+850.00
+87.50
+13-Nov-24
+490.00
+467.37
+18-Oct-24
+750.00
+76.39
+04-Oct-24
+430.00
+371.45
+04-Oct-24
+705.00
+71.97
+23-Jul-24
+425.00
+330.79
+19-Jul-24
+659.00
+63.33
+15-Jul-24
+320.00
+302.15
+08-Jul-24
+650.00
+68.57
+23-Apr-24
+317.00
+303.31
+09-Apr-24
+600.00
+61.82
+17-Apr-24
+277.00
+293.58
+24-Jan-24
+565.00
+54.49
+07-Feb-24
+235.00
+240.83
+09-Jan-24
+500.00
+48.21
+09-Jan-24
+195.00
+193.02
+Meta Platforms Inc. (META)
+DoorDash Inc. (DASH)
+Date of report
+Target price ($)
+Closing price ($)
+Date of report
+Target price ($)
+Closing price ($)
+22-Oct-26
+885.00
+648.85
+12-Oct-26
+280.00
+194.24
+14-Oct-26
+860.00
+737.54
+06-Aug-26
+275.00
+213.26
+30-Jul-26
+725.00
+539.03
+07-May-26
+280.00
+171.35
+08-Jul-26
+815.00
+603.12
+19-Feb-26
+286.00
+176.19
+30-Apr-26
+830.00
+611.91
+22-Jan-26
+267.00
+207.65
+13-Apr-26
+840.00
+634.53
+06-Nov-25
+279.00
+196.46
+29-Jan-26
+835.00
+738.31
+27-Oct-25
+315.00
+263.35
+30-Oct-25
+815.00
+666.47
+21-Apr-25
+207.00
+171.82
+14-Oct-25
+870.00
+708.65
+12-Feb-25
+212.00
+200.89
+31-Jul-25
+830.00
+773.44
+15-Jan-25
+192.00
+171.19
+10-Jul-25
+775.00
+727.24
+31-Oct-24
+161.00
+156.70
+01-May-25
+690.00
+572.21
+02-Aug-24
+142.00
+117.23
+11-Apr-25
+685.00
+543.57
+02-May-24
+131.00
+114.31
+30-Jan-25
+765.00
+687.00
+16-Feb-24
+122.00
+116.01
+13-Jan-25
+688.00
+608.33
+11-Jan-24
+109.00
+103.98
+31-Oct-24
+630.00
+567.58
+14-Oct-24
+636.00
+590.42
+01-Aug-24
+555.00
+497.74
+08-Jul-24
+522.00
+529.32
+25-Apr-24
+500.00
+441.38
+15-Apr-24
+555.00
+500.23
+02-Feb-24
+500.00
+474.99
+10-Jan-24
+414.00
+370.47
+Date of report
+Target price ($)
+Closing price ($)
+05-Aug-26
+110.00
+68.18
+07-May-26
+115.00
+76.73
+04-Feb-26
+125.00
+73.92
+05-Nov-25
+126.00
+92.75
+07-Aug-25
+120.00
+92.67
+07-May-25
+110.00
+83.65
+21-Apr-25
+96.00
+72.92
+05-Feb-25
+97.00
+64.48
+14 December 2026
+  47
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+ 
+Price targets shown in table(s) are unadjusted for corporate actions. 
+Regulatory disclosures 
+Disclosures required by United States laws and regulations 
+See company-specific regulatory disclosures above for any of the following disclosures required as to companies referred to in this report: manager or 
+co-manager in a pending transaction; 1% or other ownership; compensation for certain services; types of client relationships; managed/co-managed 
+public offerings in prior periods; directorships; registered market maker. Goldman Sachs trades or may trade as a principal in debt securities (or in 
+related derivatives) of issuers discussed in this report.  
+The following are additional required disclosures: Ownership and material conflicts of interest: Goldman Sachs policy prohibits its analysts, 
+professionals reporting to analysts and members of their households from owning securities of any company in the analyst’s area of coverage.  Analyst 
+compensation:  Analysts are paid in part based on the profitability of Goldman Sachs, which includes investment banking revenues.  Analyst as officer 
+or director: Goldman Sachs policy generally prohibits its analysts, persons reporting to analysts or members of their households from serving as an 
+officer, director or advisor of any company in the analyst’s area of coverage.  Non-U.S. Analysts:  Non-U.S. analysts may not be associated persons of 
+Goldman Sachs & Co. LLC and therefore may not be subject to FINRA Rule 2241 or FINRA Rule 2242 restrictions on communications with a subject 
+company, public appearances and trading in securities covered by the analysts.  
+Additional disclosures required under the laws and regulations of jurisdictions other than the United States 
+The following disclosures are those required by the jurisdiction indicated, except to the extent already made above pursuant to United States laws and 
+regulations. Australia: Goldman Sachs Australia Pty Ltd and its affiliates are not authorised deposit-taking institutions (as that term is defined in the 
+Banking Act 1959 (Cth)) in Australia and do not provide banking services, nor carry on a banking business, in Australia. This research, and any access to 
+it, is intended only for “wholesale clients” within the meaning of the Australian Corporations Act, unless otherwise agreed by Goldman Sachs. In 
+producing research reports, members of Global Investment Research of Goldman Sachs Australia may attend site visits and other meetings hosted by 
+the companies and other entities which are the subject of its research reports. In some instances the costs of such site visits or meetings may be met in 
+part or in whole by the issuers concerned if Goldman Sachs Australia considers it is appropriate and reasonable in the specific circumstances relating to 
+the site visit or meeting. To the extent that the contents of this document contains any financial product advice, it is general advice only and has been 
+prepared by Goldman Sachs without taking into account a client’s objectives, financial situation or needs. A client should, before acting on any such 
+advice, consider the appropriateness of the advice having regard to the client’s own objectives, financial situation and needs. A copy of certain 
+Goldman Sachs Australia and New Zealand disclosure of interests and a copy of Goldman Sachs’ Australian Sell-Side Research Independence Policy 
+Statement are available at:  
+.  Brazil: Disclosure information in relation 
+to CVM Resolution n. 20 is available at  
+. Where applicable, the Brazil-registered analyst 
+primarily responsible for the content of this research report, as defined in Article 20 of CVM Resolution n. 20, is the first author named at the beginning 
+of this report, unless indicated otherwise at the end of the text.  Canada: This information is being provided to you for information purposes only and is 
+not, and under no circumstances should be construed as, an advertisement, offering or solicitation by Goldman Sachs & Co. LLC for purchasers of 
+securities in Canada to trade in any Canadian security. Goldman Sachs & Co. LLC is not registered as a dealer in any jurisdiction in Canada under 
+applicable Canadian securities laws and generally is not permitted to trade in Canadian securities and may be prohibited from selling certain securities 
+and products in certain jurisdictions in Canada. If you wish to trade in any Canadian securities or other products in Canada please contact Goldman 
+Sachs Canada Inc., an affiliate of The Goldman Sachs Group Inc., or another registered Canadian dealer.  Hong Kong: Further information on the 
+securities of covered companies referred to in this research may be obtained on request from Goldman Sachs (Asia) L.L.C.  India: Further information 
+on the subject company or companies referred to in this research may be obtained from Goldman Sachs (India) Securities Private Limited, Research 
+Analyst - SEBI Registration Number INH000001493, 10th Floor, Ascent-Worli, Sudam Kalu Ahire Marg, Worli, Mumbai-400 025, India, Corporate 
+Identity Number U74140MH2006FTC160634, Phone +91 22 6616 9000, Fax +91 22 6616 9001. Goldman Sachs may beneficially own 1% or more of 
+the securities (as such term is defined in clause 2 (h) the Indian Securities Contracts (Regulation) Act, 1956) of the subject company or companies 
+referred to in this research report. Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or 
+provide any assurance of returns to investors. Goldman Sachs (India) Securities Private Limited compliance officer and investor grievance contact 
+details, a copy of the annual compliance audit report and other relevant information and disclosures can be found at this link: 
+ 
+.  Japan: See below.  Korea: This research, and any access to it, is intended only for 
+“professional investors” within the meaning of the Financial Services and Capital Markets Act, unless otherwise agreed by Goldman Sachs. Further 
+information on the subject company or companies referred to in this research may be obtained from Goldman Sachs (Asia) L.L.C., Seoul Branch.  New 
+Zealand: Goldman Sachs New Zealand Limited and its affiliates are neither “registered banks” nor “deposit takers” (as defined in the Reserve Bank of 
+New Zealand Act 1989) in New Zealand. This research, and any access to it, is intended for “wholesale clients” (as defined in the Financial Advisers Act 
+2008) unless otherwise agreed by Goldman Sachs. A copy of certain Goldman Sachs Australia and New Zealand disclosure of interests is available at: 
+ 
+.  Russia: Research reports distributed in the Russian Federation are not 
+advertising as defined in the Russian legislation, but are information and analysis not having product promotion as their main purpose and do not 
+provide appraisal within the meaning of the Russian legislation on appraisal activity. Research reports do not constitute a personalized investment 
+recommendation as defined in Russian laws and regulations, are not addressed to a specific client, and are prepared without analyzing the financial 
+circumstances, investment profiles or risk profiles of clients. Goldman Sachs assumes no responsibility for any investment decisions that may be taken 
+by a client or any other person based on this research report.  Singapore: Goldman Sachs (Singapore) Pte. (Company Number: 198602165W), which is 
+regulated by the Monetary Authority of Singapore, accepts legal responsibility for this research, and should be contacted with respect to any matters 
+arising from, or in connection with, this research.  Taiwan: This material is for reference only and must not be reprinted without permission. Investors 
+should carefully consider their own investment risk. Investment results are the responsibility of the individual investor.  United Kingdom: Persons who 
+would be categorized as retail clients in the United Kingdom, as such term is defined in the rules of the Financial Conduct Authority, should read this 
+research in conjunction with prior Goldman Sachs research on the covered companies referred to herein and should refer to the risk warnings that have 
+been sent to them by Goldman Sachs International. A copy of these risks warnings, and a glossary of certain financial terms used in this report, are 
+available from Goldman Sachs International on request.   
+European Union and United Kingdom: Disclosure information in relation to Article 6 (2) of the European Commission Delegated Regulation (EU) 
+(2016/958) supplementing Regulation (EU) No 596/2014 of the European Parliament and of the Council (including as that Delegated Regulation is 
+Date of report
+Target price ($)
+Closing price ($)
+18-Oct-24
+96.00
+79.16
+06-Aug-24
+90.00
+64.87
+10-Jul-24
+85.00
+69.27
+15-Feb-24
+87.00
+81.39
+08-Feb-24
+81.00
+71.61
+11-Jan-24
+78.00
+63.47
+14 December 2026
+  48
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+implemented into United Kingdom domestic law and regulation following the United Kingdom’s departure from the European Union and the European 
+Economic Area) with regard to regulatory technical standards for the technical arrangements for objective presentation of investment 
+recommendations or other information recommending or suggesting an investment strategy and for disclosure of particular interests or indications of 
+conflicts of interest is available at  
+ which states the European Policy for Managing Conflicts of 
+Interest in Connection with Investment Research.   
+Japan: Goldman Sachs Japan Co., Ltd. is a Financial Instrument Dealer registered with the Kanto Financial Bureau under registration number Kinsho 69, 
+and a member of Japan Securities Dealers Association, Financial Futures Association of Japan Type II Financial Instruments Firms Association, and 
+Investment Management Association of Japan. Sales and purchase of equities are subject to commission pre-determined with clients plus consumption 
+tax. See company-specific disclosures as to any applicable disclosures required by Japanese stock exchanges, the Japanese Securities Dealers 
+Association or the Japanese Securities Finance Company.   
+Ratings, coverage universe and related definitions 
+Buy (B), Neutral (N), Sell (S) Analysts recommend stocks as Buys or Sells for inclusion on various regional Investment Lists. Being assigned a Buy or Sell 
+on an Investment List is determined by a stock’s total return potential relative to its coverage universe. Any stock not assigned as a Buy or a Sell on an 
+Investment List with an active rating (i.e., a  stock that is not Rating Suspended, Not Rated, Early-Stage Biotech, Coverage Suspended or Not Covered), is 
+deemed Neutral. Each region manages Regional Conviction Lists, which are selected from Buy rated stocks on the respective region’s Investment Lists 
+and represent investment recommendations focused on the size of the total return potential and/or the likelihood of the realization of the return across 
+their respective areas of coverage.  The addition or removal of stocks from such Conviction Lists are managed by the Investment Review Committee or 
+other designated committee in each respective region and do not represent a change in the analysts’ investment rating for such stocks.    
+Total return potential represents the upside or downside differential between the current share price and the price target, including all paid or 
+anticipated dividends, expected during the time horizon associated with the price target. Price targets are required for all covered stocks. The total 
+return potential, price target and associated time horizon are stated in each report adding or reiterating an Investment List membership.  
+Coverage Universe: A list of all stocks in each coverage universe is available by primary analyst, stock and coverage universe at 
+ 
+.    
+Not Rated (NR). The investment rating, target price and earnings estimates (where relevant) are removed pursuant to Goldman Sachs policy when 
+Goldman Sachs is acting in an advisory capacity in a merger or in a strategic transaction involving this company, when there are legal, regulatory or 
+policy constraints due to Goldman Sachs’ involvement in a transaction, and in certain other circumstances. Early-Stage Biotech (ES). An investment 
+rating and a target price are not assigned pursuant to Goldman Sachs policy when this company has neither a drug, treatment or medical device that 
+has passed a Phase II clinical trial nor a license to distribute a post-Phase II drug, treatment or medical device.  Rating Suspended (RS). Goldman Sachs 
+Research has suspended the investment rating and price target for this stock, because there is not a sufficient fundamental basis for determining an 
+investment rating or target price. The previous investment rating and target price, if any, are no longer in effect for this stock and should not be relied 
+upon.  Coverage Suspended (CS). Goldman Sachs has suspended coverage of this company.  Not Covered (NC). Goldman Sachs does not cover this 
+company.  
+Global product; distributing entities 
+Goldman Sachs Global Investment Research produces and distributes research products for clients of Goldman Sachs on a global basis. Analysts based 
+in Goldman Sachs offices around the world produce research on industries and companies, and research on macroeconomics, currencies, commodities 
+and portfolio strategy. This research is disseminated in Australia by Goldman Sachs Australia Pty Ltd (ABN 21 006 797 897); in Brazil by Goldman Sachs 
+do Brasil Corretora de Títulos e Valores Mobiliários S.A.; Public Communication Channel Goldman Sachs Brazil: 0800 727 5764 and / or 
+contatogoldmanbrasil@gs.com. Available Weekdays (except holidays), from 9am to 6pm. Canal de Comunicação com o Público Goldman Sachs Brasil: 
+0800 727 5764 e/ou contatogoldmanbrasil@gs.com. Horário de funcionamento: segunda-feira à sexta-feira (exceto feriados), das 9h às 18h; in Canada 
+by Goldman Sachs & Co. LLC; in Hong Kong by Goldman Sachs (Asia) L.L.C.; in India by Goldman Sachs (India) Securities Private Ltd.; in Japan by 
+Goldman Sachs Japan Co., Ltd.; in the Republic of Korea by Goldman Sachs (Asia) L.L.C., Seoul Branch; in New Zealand by Goldman Sachs New Zealand 
+Limited; in Russia by OOO Goldman Sachs; in Singapore by Goldman Sachs (Singapore) Pte. (Company Number: 198602165W); and in the United States 
+of America by Goldman Sachs & Co. LLC. Goldman Sachs International has approved this research in connection with its distribution in the United 
+Kingdom.  
+Goldman Sachs International (“GSI”), authorised by the Prudential Regulation Authority (“PRA”) and regulated by the Financial Conduct Authority 
+(“FCA”) and the PRA, has approved this research in connection with its distribution in the United Kingdom. 
+European Economic Area: Goldman Sachs Bank Europe SE (“GSBE”) is a credit institution incorporated in Germany and, within the Single Supervisory 
+Mechanism, subject to direct prudential supervision by the European Central Bank and in other respects supervised by German Federal Financial 
+Supervisory Authority (Bundesanstalt für Finanzdienstleistungsaufsicht, BaFin) and Deutsche Bundesbank and disseminates research within the 
+European Economic Area.  
+General disclosures 
+This research is for our clients only. Other than disclosures relating to Goldman Sachs, this research is based on current public information that we 
+consider reliable, but we do not represent it is accurate or complete, and it should not be relied on as such. The information, opinions, estimates and 
+forecasts contained herein are as of the date hereof and are subject to change without prior notification. We seek to update our research as 
+appropriate, but various regulations may prevent us from doing so. Other than certain industry reports published on a periodic basis, the large majority 
+of reports are published at irregular intervals as appropriate in the analyst’s judgment. 
+Goldman Sachs conducts a global full-service, integrated investment banking, investment management, and brokerage business. We have investment 
+banking and other business relationships with a substantial percentage of the companies covered by Global Investment Research. Goldman Sachs & Co. 
+LLC, the United States broker dealer, is a member of SIPC ( 
+).  
+Our salespeople, traders, and other professionals may provide oral or written market commentary or trading strategies to our clients and principal 
+trading desks that reflect opinions that are contrary to the opinions expressed in this research. Our asset management area, principal trading desks and 
+investing businesses may make investment decisions that are inconsistent with the recommendations or views expressed in this research. 
+The analysts named in this report may have from time to time discussed with our clients, including Goldman Sachs salespersons and traders, or may 
+discuss in this report, trading strategies that reference catalysts or events that may have a near-term impact on the market price of the equity securities 
+discussed in this report, which impact may be directionally counter to the analyst’s published price target expectations for such stocks. Any such 
+trading strategies are distinct from and do not affect the analyst’s fundamental equity rating for such stocks, which rating reflects a stock’s return 
+potential relative to its coverage universe as described herein. 
+We and our affiliates, officers, directors, and employees will from time to time have long or short positions in, act as principal in, make a market or act as 
+liquidity provider in, and buy or sell, any securities, derivatives, or other financial instruments referred to in this research (including any financial 
+14 December 2026
+  49
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
+
+instruments issued by the companies referred to herein), unless otherwise prohibited by regulation or Goldman Sachs policy.  
+The views attributed to third party presenters at Goldman Sachs arranged conferences, including individuals from other parts of Goldman Sachs, do not 
+necessarily reflect those of Global Investment Research and are not an official view of Goldman Sachs. 
+Any third party referenced herein, including any salespeople, traders and other professionals or members of their household, may have positions in the 
+products mentioned that are inconsistent with the views expressed by analysts named in this report. 
+This research is not an offer to sell or the solicitation of an offer to buy any security in any jurisdiction where such an offer or solicitation would be illegal. 
+It does not constitute a personal recommendation or take into account the particular investment objectives, financial situations, or needs of individual 
+clients. Clients should consider whether any advice or recommendation in this research is suitable for their particular circumstances and, if appropriate, 
+seek professional advice, including tax advice. The price and value of investments referred to in this research and the income from them may fluctuate. 
+Past performance is not a guide to future performance, future returns are not guaranteed, and a loss of original capital may occur. Fluctuations in 
+exchange rates could have adverse effects on the value or price of, or income derived from, certain investments.  
+Certain transactions, including those involving futures, options, and other derivatives, give rise to substantial risk and are not suitable for all investors. 
+Investors should review current options and futures disclosure documents which are available from Goldman Sachs sales representatives or at 
+ 
+ and  
+. Transaction 
+costs may be significant in option strategies calling for multiple purchase and sales of options such as spreads. Supporting documentation will be 
+supplied upon request.  
+Differing Levels of Service provided by Global Investment Research: The level and types of services provided to you by Goldman Sachs Global 
+Investment Research may vary as compared to that provided to internal and other external clients of GS, depending on various factors including your 
+individual preferences as to the frequency and manner of receiving communication, your risk profile and investment focus and perspective (e.g., 
+marketwide, sector specific, long term, short term), the size and scope of your overall client relationship with GS, and legal and regulatory constraints.  
+As an example, certain clients may request to receive notifications when research on specific securities is published, and certain clients may request 
+that specific data underlying analysts’ fundamental analysis available on our internal client websites be delivered to them electronically through data 
+feeds or otherwise. No change to an analyst’s fundamental research views (e.g., ratings, price targets, or material changes to earnings estimates for 
+equity securities), will be communicated to any client prior to inclusion of such information in a research report broadly disseminated through 
+electronic publication to our internal client websites or through other means, as necessary, to all clients who are entitled to receive such reports. 
+All research reports are disseminated and available to all clients simultaneously through electronic publication to our internal client websites. Not all 
+research content is redistributed to our clients or available to third-party aggregators, nor is Goldman Sachs responsible for the redistribution of our 
+research by third party aggregators. For research, models or other data related to one or more securities, markets or asset classes (including related 
+services) that may be available to you, please contact your GS representative or go to  
+. 
+Disclosure information is also available at  
+ or from Research Compliance, 200 West Street, New York, NY 
+10282. 
+© 2026 Goldman Sachs.  
+You are permitted to store, display, analyze, modify, reformat, and print the information made available to you via this service only for your own use. You 
+may not resell or reverse engineer this information to calculate or develop any index for disclosure and/or marketing or create any other derivative 
+works or commercial product(s), data or offering(s) without the express written consent of Goldman Sachs. You are not permitted to publish, transmit, 
+or otherwise reproduce this information, in whole or in part, in any format to any third party without the express written consent of Goldman Sachs. 
+You may not use, extract, download or retrieve this information, in whole or in part, to train, finetune, adjust, influence the weights or behavior of, or 
+otherwise develop or improve a machine learning or artificial intelligence model or system, or provide or reproduce this information, in whole or in part, 
+as a prompt or input to any such system without the express written consent of Goldman Sachs. Furthermore, you may not bulk download this 
+information, or employ any robot, spider, crawler, scraper, automated agent, or other electronic means to scrape, harvest, extract, or retrieve this 
+information, without the express written consent of Goldman Sachs. A breach of the above terms may result in termination of your right to access this 
+service. 
+14 December 2026
+  50
+Goldman Sachs
+Americas: Technology: Internet & Interactive 
+ 
+ 
