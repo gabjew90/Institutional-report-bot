@@ -17,6 +17,12 @@ audit needs since a given UTC time:
              X post record (/data/x-posts), and the posted image and lineup the
              calendar job kept at post time
   ingestion  research PDFs per day, so a stalled feed shows up
+  grader     the daily Claude grader's consequential findings (the queue in
+             the private repository)
+
+Each ask carries `trace`, the line that says which of its figures, denials and
+quotes had no source in the turn. `--sample 30` keeps that many answers with a
+figure in them, drawn at random, for the monthly accuracy check.
 
 Nothing is written. The database is
 opened with mode=ro and `db` is never imported (CLAUDE.md: a second
@@ -30,6 +36,7 @@ import argparse
 import glob
 import json
 import os
+import random
 import re
 import sqlite3
 import sys
@@ -92,6 +99,7 @@ def _parse_entry(ts: str, block: str) -> dict:
         "asker_username": uname.group(1) if uname else "",
         "channel": chan.group(1).strip() if chan else "",
         "route": _field(head, "Route"),
+        "trace": _field(head, "Trace"),
         "question": (q_m.group(1).strip() if q_m else "")[:3000],
         "answer": (a_m.group(1).strip() if a_m else "")[:12000],
         "whos_talking": [w[:600] for w in whos][:12],
@@ -230,10 +238,29 @@ def collect_ingestion(since: datetime) -> list:
         "group by 1 order by 1", (_sp(since - timedelta(days=1)),)).fetchall()
 
 
+# ---------------------------------------------------------------- grader
+
+def collect_grader() -> str:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        from github_bridge import client
+        return client.get_file_text("ask-qc/findings-queue.md") or "(no queue file)"
+    except Exception as e:
+        return f"(not read: {type(e).__name__}: {e})"
+
+
+def sample(asks: list[dict], n: int, seed: str) -> list[dict]:
+    """`n` answers that state a figure, at random and the same ones for the
+    same seed."""
+    figures = [a for a in asks if re.search(r"\d", a["answer"])]
+    return sorted(random.Random(seed).sample(figures, min(n, len(figures))), key=lambda a: a["ts"])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", required=True, help="UTC time, e.g. 2026-10-01T00:00:00Z")
-    ap.add_argument("--only", default="asks,profiles,prints,calendar,ingestion")
+    ap.add_argument("--only", default="asks,profiles,prints,calendar,ingestion,grader")
+    ap.add_argument("--sample", type=int, default=0, help="only this many random answers that state a figure")
     a = ap.parse_args()
     since = _utc(a.since)
     want = set(a.only.split(","))
@@ -241,6 +268,8 @@ def main() -> int:
                     "collected_utc": _iso(datetime.now(timezone.utc)) + "Z"}
     if "asks" in want:
         asks = collect_asks(since)
+        if a.sample:
+            asks = sample(asks, a.sample, a.since)
         enrich_asks(asks)
         bundle["asks"] = asks
     if "profiles" in want:
@@ -251,6 +280,8 @@ def main() -> int:
         bundle["calendar"] = collect_calendar(since)
     if "ingestion" in want:
         bundle["ingestion_pdfs_per_day"] = collect_ingestion(since)
+    if "grader" in want:
+        bundle["grader_queue"] = collect_grader()
     json.dump(bundle, sys.stdout, ensure_ascii=False, indent=1, default=str)
     return 0
 

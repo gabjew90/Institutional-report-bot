@@ -205,24 +205,32 @@ def test_the_report_reads_the_table_read_only(tmp_path):
     assert "Latest answers that did not land" not in REP.render(rows, examples=0)
 
 
-def test_the_finish_line_is_the_owners_three_targets():
+def test_a_share_is_judged_by_what_its_sample_can_tell():
+    """The monthly targets this replaced called 5 of 17 a miss."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "scripts"))
     import room_outcome_report as REP
+    rows = lambda n, bad: [{"did_not_land": i < bad} for i in range(n)]      # noqa: E731
+    assert "43 of 276 answers did not land, 15.6%" in REP.usefulness(rows(276, 43))
+    assert REP.usefulness(rows(276, 43)).endswith("no proven change from the baseline")
+    assert REP.usefulness(rows(400, 100)).endswith("worse than the baseline")
+    assert REP.usefulness(rows(400, 12)).endswith("better than the baseline")
 
-    def rows(shape, n, bad):
-        return [{"shape": shape, "did_not_land": i < bad} for i in range(n)]
 
-    data = rows("ticker_opinion", 18, 7) + rows("fantasy", 47, 6) + rows("price", 100, 0) + rows(None, 135, 11)
-    by = {f["label"]: f for f in REP.finish_line(data)}
-    assert (by["overall"]["answers"], by["overall"]["did_not_land"], by["overall"]["met"]) == (300, 24, False)
-    assert round(by["overall"]["share"], 1) == 8.0, "8.0% is not under 8%"
-    assert by["a view on one stock"]["met"] is False and by["the league"]["met"] is False
-    good = rows("ticker_opinion", 20, 3) + rows("fantasy", 50, 3) + rows(None, 130, 5)
-    assert [f["met"] for f in REP.finish_line(good)] == [True, True, True]
-    assert REP.finish_line(rows(None, 10, 0))[1]["met"] is None, "no stock view asked: neither met nor missed"
-    text = "\n".join(REP.finish_text(data))
-    assert "- a view on one stock: 7 of 18 did not land, 38.9% (target under 20%): not met" in text
-    assert "- the league: 6 of 47 did not land, 12.8% (target under 8%): not met" in text
+def test_reliability_counts_market_days_only(tmp_path):
+    import sqlite3
+    from datetime import date
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "scripts"))
+    import room_outcome_report as REP
+    con = sqlite3.connect(tmp_path / "r.db")
+    con.executescript("CREATE TABLE daily_reports (report_date, report_type); CREATE TABLE calendar_posts (date_iso);"
+                      "CREATE TABLE processing_log (event_type, status, created_at);"
+                      "INSERT INTO daily_reports VALUES ('2026-11-25','daily'),('2026-11-27','manual');"
+                      "INSERT INTO calendar_posts VALUES ('2026-11-25'),('2026-11-27');")
+    con.commit()
+    con.close()
+    # Nov 25 to 29, 2026: Thanksgiving and a weekend are no market days
+    got = REP.reliability(str(tmp_path / "r.db"), 5, today=date(2026, 11, 30))
+    assert "pulse on 1 of 2 market days (missing 2026-11-27)" in got and "calendar sheet on 2 of 2 market days" in got
 
 
 class _OneModelDown(_Client):

@@ -4,9 +4,9 @@ stored /ask answers. Run on the worker, read-only:
     railway ssh "/opt/venv/bin/python scripts/room_outcome_probe.py [DAYS]"
 
 It reads `ask_bot_answers` and `chat_messages` through a read-only SQLite
-connection (never `db.get_connection()`), and calls Gemini with a bare
-client, because a second process must not write the spend ledger. Every
-fifth answer is read twice, to see how often a second reading differs.
+connection (never `db.get_connection()`). Its Gemini calls go to the spend
+ledger's side file, because a second process must not write the database.
+Every fifth answer is read twice, to see how often a second reading differs.
 Output: gzip+base64 JSON lines between B64START and B64END on standard
 output, counts on standard error. The rows carry members' messages, so the
 output belongs in a scratch folder and never in this repository.
@@ -30,12 +30,13 @@ sys.path.insert(0, HERE)
 os.chdir(HERE)
 import db  # noqa: F401,E402  the facade first (import order); no connection is opened here
 from discord_bot import room_outcome as RO  # noqa: E402
-from google import genai  # noqa: E402
+from ai_analysis import usage_ledger  # noqa: E402
 from config import settings  # noqa: E402
 
 THINKING = os.environ.get("ROOM_OUTCOME_THINKING") or None
 MODEL = os.environ.get("ROOM_OUTCOME_MODEL") or None
-client = genai.Client(api_key=settings.google_ask_api_key or settings.google_api_key)
+usage_ledger.use_side_file()
+client = usage_ledger.make_client("probe_room_outcome", settings.google_ask_api_key or settings.google_api_key)
 sem = asyncio.Semaphore(6)
 
 

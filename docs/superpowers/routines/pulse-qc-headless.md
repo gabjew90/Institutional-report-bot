@@ -70,13 +70,12 @@ own graders and must not appear in your review or your result line.
    selection findings, and an explicit agree/disagree line against
    STEP 7's self-review.
 2. Append to `$PULSE_FILES/pulse-output/findings-queue.md` under a
-   `## <date>` heading: one entry per ACTIONABLE finding with a
-   bucket — `deterministic-fixable` (a script/gate change would
-   prevent it), `prompt-session` (needs a DRAFT/AUDIT edit with the
-   full harness discipline), `pilot-territory` (the claim-card
-   redesign already owns it), or `observation` (worth tracking, no
-   action yet). No findings is a legitimate day — append the heading
-   with "no findings". Entries are removed by sessions, never by you.
+   `## <date>` heading **only what is consequential** (2026-12-16): a false
+   figure, attribution or event a reader could act on, checked against the
+   context's full entry; a section missing or a post that went out broken;
+   private data. Give the claim, the source that shows it wrong, and the
+   likely cause. Everything else stays in your report. On a day with none,
+   append nothing. The quality-audit skill says what is done with an entry.
 
 ## The result line — MANDATORY, and it is the LAST thing you emit
 

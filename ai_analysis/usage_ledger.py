@@ -16,6 +16,12 @@ was measuring.
 `as_caller(name)` narrows the label inside one client, e.g. the PDF
 client records `pdf_triage` and `pdf_deep` separately.
 
+Every call is counted, the tests' and probes' included (2026-12-16). A
+second process may not write the live database, so `use_side_file()` sends
+its rows to a file beside it, which `db.gemini_spend` adds in. Embeddings
+carry no token count in the API's reply, so `record_embedding` estimates
+one from the text's length.
+
 The same wrappers adapt each request for Gemini 3.6 and later
 (`modernize_config`, 2026-10-06): no sampling fields, a thinking level
 instead of a budget. Older models get requests unchanged.
@@ -23,7 +29,10 @@ instead of a budget. Older models get requests unchanged.
 from __future__ import annotations
 
 import contextvars
+import json
 import logging
+from datetime import datetime, timezone
+from pathlib import Path
 
 log = logging.getLogger(__name__)
 
@@ -42,6 +51,10 @@ PRICES_PER_M: dict[str, tuple[float, float]] = {
     # the nightly room-outcome judge (config.room_outcome_model). An
     # introductory rate: see PRICE_CHANGES for what replaces it.
     "gemini-3.8-flash": (0.75, 3.75),
+    # the pulse's theme grouping (report/theme_clusterer.py). The embedding
+    # rate matches the bill in NOTES.md: 6.9M tokens, $1.03.
+    "gemini-embedding-001": (0.15, 0.0),
+    "gemini-2.5-flash-lite": (0.10, 0.40),
 }
 # A price that changes on a known day: model -> [(first day, input,
 # output)], oldest first. A call on or after a day is priced at that
@@ -93,15 +106,70 @@ def usage_of(response) -> dict | None:
     }
 
 
+_side_file: Path | None = None
+
+
+def side_file_path() -> Path:
+    """Beside the database: /data on the worker."""
+    from config import settings
+    return Path(settings.db_path).resolve().parent / "gemini-side-calls.jsonl"
+
+
+def use_side_file(path: Path | str | None = None) -> None:
+    """For a process that is not the bot: its calls go to a file."""
+    global _side_file
+    _side_file = Path(path) if path else side_file_path()
+
+
+def write_side_row(row: dict) -> None:
+    """One call as a line, whoever measured it (scripts/ask_live.py stubs the
+    database's own recorder and hands its rows here)."""
+    at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    with open(_side_file or side_file_path(), "a", encoding="utf-8") as f:
+        f.write(json.dumps({"called_at": at, **row}) + "\n")
+
+
+def side_rows(since: str) -> list[dict]:
+    """The file's calls at or after `since` ("YYYY-MM-DD HH:MM:SS", UTC)."""
+    out = []
+    try:
+        for line in side_file_path().read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if str(row.get("called_at") or "") >= since:
+                out.append(row)
+    except OSError:
+        pass
+    return out
+
+
+def _store(row: dict) -> None:
+    if _side_file is not None:
+        write_side_row(row)
+        return
+    import db
+    db.record_gemini_call(**row)
+
+
 def record(caller: str, model: str, response, ref: str | None = None) -> None:
     try:
         u = usage_of(response)
         if not u:
             return
-        import db
-        db.record_gemini_call(caller=caller or "unknown", model=model or "",
-                              ref=ref, **u)
+        _store({"caller": caller or "unknown", "model": model or "", "ref": ref, **u})
     except Exception as e:  # never fail the measured call
+        log.debug(f"gemini ledger: record failed ({e})")
+
+
+def record_embedding(caller: str, model: str, strings: list[str]) -> None:
+    """An embedding request, at four characters a token."""
+    try:
+        _store({"caller": caller, "model": model, "ref": "estimated",
+                "input_tokens": sum(len(s) for s in strings) // 4, "output_tokens": 0,
+                "thinking_tokens": 0, "cached_tokens": 0})
+    except Exception as e:
         log.debug(f"gemini ledger: record failed ({e})")
 
 

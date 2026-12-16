@@ -1023,7 +1023,9 @@ def main() -> int:
     if not key:
         print("HARNESS ERROR: no GOOGLE_API_KEY / GOOGLE_ASK_API_KEY set")
         return 2
-    client = genai.Client(api_key=key)
+    from ai_analysis import usage_ledger
+    usage_ledger.use_side_file()
+    client = usage_ledger.make_client("fixture_run", key)
     model = args.model
     print(f"model under test: {model}  (pinned in the runner; "
           f"env ASK_GEMINI_MODEL/GEMINI_MODEL are ignored)\n")

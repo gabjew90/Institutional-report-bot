@@ -67,3 +67,22 @@ def test_timestamp_formats():
     assert qac._iso(t) == "2026-10-01T19:40:50"
     assert qac._sp(t) == "2026-10-01 19:40:50"
     assert qac._utc("2026-10-01T19:00:02Z") == qac._utc("2026-10-01 19:00:02")
+
+
+def test_the_monthly_sample_is_random_answers_with_a_figure_and_repeats():
+    from scripts import quality_audit_collect as Q
+    asks = [{"ts": f"2026-12-01 10:{i:02d}:00", "answer": f"up {i}%" if i % 2 else "no figure here"} for i in range(60)]
+    one = Q.sample(asks, 10, "2026-12-01")
+    assert len(one) == 10 and one == Q.sample(asks, 10, "2026-12-01") and one == sorted(one, key=lambda a: a["ts"])
+    assert all(any(c.isdigit() for c in a["answer"]) for a in one)
+    assert Q.sample(asks, 10, "2026-12-02") != one and len(Q.sample(asks, 99, "x")) == 30
+
+
+def test_an_answer_carries_its_trace_line_and_an_unreadable_queue_says_so(monkeypatch):
+    from github_bridge import client
+    from scripts import quality_audit_collect as Q
+    e = Q._parse_entry("2026-12-01 10:00:00", "**Asker:** A (`a`) in #x\n\n**Route:** `r`\n\n"
+                       "**Trace:** id 1 · figures 2 of 3 sourced\n\n**Q:** q\n\n**A:**\n\n→ 5%\n")
+    assert e["trace"] == "id 1 · figures 2 of 3 sourced"
+    monkeypatch.setattr(client, "get_file_text", lambda p: (_ for _ in ()).throw(RuntimeError("no token")))
+    assert "not read" in Q.collect_grader()

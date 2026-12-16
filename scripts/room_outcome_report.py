@@ -1,7 +1,7 @@
 """How /ask answers were received, from the nightly room read
 (discord_bot/room_outcome.py, table `ask_outcome_reads`). Run on the worker:
 
-    railway ssh "/opt/venv/bin/python scripts/room_outcome_report.py [--days 30] [--examples 15] [--json]"
+    railway ssh "/opt/venv/bin/python scripts/room_outcome_report.py [--days 90] [--examples 15] [--json]"
 
 Read-only: a mode=ro SQLite connection, never `db.get_connection()`. The
 output carries members' questions and a short note on each reaction, so it
@@ -11,9 +11,12 @@ is for the terminal and never for this repository.
 or an answer that was one of the bot's own no-answer lines (counted apart
 as `no answer`, since the room often says nothing to those).
 
-The finish line (owner, 2026-12-09) is printed first, always over the last
-four weeks whatever `--days` says: the share that did not land under 8%
-overall, under 20% for a view on one stock and under 8% for the league.
+Two of the four quality measures are printed first (quality-audit skill):
+usefulness, the share that did not land with the range that many answers
+supports, and reliability, the scheduled posts that went out. They replaced
+monthly targets per kind of question on 2026-12-16: 17 stock views a month
+cannot tell 20% from 40%. The shapes below are for finding causes, not for
+judging whether a month was good.
 """
 from __future__ import annotations
 
@@ -30,9 +33,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "scripts"))
 
 DNL = ("wrong", "missed", "asked_again", "mocked")
-FINISH_DAYS = 28
-# (label, the stored shape or None for every answer, the share to be under)
-TARGETS = (("overall", None, 8.0), ("a view on one stock", "ticker_opinion", 20.0), ("the league", "fantasy", 8.0))
+# The first 30 days the room was read (2026-11-09 to 12-08): 40 of 328.
+BASELINE = (40, 328)
 
 
 def _gave_up(answer: str) -> bool:
@@ -100,39 +102,56 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
-def finish_line(rows: list[dict]) -> list[dict]:
-    """Each target against the rows given (the last four weeks): answers,
-    how many did not land, the share, and whether it is under the target.
-    A group with no answer is not met and not missed: `met` is None."""
-    out = []
-    for label, shape, under in TARGETS:
-        rs = [r for r in rows if shape is None or r["shape"] == shape]
-        bad = sum(r["did_not_land"] for r in rs)
-        share = 100 * bad / len(rs) if rs else None
-        out.append({"label": label, "answers": len(rs), "did_not_land": bad, "share": share, "under": under,
-                    "met": None if share is None else share < under})
-    return out
+def share_range(bad: int, n: int) -> tuple[float, float]:
+    """The 95% range of a share, in percent (Wilson): what `bad` of `n` can
+    and cannot tell apart."""
+    if not n:
+        return 0.0, 100.0
+    z, p = 1.96, bad / n
+    mid, half = p + z * z / (2 * n), z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5
+    d = 1 + z * z / n
+    return 100 * (mid - half) / d, 100 * (mid + half) / d
 
 
-def finish_text(rows: list[dict]) -> list[str]:
-    lines = [f"## Finish line, last {FINISH_DAYS} days", ""]
-    for f in finish_line(rows):
-        if f["met"] is None:
-            lines.append(f"- {f['label']}: no answers (target under {f['under']:g}%)")
-            continue
-        lines.append(f"- {f['label']}: {f['did_not_land']} of {f['answers']} did not land, {f['share']:.1f}% "
-                     f"(target under {f['under']:g}%): {'met' if f['met'] else 'not met'}")
-    return lines + [""]
+def usefulness(rows: list[dict]) -> str:
+    n, bad = len(rows), sum(r["did_not_land"] for r in rows)
+    low, high = share_range(bad, n)
+    base_low, base_high = share_range(*BASELINE)
+    verdict = ("worse than the baseline" if low > base_high else
+               "better than the baseline" if high < base_low else "no proven change from the baseline")
+    return (f"- Usefulness: {bad} of {n} answers did not land, {_pct(bad, n)} (range {low:.0f} to {high:.0f}%). "
+            f"Baseline {_pct(*BASELINE)} ({base_low:.0f} to {base_high:.0f}%): {verdict}")
 
 
-def render(rows: list[dict], examples: int, finish_rows: list[dict] | None = None) -> str:
+def reliability(db_path: str, days: float, today=None) -> str:
+    """Scheduled posts against market days, from the database."""
+    import world_context
+    today = today or datetime.now(timezone.utc).date()
+    span = [(today - timedelta(days=i)).isoformat() for i in range(1, int(days) + 1)]
+    market = [d for d in span if datetime.fromisoformat(d).weekday() < 5
+              and not world_context.is_us_market_holiday(d)]
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=5)
+    pulses = {r[0] for r in con.execute("SELECT DISTINCT report_date FROM daily_reports WHERE report_type='daily'")}
+    sheets = {r[0] for r in con.execute("SELECT DISTINCT date_iso FROM calendar_posts")}
+    backups = {r[0] for r in con.execute("SELECT DISTINCT substr(created_at, 1, 10) FROM processing_log "
+                                         "WHERE event_type='backup_pulse' AND status='started'")}
+    con.close()
+    parts = []
+    for what, have in (("pulse", pulses), ("calendar sheet", sheets)):
+        miss = [d for d in market if d not in have]
+        parts.append(f"{what} on {len(market) - len(miss)} of {len(market)} market days"
+                     + (f" (missing {', '.join(sorted(miss)[-5:])})" if miss else ""))
+    return f"- Reliability: {', '.join(parts)}. Backup pulses: {sum(d in backups for d in market)}"
+
+
+def render(rows: list[dict], examples: int, measures: list[str] | None = None) -> str:
     if not rows:
         return "No room readings in the window."
     s = summarize(rows)
     n = s["answers"]
     v = s["verdicts"]
     lines = [f"# /ask room outcomes: {rows[0]['answered_at']} to {rows[-1]['answered_at']} UTC", "",
-             *(finish_text(finish_rows) if finish_rows is not None else []),
+             *([f"## Quality, {rows[0]['answered_at'][:10]} on", "", *measures, ""] if measures else []),
              f"- Answers read: {n} ({s['with_chat_after']} with chat in the next 15 minutes)",
              f"- Did not land: {s['did_not_land']} ({_pct(s['did_not_land'], n)})",
              f"- By the room's reaction: wrong {v['wrong']}, missed {v['missed']}, asked again "
@@ -163,16 +182,15 @@ def render(rows: list[dict], examples: int, finish_rows: list[dict] | None = Non
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--db", default=os.environ.get("DB_PATH", "/data/reports.db"))
-    ap.add_argument("--days", type=float, default=30.0)
+    ap.add_argument("--days", type=float, default=90.0)
     ap.add_argument("--examples", type=int, default=15)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     rows = load(a.db, a.days)
-    finish_rows = load(a.db, FINISH_DAYS)
     if a.json:
-        print(json.dumps({**summarize(rows), "finish_line": finish_line(finish_rows)}, indent=1))
-    else:
-        print(render(rows, a.examples, finish_rows))
+        print(json.dumps(summarize(rows), indent=1))
+        return
+    print(render(rows, a.examples, [usefulness(rows), reliability(a.db, a.days)]))
 
 
 if __name__ == "__main__":

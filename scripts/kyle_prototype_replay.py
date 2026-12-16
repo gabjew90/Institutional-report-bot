@@ -41,10 +41,10 @@ sys.path.insert(0, str(_REPO_ROOT))
 
 import aiohttp
 import discord
-from google import genai
 from google.genai import types
 from PIL import Image as PILImage
 
+from ai_analysis.usage_ledger import make_client
 from config import settings
 
 
@@ -444,7 +444,7 @@ def _chain_block(chain_msgs: list[dict]) -> str:
 # Gemini call
 # ============================================================================
 async def extract_state_diff(
-    gemini_client: genai.Client,
+    gemini_client: Any,
     http_session: aiohttp.ClientSession,
     current_state: list[TradeEvent],
     recent_closes: list[TradeEvent],
@@ -565,7 +565,7 @@ async def main():
     intents = discord.Intents.default()
     intents.message_content = True
     client = discord.Client(intents=intents)
-    gemini_client = genai.Client(api_key=settings.google_api_key)
+    gemini_client = make_client("kyle_prototype_replay")
 
     @client.event
     async def on_ready():

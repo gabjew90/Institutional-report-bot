@@ -43,9 +43,9 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT))
 
 import discord  # noqa: E402
-from google import genai  # noqa: E402
 from google.genai import types  # noqa: E402
 
+from ai_analysis.usage_ledger import make_client  # noqa: E402
 from config import settings  # noqa: E402
 
 
@@ -235,7 +235,7 @@ async def run(channel_name: str, limit: int) -> None:
     intents = discord.Intents.default()
     intents.message_content = True
     client = discord.Client(intents=intents)
-    gemini_client = genai.Client(api_key=settings.google_api_key)
+    gemini_client = make_client("test_analyst_ocr")
 
     output_blocks: list[str] = []
     msg_count = 0

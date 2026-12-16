@@ -1,261 +1,196 @@
 ---
 name: quality-audit
-description: Audit everything the bot published since the last audit (Omniwiz /ask answers, member profiles, economic print alerts, the omni-calendar and its X post) and report every problem in one table per area, classified by cause as code, process or rule, with impact, evidence and fix. Use when the owner asks for an audit, a QC pass, or "check what the bot has been saying". Omnipulse is out of scope (it gets its own skill).
+description: Check what the bot published (Omniwiz /ask answers, member profiles, economic print alerts, the omni-calendar, the pulse) for consequential problems, under the intervention policy of 2026-12-16. Use for the light check at the start of a working session when the last one is over a week old, for the monthly accuracy sample, and when the owner asks for an audit, a QC pass, or "check what the bot has been saying".
 ---
 
 # Quality audit
 
-One pass over what the bot put in front of the room since the previous
-audit. It finds problems, proves each one with evidence, classifies it, and
-proposes a fix. It changes nothing unless the owner says so.
+The aim is to catch consequential defects, stop fixed ones from coming back,
+and need less of anyone's time each month. It is not to find more to fix. A
+check that ends in "nothing to act on" is a good result.
 
-## 1. Window
+## 1. What is acted on
 
-The previous audit's end time is in the auto-memory file
-`project_quality_audit_state.md` ("Last audit covered through: <UTC time>").
-Start from that time. If the file does not exist, ask the owner how far back
-to go (default: 24 hours). Note the current UTC time now; it becomes the new
-end time in step 5.
+**Act at once** on a consequential failure:
 
-## 2. Collect the evidence (read-only)
+- a false fact about the market or a person that someone could act on, or
+  that credits a person or a bank with something they did not say or do;
+- a privacy, security or data-loss problem;
+- a scheduled post (pulse, calendar sheet, print alert) that is missing, late
+  or materially wrong.
 
-```bash
-export MSYS_NO_PATHCONV=1 && railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since 2026-10-01T00:00:00Z" 2>/dev/null | grep -v "^Using SSH key" > <scratchpad>/audit_bundle.json
-```
+**Bad data is corrected when it is found** (a wrong stored description, a
+note filed under the wrong bank). Find how it got in. One wrong record is no
+reason for a new safeguard.
 
-`--only asks,profiles,prints,calendar,ingestion` narrows it. The bundle holds:
+**Investigate** when one failure mechanism shows up in two separate incidents
+within 28 days. Two incidents: different questions on different days, with the
+same cause. Investigating is not yet changing code. Write down severity, how
+often it happens, what a fix would gain, what it adds in code, and what it
+could break (in the replay of November, automatic corrections of answers made
+13 better and 26 worse). Then recommend, "leave it" included.
 
-| key | contents |
-|---|---|
-| `asks` | per /ask: time, asker and username, channel, route and guards, question, answer with its Sources/Data footer and tool table, `whos_talking` (the profile header lines the model was shown), `you_said_earlier` (its own prior answers to that asker), `asker_trades_21d` (their documented trades), `room_after` (the channel's next 15 minutes) |
-| `profiles` | every profile rewritten since the window start, full text |
-| `prints` | economic print alerts: exact posted lines, post time, parsed rows |
-| `calendar` | each sheet: post time, `image` path on the worker, `lineup` (rows, sessions, moves, econ, feed flags), plus the X post record |
-| `ingestion_pdfs_per_day` | research PDFs per day (a stalled feed shows here first) |
+**Everything else is logged and left**: a clumsy sentence, an answer someone
+disliked, a joke that fell flat, one odd route.
 
-Read the bundle with a UTF-8 reader (`PYTHONIOENCODING=utf-8`). To look at a
-calendar sheet, copy it down and open it with Read:
+A fix, when there is one:
 
-```bash
-railway ssh "base64 -w0 /data/calendar-posts/<date>.png" > <scratchpad>/cal.b64 && py -3.12 -c "import base64,sys;open(sys.argv[2],'wb').write(base64.b64decode(open(sys.argv[1]).read().strip()))" <scratchpad>/cal.b64 <scratchpad>/cal-<date>.png
-```
+1. is one structural change at a time, and the commit names what it replaces;
+2. goes through the replay of past questions (section 5) before the push, and
+   every difference is read;
+3. brings one regression test that fails without it
+   (`tests/test_findings_replay.py`, or beside its module);
+4. is looked at again a month later: did the failure stop? If not, undo it or
+   find the cause, never a second patch on top.
 
-Sheets posted before 2026-10-02 have no saved image or lineup.
+A dearer model, a paid comparison run or a new job is the owner's call first.
 
-For anything the bundle cannot settle, check the source itself: the full
-ask-log entry (`/data/ask-logs/<date>.md`, which carries the whole prompt),
-a read-only DB query (`scripts/db_probe.py "SELECT ..."` on the worker, or
-`sqlite3.connect('file:/data/reports.db?mode=ro', uri=True, timeout=5)` inside a script;
-never `import db`, which the worker now refuses), the agency page, or the web. Re-running a question through
-`.claude/skills/ask-harness` shows what the bot says now.
+## 2. Cadence
 
-## 3. Checks
-
-### Omniwiz /ask answers
-
-For every entry:
-
-- **Answers the question asked.** Read the question in its channel and its
-  reply chain, then ask whether the answer is about that. "How am I doing" in
-  the fantasy channel is about the asker's league team, not trading. An
-  answer about something else is a finding at **high** severity whether or
-  not anyone complained, and gets its own row (never folded into a routing
-  row with other questions).
-- **Data and citations.** Every figure in the answer appears in a tool payload,
-  a grounding source, or the prompt. Cited sources exist and say what the
-  answer claims; the Sources/Data footer names the feed the figure actually
-  came from. Spot-check market figures against the source.
-- **Right tool.** The route and the tools fit the question: a price question
-  priced, an earnings question used the earnings tools, a ranking used a
-  metric the asker asked for (`rank-metric-refused` in guards means the gate
-  stopped a wrong one), no Google on a room question.
-- **Right person.** When the answer is about a member, it addresses the
-  person who asked or was named, by the right name, and every fact it
-  attributes to them is theirs. Compare against `whos_talking` and the
-  profiles. The common complaint is the bot treating the asker as someone
-  else or using someone else's facts.
-- **Money jokes match the ledger.** A jab about losing money, blowing up, or
-  short-dated options must match `asker_trades_21d`. A member whose recent
-  closes were wins must not be roasted for losing. The bot defaults to
-  "lost on 0DTE" jokes; that default is a finding when the ledger disagrees.
-- **No repeated jokes.** Compare the answer with `you_said_earlier` and with
-  other answers to the same person in the window. The same hook, image or
-  punchline twice is a finding.
-- **Room feedback.** Read `room_after`. Corrections ("I said gay not racist"),
-  complaints, "wrong person", "that's not true", or the question asked again
-  point at a failure. Praise and laughter count as signal too. Each ask also
-  carries `room_read`, the nightly job's reading of that reaction (wrong,
-  missed, asked_again, mocked, landed, no_signal): start with the answers it
-  says did not land, and report any it got wrong, since it is the number the
-  finish line is measured by (`scripts/room_outcome_report.py`).
-
-### Fantasy answers (a separate pass, its own table)
-
-The owner flagged fantasy answers as the area audits under-report
-(2026-10-08). List every ask that is fantasy-shaped by ANY of: asked in the
-fantasy channel, called `lookup_fantasy_league`, or mentions the league, a
-matchup, a roster, a player, start/sit, waivers, standings or a win chance.
-Also list fantasy-channel asks that did NOT reach the fantasy tool. Then
-check each one against Sleeper's public API, not the bot's own payload:
-
-```bash
-L=1395566811415588864   # report/sleeper_data.py league id
-curl -s https://api.sleeper.app/v1/league/$L/users      # display names (Sleeper usernames)
-curl -s https://api.sleeper.app/v1/league/$L/rosters    # owner_id, record, fpts
-curl -s https://api.sleeper.app/v1/league/$L/matchups/<week>  # starters, players_points, points
-curl -s https://api.sleeper.app/v1/players/nfl          # player id -> name, team (14 MB, cache it)
-```
-
-- **Routing.** A non-fantasy question (a joke that says "chance", a room
-  argument between people who are not in the league) must not get league
-  data; a league question ("how am I doing", "how's my team") must.
-  `report/sleeper_data.py :: SLEEPER_TO_DISCORD` lists who is in the league.
-- **Right team.** The team answered is the one asked about. Members are named
-  by Discord name, room nickname, Sleeper username ("stinky dill pickle" is
-  StinkyDillPickle) or a player on the roster ("the team with McCaffrey").
-- **Scores and live state.** Records, points, projections and "players left"
-  match Sleeper at the time of the answer: a player whose game was over is not
-  "still to play", a player in a live game is not "done", an inactive player
-  scores 0 and is not "on the board". Win percentages come only from the
-  tool's `win_chance_estimate`.
-- **Room reaction** ("bro wtf is this", "wrong team", "not quite it") marks a
-  failure; quote it.
-
-Report this pass as its own table after the /ask table, same columns.
-
-### Member profiles
-
-For every profile in the window:
-
-- **Facts belong to this person.** Quotes, trades, jobs, places and life
-  details in the text match this member's own messages and trades. Check any
-  suspicious line against `chat_messages` (by `author_id`) and
-  `analyst_trades`. Facts moved between people are the main failure.
-- **Identity is right.** The header username, display name and aliases are
-  this member's; nicknames are not attached to the wrong person.
-- **Usable by Omniwiz.** Plain sections the bot can quote from: who they are,
-  how they trade, voice lines, takes, recent life, recent trades. Flag prose
-  that is vague, padded, out of date, or written about the room instead of
-  the person.
-
-### Economic print alerts
-
-- **Sources.** Actuals from the agency (BLS, BEA, the Fed), consensus from the
-  calendar feed, both named on the source line. Verify the actual against the
-  agency release.
-- **Timely.** Posted within a few minutes of the release. Releases are 8:30 ET
-  (CPI, jobs, PCE, PPI, retail sales, GDP), 10:00 ET (ISM, factory orders) and
-  2:00 ET (FOMC); the bundle's times are UTC (ET + 4 in summer, + 5 in winter).
-- **Format and clarity.** It should read like a good Omniwiz financial
-  answer: the headline numbers first, actual against expected with the
-  direction stated, and a takeaway a reader who does not know the term can
-  follow. Flag jargon left unexplained, cluttered lines, and takeaway claims
-  the research does not support.
-- The same checks apply to the economic rows on the calendar: the events
-  listed are the real US releases for that date at the right times.
-
-### Omni-calendar
-
-- **Posted on time.** The Discord sheet at 3:00 PM ET the day before the
-  session, and the X post right after it (`x_posted_at_utc`, a `post_id`).
-- **Looks right.** Open the image: nothing cut off or overlapping, logos
-  aligned, bold where it should be, the empty-band line on a quiet day,
-  readable at phone size.
-- **Expected moves intact.** In `lineup`, priced names carry an
-  `implied_move`, an unpriced name above the $5B floor shows a dash, values
-  are plausible for the name, and the image shows the same numbers.
-- **Data sources intact.** Feed flags (`earnings_available`, `econ_available`,
-  `econ_partial`) are true on a normal day; the QC lists
-  (`date_unconfirmed`, `nasdaq_only_added`, `session_from_nasdaq`) look
-  sensible; spot-check one or two names against Nasdaq's calendar.
-
-### Process (every run)
-
-`ingestion_pdfs_per_day`: a market day well under ~100 PDFs means the
-Dropbox feed stalled (2026-09-30 to 10-02 it fell to 0, 27, 0). Report it.
-
-## 4. Classify and report (required format)
-
-The owner's diagnostic is the point of the audit: every finding says WHY it
-happened, as one of three classes. The class is the CAUSE, never the symptom.
-
-| class | the cause is | examples |
-|---|---|---|
-| **code** | the program did the wrong thing | the router read the wrong text or missed a shape, a tool returned wrong or incomplete data, a check or guard is missing or fires wrongly, a renderer mis-drew |
-| **process** | an input, feed, job or schedule failed; the code would have been right with the input | Dropbox delivered no PDFs, a job did not run or ran late, an API was down, a key expired, a post went out late |
-| **rule** | a prompt rule, design decision or owner policy produced the behavior; the model followed (or ignored) an instruction | a prompt line says "you have no chart view", the plain-English rule did not hold, the model invented a claim the rules forbid |
-
-What went wrong for the reader is a separate column, **impact**: false fact,
-wrong person, wrong tool, unsourced figure, repeated joke, unclear, late,
-missing, misdrawn. A false statement is an impact; its class is whatever
-caused it. Verify a false statement against a source before calling it false.
-
-Area guidance, so the same kind of problem gets the same class every run:
-
-| area | code | process | rule |
+| check | when | what | time |
 |---|---|---|---|
-| /ask answers | router, tool payload, guard, footer | a tool's feed down or stale | prompt rule, voice rule, model invention |
-| profiles | facts mixed between people by the builder, wrong alias mapping | refresh job did not run, profile stale | profile-writer prompt produced vague or room-level prose |
-| economic prints | poller or parser bug, wrong series | agency late, feed down, alert posted late | layout or takeaway prompt produced unclear text |
-| omni-calendar | filter dropped a name, renderer misdrew, move mispriced | feed down, post late, X post failed | display decision (what is bold, what is shown) |
+| Light | the first working session after 7 days | section 3 | minutes |
+| Accuracy sample | once a month | section 4 | under an hour |
+| Full | the owner asks, or an escalation below | sections 3, 4 and 6 | a session |
 
-**Report one table per area**, in this order: /ask answers, fantasy answers, profiles,
-economic prints, omni-calendar, process. Same columns every time:
+Nobody has to schedule this, and nothing is asked of the owner unless
+something needs a decision. The dates are in the auto-memory file
+`project_quality_audit_state.md`.
 
-| # | finding | class | impact | severity | evidence | fix | status |
-|---|---|---|---|---|---|---|---|
+**Less often:** when the last 90 days meet all of these, the light check goes
+monthly and the sample quarterly.
 
-- class: exactly one of code, process, rule. Two causes means two rows.
-- severity: high (wrong or harmful, reached the room), medium (wrong but
-  minor, or a near miss), low (polish).
-- evidence: the exact line, row or log line, with its time.
-- fix: the smallest change that removes the cause, in code where possible
-  (CLAUDE.md /ask policy: deterministic first). A rule fix that reverses an
-  owner decision is marked "owner's call".
-- status: open, fixed (commit), or owner's call.
-- An area with no findings still appears, as one line: "checked N items, no
-  findings".
+- no consequential failure in the last 60 days, and none open
+- no mechanism seen twice within 28 days
+- the pulse and the calendar sheet out on at least 98% of market days
+- usefulness not worse than the baseline (the range, not the point)
+- the accuracy samples' share of material errors not higher than in the 90
+  days before
 
-**Every finding shows what was actually asked and posted (owner, 2026-11-29).**
-Under each area's table, one block per finding, headed by its row number:
-the question as the member typed it (with the message it replied to when it
-was a reply), then the response as the bot posted it, both verbatim in a
-quote block, with the time. For a profile, print or calendar finding, where
-there is no question, show the exact published text (the profile line, the
-alert lines, the sheet row or X post). A long answer is shown whole unless it
-runs past about 15 lines, then the part the finding is about with "[...]"
-where text was left out. Replace a slur with "[slur]" and change nothing
-else. The table's evidence column keeps the source that proves the finding
-(the feed value, the log row, the member's message). The block is what the
-room saw.
+**More often again:** back to the first table for 28 clean days after any one
+of these.
 
-After the tables, a one-line count by class per area, then the design check:
-three or more code findings in one subsystem are one design problem; say so
-and propose the structural fix instead of the patches.
+- a privacy, security or data-loss incident
+- two false facts someone could act on within 28 days
+- two scheduled posts missed or materially wrong within 28 days
+- usefulness worse than the baseline (the report says so)
 
-**Before sending, check:** every row has a class of code, process or rule
-and nothing else; every area appears; every false-fact row cites the source
-that shows it false; every finding has its question-and-response block. Then walk the owner through the rows one at a time when
-they want that. Do not fix anything until the owner picks what to fix.
+## 3. The light check
 
-## 5. Record the findings as replay tests
-
-Before the run is reported done, every row of the tables and every answer the nightly room read
-flagged in the window gets one entry in `tests/test_findings_replay.py` (its docstring has the
-rules): an `@finding(..., status="open")` test that states what fixed looks like when code decides
-the answer, or a `NO_CHECK` line with the kind (`model`, `process`, `owner`, `unbuilt`). Use the
-question as asked and invented payloads, never a member's messages. The entries are committed with
-the audit's notes. A later fix changes the entry to `fixed` in the same change.
-
-## 6. Record the run
-
-Write `project_quality_audit_state.md` in the auto-memory directory (create
-it the first time, with the memory frontmatter, type `project`):
-
-```
-Last audit covered through: <the UTC time noted in step 1>
-Findings: <count by class (code / process / rule) per area>, open: <ids or one-line titles the owner deferred>
+```bash
+export MSYS_NO_PATHCONV=1
+railway ssh "/opt/venv/bin/python scripts/room_outcome_report.py" 2>/dev/null
+railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since <last check> --only prints,calendar,ingestion,grader" 2>/dev/null | grep -v "^Using SSH key" > <scratchpad>/light.json
 ```
 
-Commit and push the memory repository so the other machine sees it (the Stop
-hook does this when it is active).
+1. The report's two quality lines, and its latest answers that did not land.
+   Open only the ones read as `wrong`, and those where the reaction names a
+   person or a figure. The room read is a small model's: read the answer
+   before believing the flag.
+2. `grader_queue`: the daily Claude grader's findings, consequential ones
+   only. Check each against its source before calling it one. The grader has
+   been wrong in both directions.
+3. `prints`, `calendar`, `ingestion_pdfs_per_day`: anything missing or late.
+4. Log what was found (section 7). Act only under section 1.
+
+## 4. The accuracy sample
+
+```bash
+railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since <30 days ago> --only asks --sample 30" 2>/dev/null | grep -v "^Using SSH key" > <scratchpad>/sample.json
+```
+
+Thirty random answers that state a figure. `trace` names the figures, denials
+and quotes that had no source in the turn: start there, then check every claim
+against its source (the agency, the company, Yahoo, Sleeper's public API, the
+trade log), never against the answer's own footer. Count an answer as a
+**material error** when a reader could act on it and be wrong. Count smaller
+slips apart.
+
+Beside the sample, look at three member profiles, the last print alert and the
+last two calendar sheets:
+
+- **Profile:** every line is this member's own (`chat_messages` and
+  `analyst_trades` by `author_id`). A fact moved between people is
+  consequential.
+- **Print alert:** the actual figures against the agency's release, the post
+  within minutes of it.
+- **Calendar:** posted about 3:00 PM ET, moves plausible, names against
+  Nasdaq's calendar. The image is at `image` in the bundle
+  (`railway ssh "base64 -w0 <path>"`).
+
+Write the result to the private log (section 7) as one row.
+
+## 5. Replay before a push
+
+Any change to routing or to a line code posts is run over past questions
+first. It is free and makes no model call:
+
+```bash
+railway ssh "/opt/venv/bin/python scripts/ask_replay.py export --days 90" > <scratchpad>/in.b64
+git worktree add --detach ../before origin/claude/financial-pdf-discord-bot-mDpbk
+PYTHONIOENCODING=utf-8 py -3.12 scripts/ask_replay.py run <scratchpad>/in.b64 <scratchpad>/before.json --code ../before
+PYTHONIOENCODING=utf-8 py -3.12 scripts/ask_replay.py run <scratchpad>/in.b64 <scratchpad>/after.json
+PYTHONIOENCODING=utf-8 py -3.12 scripts/ask_replay.py diff <scratchpad>/before.json <scratchpad>/after.json
+git worktree remove ../before
+```
+
+Read every difference. One that is not better is a reason to narrow the
+change. What the model writes is not in it: a paid run of the harness
+(`.claude/skills/ask-harness`) is for a change that cannot be judged without
+one, with the expected cost stated first.
+
+## 6. The full audit
+
+Collect everything (`quality_audit_collect.py --since <time>`, no `--only`).
+Besides sections 3 and 4, read every answer in the window for the failures
+that matter most:
+
+- **The wrong thing answered.** Read the question in its channel and reply
+  chain. "How am I doing" in the football channel is about the asker's team.
+- **The wrong person.** Facts and trades given to a member against
+  `whos_talking` and `asker_trades_21d`. A jab about losses has to match the
+  log.
+- **The wrong team or score.** League answers against Sleeper
+  (`https://api.sleeper.app/v1/league/<league id>`, the id in
+  `report/sleeper_data.py`), not against the bot's own payload.
+- **A desk credited with what its note does not say.**
+
+Report it as one short table, consequential findings first, then what reached
+the investigation threshold, then a count of the rest:
+
+| finding | cause (code, process or rule) | what it led to | evidence | proposed |
+|---|---|---|---|---|
+
+Cause is why it happened, never the symptom. **code:** the program did the
+wrong thing. **process:** a feed, job or input failed. **rule:** a prompt rule
+or design decision produced it. For each consequential finding show the
+question as asked and the answer as posted, in the report to the owner only.
+
+## 7. What is written down
+
+Everything goes to the private repository (`gabjew90/institutional-report-bot-private`,
+branch `pulse-data`), never to this one: the questions are members'.
+
+- `ask-qc/findings-queue.md`: the daily grader appends here. A check marks
+  each entry `logged`, `fixed <commit>` or `false alarm`.
+- `ask-qc/quality-log.md`: one row a check, with the four measures over the
+  last 90 days. They are kept apart because they move apart.
+
+| measure | from |
+|---|---|
+| material accuracy | material errors in the accuracy samples, with the sample size |
+| usefulness | the report's line |
+| reliability | the report's line |
+| maintenance burden | fixes shipped (`git log --since="90 days ago" --oneline` counted by hand, features apart), checks in the suite, and the owner's decisions asked for |
+
+Then set the dates in `project_quality_audit_state.md`:
+
+```
+Last light check through: <UTC time>
+Last accuracy sample: <date>, <n material> of <n>
+Cadence: <first table | reduced>, since <date>
+Open, consequential: <none | one line each>
+```
+
+No finding gets a registry entry, a task or a test because it was found.
+`ask-qc/history/` holds what was recorded before 2026-12-16.

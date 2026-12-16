@@ -22,6 +22,8 @@ import logging
 import re
 import time
 
+from discord_bot import listed_symbols
+
 log = logging.getLogger(__name__)
 
 BUILD_TIMEOUT_S = 25          # the build itself; the prefetch waits less
@@ -163,7 +165,10 @@ async def _execute_ticker_primer(args: dict) -> dict:
         return {"status": "no_data", "symbol": sym, "error": "No sourced business description."}
     task = _inflight.get(sym)
     if task is None or task.done():
-        task = asyncio.ensure_future(_build(sym, (args.get("name") or "").strip()))
+        # Without the company's name the search reads the bare symbol: PFG was
+        # described as Performance Food Group, TE and ELMT likewise.
+        name = (args.get("name") or "").strip() or listed_symbols.name(sym)
+        task = asyncio.ensure_future(_build(sym, name))
         _inflight[sym] = task
 
         def _forget(t, s=sym):

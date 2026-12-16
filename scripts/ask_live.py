@@ -85,6 +85,12 @@ def _install_stubs(db, conn: sqlite3.Connection) -> None:
 
     def _record_gemini_call(**kw):
         CAPTURED["gemini_calls"].append(kw)
+        # a harness run is real spend: the ledger's side file, under its own name
+        from ai_analysis import usage_ledger
+        try:
+            usage_ledger.write_side_row({**kw, "caller": f"harness_{kw.get('caller') or 'ask'}"})
+        except OSError as e:
+            print(f"spend not recorded: {e}", file=sys.stderr)
 
     def _record_ask_bot_answer(**kw):
         return None

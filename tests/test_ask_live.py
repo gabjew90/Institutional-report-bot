@@ -58,7 +58,9 @@ def test_chat_block_is_empty_for_a_quiet_channel_and_the_bot_is_found_by_its_foo
     assert H._bot_user_id(conn) == 99, "the feed has more embeds; the NFA footer picks the bot"
 
 
-def test_stubs_capture_the_writes_instead_of_writing():
+def test_stubs_capture_the_writes_instead_of_writing(tmp_path, monkeypatch):
+    from ai_analysis import usage_ledger
+    monkeypatch.setattr(usage_ledger, "side_file_path", lambda: tmp_path / "side.jsonl")
     fake_db = types.SimpleNamespace()
     conn = _conn()
     H._install_stubs(fake_db, conn)
@@ -70,6 +72,8 @@ def test_stubs_capture_the_writes_instead_of_writing():
     assert H.CAPTURED["quota_increments"] == 1
     assert H.CAPTURED["ask_log"]["meta"]["route_shape"] == "price"
     assert H.CAPTURED["gemini_calls"][0]["caller"] == "ask"
+    # a harness run is real spend, reported under its own name
+    assert [r["caller"] for r in usage_ledger.side_rows("2026")] == ["harness_ask"]
     # a write the harness does not know about fails loudly on the read-only handle
     ro = sqlite3.connect("file::memory:?mode=ro", uri=True)
     with pytest.raises(sqlite3.OperationalError, match="readonly"):

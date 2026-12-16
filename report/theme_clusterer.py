@@ -44,7 +44,7 @@ import numpy as np
 from google import genai
 from google.genai import types
 
-from config import settings
+from ai_analysis import usage_ledger
 
 log = logging.getLogger(__name__)
 
@@ -254,6 +254,7 @@ def _embed_uncached(client: genai.Client, strings: list[str]) -> dict[str, list[
                 ]
                 fetched = dict(zip(chunk, vectors))
                 last_err = None
+                usage_ledger.record_embedding("pulse_embeddings", _EMBED_MODEL, chunk)
                 break  # chunk succeeded, move on
             except Exception as e:
                 last_err = e
@@ -491,7 +492,7 @@ def discover_uncovered_clusters(
         return hit
 
     try:
-        client = genai.Client(api_key=settings.google_api_key)
+        client = usage_ledger.make_client("pulse_theme_labels")
     except Exception as e:
         log.error(f"genai client init failed for discovery: {e} — skipping")
         return [], []
@@ -676,7 +677,7 @@ def cluster_themes(
         embed_inputs[tag] = f"{tag}: {ctx[:200]}" if ctx else tag
 
     try:
-        client = genai.Client(api_key=settings.google_api_key)
+        client = usage_ledger.make_client("pulse_theme_labels")
     except Exception as e:
         log.error(f"genai client init failed: {e} — identity mapping")
         return (

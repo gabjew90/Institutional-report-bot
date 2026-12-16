@@ -150,3 +150,21 @@ def test_the_primer_block_and_its_absence():
     block = R.inject_text(R.T_PRIMER, {"status": "ok", "symbol": "MU", "primer": "SELLS: memory"})
     assert block.startswith("[BUSINESS PRIMER") and "BUSINESS OF MU:\nSELLS: memory" in block
     assert R.inject_text(R.T_PRIMER, {"status": "timeout", "symbol": "MU"}) == ""
+
+
+@pytest.mark.parametrize("sym,company", [("PFG", "Principal Financial Group"), ("TE", "T1 Energy"),
+                                         ("ELMT", "Elmet Group")])
+def test_the_search_is_given_the_company_the_symbol_is_listed_under(conn, monkeypatch, sym, company):
+    """Three stored descriptions were of another company (found 2026-12-16):
+    the prompt has a place for the name and no caller filled it."""
+    asked = []
+
+    async def gen(**kw):
+        asked.append(kw["contents"])
+        return _resp(GOOD)
+    monkeypatch.setattr(P, "_get_client", lambda: types.SimpleNamespace(
+        aio=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=gen))))
+    monkeypatch.setattr(P, "_failed", {})
+    monkeypatch.setattr(P, "_inflight", {})
+    r = asyncio.run(P._execute_ticker_primer({"symbol": sym, "wait": True}))     # what the router sends
+    assert r["status"] == "ok" and company in asked[0]

@@ -5594,6 +5594,13 @@ async def _ask_02_call_model_with_tools(
     from discord_bot import answer_block as _answer_block
     import pytz as _ab_tz
     _ab_now = datetime.now(_ab_tz.timezone(settings.timezone))
+    # what the posted lines are built from, kept on the turn's ledger record
+    # so a later version of the code can build them again (scripts/ask_replay.py)
+    _ask_meta["prefetch"] = {
+        "at": _ab_now.isoformat(), "fresh": _fresh,
+        "route": {k: getattr(_ask_route, k) for k in (
+            "shape", "reason", "asked", "about_asker", "follow_up", "reask")},
+        "results": [[_t, _a, _r] for (_t, _a), _r in zip(_pf_plan, _pf_results)]}
     _ab_ctx = {"shape": _ask_route.shape, "snapshot": _snap_res, "fresh": _fresh,
                # every stock's snapshot by symbol, for a field or a profile
                # asked of several stocks (discord_bot/price_block.py)
@@ -8959,6 +8966,7 @@ async def _ask_10_log_and_render(
             "question": question, "answer": answer, "posted": full, "prompt": user_content,
             "pre_retry_draft": _ask_meta.get("pre_retry_draft"),
             "request": _ask_meta.get("request_reading"),
+            "prefetch": _ask_meta.get("prefetch"),
             "route": {k: _ask_meta.get(k) for k in ("route", "kind", "route_shape",
                                                       "route_reason", "guards")},
             "tool_trace": _ask_tool_trace, "tools": _at_tools, "blocks": _at_blocks,

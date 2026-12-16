@@ -1,59 +1,34 @@
-"""Every finding, replayed (2026-12-09, the second half of the loop in the
-owner's direction of 2026-12-08: "turn each room-outcome and QC finding into
-a replay test so a fixed miss can't come back").
+"""Fixed /ask failures that must not come back.
 
-A finding is an answer the nightly room read says did not land
-(discord_bot/room_outcome.py) or a row of a quality audit. Each one is in
-exactly one of three lists here:
+Each test asks a question the bot once answered wrongly, runs it through the
+code that decides the answer (the router, the reading's plan, the lines code
+posts, a dated-facts block) and asserts the fixed behaviour. The model's own
+words are not tested here.
 
-- a function under `@finding(...)`: the question is run again through the
-  code that decides its answer (the router, the reading's plan, the lines
-  code posts, a dated-facts block) and the fixed behaviour is asserted. An
-  `open` finding is a strict expected failure: the test states what fixed
-  looks like, fails today, and the run goes red the day it passes until its
-  status is changed to fixed.
-- COVERED: fixed, and pinned by a test that already lives beside its module.
-- NO_CHECK: nothing code decides can be asserted yet, with the reason. The
-  model's own wording, a feed or an uploader, a decision that is the
-  owner's, or code that is not built.
+A test is added with a fix, never with a finding: what an audit or the room
+read turns up goes to the findings log in the private repository
+(`ask-qc/findings-queue.md`), and the quality-audit skill says when it is
+acted on. Until 2026-12-16 this file also listed every open observation.
+Those lists are in the private repository, `ask-qc/history/`.
 
-What a replay cannot show: the words the model writes. A finding whose
-cause was the model as the source of a fact stays in NO_CHECK until code
-owns that fact, which is the point of the plan.
-
-Scope when written: the 41 answers the room read flagged from 2026-11-09 to
-2026-12-09 and the rows of audit run 16 (2026-12-08). Earlier audits' fixes
-are pinned by the tests written with them. A new finding gets its entry
-here in the change that fixes it, or as `open` when it is only recorded.
-
-`py -3.12 tests/test_findings_replay.py` prints the counts.
+Use the question as asked with invented payloads, never a member's messages.
 """
 from __future__ import annotations
 
-import importlib
 import pathlib
 import sys
 from datetime import date
-
-import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))   # for the run by hand
 
 from discord_bot import ask_router as R
 
 FC = "fantasy-football"
-REGISTRY: list[dict] = []
 
 
-def finding(fid: str, source: str, status: str = "fixed", fix: str = ""):
-    assert status in ("fixed", "open"), status
-
-    def deco(fn):
-        REGISTRY.append({"id": fid, "source": source, "status": status, "fix": fix, "check": fn.__name__})
-        if status == "open":
-            return pytest.mark.xfail(strict=True, reason=f"open finding: {fid}")(fn)
-        return fn
-    return deco
+def finding(fid: str, source: str, fix: str = ""):
+    """Where the failure was seen and what fixed it, for the reader."""
+    return lambda fn: fn
 
 
 def _route(q: str, ch: str = "general", **kw):
@@ -76,8 +51,6 @@ def _reading(*asked, members=("ASKER",)):
     return {"v": 3, "request": True, "domain": "league", "tickers": [], "members": list(members),
             "asked": list(asked), "note": ""}
 
-
-# ------------------------------------------------------------------ fixed
 
 @finding("room-2026-11-11-thursday-returns", "room read 11-11 21:27 and 21:28", fix="price_stats, 2026-11-21")
 def test_a_weekday_average_is_computed_in_code():
@@ -653,206 +626,3 @@ def test_working_notes_are_cut_and_a_gif_gets_no_print_figures():
     at = datetime(2026, 12, 15, 8, 32, tzinfo=ZoneInfo("America/New_York"))
     assert F.print_note(own, q, at, posts) == ""
     assert F.print_note("how hot is that", q.replace(own, "how hot is that"), at, posts).startswith("PRINT FACTS")
-
-
-COVERED = [
-    ("owner-2026-12-15-ppi-title-ignored-the-revision", "owner, 2026-12-15 (the November PPI alert)", "2026-12-15",
-     "tests.test_print_alerts::test_golden_dec15_ppi_a_hot_month_cancelled_by_a_revision"),
-    ("audit18-M1-one-date-on-two-messages", "audit run 18 M1 (profiles of 12-14 and 12-15)", "2026-12-14",
-     "tests.test_profile_guards::test_a_bullet_from_two_days_gives_both_dates"),
-    ("audit17-C1-monday-sheet-economic-unavailable", "audit run 17 C1 (sheets for 11-16, 12-07, 12-14)", "2026-12-13",
-     "tests.test_calendar_data::test_with_no_feed_the_monday_sheet_reads_the_agencies_schedule"),
-    ("owner-2026-12-13-purge-report-channel", "owner, 2026-12-13 (the purge's count posted in the stocks room)",
-     "2026-12-13",
-     "tests.test_analyst_purge::test_the_report_goes_to_the_ops_channel_and_only_when_rows_were_deleted"),
-    ("room-2026-12-10-denied-a-reported-debt-raise", "room read 12-10 18:50 (the answer of 18:50:57)", "2026-12-11",
-     "tests.test_absence_claims::test_a_denial_of_something_announced_is_read_whatever_the_thing_is"),
-    ("room-2026-12-10-reply-to-the-cpi-alert", "room read 12-10 13:33", "2026-12-10",
-     "tests.test_dated_facts::test_the_response_check_accepts_a_figure_the_block_carries"),
-    ("harness-2026-12-10-reaction-from-articles", "harness run 12-10 21:07", "2026-12-10",
-     "tests.test_dated_facts::test_the_reaction_line_is_posted_for_todays_session_only"),
-    ("process-2026-12-10-calendar-waited-on-fred", "worker log 12-10 13:33", "2026-12-10",
-     "tests.test_fred_actuals::test_one_timeout_skips_fred_instead_of_waiting_once_per_series"),
-    ("print-2026-12-09-fomc-title-mixed-signals", "the 12-09 FOMC alert, owner", "2026-12-09 night",
-     "tests.test_print_alerts::test_fomc_truth_table"),
-    ("trades-2026-12-stale-expiry-closes", "check of stored closes against the feed", "2026-12-09 night",
-     "tests.test_expiry_recheck::test_a_close_that_is_the_day_befores_is_corrected"),
-    ("print-2026-12-09-fomc-alert-not-posted", "live check of the 12-09 FOMC alert", "e50847689",
-     "tests.test_print_watch::test_todays_statement_is_found_in_the_feed_on_a_one_digit_day"),
-    ("audit16-A4-slur-board", "audit run 16 A4", "2026-12-08 stopgap",
-     "tests.test_room_rank::test_a_board_asked_for_by_the_word_itself_runs"),
-    ("audit16-F3-total-points", "audit run 16 F3", "bc32e0d24",
-     "tests.test_league_plan::test_a_teams_points_are_its_total_rank_average_high_and_low"),
-    ("audit16-F5-last-result", "audit run 16 F5", "bc32e0d24",
-     "tests.test_league_plan::test_the_last_result_is_posted_when_no_week_is_in_progress"),
-    ("audit16-P3-profile-bundle", "audit run 16 P3", "c152eb808",
-     "tests.test_profile_lane::test_a_line_separator_in_a_message_does_not_split_a_row"),
-    ("room-2026-11-30-pdf-attachments", "room read 11-30 23:04 to 23:06; audit run 15 A2", "dce1f1ec7",
-     "tests.test_ask_pdf_attachment::test_a_pdf_becomes_its_text"),
-    ("audit15-A1-screens-of-held-positions", "room read 11-30 22:51; audit run 15 A1", "c9d31b191",
-     "tests.test_holdings::test_three_members_who_only_showed_their_position_all_hold_it"),
-    ("room-2026-12-08-fed-question", "room read 12-08 19:42", "6a917cb28",
-     "tests.test_dated_facts::test_the_block_is_for_questions_about_the_fed"),
-    ("audit16-F2-lowest-projected", "room read 12-08 02:25; audit run 16 F2", "2026-12-09",
-     "tests.test_week_rank::test_every_team_is_ranked_and_a_close_pair_is_not_called"),
-    ("audit16-F2-told-it-missed-a-team", "room read 12-08 02:25; audit run 16 F2", "2026-12-09",
-     "tests.test_week_rank::test_a_pushback_under_a_league_answer_asks_the_question_again"),
-]
-
-# ------------------------------------------------- nothing to assert yet
-# kind: model (the model's own words or judgment), process (a feed, a job,
-# the uploader), owner (waits on a decision), unbuilt (code will decide it,
-# and the code is not written).
-
-NO_CHECK = [
-    # the room read, 2026-11-09 to 2026-12-09
-    ("room-2026-11-09-net-worth-ranks", "room read 11-09 22:46", "open", "model",
-     "figures from web pages, called inaccurate by a member; not verified either way"),
-    ("room-2026-11-11-dollar-return", "room read 11-11 14:22", "open", "model",
-     "arithmetic over a caller's trades; the tally lists dollars per contract since 2026-11-11"),
-    ("room-2026-11-12-adding-down", "room read 11-12 15:50", "open", "model", "a reaction to a stock view; cause not found"),
-    ("room-2026-11-13-why-it-shut-down", "room read 11-13 21:10", "open", "model",
-     "the asker asked for the reason again after a web answer"),
-    ("room-2026-11-16-odds-as-a-percentage", "room read 11-16 17:27", "open", "owner",
-     "whether the bot states a probability as a percentage is the owner's call"),
-    ("room-2026-11-23-positions-list", "room read 11-23 21:51", "open", "model",
-     "a view on several positions left one out"),
-    ("room-2026-11-24-denied-a-real-article", "room read 11-24 19:12 and 19:15", "open", "model",
-     "a denial in the room's register that a published article contradicted"),
-    ("room-2026-12-01-same-news-asked-twice", "room read 12-01 14:46", "open", "model",
-     "another member asked for the same news a minute later; no fault found in the answer"),
-    ("audit16-A1-position-value", "room read 12-01 16:40 and 16:41; audit run 16 A1", "open", "unbuilt",
-     "what a dated purchase is worth now: no code computes it, and the kept-draft rule cut the line that did. "
-     "Measured 2026-12-10: 2 of 1,155 logged questions, both this one incident, and the plan of 12-09 now "
-     "answers it directly with the model's multiplication, so a search and a computed line wait for a second case"),
-    ("audit16-A8-call-premium", "room read 12-02 20:25; audit run 16 A8", "open", "unbuilt",
-     "the options summary carries no dollar premium"),
-    ("room-2026-12-05-guess-the-coin", "room read 12-05 16:19", "open", "model", "a guessing game"),
-    ("room-2026-12-09-term-defined-wrong", "room read 12-09 15:00", "open", "model", "a trading term defined wrongly"),
-    ("room-2026-12-10-gamma-flip", "room read 12-10 14:57", "open", "model",
-     "no feed carries dealer gamma and the answer said so, then named an open-interest zone the chain summary "
-     "does not hold (it has totals, not strikes). No such question in 1,155 before it"),
-    # audit run 17 (2026-12-08T16:29Z to 2026-12-13T03:25Z), recorded and not fixed: the owner picks
-    ("audit17-A4-reaction-under-a-trade-log-post", "audit run 17 A4 (12-10 14:35)", "open", "unbuilt",
-     "a one-word reaction under the bot's own 'Logged: OPEN ...' post got the stock's price and a research "
-     "rundown: that post is no answer, and the price-only route still let the model fetch research"),
-    ("audit17-A5-member-phrase-defined", "audit run 17 A5 (12-09 14:50, two answers)", "open", "model",
-     "a member's phrase ('2 dots') was defined as standard shorthand for two rate cuts with no source, and "
-     "the dot count was 18 where the bot's answer 21 minutes earlier said 19"),
-    ("audit17-A6-decision-already-out", "audit run 17 A6 (12-09 20:22)", "open", "model",
-     "'FOMC is landing today' 82 minutes after the decision was posted: the question named no Fed word, so "
-     "the dated Fed block was not in the turn"),
-    ("audit17-A7-grades-on-balance-sheet-figures", "audit run 17 A7 (12-09 20:31, 12-11 15:21)", "open", "owner",
-     "'a massive $66.2B in total debt against just $4.23B in cash', 'robust coverage', and 'Wait on both "
-     "names' to a would-you-buy question: the grade check reads a grade word next to the metric's name, not "
-     "one in front of its figure, and whether the bot gives a buy or wait is the owner's call"),
-    ("audit17-F3-broken-bold-around-a-projection", "audit run 17 F3 (12-08 19:21, 20:05)", "open", "unbuilt",
-     "'**Zay Flowers (**16.7**)**': the model bolded a name and its figure together and the figure bolding "
-     "split it"),
-    ("room-2026-12-11-warrant-value", "room read 12-11 15:30 to 15:38", "open", "unbuilt",
-     "what a share cost net of the warrants sold with it: the event search posts the terms and says no page "
-     "states a net price. An estimate of the warrant's value (an option model on the stock's own volatility) "
-     "is not built: one incident"),
-    # audit run 18 (2026-12-13T03:25Z to 2026-12-15T04:27Z): A1, A2, F1 and M1 were fixed on 12-14, these wait
-    ("audit18-A3-halt-resumption-time", "audit run 18 A3 (12-14 21:43)", "open", "unbuilt",
-     "after a 20% market-wide halt 'trading remains frozen until the market reopens at 9:30 AM ET': the "
-     "exchanges' rule filings of September 2026 put the resumption at 4:00 AM ET or later on the next trading "
-     "day. The dated trading-hours list does not carry the halt rules, and a circuit-breaker question does "
-     "not get the block"),
-    ("audit18-A4-reply-read-without-its-scenario", "audit run 18 A4 (12-14 21:43)", "open", "model",
-     "'what happens to my 0DTE' under an answer about a market-wide halt was answered as a plain expiry "
-     "question ('the option is gone'), and the next member took it that puts cannot pay in a halt"),
-    ("audit18-A5-spac-price-from-memory", "audit run 18 A5 (12-14 18:54)", "open", "unbuilt",
-     "a past corporate event asked on a price-history route: the reading said corporate_event, the event "
-     "search runs on other shapes only, the model gave the SPAC price and sponsor from memory (both right) "
-     "and the footer credited the price feed for them"),
-    ("audit18-A6-levels-in-desk-idiom", "audit run 18 A6 (12-14 23:46)", "open", "model",
-     "a where-does-it-bottom question answered in desk idiom with levels of the model's own. The window's "
-     "low was in the price payload and not stated, and the unverified-figures hedge was posted under a "
-     "live quote"),
-    ("audit18-F2-losers-bracket-format", "audit run 18 F2 (12-14 14:20)", "open", "unbuilt",
-     "the league's own consolation bracket is in Sleeper's API and no topic of the league tool fetches it: "
-     "the format was described in general terms"),
-    ("audit18-P1-no-research-since-12-08", "audit run 18 P1", "open", "process",
-     "no research arrived from 12-09 to 12-14, so the pulses of 12-10, 12-11 and 12-14 were light"),
-    ("room-2026-12-14-joke-about-the-question", "room read 12-14 16:40", "fixed", "model",
-     "the reader's false alarm: a member joked about the question asked, not about the answer. Nothing to fix"),
-    # audit run 16 rows not listed above
-    ("audit16-A6-link-summary", "audit run 16 A6", "open", "unbuilt",
-     "a link in the question is neither read by code nor refused, outside one site"),
-    ("audit16-A9-unsourced-name", "audit run 16 A9", "open", "model", "a company named with no source in the turn"),
-    ("audit16-A10-carried-figure", "audit run 16 A10", "open", "unbuilt",
-     "a percentage carried from the bot's earlier answer where its own two numbers give another"),
-    ("audit16-A11-no-news-cause", "audit run 16 A11", "open", "model", "an invented cause beside a true no-news line"),
-    ("audit16-A12-price-levels", "audit run 16 A12", "open", "model", "support levels with no source"),
-    ("audit16-A13-own-sql", "audit run 16 A13", "open", "unbuilt",
-     "a member's current positions built from the model's own SQL: the room domain of the plan"),
-    ("audit16-A15-picked-contracts", "audit run 16 A15", "open", "owner", "whether the bot names option contracts"),
-    ("audit16-A16-wrong-trader", "audit run 16 A16", "open", "model", "a jab about a trade that was another member's"),
-    ("audit16-A17-rundown-on-a-narrow-reply", "audit run 16 A17", "open", "unbuilt",
-     "the asked fact first on stock questions"),
-    ("audit16-A18-acronym-as-ticker", "audit run 16 A18", "open", "unbuilt",
-     "a bracketed acronym the sentence explains is read as a dead ticker"),
-    ("audit16-A19-market-line-on-a-split", "audit run 16 A19", "open", "unbuilt",
-     "the index line posted above an answer about one company's split"),
-    ("audit16-A20-literal-asterisks", "audit run 16 A20", "open", "unbuilt", "a rendering slip"),
-    ("audit16-A21-zero-revenue-consensus", "audit run 16 A21", "open", "unbuilt",
-     "a zero estimate from a feed posted as the consensus: facts checked on entry"),
-    ("audit16-A23-small-model-errors", "audit run 16 A23", "open", "model", "five small errors of the model's own"),
-    ("audit16-A24-target-with-no-new-value", "audit run 16 A24", "open", "unbuilt",
-     "a stored target cut 'from' a price posted as cut 'to' it: facts checked on entry"),
-    ("audit16-A25-estimated-date-as-set", "audit run 16 A25", "open", "unbuilt",
-     "a projected report date posted as announced: facts checked on entry"),
-    ("audit16-F2-game-clock", "audit run 16 F2", "open", "owner",
-     "a team's live estimate has no game clock; a feed that carries one is the owner's call"),
-    ("audit16-F4-two-lineups-as-one", "audit run 16 F4", "open", "model", "two teams' players written as one lineup"),
-    ("audit16-F6-player-name", "audit run 16 F6", "open", "model", "a player's first name wrong"),
-    ("audit16-M1-one-line-rejects-a-draft", "audit run 16 M1", "open", "owner",
-     "dropping only the offending line of a profile draft"),
-    ("audit16-M2-chart-commands-as-voice", "audit run 16 M2", "open", "unbuilt", "chart commands quoted as Voice lines"),
-    ("audit16-M3-sweep-log", "audit run 16 M3", "open", "unbuilt", "the sweep logs code-written lines as dropped"),
-    ("audit16-M4-rank-paragraphs", "audit run 16 M4", "open", "owner", "rank paragraphs still written by a model"),
-    ("audit16-R1-payroll-wording", "audit run 16 R1", "open", "owner", "the alert's wording for a negative print"),
-    ("audit16-C1-econ-unavailable", "audit run 16 C1", "open", "process", "the econ feed was down for one sheet"),
-    ("audit16-C2-unpriced-moves", "audit run 16 C2", "open", "process", "two names with no priced straddle at 3 PM"),
-    ("audit16-P1-dropbox-a-week-late", "audit run 16 P1", "open", "process", "the uploader delivered nothing for a week"),
-    ("audit16-P2-feeds-failed-in-answers", "audit run 16 P2", "open", "process", "three feed failures inside answers"),
-]
-
-
-# ------------------------------------------------------------ the registry
-
-def _all_ids() -> list[str]:
-    return [r["id"] for r in REGISTRY] + [c[0] for c in COVERED] + [n[0] for n in NO_CHECK]
-
-
-def test_every_finding_is_listed_once():
-    ids = _all_ids()
-    assert len(ids) == len(set(ids)), sorted(i for i in ids if ids.count(i) > 1)
-
-
-def test_a_covering_test_exists():
-    for fid, _, _, where in COVERED:
-        module, name = where.split("::")
-        assert callable(getattr(importlib.import_module(module), name, None)), (fid, where)
-
-
-def test_no_check_entries_say_why():
-    for fid, source, status, kind, why in NO_CHECK:
-        assert status in ("open", "fixed") and kind in ("model", "process", "owner", "unbuilt"), fid
-        assert source and len(why) > 10, fid
-
-
-def counts() -> dict:
-    out = {"fixed, replayed here": sum(r["status"] == "fixed" for r in REGISTRY),
-           "fixed, pinned elsewhere": len(COVERED),
-           "open, failing test written": sum(r["status"] == "open" for r in REGISTRY)}
-    for kind in ("unbuilt", "model", "owner", "process"):
-        out[f"open, no check: {kind}"] = sum(n[3] == kind and n[2] == "open" for n in NO_CHECK)
-    return out
-
-
-if __name__ == "__main__":
-    for k, v in counts().items():
-        print(f"{v:3}  {k}")
-    print(f"{len(_all_ids()):3}  findings")

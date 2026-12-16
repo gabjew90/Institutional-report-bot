@@ -3,6 +3,8 @@ Before this only the PDF pipeline recorded tokens."""
 import asyncio
 from types import SimpleNamespace
 
+import pytest
+
 import db
 from ai_analysis import usage_ledger as L
 
@@ -212,3 +214,41 @@ def test_the_wrapper_adapts_what_it_sends():
     client.models.generate_content("gemini-3.5-flash-lite", "x", _cfg())
     assert sent[0].temperature is None and sent[0].thinking_config.thinking_level is not None
     assert sent[1].temperature == 0.3 and sent[1].thinking_config.thinking_budget == 2000
+
+
+def test_calls_made_outside_the_bot_are_in_the_spend_report(tmp_path, monkeypatch):
+    """A probe is a second process: it may not write the live database, and
+    its spend was in no record (2026-12-16)."""
+    from types import SimpleNamespace as NS
+    side = tmp_path / "gemini-side-calls.jsonl"
+    monkeypatch.setattr(L, "side_file_path", lambda: side)
+    monkeypatch.setattr(L, "_side_file", None)
+    monkeypatch.setattr(db, "record_gemini_call", lambda **k: pytest.fail("a probe wrote the database"))
+    L.use_side_file()
+    reply = NS(usage_metadata=NS(prompt_token_count=1_000_000, candidates_token_count=100_000,
+                                 thoughts_token_count=0, cached_content_token_count=0))
+    L.record("probe_x", "gemini-3.5-flash-lite", reply)
+    side.open("a").write('not json\n{"called_at": "2020-01-01 00:00:00", "caller": "probe_x"}\n')
+    (row,) = [r for r in db.gemini_spend(days=7) if r["caller"] == "probe_x"]
+    assert row["calls"] == 1 and round(row["usd"], 2) == 0.55
+
+
+def test_embeddings_are_recorded_with_an_estimated_count(monkeypatch):
+    rows = []
+    monkeypatch.setattr(L, "_side_file", None)
+    monkeypatch.setattr(db, "record_gemini_call", lambda **k: rows.append(k))
+    L.record_embedding("pulse_embeddings", "gemini-embedding-001", ["a" * 400, "b" * 400])
+    assert rows[0]["input_tokens"] == 200 and rows[0]["ref"] == "estimated"
+    assert L.cost_usd("gemini-embedding-001", 1_000_000, 0) == 0.15
+
+
+def test_no_call_site_builds_a_client_the_ledger_does_not_see():
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parent.parent
+    bare = [f"{p.relative_to(root)}:{n}" for d in ("", "ai_analysis", "analyst_log", "discord_bot", "report",
+                                                   "scheduler", "github_bridge", "scripts")
+            for p in (root / d).glob("*.py") if p.name != "usage_ledger.py" and not p.name.startswith("smoke_")
+            for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+            if re.search(r"\bgenai\.Client\(|(?<!discord\.)\bClient\(api_key", line)]
+    assert not bare, bare

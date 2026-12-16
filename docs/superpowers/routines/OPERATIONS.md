@@ -6,7 +6,7 @@ How to fire test pulses, update synthesis logic, change routine config, and read
 
 ## Architecture in 30 seconds
 
-The routine config on Claude.ai is a **10-line bootstrap**: it curls [`synthesis-routine.md`](synthesis-routine.md) from this branch and follows it verbatim. Everything substantive — the synthesis pipeline, voice rules, lint, prompts — lives in this repo. Updating logic = `git push`; the next routine fire fetches the fresh markdown automatically. The Claude.ai routine UI itself is set and almost never needs to be touched again.
+The routine config on Claude.ai is a short bootstrap: it copies [`synthesis-routine.md`](synthesis-routine.md) from the session's checkout and follows it verbatim. Its sources are two repositories, this one (code, and the posted pulse) and the private one (the pulse's input and working files). Everything substantive — the synthesis pipeline, voice rules, lint, prompts — lives in this repo. Updating logic = `git push`; the next routine fire checks it out. The Claude.ai routine UI itself is set and almost never needs to be touched again.
 
 **Three control planes:**
 1. **Repo** (`git push`): synthesis-routine.md, voice_rules.py, prompts.py, scripts/pulse_*.py — for changing what the routine *does*.
@@ -43,7 +43,7 @@ To fire a one-off pulse to `#test-channel` only, without disturbing the next sch
 
 `RemoteTrigger update` with `{"prompt": <the bootstrap body, unchanged>}`. The session read its prompt at fire time, so restoring now does not disturb the test in flight. It must happen before the next scheduled fire (14:00 UTC on weekdays), or that fire goes to the test channel too. Confirm with `RemoteTrigger get`.
 
-**What a test fire does not isolate:** it reads the same context and writes to the same `pulse-data` branch as production. Only the Discord channels differ. The archived file carries `target_channels:` in its frontmatter, which is how later steps tell a test fire from a scheduled pulse.
+**What a test fire does not isolate:** it reads the same context and writes to the same `pulse-data` branches as production (working files in the private repository, the posted pulse in this one). Only the Discord channels differ. The archived file carries `target_channels:` in its frontmatter, which is how later steps tell a test fire from a scheduled pulse.
 
 ---
 
@@ -108,7 +108,7 @@ Use the [`schedule` skill](../../../.claude/...) (or call `RemoteTrigger create`
 
 ## Artifacts produced per fire
 
-The routine commits 5 files per fire to the `pulse-data` branch. The bridge worker on Railway archives them after Discord delivery.
+The routine commits about a dozen files per fire, in one commit, to the private repository's `pulse-data`. After the Discord post the bridge worker moves the pulse to `pulse-output/archive/` in this repository, the one copy that is public.
 
 | Path | Contents |
 |---|---|
@@ -131,18 +131,9 @@ The pulse markdown (and its `daily_reports.report_json` row in the production DB
 
 ---
 
-## Egress allowlist (routine sandbox)
+## What the routine's session can reach
 
-The routine session can reach:
-- `github.com` and `raw.githubusercontent.com` (for fetching the routine markdown, the prompts, and the context JSON; for committing pulse/adjudication/draft/stitched/lint files)
-- `api.github.com` (for the contents API used by `urllib.request` PUT)
-
-It cannot reach:
-- `*.up.railway.app` (no direct route to your Railway worker)
-- Discord or any other end-user surface
-- Any internal Anthropic services beyond the routine harness
-
-This is why the GitHub-as-bridge pattern is the only viable channel: GitHub is the message bus, Railway pulls from GitHub, Railway pushes to Discord. The routine never talks to Railway or Discord directly.
+`github.com` through git, for the repositories in its sources. GitHub's web API is refused, and so are `*.up.railway.app` and Discord. GitHub is the bus: the worker writes the context there, the routine pushes the pulse back, the worker posts it.
 
 ---
 
@@ -156,7 +147,9 @@ This is why the GitHub-as-bridge pattern is the only viable channel: GitHub is t
 
 **Lint reports zero issues but the pulse still reads wrong:** the patterns in `voice_rules.py` are not exhaustive. If you spot a new pattern that should have been caught, add it as a constant entry — both the AUDIT prompt and the linter pick it up automatically on next module load.
 
-**Routine running on stale code:** `git push` happens but the routine fetches old files. Two possible causes: (a) GitHub raw.github.com CDN cache (~5 min TTL — wait or bust), (b) Railway hasn't redeployed yet (railway redeploys on push but takes ~2-3 min). Verify with `curl https://raw.githubusercontent.com/.../synthesis-routine.md | head -10` to confirm the file you expect is actually being served.
+**Routine running on stale code:** `git push` happens but the routine fetches old files. The run log's `checkout:` line says which commit the session has.
+
+**`start` BLOCKs with "this session has no checkout of it":** the private repository is missing from the routine's sources, or Claude.ai has lost access to it. Add it back (`RemoteTrigger update`, both URLs under `sources`). Until then the backup pulse covers each day, or set `PRIVATE_PULSE_FILES = False`.
 
 ## Restoring the database from a backup
 
@@ -170,7 +163,10 @@ Nightly copies are release assets of `gabjew90/institutional-report-bot-private`
 
 ## Sending data writes back to the public repository
 
-`PRIVATE_DATA = False` in `scripts/pilot_config.py`, then push. The worker and the four jobs then use the public `pilot-data` and `pulse-data` again, which stopped at 2026-12-16 01:20 UTC: copy what the private branches received since, or the lane waits for notes it cannot see.
+Two switches in `scripts/pilot_config.py`, then push:
+
+- `PRIVATE_PULSE_FILES = False`: the pulse's input and working files only. Nothing has to be copied. The worker writes a new context within 15 minutes, and the routine, the worker and the daily review all read the same switch.
+- `PRIVATE_DATA = False`: everything. The public `pilot-data` stopped at 2026-12-16 01:20 UTC: copy what the private branch received since, or the lane waits for notes it cannot see.
 
 The jobs use the `PRIVATE_DATA_TOKEN` repository secret and the worker its own `GITHUB_TOKEN`. When either expires, the lane's jobs fail at "Checkout pilot-data" and the worker logs 404s on `pilot/` paths.
 
@@ -199,3 +195,36 @@ Everything else recovers by itself. Checked 2026-12-16.
 **Storage:** the research store grows about 400 MB a month before compression and every job downloads all of it. Look at it when a job's "Checkout pilot-data" step takes over two minutes (8 seconds on 2026-12-15). The worker's disk was 19% full.
 
 **Is it alive?** `https://worker-production-b256.up.railway.app/healthz` answers `{"ok": true}`. GitHub's own check is written for every 30 minutes and really runs every 7 to 21 hours, so an outside monitor has to watch that address.
+
+## The system at rest (2026-12-16)
+
+The end of the stabilization program. From here the intervention policy decides what is touched (CLAUDE.md, the `quality-audit` skill).
+
+| part | where it runs | what it writes, and where |
+|---|---|---|
+| Bot: `/ask`, print alerts, calendar, posting the pulse | Railway, the bot process | Discord and X; the database on `/data` |
+| Batch: Dropbox, note analysis, pulse context, profiles, nightly room read, backup | Railway, the batch process | the database; the context and the logs to the private repository |
+| Note triage and analysis, claim cards, the Omnipulse editor, profiles, the daily review | GitHub Actions in this repository (free because it is public), started by the worker's clock except the daily review | the private repository; job logs print counts |
+| The morning pulse | a Claude.ai routine, 14:00 UTC on market days | working files to the private repository; the worker posts the pulse and archives it here |
+| Backup pulse, 10:45 ET | Railway | Discord, when the routine's pulse did not come |
+| Nightly database backup, 3:20 AM ET | Railway | a release asset of the private repository, proven by a restore, 14 kept |
+
+**What goes out to the public:** the posted pulse and its web pages, the finished Omnipulse, code and job logs. The private repository's `EXPOSURE.md` lists what was public before and what a cleanup would take. Nothing old has been deleted.
+
+**Known risks, left as they are**
+
+| risk | what happens | what to do if it does |
+|---|---|---|
+| Worker down | No page from inside it. GitHub's heartbeat runs every 8 to 14 hours in practice | Add an UptimeRobot check on `/healthz` (owner) |
+| Claude.ai loses the private repository | No routine pulse; backup pulse at 10:45 ET with an ops page | See "start BLOCKs" above |
+| Claude's weekly allowance runs out | Notes go to Gemini after two hours, the day runs on the backup pulse without the Omnipulse | Nothing; it resets weekly |
+| More than about 600 notes in two hours | The rest go to Gemini, up to 12M tokens a day (about $5) | Nothing |
+| Context build passes 10 minutes (4 minutes at 920 notes) | The context goes stale and nobody is paged | Look when a pulse quotes old prices |
+| Gemini's monthly cap | Google can overrun it by about ten minutes of use | Keep the cap set at ai.studio/spend |
+| Spend estimate | Cached input is priced as new, so `/status` reads high. Embedding tokens are estimated | AI Studio is the bill |
+| Research store | About 400 MB a month; every job downloads it whole | When "Checkout pilot-data" takes over two minutes |
+| Release calendar | ISM dates end December 2026, the rest December 2027 | The December upkeep above |
+| Third-morning editions | Built from older and MEDIUM notes, they can read stale | `MEDIUM_FILL = False`, no tuning |
+| Wrong file contents from the uploader | A note can carry the wrong bank or date | Upload the right file under a new name |
+| Member names in about 100 public code, test and note files | Accepted by the owner | Nothing |
+| The model's own sentences in `/ask` | Code owns most figures, not the wording: errors still reach the room | The monthly accuracy sample measures it |

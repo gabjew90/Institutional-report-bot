@@ -1,5 +1,6 @@
 """Gemini call ledger: `gemini_calls` rows and the per-feature spend view.
-Written by ai_analysis.usage_ledger; read by /status.
+Written by ai_analysis.usage_ledger; read by /status. The spend view adds
+the calls other processes made (the ledger's side file).
 """
 from __future__ import annotations
 
@@ -35,7 +36,7 @@ def gemini_spend(days: int = 7) -> list[dict]:
     """Per caller over the last `days`: calls, tokens and estimated USD
     (priced per model and day, see usage_ledger.PRICES_PER_M and
     PRICE_CHANGES). Sorted by USD, largest first."""
-    from ai_analysis.usage_ledger import cost_usd
+    from ai_analysis.usage_ledger import cost_usd, side_rows
     conn = _db.get_connection()
     rows = conn.execute(
         """SELECT caller, model, date(called_at) AS day, COUNT(*) AS calls,
@@ -56,6 +57,17 @@ def gemini_spend(days: int = 7) -> list[dict]:
         d["output_tokens"] += r["output_tokens"]
         d["usd"] += cost_usd(r["model"], r["input_tokens"], r["output_tokens"], r["day"])
         d["models"].add(r["model"])
+    since = conn.execute("SELECT datetime('now', ?)", (f"-{int(days)} days",)).fetchone()[0]
+    for r in side_rows(since):
+        d = by_caller.setdefault(r.get("caller") or "unknown", {
+            "caller": r.get("caller") or "unknown", "calls": 0, "input_tokens": 0,
+            "output_tokens": 0, "usd": 0.0, "models": set()})
+        tin, tout = int(r.get("input_tokens") or 0), int(r.get("output_tokens") or 0)
+        d["calls"] += 1
+        d["input_tokens"] += tin
+        d["output_tokens"] += tout
+        d["usd"] += cost_usd(r.get("model") or "", tin, tout, r["called_at"][:10])
+        d["models"].add(r.get("model") or "")
     out = []
     for d in by_caller.values():
         d["models"] = sorted(d["models"])

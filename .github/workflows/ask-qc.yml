@@ -1,13 +1,6 @@
-# Daily QC — headless Claude Code, 8 AM Pacific, two phases:
-# phase 1 grades yesterday's /ask log (cross-family), phase 2
-# reviews TODAY's published pulse (fresh-context). One auth,
-# one commit.
-#
-# Grades yesterday's /ask interactions (Gemini answers, Claude judge)
-# and triages every FAIL by actually running the validator classes.
-# Runs in PARALLEL with the worker's 07:00 UTC Gemini QC job for a
-# comparison week; this one writes ask-qc/<date>.claude.md so the two
-# never collide.
+# Daily QC: headless Claude Code, two phases. Phase 1 reads yesterday's
+# /ask answers for consequential mistakes, phase 2 reviews the day's
+# published pulse. One auth, one job.
 #
 # Auth: CLAUDE_CODE_OAUTH_TOKEN repo secret (from `claude setup-token`,
 # billed to the Max subscription — no API key anywhere). The token
@@ -20,7 +13,7 @@ on:
     - cron: "0 15 * * *"    # 8:00 AM Pacific (owner call 2026-08-28).
                             # GitHub cron is UTC-fixed: this is 8 AM
                             # during PDT and drifts to 7 AM in winter
-                            # PST. The graded day (yesterday UTC)
+                            # PST. The day read (yesterday UTC)
                             # closed 15h earlier either way.
   workflow_dispatch:
     inputs:
