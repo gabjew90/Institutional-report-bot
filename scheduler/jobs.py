@@ -1072,8 +1072,42 @@ async def _ask_log_publish_job():
                 )
         if pushed:
             log.info(f"ask-log publish: pushed {pushed} day file(s) to pulse-data")
+        await _review_findings_alert(gh_client)
     except Exception as e:
         log.error(f"ask-log publish job failed: {e}", exc_info=True)
+
+
+REVIEW_QUEUES = {"/ask answers": "ask-qc/findings-queue.md", "the pulse": "pulse-output/findings-queue.md"}
+
+
+def new_review_findings(text: str) -> list[str]:
+    """The dates in a queue the daily review wrote to and no one has marked
+    yet (a mark is `[fixed`, `[logged` or `[false alarm`)."""
+    import re
+    parts = re.split(r"^## (\d{4}-\d{2}-\d{2}).*$", text or "", flags=re.M)
+    return [day for day, body in zip(parts[1::2], parts[2::2])
+            if body.strip() and not re.search(r"\[(fixed|logged|false alarm)", body)]
+
+
+async def _review_findings_alert(gh_client) -> None:
+    """One ops ping a date when the daily review (GitHub, Claude) reports a
+    serious mistake. It names the file and never the finding: the findings
+    quote members and bank notes."""
+    import asyncio
+    import db
+    from discord_bot.ops_alert import ops_alert
+    for what, path in REVIEW_QUEUES.items():
+        try:
+            for day in new_review_findings(await asyncio.to_thread(gh_client.get_file_text, path)):
+                key = f"{path}:{day}"
+                if db.watchdog_already_alerted("review_finding", key):
+                    continue
+                await ops_alert(f"🔴 The daily review reports a serious mistake in {what} ({day}). Not confirmed yet: "
+                                f"ask Claude Code to check the QC queue. `{path}` in the private repository.",
+                                dedupe_key=key)
+                db.log_event(None, "review_finding", "alerted", key)
+        except Exception as e:
+            log.warning(f"review findings: {path} not read: {e}")
 
 
 async def _user_profile_refresh_job(bot=None, force: bool = False):
@@ -1923,8 +1957,14 @@ async def _daily_calendar_job(bot=None):
                 log.error(f"Calendar {date_iso}: X post failed (non-fatal): {e}")
         else:
             log.error(f"Calendar {date_iso}: send failed on all channels")
+            from discord_bot.ops_alert import ops_alert
+            await ops_alert(f"🔴 The calendar sheet for {date_iso} was built and could not be posted.",
+                            dedupe_key=f"calendar-{date_iso}")
     except Exception as e:
         log.error(f"Calendar job failed for {date_iso}: {e}", exc_info=True)
+        from discord_bot.ops_alert import ops_alert
+        await ops_alert(f"🔴 The calendar sheet for {date_iso} failed: {type(e).__name__}: {str(e)[:200]}",
+                        dedupe_key=f"calendar-{date_iso}")
 
 
 async def _member_trade_batch_job():

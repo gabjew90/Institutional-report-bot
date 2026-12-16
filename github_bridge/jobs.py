@@ -138,6 +138,7 @@ def dump_context_job() -> None:
             "pulse-context/latest.json is NOT refreshed by this instance; "
             "if this repeats every tick, the container needs a restart."
         )
+        _context_alert("the build ran past 10 minutes")
     finally:
         # Never wait on a potentially-stuck worker.
         ex.shutdown(wait=False)
@@ -267,6 +268,16 @@ def _dump_context_job_inner() -> None:
         )
     except Exception as e:
         log.error(f"Bridge: dump_context_job failed: {e}", exc_info=True)
+        _context_alert(f"{type(e).__name__}: {str(e)[:200]}")
+
+
+def _context_alert(why: str) -> None:
+    """Ping ops when the pulse's input could not be refreshed in the hours
+    before the pulse: it would be written from old prices and news."""
+    if _before_scheduled_pulse(datetime.utcnow()):
+        from discord_bot.ops_alert import ops_alert_sync
+        ops_alert_sync(f"🔴 The pulse's input was not refreshed: {why}. It is retried every 15 minutes. "
+                       "If this repeats, the next pulse quotes old prices.", dedupe_key="pulse-context")
 
 
 # -----------------------------------------------------------------------------

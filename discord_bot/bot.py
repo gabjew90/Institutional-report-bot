@@ -10303,8 +10303,9 @@ def create_bot() -> commands.Bot:
             spend = db.gemini_spend(days=7)
             if spend:
                 total = sum(r["usd"] for r in spend)
-                lines = [
-                    f"{r['caller']}: ${r['usd']:.2f} · {r['calls']:,} calls · "
+                dev = sum(r["usd"] for r in spend if r["development"])
+                lines = [f"production ${total - dev:.2f} · development ${dev:.2f}"] + [
+                    f"{r['caller']}{' (dev)' if r['development'] else ''}: ${r['usd']:.2f} · {r['calls']:,} calls · "
                     f"{r['input_tokens'] / 1e6:.1f}M in / {r['output_tokens'] / 1e3:.0f}K out"
                     for r in spend[:8]
                 ]

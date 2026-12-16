@@ -406,6 +406,28 @@ def drop_failed(md: str, pack: dict) -> tuple[str, list[dict], int]:
     return md, dropped, len(_check(md, pack)[1])
 
 
+def evidence(md: str, pack: dict) -> str:
+    """Each sentence of the edition with the text of the notes it cites. The
+    daily review reads it: it has no other sight of them, and on 2026-12-16
+    it reported four claims as made up that were in the cited notes."""
+    out = ["# What each sentence rests on", "",
+           "`claim` is the note's point as extracted, `text` the note's own words."]
+    for s, cites, _theme in sentences_by_theme(md):
+        out += ["", f"## {CITE_RE.sub('', s).strip()}"]
+        if not cites:
+            out.append("- no citation of its own")
+        for kind, n in cites:
+            if kind == "d":
+                d = pack["docs"].get(f"d{n}") or {}
+                out.append(f"- {d.get('bank')}, {d.get('title')} ({d.get('date')}): {d.get('brief')}")
+                continue
+            c = pack["cards"].get(f"c{n}") or {}
+            d = pack["docs"].get(c.get("doc")) or {}
+            out.append(f"- {c.get('bank')}, {d.get('title')} ({d.get('date')}). claim: {c.get('claim')} "
+                       f"text: {c.get('anchor')}")
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("shadow_md")
@@ -416,6 +438,7 @@ def main() -> int:
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--drop-failed", action="store_true")
     ap.add_argument("--coverage-out", help="the edition's manifest: what it was shown and what it cites")
+    ap.add_argument("--evidence-out", help="each sentence with the notes it cites, for the daily review")
     a = ap.parse_args()
     with open(a.shadow_md, encoding="utf-8") as fh:
         md = fh.read()
@@ -460,6 +483,12 @@ def main() -> int:
                 json.dump(manifest, fh, separators=(",", ":"))
         except Exception as e:                                       # noqa: BLE001
             print(f"coverage manifest failed: {type(e).__name__}: {e}", file=sys.stderr)
+    if a.evidence_out:
+        try:
+            with open(a.evidence_out, "w", encoding="utf-8") as fh:
+                fh.write(evidence(out_md, pack))
+        except Exception as e:                                       # noqa: BLE001
+            print(f"evidence file failed: {type(e).__name__}: {e}", file=sys.stderr)
     print(f"citations: {res['card_citations']} card / {res['brief_citations']} brief, "
           f"{len(res['failures'])} failure(s), "
           f"edge-quintile share {res['edge_quintile_share']:.0%}")

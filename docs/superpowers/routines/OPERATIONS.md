@@ -211,6 +211,8 @@ The end of the stabilization program. From here the intervention policy decides 
 
 **What goes out to the public:** the posted pulse and its web pages, the finished Omnipulse, code and job logs. The private repository's `EXPOSURE.md` lists what was public before and what a cleanup would take. Nothing old has been deleted.
 
+**What pings the ops channel** (one line, no bank text or member data): a missed pulse (10:45 AM ET, with the backup), a refused or undeliverable pulse, the pulse's input not refreshed before the pulse, a failed calendar sheet, a print alert late or missing, a failed or stale database backup, Dropbox or research feed down, the Claude lane or its jobs failing, a lost database write, the batch process crashing, and a serious finding by the daily review. A failed GitHub job also emails the owner. A dead worker pings nobody: that is what the outside uptime check is for.
+
 **Known risks, left as they are**
 
 | risk | what happens | what to do if it does |
@@ -219,12 +221,13 @@ The end of the stabilization program. From here the intervention policy decides 
 | Claude.ai loses the private repository | No routine pulse; backup pulse at 10:45 ET with an ops page | See "start BLOCKs" above |
 | Claude's weekly allowance runs out | Notes go to Gemini after two hours, the day runs on the backup pulse without the Omnipulse | Nothing; it resets weekly |
 | More than about 600 notes in two hours | The rest go to Gemini, up to 12M tokens a day (about $5) | Nothing |
-| Context build passes 10 minutes (4 minutes at 920 notes) | The context goes stale and nobody is paged | Look when a pulse quotes old prices |
+| Context build passes 10 minutes (4 minutes at 920 notes) or fails | In the three hours before the pulse ops is pinged, and it is retried every 15 minutes | If it repeats, restart the worker |
 | Gemini's monthly cap | Google can overrun it by about ten minutes of use | Keep the cap set at ai.studio/spend |
-| Spend estimate | Cached input is priced as new, so `/status` reads high. Embedding tokens are estimated | AI Studio is the bill |
+| Spend estimate | Cached input is priced as new, so `/status` reads high. Embedding tokens are estimated. A call the bot stopped waiting for is not in it | AI Studio is the bill |
 | Research store | About 400 MB a month; every job downloads it whole | When "Checkout pilot-data" takes over two minutes |
 | Release calendar | ISM dates end December 2026, the rest December 2027 | The December upkeep above |
 | Third-morning editions | Built from older and MEDIUM notes, they can read stale | `MEDIUM_FILL = False`, no tuning |
 | Wrong file contents from the uploader | A note can carry the wrong bank or date | Upload the right file under a new name |
 | Member names in about 100 public code, test and note files | Accepted by the owner | Nothing |
+| A consequential mistake nobody sees | The daily review reads yesterday's answers and the day's pulse. It misses some (it passed five false answers before 2026-12-16) | The monthly sample |
 | The model's own sentences in `/ask` | Code owns most figures, not the wording: errors still reach the room | The monthly accuracy sample measures it |

@@ -206,6 +206,14 @@ jobs:
           echo "::error::no pulse driver artifact for $TODAY by 8:20 AM           Pacific — the pulse is late or failed. Check the routine."
           exit 1
 
+      - name: Fetch what the pulse was written from
+        if: steps.pulse.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          TOKEN: ${{ steps.data.outputs.private == '1' && secrets.PRIVATE_DATA_TOKEN || github.token }}
+          REPO: ${{ steps.data.outputs.repo }}
+        run: python scripts/pulse_review_inputs.py "pulse-data/pulse-output/archive/$QC_PULSE_TS.md" review-inputs
+
       - name: Grade and triage
         if: steps.date.outputs.skip != 'true'
         env:

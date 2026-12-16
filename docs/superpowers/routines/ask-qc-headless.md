@@ -28,7 +28,11 @@ your business.
 
 - **Look before you report.** A suspected false fact is checked first: the
   entry's TOOLS table and Trace line, then a web search. Report it only with
-  the source that shows it false. What you cannot verify is not a finding.
+  the source that shows it false.
+- **Say when you cannot tell.** A claim someone could act on, for which
+  neither the log nor a search gives evidence either way, is
+  `insufficient evidence`: name the claim and what was missing. It is not a
+  finding and not a pass. Never guess which way it would have gone.
 - **A figure from a tool is grounded.** The log shortens tool payloads. A
   figure missing from the excerpt is not made up. The Trace line says which
   figures, denials and quotes had no source in the turn: start with those.
@@ -43,13 +47,13 @@ your business.
 You change no code, prompt or test, and you do not run git.
 
 1. `member-data/ask-qc/$QC_DATE.claude.md`: one line an answer (time, the
-   question cut to 60 characters, `ok`, `consequential`, `infra` or `unread`
-   with why), then a section for each consequential one with the claim, the
+   question cut to 60 characters, `ok`, `consequential`,
+   `insufficient evidence`, `infra` or `unread` with why), then a section for each consequential one with the claim, the
    source that shows it wrong, and the likely cause in one sentence.
 2. `member-data/ask-qc/findings-queue.md`: append one entry for each
    consequential finding under a `## $QC_DATE` heading, with the same three
-   things. On a day with none, append nothing.
+   things. On a day with none, append nothing. An entry here pings the owner.
 
 End with exactly one line, plain text at column 0, no bold, no code fence (the
 workflow looks for it):
-`QC RESULT: <read>/<total> read, <n> consequential, <n> infra, <n> unread`
+`QC RESULT: <read>/<total> read, <n> consequential, <n> insufficient evidence, <n> infra, <n> unread`

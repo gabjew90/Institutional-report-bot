@@ -245,10 +245,24 @@ def test_embeddings_are_recorded_with_an_estimated_count(monkeypatch):
 def test_no_call_site_builds_a_client_the_ledger_does_not_see():
     import pathlib
     import re
+    import subprocess
     root = pathlib.Path(__file__).resolve().parent.parent
-    bare = [f"{p.relative_to(root)}:{n}" for d in ("", "ai_analysis", "analyst_log", "discord_bot", "report",
-                                                   "scheduler", "github_bridge", "scripts")
-            for p in (root / d).glob("*.py") if p.name != "usage_ledger.py" and not p.name.startswith("smoke_")
-            for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
-            if re.search(r"\bgenai\.Client\(|(?<!discord\.)\bClient\(api_key", line)]
+    files = subprocess.run(["git", "ls-files", "*.py"], cwd=root, capture_output=True, text=True).stdout.split()
+    assert "chat_ingestion/ocr.py" in files
+    way_in = re.compile(r"\bgenai\.Client\(|(?<!discord\.)\bClient\(api_key|generativelanguage\.googleapis")
+    bare = [f"{f}:{n}" for f in files if f != "ai_analysis/usage_ledger.py" and not f.startswith("tests/")
+            for n, line in enumerate((root / f).read_text(encoding="utf-8").splitlines(), 1) if way_in.search(line)]
     assert not bare, bare
+
+
+def test_a_script_beside_the_bot_is_counted_as_development_without_asking(tmp_path, monkeypatch):
+    side = tmp_path / "side.jsonl"
+    monkeypatch.setattr(L, "side_file_path", lambda: side)
+    monkeypatch.setattr(L, "_side_file", None)
+
+    def refused(**k):
+        raise db.LiveDatabaseError("the bot owns it")
+    monkeypatch.setattr(db, "record_gemini_call", refused)
+    L.record("pdf_deep", "gemini-3.1-flash-lite", _resp(prompt=1_000_000, out=0))
+    rows = [r for r in db.gemini_spend(days=7) if r["development"]]
+    assert [(r["caller"], r["calls"]) for r in rows] == [("pdf_deep", 1)]

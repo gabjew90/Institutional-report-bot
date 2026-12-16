@@ -17,8 +17,9 @@ was measuring.
 client records `pdf_triage` and `pdf_deep` separately.
 
 Every call is counted, the tests' and probes' included (2026-12-16). A
-second process may not write the live database, so `use_side_file()` sends
-its rows to a file beside it, which `db.gemini_spend` adds in. Embeddings
+second process may not write the live database, so its rows go to a file
+beside it, which `db.gemini_spend` adds in as development spending.
+`use_side_file()` sends them there from the start. Embeddings
 carry no token count in the API's reply, so `record_embedding` estimates
 one from the text's length.
 
@@ -150,7 +151,10 @@ def _store(row: dict) -> None:
         write_side_row(row)
         return
     import db
-    db.record_gemini_call(**row)
+    try:
+        db.record_gemini_call(**row)
+    except db.LiveDatabaseError:      # a script beside the bot that did not ask for the side file
+        write_side_row(row)
 
 
 def record(caller: str, model: str, response, ref: str | None = None) -> None:

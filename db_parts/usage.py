@@ -35,7 +35,8 @@ def gemini_tokens_today(callers: tuple[str, ...]) -> int:
 def gemini_spend(days: int = 7) -> list[dict]:
     """Per caller over the last `days`: calls, tokens and estimated USD
     (priced per model and day, see usage_ledger.PRICES_PER_M and
-    PRICE_CHANGES). Sorted by USD, largest first."""
+    PRICE_CHANGES). Sorted by USD, largest first. `development` is true for a
+    call made outside the bot: a probe, the harness, a script run by hand."""
     from ai_analysis.usage_ledger import cost_usd, side_rows
     conn = _db.get_connection()
     rows = conn.execute(
@@ -50,7 +51,7 @@ def gemini_spend(days: int = 7) -> list[dict]:
     by_caller: dict[str, dict] = {}
     for r in rows:
         d = by_caller.setdefault(r["caller"], {
-            "caller": r["caller"], "calls": 0, "input_tokens": 0,
+            "caller": r["caller"], "development": False, "calls": 0, "input_tokens": 0,
             "output_tokens": 0, "usd": 0.0, "models": set()})
         d["calls"] += r["calls"]
         d["input_tokens"] += r["input_tokens"]
@@ -59,8 +60,9 @@ def gemini_spend(days: int = 7) -> list[dict]:
         d["models"].add(r["model"])
     since = conn.execute("SELECT datetime('now', ?)", (f"-{int(days)} days",)).fetchone()[0]
     for r in side_rows(since):
-        d = by_caller.setdefault(r.get("caller") or "unknown", {
-            "caller": r.get("caller") or "unknown", "calls": 0, "input_tokens": 0,
+        name = r.get("caller") or "unknown"
+        d = by_caller.setdefault(("dev", name), {
+            "caller": name, "development": True, "calls": 0, "input_tokens": 0,
             "output_tokens": 0, "usd": 0.0, "models": set()})
         tin, tout = int(r.get("input_tokens") or 0), int(r.get("output_tokens") or 0)
         d["calls"] += 1
