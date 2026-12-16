@@ -1,0 +1,782 @@
+{
+ "brief": "Schilsky surveys investor conversations across JPMorgan's US Internet, Software and Media/Telecom coverage. The year's hallmark is violent sentiment whipsaws (SOXX +120% YTD then hated, IGV -30% then +30% off lows, FDN -16% drawdown), which pushed money into 'AI resistant' names like live entertainment and movie exhibitors, though much of that trade already outperformed. Frontier lab ARR is framed as the cleanest AI demand signal given NVDA and circular-financing worries. Within Internet, META is the hedge-fund-favorite long (strong ads, Muse optionality, ~$220-225B 2027 opex and ~$250-275B capex expected) partly because GOOGL is out of favor on decelerating Search, though bulls counter GOOGL trades sub-15x 2028 EPS before TPU upside. AMZN stays the most crowded, least-debated long as buyside EPS estimates barely move. Smaller internet names (APP, RDDT, EBAY, ABNB, BKNG/EXPE, SPOT, NFLX) are debated on crowding and fundamentals. In Software, richly-valued Cybersecurity (NET the most crowded long) faces a 2027 competitive threat from frontier AI labs, while CRM, NOW, HUBS and WDAY remain crowded shorts despite cheap multiples. In Media/Telecom, FOXA, DIS, RBLX, TTWO and movie exhibitors benefit from the same AI-resistant rotation, FWONK sale speculation continues, and wireless carriers face a Starlink Mobile overhang.",
+ "cards": [
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "The SOXX semiconductor index was up nearly +120% year-to-date at its 2026 peak, and investor sentiment on Semis has since turned very negative.",
+   "anchor": "the SOXX was up nearly +120% YTD \u2013 and now everyone hates Semis",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "SOXX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "YTD 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "The IGV software ETF fell -30% year-to-date at its low and has since rallied about +30% off that bottom.",
+   "anchor": "the IGV was down -30% YTD. It has since rallied about +30% off the bottom.",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "IGV"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "YTD 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "The FDN internet ETF's biggest year-to-date drawdown was -16%, which would have been worse without the mega-cap names.",
+   "anchor": "FDN\u2019s biggest YTD drawdown was -16% - and it would have been worse if not for the Megas.",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "FDN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": "YTD 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "A basket of 'AI resistant' live-entertainment stocks (LYV, FWONK, TKO, SPHR, AMC, CNK, IMAX) has already materially outperformed the market in 2026, meaning much of that rotation trade is already done.",
+   "anchor": "a basket of those stocks has already materially outperformed the market this year",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [
+    "LYV",
+    "FWONK",
+    "TKO",
+    "SPHR",
+    "AMC",
+    "CNK",
+    "IMAX"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "YTD 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Investors are not positioned for a short-covering squeeze rally in Semis similar to what Software experienced in Q2.",
+   "anchor": "investors are NOT set up for any type of squeezy Semis rally similar to what we saw in Software during Q2",
+   "topic": "AI trade rotation",
+   "status": "forecast",
+   "instruments": [],
+   "macro_key": "POSITIONING",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Frontier AI lab ARR remains the one clean KPI investors can point to as proof of real incremental AI demand, as opposed to NVDA-centric circular financing concerns.",
+   "anchor": "frontier lab ARR remains the one, unalloyed KPI that investors can point to",
+   "topic": "AI trade rotation",
+   "status": "level",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "No Chinese AI model currently sits on the Pareto frontier, or even in the 'most attractive quadrant,' per Artificial Analysis's rankings.",
+   "anchor": "We don\u2019t have a single Chinese model on the Pareto frontier (or even in the \u2018most attractive quadrant) per Artificial Analysis.",
+   "topic": "AI trade rotation",
+   "status": "released",
+   "instruments": [],
+   "macro_key": "OTHER",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "GOOGL is considered a frontier AI lab today, and the note suggests META could demonstrably become one by the end of 2027.",
+   "anchor": "GOOGL remains a frontier AI lab; perhaps META will demonstrably be one by the end of 2027.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "level",
+   "instruments": [
+    "GOOGL",
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "META's core advertising business is strong and Q4 channel checks are sounding very positive, per recent investor conversations.",
+   "anchor": "The core ads business is strong; Q4 channel checks sound amazing.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "Q4 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Street consensus has META's 2027 revenue growth at approximately +22% year over year, with bulls modeling at least 3 points higher.",
+   "anchor": "The Street is at ~+22% Revenue growth in 2027. Bulls are at least +3 points higher.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Investors expect META's 2027 operating expense guidance at the high end of roughly $220 billion, possibly as high as $225 billion.",
+   "anchor": "Investors continue to anticipate the high end of the 2027 Opex guide to be ~$220B. Maybe $225B.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Investors anticipate META's 2027 capital expenditure guidance at roughly $250 billion, with some expecting as high as $275 billion.",
+   "anchor": "investors anticipate 2027 Capex of ~$250B. Perhaps as high as $275B.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "JPMorgan's covering analyst Doug has his 2027 META capex estimate at $255 billion, above the Street's roughly $220 billion.",
+   "anchor": "the more prominent analysts like Doug are doing it right. He\u2019s at $255B.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "META plans to build roughly 7 GW of data center capacity in 2027.",
+   "anchor": "META is planning to build ~7GW of data center capacity in 2027",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "About 6 GW of META's planned 2027 data center capacity is earmarked for MSL, leaving at most about 1 GW for the core business.",
+   "anchor": "~6 GW of that is going to MSL. At most, ~1 GW is going to the \u2018core\u2019.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "META"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "GOOGL Search revenue growth is expected to decelerate from +12% Y/Y in Q3 to high-single-digit growth in Q4, with Street consensus at +10% Y/Y.",
+   "anchor": "decelerate again from +12% Y/Y in Q3 to somewhere in the high single digits in Q4",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Q4 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "GOOGL currently trades below 15x Street consensus 2028 GAAP EPS estimates.",
+   "anchor": "GOOGL is now trading sub-15x Street 2028 GAAP EPS.",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "level",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Bulls believe GOOGL's external TPU chip sales alone could generate several dollars of additional EPS.",
+   "anchor": "Bulls think external TPU sales can generate several dollars of EPS by themselves!",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "GOOGL's AI Overviews and Mode have already created referral-traffic casualties including RDDT, ZD, PPLI, ROL, BBW, HUBS, MDB and NRDS.",
+   "anchor": "There have already been plenty of casualties: RDDT, ZD, PPLI, ROL, BBW, HUBS, MDB, NRDS",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "released",
+   "instruments": [
+    "RDDT",
+    "ZD",
+    "PPLI",
+    "ROL",
+    "BBW",
+    "HUBS",
+    "MDB",
+    "NRDS"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Street estimates for AMZN's AWS 2027 revenue growth rose by roughly 1,000 basis points after the Q3 print.",
+   "anchor": "Street 2027 AWS Revenue growth estimates came up ~+1,000 bps after Q3",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Investors believe AWS revenue growth will accelerate into the mid-to-high 40% range in 2027, which would make the Street's ~+42% Y/Y estimate too low.",
+   "anchor": "AWS Revenue growth will accelerate into the mid to-high 40s in 2027 and thus the Street at ~+42% Y/Y remains too low",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "The average buyside estimate for AMZN's FY27 GAAP EPS is about $12, little changed from the $11.50 to $12.50 range cited in the prior quarter's preview.",
+   "anchor": "the average Buyside expectation for FY27 GAAP EPS was $12",
+   "topic": "Megacap internet growth and capex debate",
+   "status": "forecast",
+   "instruments": [
+    "AMZN"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "FY27"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "The new bull case on APP calls for low-to-mid $30s in 2028 GAAP EPS at a 20x multiple, implying roughly a $700 price target.",
+   "anchor": "APP will do low to-mid $30s in 2028 GAAP EPS and trade 20x. Call it 20x $35 = $700.",
+   "topic": "Internet stock crowded positioning",
+   "status": "target",
+   "instruments": [
+    "APP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "JPMorgan analyst Bryan Smilek upgraded APP to Overweight.",
+   "anchor": "Bryan Smilek: APP U/G to OW.",
+   "topic": "Internet stock crowded positioning",
+   "status": "released",
+   "instruments": [
+    "APP"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "RDDT remains a crowded short as GOOGL curtails inbound referral traffic, prompting Reddit's move to a logged-in-only experience.",
+   "anchor": "management took the drastic step of announcing that Reddit is moving to a logged-in experience only",
+   "topic": "Internet stock crowded positioning",
+   "status": "released",
+   "instruments": [
+    "RDDT",
+    "GOOGL"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Street 2027 revenue estimates for RDDT rose after Q3, but bears expect those estimates to be revised down.",
+   "anchor": "Street 2027 Revenue estimates went up post-Q3. Bears clearly think downside revisions are coming.",
+   "topic": "Internet stock crowded positioning",
+   "status": "forecast",
+   "instruments": [
+    "RDDT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Vinted is looking to raise equity to fund further investment in the US, intensifying competitive pressure on EBAY's Depop.",
+   "anchor": "Vinted is looking to raise equity \u2013 in order to invest into the US.",
+   "topic": "Internet stock crowded positioning",
+   "status": "released",
+   "instruments": [
+    "EBAY"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "JPMorgan's Doug upgraded ABNB to Overweight.",
+   "anchor": "Doug recently Upgraded ABNB to Overweight.",
+   "topic": "Internet stock crowded positioning",
+   "status": "released",
+   "instruments": [
+    "ABNB"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "BKNG's Room Nights growth has slowed to the mid-single digits and could be low-single-digit in Q4.",
+   "anchor": "BKNG Room Nights growth is now in the mid-single digits (and might be LSD in Q4)",
+   "topic": "Internet stock crowded positioning",
+   "status": "forecast",
+   "instruments": [
+    "BKNG"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Q4 2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "SPOT has re-rated and now trades at roughly 33x 2028 Street Adjusted EPS estimates.",
+   "anchor": "the stock has re-rated quite considerably and is trading ~33x 2028 Street Adj. EPS",
+   "topic": "Internet stock crowded positioning",
+   "status": "level",
+   "instruments": [
+    "SPOT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2028"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "NFLX trades at roughly 15x 2027 consensus EPS, suggesting most of its multiple de-rating has already occurred.",
+   "anchor": "At ~15x 2027 EPS consensus, it sure feels like most of the multiple de-rating has already happened.",
+   "topic": "Internet stock crowded positioning",
+   "status": "level",
+   "instruments": [
+    "NFLX"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "NET is viewed as by far the most crowded long in Cybersecurity.",
+   "anchor": "NET is the most crowded Cybersecurity long by far",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "released",
+   "instruments": [
+    "NET"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Frontier AI labs appear poised to launch several cybersecurity products that could compete directly with PANW, NET, QLYS, TENB, RPD and FROG.",
+   "anchor": "the frontier AI labs seem keen to launch several Cybersecurity products that may be competitive with PANW, NET, QLYS, TENB, RPD, FROG, etc.",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "forecast",
+   "instruments": [
+    "PANW",
+    "NET",
+    "QLYS",
+    "TENB",
+    "RPD",
+    "FROG"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "SNOW traded down -5% after Q3 despite reporting a robust quarter, as crowding weighed on the stock.",
+   "anchor": "it traded off -5% post-Q3 despite posting a robust quarter",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "released",
+   "instruments": [
+    "SNOW"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "DDOG faces an ongoing customer concentration issue that has weighed on the stock all year, with a major debate expected around its 2027 guide.",
+   "anchor": "given the customer concentration issue that has been relatively plaguing the stock all year",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "forecast",
+   "instruments": [
+    "DDOG"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "MSFT recently signaled it will disclose the scale of its cybersecurity business to investors.",
+   "anchor": "MSFT suggested recently that they will provide investors with an accounting of the scale of their Cybersecurity business",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "forecast",
+   "instruments": [
+    "MSFT"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "CRM and NOW both remain crowded short positions among software investors.",
+   "anchor": "Both CRM and NOW remain crowded shorts.",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "released",
+   "instruments": [
+    "CRM",
+    "NOW"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "NOW's current remaining performance obligations growth is decelerating rapidly even as management's Q3 call commentary struck an upbeat tone, triggering heavy selling.",
+   "anchor": "cRPO is rapidly decelerating and yet management\u2019s commentary on the call suggested that everything is amazing",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "released",
+   "instruments": [
+    "NOW"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "HUBS and WDAY remain two of the top most crowded short positions in software.",
+   "anchor": "Still two of the top most crowded shorts in Software.",
+   "topic": "Software sector crowding and AI competition risk",
+   "status": "released",
+   "instruments": [
+    "HUBS",
+    "WDAY"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "The bull case for FOXA centers on revenue synergies with ROKU, via cross-selling Fox One onto the ROKU app.",
+   "anchor": "Revenue synergies with ROKU are the Bull Case.",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "released",
+   "instruments": [
+    "FOXA",
+    "ROKU"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "DIS now trades at roughly 17x FY27 EPS, versus the long-standing bull-case target multiple of 20x.",
+   "anchor": "now the stock is trading ~17x FY27 EPS",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "level",
+   "instruments": [
+    "DIS"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "medium",
+   "timeframe": "FY27"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "NYT still trades at a relatively pricey 23x FY27 EPS.",
+   "anchor": "The stock is still arguably pricey at 23x FY27 EPS",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "level",
+   "instruments": [
+    "NYT"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "FY27"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "RBLX shares are up more than +60% over the past month.",
+   "anchor": "the stock is up over +60% over the past month",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "past month"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "JPMorgan's Bryan upgraded RBLX to Overweight.",
+   "anchor": "Bryan recently Upgraded RBLX to Overweight.",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "released",
+   "instruments": [
+    "RBLX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "GTA VI unit sales are expected to beat any realistic sales bogey investors were discussing a month ago.",
+   "anchor": "GTA VI unit sales are going to beat any realistic bogey that we were all talking about just one month ago",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "forecast",
+   "instruments": [
+    "TTWO"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "CNK, AMC and IMAX shares are up significantly in 2026 as the box office outperformed.",
+   "anchor": "The stocks are up significantly this year as the 2026 box office crushed.",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "released",
+   "instruments": [
+    "CNK",
+    "AMC",
+    "IMAX"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "medium",
+   "timeframe": "2026"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Investors widely expect FWONK to be acquired, with speculated pricing in the $140 to $160 range or higher.",
+   "anchor": "at what price? ($140 to $160? Higher?).",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "forecast",
+   "instruments": [
+    "FWONK"
+   ],
+   "macro_key": "",
+   "direction": "bullish",
+   "conviction": "low",
+   "timeframe": "late 2027"
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "Bloomberg reported that TKO's Ari Emanuel and Mark Shapiro are interested in buying Formula 1 and have privately inquired, though there are no active talks.",
+   "anchor": "TKO chief Ari Emanuel and his deputy Mark Shapiro are interested in buying F1",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "released",
+   "instruments": [
+    "TKO"
+   ],
+   "macro_key": "",
+   "direction": "neutral",
+   "conviction": "low",
+   "timeframe": ""
+  },
+  {
+   "bank": "JPMorgan",
+   "document": "JPM TECH SKETCH- Schilsky Whispers - Tech Investor Debates Dissected (META, GOOGL, APP, SNOW, FOXA, RDDT, MSFT, RBLX, etc.) Mark Schilsky",
+   "claim": "T, VZ and TMUS face overhangs from SPCX's Starlink Mobile service and the C-Band spectrum auction running April through June.",
+   "anchor": "SPCX Starlink Mobile still looms. The C-Band auction which runs from April through June still looms.",
+   "topic": "Media, telecom and gaming investor debates",
+   "status": "forecast",
+   "instruments": [
+    "T",
+    "VZ",
+    "TMUS"
+   ],
+   "macro_key": "",
+   "direction": "bearish",
+   "conviction": "medium",
+   "timeframe": "Apr-Jun 2027"
+  }
+ ],
+ "reader_tier": "top",
+ "source_text_path": "pilot-data/pilot/source-text/2026-12-15/33631__jpm-tech-sketch-schilsky-whispers-tech-investor-debates-diss.txt",
+ "provenance": {
+  "model_requested": "claude-sonnet-5",
+  "model_version_returned": "unreported",
+  "prompt_sha": "a25f1754b1b8"
+ },
+ "verify": {
+  "total": 49,
+  "matched": 49,
+  "failed": 0,
+  "too_short": 0,
+  "label_count": 5,
+  "labels_over_cap": 0,
+  "misc_cards": 0,
+  "macro_key_invalid": 0,
+  "macro_key_coerced": 0,
+  "reasked": 0,
+  "dropped": 0,
+  "needs_reask": false
+ }
+}
