@@ -590,7 +590,7 @@
    "bank": "Wells Fargo",
    "document": "Anthropic: Setting the Pace at the Frontier - Initiate Overweight, $150 Target",
    "claim": "Wells Fargo estimates that if frontier labs capture approximately 45% of each year's incremental security budget, that accumulates to approximately $250 billion of annual spend by 2031.",
-   "anchor": "if frontier labs capture ~45% of each year's budget up for grabs, that accumulates to ~$250B of annual spend by 2031E",
+   "anchor": "if frontier labs capture ~45% of each year's budget up for grabs, that accumulates to ~\n$250B of annual spend by 2031E",
    "topic": "Anthropic revenue growth outlook",
    "status": "forecast",
    "instruments": [
@@ -599,8 +599,7 @@
    "macro_key": "",
    "direction": "bullish",
    "conviction": "medium",
-   "timeframe": "2031",
-   "_reason": "anchor not found in source"
+   "timeframe": "2031"
   }
  ],
  "reader_tier": "rest",
@@ -612,8 +611,8 @@
  },
  "verify": {
   "total": 40,
-  "matched": 39,
-  "failed": 1,
+  "matched": 40,
+  "failed": 0,
   "too_short": 0,
   "label_count": 5,
   "labels_over_cap": 0,
@@ -622,6 +621,6 @@
   "macro_key_coerced": 0,
   "reasked": 1,
   "dropped": 0,
-  "needs_reask": true
+  "needs_reask": false
  }
 }
