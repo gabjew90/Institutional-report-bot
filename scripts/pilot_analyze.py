@@ -618,7 +618,8 @@ def run(root: Path, *, workers: int = 4, budget_s: float = 1500, model: str = MO
                     stats["failed"] += 1
                 stats["seconds"].append(round(took))
                 persist(doc_id)
-            say(f"{doc_id}: {'ok' if ok else ('EMPTY, given up: ' if empty else 'FAILED ') + why[:120]} in {took:.0f}s"
+            # the reason is in analysis-failures/: it quotes the answer, and this log is public
+            say(f"{doc_id}: {'ok' if ok else 'EMPTY, given up' if empty else 'FAILED'} in {took:.0f}s"
                 + (f", {used:,} input tokens" if used else ""))
 
     def triage_one(row, tmp: Path) -> bool:
@@ -652,7 +653,7 @@ def run(root: Path, *, workers: int = 4, budget_s: float = 1500, model: str = MO
                 fail(dest_root, date, doc_id, "triage: " + " ".join(str(res.get("err") or "")[:120].split()))
                 stats["failed"] += 1
             persist(f"triage {doc_id}")
-        say(f"{doc_id}: triage {res.get('priority') if ok else 'FAILED ' + str(res.get('err'))[:120]} "
+        say(f"{doc_id}: triage {res.get('priority') if ok else 'FAILED'} "
             f"in {time.monotonic() - t0:.0f}s")
         return True
 

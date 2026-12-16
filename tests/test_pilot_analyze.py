@@ -661,3 +661,20 @@ def test_an_analysis_with_no_insights_is_given_up_at_once(tmp_path):
     assert not issubclass(ValueError, PA.EmptyAnalysis)
     assert PA.fail(tmp_path, "2026-12-03", "7", "empty", give_up=True) == PA.MAX_ATTEMPTS
     assert PA.fail(tmp_path, "2026-12-03", "8", "bad") == 1
+
+
+def test_the_runs_public_log_never_quotes_an_answer(tmp_path, capsys):
+    """The job's log is public. A failure printed up to 120 characters of the
+    answer until 2026-12-16: the reason belongs in the private record."""
+    date = dt.date.today().isoformat()
+    root = tmp_path / "pilot"
+    _note(tmp_path, "19071", date, file_name="note19071.pdf")
+    _note(tmp_path, "19072", date, file_name="note19072.pdf")
+    _note(tmp_path, "19073", date, file_name="note19073.pdf")
+    for ask in (lambda p, m: "CANARY not json", lambda p, m: json.dumps({"source": "CANARY", "key_insights": []}),
+                lambda p, m: (_ for _ in ()).throw(RuntimeError("CANARY"))):
+        PA.run(root, workers=1, ask=ask, triage=_answers({
+            "19071": "high", "19072": {"priority": "", "err": "no priority in the answer: CANARY"}, "19073": "medium"}))
+    out = capsys.readouterr()
+    assert "FAILED" in out.out and "CANARY" not in out.out + out.err
+    assert "CANARY" in "".join(p.read_text(encoding="utf-8") for p in (root / PA.FAILURES).rglob("*.json"))
