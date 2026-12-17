@@ -110,7 +110,7 @@ def test_agency_layer_runs_before_fred_in_the_calendar_merge():
     from report import news_data
     src = inspect.getsource(news_data)
     i = src.index("enrich_rows_with_agency_actuals")
-    j = src.index("enrich_rows_with_fred_actuals(kept)")
+    j = src.index("enrich_rows_with_fred_actuals(kept")
     assert i < j
 
 

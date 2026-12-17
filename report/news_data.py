@@ -539,7 +539,7 @@ _FINNHUB_ECON_BLOCK: dict = {"until": None}
 _FINNHUB_ECON_BLOCK_HOURS = 12
 
 
-def _fetch_economic_events_raw(start, end) -> tuple[list[dict], str]:
+def _fetch_economic_events_raw(start, end, patient: bool = False) -> tuple[list[dict], str]:
     """Fetch raw economic events for [start, end] (date objects).
 
     Finnhub first (full window, has actuals); ForexFactory this-week
@@ -625,7 +625,9 @@ def _fetch_economic_events_raw(start, end) -> tuple[list[dict], str]:
             kept = _pw.enrich_rows_with_agency_actuals(kept)
         except Exception as e:
             log.warning(f"agency actuals layer failed (non-fatal): {e}")
-        kept = _fred.enrich_rows_with_fred_actuals(kept)
+        # The pulse's context waits for one retry of a released series
+        # (patient); /ask does not (2026-12-17).
+        kept = _fred.enrich_rows_with_fred_actuals(kept, patient=patient)
     except Exception as e:
         log.warning(f"FRED calendar layer failed (non-fatal): {e}")
 
@@ -811,7 +813,7 @@ def fetch_economic_calendar(days_ahead: int = 7) -> str:
     start = today - timedelta(days=1)
     end = today + timedelta(days=days_ahead)
     try:
-        items, source = _fetch_economic_events_raw(start, end)
+        items, source = _fetch_economic_events_raw(start, end, patient=True)
     except EconomicCalendarUnavailable:
         # Honest outage line — synthesis must NOT date events from stale
         # research notes as if verified (2026-06-11: calendar fetch

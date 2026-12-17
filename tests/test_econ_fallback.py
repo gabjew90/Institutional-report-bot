@@ -30,7 +30,7 @@ def test_fallback_adds_the_fomc_decision(monkeypatch):
     monkeypatch.setattr(F, "fetch_fred_release_schedule", lambda *a, **k: [
         {"event": "GDP (Gross Domestic Product)", "country": "US", "time": "2026-10-29T12:30:00",
          "impact": "high", "source": "fred"}])
-    monkeypatch.setattr(F, "enrich_rows_with_fred_actuals", lambda rows: rows)
+    monkeypatch.setattr(F, "enrich_rows_with_fred_actuals", lambda rows, **k: rows)
     rows, _ = N._fetch_economic_events_raw(date(2026, 10, 26), date(2026, 10, 30))
     fomc = [r for r in rows if r["event"] == "FOMC Statement"]
     assert fomc and fomc[0]["time"] == "2026-10-28T18:00:00"

@@ -120,26 +120,186 @@ if __name__ == "__main__":
     sys.exit("run via: py -3.12 tests/run_tests.py")
 
 
-# ---- a slow FRED is skipped for a while (2026-12-10) ------------------------
+# ---- a slow FRED endpoint is skipped for a while (2026-12-10, 2026-12-17) --
 
-def test_one_timeout_skips_fred_instead_of_waiting_once_per_series():
+def _clear_slow():
+    F._SLOW["until"].clear()
+    F._OBS_CACHE.clear()
+
+
+def test_one_observation_timeout_skips_the_other_series_instead_of_waiting_for_each():
     calls = []
 
     def slow(req, timeout=None):
         calls.append(timeout)
         raise TimeoutError("The read operation timed out")
 
-    F._SLOW["until"] = None
+    _clear_slow()
     try:
         with patch("config.settings.fred_api_key", "k"), patch("urllib.request.urlopen", slow):
-            assert F._fred_get("releases/dates", {}) is None
             assert F._fred_get("series/observations", {"series_id": "CPIAUCSL"}) is None
             assert F._fred_get("series/observations", {"series_id": "PAYEMS"}) is None
+            assert F._fred_get("series/observations", {"series_id": "RSAFS"}) is None
         # one request went out, under the /ask calendar lookup's 8-second budget
         assert calls == [F._TIMEOUT_S] and F._TIMEOUT_S < 8
-        assert F._SLOW["until"] is not None
     finally:
-        F._SLOW["until"] = None
+        _clear_slow()
+
+
+def test_a_schedule_timeout_does_not_skip_the_series_requests():
+    """2026-12-17: the schedule request timed out 14 times between 6:04 and
+    10:26 AM ET, every timeout skipped all of FRED for 90 s, and the pulse
+    carried November retail sales as released with no figure."""
+    sent = []
+
+    def fake(req, timeout=None):
+        url = req.full_url
+        sent.append(url.split("?")[0].rsplit("/", 2)[-2:])
+        if "releases/dates" in url:
+            raise TimeoutError("The read operation timed out")
+        raise AssertionError("observations are tested through _fred_get's result")
+
+    _clear_slow()
+    try:
+        with patch("config.settings.fred_api_key", "k"), patch("urllib.request.urlopen", fake):
+            assert F._fred_get("releases/dates", {}) is None
+            assert F._skipped("releases/dates")
+            assert not F._skipped("series/observations")
+            assert F._fred_get("releases/dates", {}) is None
+        assert sent == [["releases", "dates"]], "the skipped schedule sent no second request"
+    finally:
+        _clear_slow()
+
+
+def _retail_rows():
+    # Wednesday 2026-12-17, 8:30 ET: November retail sales.
+    return [{"event": "Retail Sales m/m", "country": "US", "time": "2026-12-17T13:30:00",
+             "actual": None, "unit": "%", "source": "forexfactory"}]
+
+
+_RSAFS = {"observations": [{"date": "2026-11-01", "value": "735.0"},
+                           {"date": "2026-10-01", "value": "730.0"}]}
+
+
+def _run_enrich(rows, fake_urlopen, patient):
+    from datetime import datetime as real_dt
+    with patch("config.settings.fred_api_key", "k"), \
+         patch("urllib.request.urlopen", fake_urlopen), \
+         patch.object(F, "_RETRY_PAUSE_S", 0), \
+         patch("report.fred_data.datetime") as dt:
+        dt.utcnow.return_value = real_dt(2026, 12, 17, 14, 45)
+        dt.strptime = real_dt.strptime
+        return F.enrich_rows_with_fred_actuals(rows, patient=patient)
+
+
+class _Resp:
+    def __init__(self, payload):
+        import json
+        self._b = json.dumps(payload).encode()
+
+    def read(self):
+        return self._b
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def test_a_released_series_is_retried_once_before_the_pulse():
+    """The first RSAFS request times out; the pulse's context retries it
+    once, through the skip, and the row carries the print."""
+    n = {"obs": 0}
+
+    def flaky(req, timeout=None):
+        n["obs"] += 1
+        if n["obs"] == 1:
+            raise TimeoutError("The read operation timed out")
+        return _Resp(_RSAFS)
+
+    _clear_slow()
+    try:
+        out = _run_enrich(_retail_rows(), flaky, patient=True)
+        assert out[0]["actual"] == 0.68 and out[0]["actual_period"] == "2026-11"
+        assert n["obs"] == 2
+    finally:
+        _clear_slow()
+
+
+def test_a_skipped_endpoint_does_not_drop_the_pulse_figure():
+    """The endpoint is already skipped when the pulse's context is built
+    (a timeout a minute earlier): the patient pass still sends one request."""
+    n = {"obs": 0}
+
+    def ok(req, timeout=None):
+        n["obs"] += 1
+        return _Resp(_RSAFS)
+
+    _clear_slow()
+    from datetime import datetime as real_dt, timedelta
+    F._SLOW["until"]["series/observations"] = real_dt(2026, 12, 17, 14, 46)
+    try:
+        out = _run_enrich(_retail_rows(), ok, patient=True)
+        assert out[0]["actual"] == 0.68 and n["obs"] == 1
+    finally:
+        _clear_slow()
+
+
+def test_an_expired_cache_entry_does_not_hide_a_failed_request():
+    """The pulse asked for RSAFS an hour ago (October's figure is cached,
+    expired). Today's request times out: the retry must still run."""
+    from datetime import datetime as real_dt
+    n = {"obs": 0}
+
+    def flaky(req, timeout=None):
+        n["obs"] += 1
+        if n["obs"] == 1:
+            raise TimeoutError("The read operation timed out")
+        return _Resp(_RSAFS)
+
+    _clear_slow()
+    F._OBS_CACHE["RSAFS"] = {"at": real_dt(2026, 12, 17, 13, 40),
+                             "obs": [{"date": "2026-10-01", "value": 730.0},
+                                     {"date": "2026-09-01", "value": 725.0}]}
+    try:
+        out = _run_enrich(_retail_rows(), flaky, patient=True)
+        assert out[0]["actual"] == 0.68 and n["obs"] == 2
+    finally:
+        _clear_slow()
+
+
+def test_ask_is_not_kept_waiting_by_the_retry():
+    n = {"obs": 0}
+
+    def slow(req, timeout=None):
+        n["obs"] += 1
+        raise TimeoutError("The read operation timed out")
+
+    _clear_slow()
+    try:
+        out = _run_enrich(_retail_rows(), slow, patient=False)
+        assert out[0]["actual"] is None and n["obs"] == 1
+    finally:
+        _clear_slow()
+
+
+def test_a_series_that_answered_without_the_print_is_not_retried():
+    """FRED answered but has not posted November yet: no retry, no fill."""
+    n = {"obs": 0}
+    october_only = {"observations": [{"date": "2026-10-01", "value": "730.0"},
+                                     {"date": "2026-09-01", "value": "725.0"}]}
+
+    def lagging(req, timeout=None):
+        n["obs"] += 1
+        return _Resp(october_only)
+
+    _clear_slow()
+    try:
+        out = _run_enrich(_retail_rows(), lagging, patient=True)
+        assert out[0]["actual"] is None and n["obs"] == 1
+    finally:
+        _clear_slow()
 
 
 def test_an_error_that_comes_back_at_once_does_not_skip_fred():
@@ -150,8 +310,8 @@ def test_an_error_that_comes_back_at_once_does_not_skip_fred():
         calls.append(1)
         raise urllib.error.HTTPError("u", 400, "Bad Request", None, None)
 
-    F._SLOW["until"] = None
+    _clear_slow()
     with patch("config.settings.fred_api_key", "k"), patch("urllib.request.urlopen", refused):
         assert F._fred_get("series/observations", {"series_id": "X"}) is None
         assert F._fred_get("series/observations", {"series_id": "Y"}) is None
-    assert len(calls) == 2 and F._SLOW["until"] is None
+    assert len(calls) == 2 and not F._SLOW["until"]
