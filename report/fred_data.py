@@ -26,6 +26,7 @@ returns empty/None and the calendar behaves exactly as before.
 """
 
 import json
+import time
 import logging
 import urllib.parse
 import urllib.request
@@ -138,12 +139,22 @@ _OBS_CACHE: dict = {}  # series_id -> {"at": dt, "obs": list}
 _OBS_CACHE_TTL_S = 30 * 60
 
 
-# A slow FRED is skipped for a while after one timeout. The calendar asks
-# it for the schedule and then for one series per row, and on 2026-12-10,
-# three minutes after the CPI release, the first of those waited out its
-# whole timeout and the /ask calendar lookup missed its 8-second budget.
-# Only a timeout counts: an error that comes back at once costs no time.
-_SLOW: dict = {"until": None}
+# A slow FRED endpoint is skipped for a while after it times out. The
+# calendar asks FRED for the schedule and then for one series per row, and
+# on 2026-12-10, three minutes after the CPI release, the first of those
+# waited out its whole timeout and the /ask calendar lookup missed its
+# 8-second budget. Only a timeout counts: an error that comes back at once
+# costs no time.
+#
+# The skip is per endpoint, not for all of FRED (2026-12-17): the
+# schedule request (`releases/dates`, up to 500 rows) timed out 14 times
+# that morning, each timeout skipped every FRED request for 90 s, and the
+# pulse carried November retail sales as released with no figure because
+# the RSAFS request behind it was never sent. A slow schedule now skips
+# only the schedule (the cached copy stands in). A slow observation skips
+# the other observations, so a calendar lookup still waits out at most one
+# timeout across its series.
+_SLOW: dict = {"until": {}}
 _SLOW_SKIP_S = 90
 _TIMEOUT_S = 5
 
@@ -152,11 +163,21 @@ def _timed_out(e: Exception) -> bool:
     return isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError)
 
 
-def _fred_get(path: str, params: dict) -> dict | None:
+def _skipped(path: str) -> bool:
+    until = _SLOW["until"].get(path)
+    return until is not None and datetime.utcnow() < until
+
+
+def _fred_get(path: str, params: dict, *, force: bool = False) -> dict | None:
+    """One FRED request. None on any failure or while its endpoint is skipped.
+
+    `force` sends the request while the endpoint is skipped: the one retry
+    `enrich_rows_with_fred_actuals(patient=True)` makes for a released
+    series before the pulse posts."""
     key = settings.fred_api_key
     if not key:
         return None
-    if _SLOW["until"] is not None and datetime.utcnow() < _SLOW["until"]:
+    if not force and _skipped(path):
         return None
     qs = urllib.parse.urlencode(
         {**params, "api_key": key, "file_type": "json"}
@@ -167,11 +188,13 @@ def _fred_get(path: str, params: dict) -> dict | None:
     )
     try:
         with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as resp:
-            return json.loads(resp.read())
+            out = json.loads(resp.read())
+        _SLOW["until"].pop(path, None)
+        return out
     except Exception as e:
         if _timed_out(e):
-            _SLOW["until"] = datetime.utcnow() + timedelta(seconds=_SLOW_SKIP_S)
-            log.warning(f"FRED fetch timed out ({path}): skipping FRED for {_SLOW_SKIP_S}s")
+            _SLOW["until"][path] = datetime.utcnow() + timedelta(seconds=_SLOW_SKIP_S)
+            log.warning(f"FRED fetch timed out ({path}): skipping {path} for {_SLOW_SKIP_S}s")
         else:
             log.warning(f"FRED fetch failed ({path}): {e}")
         return None
@@ -246,7 +269,7 @@ def fetch_fred_release_schedule(days_ahead: int = 60) -> list[dict]:
     return rows
 
 
-def _get_observations(series_id: str) -> list[dict]:
+def _get_observations(series_id: str, force: bool = False) -> list[dict]:
     now = datetime.utcnow()
     c = _OBS_CACHE.get(series_id)
     if c and (now - c["at"]).total_seconds() < _OBS_CACHE_TTL_S:
@@ -255,7 +278,7 @@ def _get_observations(series_id: str) -> list[dict]:
         "series_id": series_id,
         "sort_order": "desc",
         "limit": 15,  # 13 needed for YoY on monthlies + headroom
-    })
+    }, force=force)
     obs = []
     for o in (data or {}).get("observations") or []:
         try:
@@ -288,7 +311,8 @@ def _obs_at(obs: list[dict], period: str) -> float | None:
     return None
 
 
-def _compute_actual(series_id: str, transform: str) -> tuple[float | None, str | None]:
+def _compute_actual(series_id: str, transform: str,
+                    force: bool = False) -> tuple[float | None, str | None]:
     """Latest value for a series under a transform.
 
     Returns (value, period_iso) — period is the observation month the
@@ -297,7 +321,7 @@ def _compute_actual(series_id: str, transform: str) -> tuple[float | None, str |
     absent from the series yields None: an honest gap beats a number
     computed against the wrong month.
     """
-    obs = _get_observations(series_id)
+    obs = _get_observations(series_id, force=force)
     if not obs:
         return None, None
     latest = obs[0]
@@ -334,7 +358,7 @@ def reference_period(row_time_iso: str) -> str:
     return month_shift(row_time_iso[:7], -1)
 
 
-def enrich_rows_with_fred_actuals(rows: list[dict]) -> list[dict]:
+def enrich_rows_with_fred_actuals(rows: list[dict], patient: bool = False) -> list[dict]:
     """Fill `actual` on past US rows that have none (mutates + returns).
 
     Only touches rows whose scheduled time has passed and whose actual
@@ -350,10 +374,18 @@ def enrich_rows_with_fred_actuals(rows: list[dict]) -> list[dict]:
     attached July's figures to the August row; /ask then reported
     July's +0.07% headline as the print (BLS: +0.4%). Quarterly series
     keep the wide window. An honest gap beats a wrong fill.
+
+    `patient` (the pulse's context, 2026-12-17): a released row whose
+    series could not be fetched (a timeout, or skipped after one) gets
+    one more request, sent even while the endpoint is skipped, after
+    _RETRY_PAUSE_S. A series that answered but does not carry the
+    reference month yet is not retried: FRED has not posted it.
+    /ask leaves it off, because its calendar lookup has an 8-second budget.
     """
     if not settings.fred_api_key:
         return rows
     now_iso = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S")
+    unfetched: list[tuple[dict, tuple]] = []
     for row in rows:
         if row.get("country") != "US" or row.get("actual") is not None:
             continue
@@ -363,24 +395,56 @@ def enrich_rows_with_fred_actuals(rows: list[dict]) -> list[dict]:
         resolved = _resolve_actual_series(row.get("event") or "")
         if not resolved:
             continue
-        series, transform, unit, max_stale = resolved
-        value, period = _compute_actual(series, transform)
-        if value is None or not period:
-            continue
-        try:
-            row_d = datetime.strptime(t[:10], "%Y-%m-%d")
-            per_d = datetime.strptime(period + "-01", "%Y-%m-%d")
-            if abs((row_d - per_d).days) > max_stale:
-                continue  # series stale vs event — don't mislabel
-            if max_stale == _STALE_DAYS_MONTHLY and period != reference_period(t):
-                log.info(f"FRED actual for {row.get('event')!r} on {t[:10]} skipped: "
-                         f"latest observation is {period}, release reports {reference_period(t)}")
-                continue  # the print is not in the series yet
-        except (ValueError, TypeError):
-            continue
-        row["actual"] = value
-        row["actual_period"] = period
-        if not row.get("unit"):
-            row["unit"] = unit
-        row["actual_source"] = f"fred:{series}"
+        if not _fill_row(row, resolved) and not _fetched(resolved[0]):
+            unfetched.append((row, resolved))
+    if patient and unfetched:
+        time.sleep(_RETRY_PAUSE_S)
+        tried: set[str] = set()
+        for row, resolved in unfetched:
+            series = resolved[0]
+            if series not in tried:
+                tried.add(series)
+                _get_observations(series, force=True)
+            if _fetched(series):
+                _fill_row(row, resolved)
+        left = [r.get("event") for r, _ in unfetched if r.get("actual") is None]
+        if left:
+            log.warning(f"FRED actuals still missing after one retry: {left}")
     return rows
+
+
+_RETRY_PAUSE_S = 2
+
+
+def _fetched(series_id: str) -> bool:
+    """True when the series has observations younger than the cache's
+    life: the last request for it answered. An expired entry stays in
+    _OBS_CACHE, so its presence alone does not say that."""
+    c = _OBS_CACHE.get(series_id)
+    return bool(c) and (datetime.utcnow() - c["at"]).total_seconds() < _OBS_CACHE_TTL_S
+
+
+def _fill_row(row: dict, resolved: tuple) -> bool:
+    """Put the series' reference-month figure on `row`. True when filled."""
+    t = row.get("time") or ""
+    series, transform, unit, max_stale = resolved
+    value, period = _compute_actual(series, transform)
+    if value is None or not period:
+        return False
+    try:
+        row_d = datetime.strptime(t[:10], "%Y-%m-%d")
+        per_d = datetime.strptime(period + "-01", "%Y-%m-%d")
+        if abs((row_d - per_d).days) > max_stale:
+            return False  # series stale vs event — don't mislabel
+        if max_stale == _STALE_DAYS_MONTHLY and period != reference_period(t):
+            log.info(f"FRED actual for {row.get('event')!r} on {t[:10]} skipped: "
+                     f"latest observation is {period}, release reports {reference_period(t)}")
+            return False  # the print is not in the series yet
+    except (ValueError, TypeError):
+        return False
+    row["actual"] = value
+    row["actual_period"] = period
+    if not row.get("unit"):
+        row["unit"] = unit
+    row["actual_source"] = f"fred:{series}"
+    return True

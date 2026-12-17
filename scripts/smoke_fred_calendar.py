@@ -101,7 +101,7 @@ def test_schedule_dormant_without_key():
     from report import fred_data
     called = {"n": 0}
 
-    def fake_get(path, params):
+    def fake_get(path, params, **_):
         called["n"] += 1
         return {}
 
@@ -117,7 +117,7 @@ def test_schedule_cache():
     today = datetime.utcnow().date()
     calls = {"n": 0}
 
-    def fake_get(path, params):
+    def fake_get(path, params, **_):
         calls["n"] += 1
         return _fred_dates_payload(today)
 
@@ -224,7 +224,7 @@ def test_enrich_core_mom_not_headline_yoy():
     core_obs = _obs([(recent, 100.2),
                      (fred_data.month_shift(recent[:7], -1) + "-01", 100.0)])
 
-    def fake_get(path, params):
+    def fake_get(path, params, **_):
         # Only the core SA series should ever be requested for this row
         assert params.get("series_id") == "CPILFESL", params.get("series_id")
         return core_obs
@@ -353,7 +353,7 @@ def test_merge_adds_fred_only_beyond_ff_horizon():
          patch("report.fred_data.fetch_fred_release_schedule",
                return_value=fred_rows), \
          patch("report.fred_data.enrich_rows_with_fred_actuals",
-               side_effect=lambda rows: rows):
+               side_effect=lambda rows, **_: rows):
         items, source = news_data._fetch_economic_events_raw(
             today - timedelta(days=1), today + timedelta(days=14))
 
@@ -429,7 +429,7 @@ def test_pulse_banner_blended_sources():
          patch("report.fred_data.fetch_fred_release_schedule",
                return_value=fred_rows), \
          patch("report.fred_data.enrich_rows_with_fred_actuals",
-               side_effect=lambda rows: rows):
+               side_effect=lambda rows, **_: rows):
         text = news_data.fetch_economic_calendar(days_ahead=14)
     assert "blended" in text.lower(), text[:200]
     assert "FRED official release calendar" in text
