@@ -64,7 +64,7 @@ def test_dump_job_watchdogged():
 def test_calendar_marks_printed_pending():
     import report.news_data as nd
     now = datetime.utcnow()
-    past = (now - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S")
+    past = (now - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%S")
     future = (now + timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%S")
     events = [
         {"event": "Non Farm Payrolls", "country": "US", "impact": "high",

@@ -14,3 +14,15 @@ os.environ.setdefault("CALENDAR_YAHOO_DATES_OFFLINE", "1")
 os.environ.setdefault("ASK_REQUEST_SHADOW", "false")
 # print_watch fetches FRED vintages in the jobs job; tests never reach FRED
 os.environ["FRED_API_KEY"] = ""
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _fred_schedule_on_disk_per_test(tmp_path, monkeypatch):
+    """The FRED schedule is kept in a file beside the database (2026-12-17).
+    Each test gets its own, so no test reads rows another one saved."""
+    from report import fred_data
+    monkeypatch.setattr(fred_data, "_schedule_path",
+                        lambda: str(tmp_path / fred_data._SCHEDULE_FILE))

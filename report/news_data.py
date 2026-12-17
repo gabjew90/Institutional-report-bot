@@ -23,6 +23,20 @@ log = logging.getLogger(__name__)
 _ET = pytz.timezone("America/New_York")
 
 
+# The two markers on a released calendar row with no actual: the first
+# for a release earlier today, the second for one on an earlier day.
+PRINTED_TODAY_MARKER = "PRINTED — actual not ingested yet"
+PRINTED_EARLIER_MARKER = "PRINTED EARLIER — actual not in our data"
+
+
+def _weekday_et(et_display: str) -> str:
+    """'2026-12-16 08:30 EST' -> 'Wed Dec 16'."""
+    try:
+        return datetime.strptime(et_display[:10], "%Y-%m-%d").strftime("%a %b %-d")
+    except ValueError:
+        return et_display[:10]
+
+
 def _utc_to_et(utc_iso: str) -> str:
     """Convert a UTC ISO string 'YYYY-MM-DD HH:MM' (space or T) to ET display."""
     if not utc_iso:
@@ -599,7 +613,7 @@ def _fetch_economic_events_raw(start, end, patient: bool = False) -> tuple[list[
         from report import fred_data as _fred
         ff_dates = {e["time"][:10] for e in ff if e.get("time")}
         ff_max = max(ff_dates) if ff_dates else ""
-        for row in _fred.fetch_fred_release_schedule():
+        for row in _fred.fetch_fred_release_schedule(patient=patient):
             d = (row.get("time") or "")[:10]
             if not d or not (start_iso <= d <= end_iso):
                 continue
@@ -649,6 +663,40 @@ def _fetch_economic_events_raw(start, end, patient: bool = False) -> tuple[list[
         "Finnhub economic calendar inaccessible and ForexFactory "
         "fallback failed"
     )
+
+
+_RELEASED_ROW_RE = re.compile(
+    r"^\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) (E[SD]T)\s*\|\s*\[([A-Z]{2})\]\s*\|\s*([^|]+?)\s*\|(.*)$")
+
+
+def released_without_actual(cal_text: str, now_utc: datetime,
+                            min_age_min: int = 45) -> list[str]:
+    """High-impact rows of the context's calendar text that are marked
+    released and carry no actual, at least `min_age_min` old, as
+    "[US] Retail Sales m/m (Wed Dec 16 8:30 AM ET)".
+
+    The pulse's draft check can only ask whether an actual it has was
+    written; a row with none passes it, and the 12-16 and 12-17 pulses
+    went out with retail sales, the BoE's and the ECB's decisions as
+    released with only the forecasts. The age allows for the sources'
+    own lag (FRED posts within the hour)."""
+    out: list[str] = []
+    for line in (cal_text or "").splitlines():
+        if PRINTED_TODAY_MARKER not in line and PRINTED_EARLIER_MARKER not in line:
+            continue
+        m = _RELEASED_ROW_RE.match(line)
+        if not m or "impact=high" not in m.group(5):
+            continue
+        try:
+            et = _ET.localize(datetime.strptime(m.group(1), "%Y-%m-%d %H:%M"))
+        except ValueError:
+            continue
+        released_utc = et.astimezone(pytz.UTC).replace(tzinfo=None)
+        if (now_utc - released_utc).total_seconds() < min_age_min * 60:
+            continue
+        when = et.strftime("%a %b %-d %-I:%M %p")
+        out.append(f"[{m.group(3)}] {m.group(4)} ({when} ET)")
+    return out
 
 
 def fetch_economic_calendar_structured(
@@ -898,6 +946,7 @@ def fetch_economic_calendar(days_ahead: int = 7) -> str:
         return f"ECONOMIC CALENDAR (next {days_ahead}d): no high-impact releases." + _events_block
 
     now_utc = datetime.utcnow()
+    now_et_date = _utc_to_et(now_utc.strftime("%Y-%m-%d %H:%M"))[:10]
     released_lines = []
     upcoming_lines = []
     for e in filtered[:40]:
@@ -934,13 +983,26 @@ def fetch_economic_calendar(days_ahead: int = 7) -> str:
             # synthesis had no way to tell "released, number pending"
             # from a data gap — 2026-07-02: the 9 AM pulse framed the
             # 8:30 payrolls print as still upcoming.
-            bits.append(
-                "PRINTED — actual not ingested yet (frame as 'the number "
-                "hit this morning and the first desk reads are still "
-                "coming in — watch the reaction'; NEVER as upcoming, and "
-                "never use pipeline words like 'propagating' in reader "
-                "prose)"
-            )
+            # A release from an earlier day is not "this morning"
+            # (2026-12-17: Wednesday's retail sales, still without its
+            # figure on Thursday, went out as "the first desk reads are
+            # still coming in").
+            if (time or "")[:10] == now_et_date:
+                bits.append(
+                    "PRINTED — actual not ingested yet (frame as 'the number "
+                    "hit this morning and the first desk reads are still "
+                    "coming in — watch the reaction'; NEVER as upcoming, and "
+                    "never use pipeline words like 'propagating' in reader "
+                    "prose)"
+                )
+            else:
+                bits.append(
+                    f"{PRINTED_EARLIER_MARKER} (it printed on "
+                    f"{_weekday_et(time)}, not this morning: say which day "
+                    "it printed and that the figure is not in hand, NEVER "
+                    "invent the actual, NEVER as upcoming, and never use "
+                    "pipeline words like 'ingested' in reader prose)"
+                )
         if estimate is not None:
             bits.append(f"est={estimate}{unit}")
         if prev is not None:
