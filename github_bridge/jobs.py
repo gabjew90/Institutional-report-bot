@@ -266,9 +266,58 @@ def _dump_context_job_inner() -> None:
             f"Bridge: dumped pulse-context — {ctx['pdf_count']} PDFs, {len(body) // 1024}KB, "
             f"window={window_label}, commit {sha}"
         )
+        try:
+            _missing_actual_alert(ctx)
+        except Exception as e:
+            log.warning(f"Bridge: missing-actual check failed (non-fatal): {e}")
     except Exception as e:
         log.error(f"Bridge: dump_context_job failed: {e}", exc_info=True)
         _context_alert(f"{type(e).__name__}: {str(e)[:200]}")
+
+
+def _missing_actual_alert(ctx: dict, now_utc: datetime | None = None) -> list[str]:
+    """Ping ops, before the pulse, when the context's calendar lists a
+    high-impact release as out with no figure (2026-12-17). Each release is
+    pinged once: the ones already pinged are kept in a file beside the
+    database, because the batch process restarts and an in-memory dedupe
+    would ping again after every restart. Returns what it pinged."""
+    import os
+    from report.news_data import released_without_actual
+    now_utc = now_utc or datetime.utcnow()
+    if not _before_scheduled_pulse(now_utc):
+        return []
+    missing = released_without_actual(str(ctx.get("economic_calendar") or ""), now_utc)
+    if not missing:
+        return []
+    from config import settings
+    path = os.path.join(os.path.dirname(os.path.abspath(settings.db_path)),
+                        "released-no-actual.json")
+    day = now_utc.strftime("%Y-%m-%d")
+    done: set[str] = set()
+    try:
+        with open(path, encoding="utf-8") as f:
+            saved = json.load(f)
+        if saved.get("day") == day:
+            done = set(saved.get("pinged") or [])
+    except (OSError, ValueError, AttributeError):
+        pass
+    new = [m for m in missing if m not in done]
+    if not new:
+        return []
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"day": day, "pinged": sorted(done | set(new))}, f)
+    except OSError as e:
+        log.warning(f"Bridge: missing-actual marker not saved: {e}")
+    from discord_bot.ops_alert import ops_alert_sync
+    ops_alert_sync(
+        "🟠 The pulse's calendar lists a release as out with no figure: "
+        + "; ".join(new)
+        + ". Unless a source fills it before the pulse, the pulse will say it printed "
+          "without the number. US figures come from the agencies and FRED, the BoE's "
+          "and the ECB's from their own releases.",
+        dedupe_key="released-no-actual-" + "|".join(new))
+    return new
 
 
 def _context_alert(why: str) -> None:

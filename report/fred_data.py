@@ -26,6 +26,7 @@ returns empty/None and the calendar behaves exactly as before.
 """
 
 import json
+import os
 import time
 import logging
 import urllib.parse
@@ -157,6 +158,19 @@ _OBS_CACHE_TTL_S = 30 * 60
 _SLOW: dict = {"until": {}}
 _SLOW_SKIP_S = 90
 _TIMEOUT_S = 5
+# The schedule request is the heaviest one FRED gets, and from 2026-12-10,
+# when the timeout went from 8 to 5 seconds, it timed out on every attempt
+# (145 times over four weekday mornings) and the schedule was never cached.
+# The pulse's context, which runs in the batch process and has no reply
+# budget, gives it this long. /ask keeps 5 seconds and uses the cached copy.
+_SCHEDULE_TIMEOUT_S = 20
+# The schedule is kept on the volume beside the database as well, because
+# the batch process restarts to give memory back (every 20 minutes on
+# 2026-12-15 to 12-17) and each restart emptied the in-memory copy.
+_SCHEDULE_FILE = "fred-schedule.json"
+# A copy this old still stands in when FRED does not answer: release dates
+# rarely move.
+_SCHEDULE_STALE_OK_S = 3 * 24 * 3600
 
 
 def _timed_out(e: Exception) -> bool:
@@ -168,7 +182,8 @@ def _skipped(path: str) -> bool:
     return until is not None and datetime.utcnow() < until
 
 
-def _fred_get(path: str, params: dict, *, force: bool = False) -> dict | None:
+def _fred_get(path: str, params: dict, *, force: bool = False,
+              timeout: float | None = None) -> dict | None:
     """One FRED request. None on any failure or while its endpoint is skipped.
 
     `force` sends the request while the endpoint is skipped: the one retry
@@ -187,7 +202,7 @@ def _fred_get(path: str, params: dict, *, force: bool = False) -> dict | None:
         url, headers={"User-Agent": "MarketPulseBot/1.0"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as resp:
+        with urllib.request.urlopen(req, timeout=timeout or _TIMEOUT_S) as resp:
             out = json.loads(resp.read())
         _SLOW["until"].pop(path, None)
         return out
@@ -200,7 +215,36 @@ def _fred_get(path: str, params: dict, *, force: bool = False) -> dict | None:
         return None
 
 
-def fetch_fred_release_schedule(days_ahead: int = 60) -> list[dict]:
+def _schedule_path() -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(settings.db_path)), _SCHEDULE_FILE)
+
+
+def _load_schedule_file() -> tuple[datetime | None, list[dict] | None]:
+    """(fetched at, rows) from the copy on the volume, or (None, None)."""
+    try:
+        with open(_schedule_path(), encoding="utf-8") as f:
+            data = json.load(f)
+        at = datetime.fromisoformat(data["at"])
+        rows = data["rows"]
+        if isinstance(rows, list):
+            return at, rows
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None, None
+
+
+def _save_schedule_file(at: datetime, rows: list[dict]) -> None:
+    path = _schedule_path()
+    try:
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"at": at.isoformat(), "rows": rows}, f)
+        os.replace(tmp, path)
+    except OSError as e:
+        log.warning(f"FRED schedule not saved to disk: {e}")
+
+
+def fetch_fred_release_schedule(days_ahead: int = 31, patient: bool = False) -> list[dict]:
     """Upcoming Tier-1 US release dates as Finnhub-shaped event rows.
 
     Returns rows {event, country, time, impact, estimate, prev, actual,
@@ -215,18 +259,30 @@ def fetch_fred_release_schedule(days_ahead: int = 60) -> list[dict]:
         return []
     now = datetime.utcnow()
     cached_at, cached = _SCHEDULE_CACHE["at"], _SCHEDULE_CACHE["rows"]
+    if cached is None:
+        # A fresh process: the copy on the volume, when there is one.
+        cached_at, cached = _load_schedule_file()
+        if cached is not None and (now - cached_at).total_seconds() > _SCHEDULE_STALE_OK_S:
+            cached_at, cached = None, None
+        if cached is not None:
+            _SCHEDULE_CACHE["at"], _SCHEDULE_CACHE["rows"] = cached_at, cached
     if cached is not None and cached_at is not None and \
             (now - cached_at).total_seconds() < _SCHEDULE_CACHE_TTL_S:
         return cached
 
     today = now.date()
+    # 31 days, not 60 (2026-12-17): /ask's calendar reaches 30 days at most,
+    # and a shorter range is a lighter query. Only the pulse's call passes
+    # a timeout (the default stays 5 s), and it is sent even while a
+    # short call's timeout has the endpoint skipped.
+    extra = {"timeout": _SCHEDULE_TIMEOUT_S, "force": True} if patient else {}
     data = _fred_get("releases/dates", {
         "realtime_start": today.isoformat(),
         "realtime_end": (today + timedelta(days=days_ahead)).isoformat(),
         "include_release_dates_with_no_data": "true",
         "sort_order": "asc",
         "limit": 500,
-    })
+    }, **extra)
     if not data or "release_dates" not in data:
         return cached or []
 
@@ -266,6 +322,7 @@ def fetch_fred_release_schedule(days_ahead: int = 60) -> list[dict]:
     rows.sort(key=lambda r: r["time"])
     _SCHEDULE_CACHE["at"] = now
     _SCHEDULE_CACHE["rows"] = rows
+    _save_schedule_file(now, rows)
     return rows
 
 

@@ -54,6 +54,11 @@ def _reset_state():
     fred_data._SCHEDULE_CACHE["at"] = None
     fred_data._SCHEDULE_CACHE["rows"] = None
     fred_data._OBS_CACHE.clear()
+    # The schedule is also kept on disk beside the database (2026-12-17):
+    # each test gets an empty folder, so no copy leaks between them.
+    import tempfile
+    from config import settings
+    settings.db_path = os.path.join(tempfile.mkdtemp(), "reports.db")
 
 
 def _fred_dates_payload(today):
