@@ -129,3 +129,72 @@ def test_only_the_pulse_context_reads_the_releases():
     src = inspect.getsource(news_data._fetch_economic_events_raw)
     i = src.index("if patient:")
     assert src.index("enrich_rows_with_cb_actuals", i) > i
+
+
+# The BoJ (2026-12-18): the statement of 2026-12-18 as published, first point.
+BOJ_2026_12_18 = (
+    "1. At the Monetary Policy Meeting held today, the Policy Board of the Bank of Japan decided, by\n"
+    "a 7-2 majority vote, to set the following guideline for money market operations for the\n"
+    "intermeeting period: [Note]\n"
+    "The Bank will encourage the uncollateralized overnight call rate to remain at around 1.5\n"
+    "percent.1\n")
+BOJ_STATEMENT_URL = "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+BOJ_FEED = b"""<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Change in the Guideline for Money Market Operations</title>
+<pubDate>Fri, 18 Dec 2026 12:40:00 +0900</pubDate>
+<link>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf</link></item>
+<item><title>(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)</title>
+<pubDate>Fri, 18 Dec 2026 11:53:00 +0900</pubDate>
+<link>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf</link></item>
+</channel></rss>"""
+
+
+def _pdf(text: str) -> bytes:
+    import pymupdf
+    doc = pymupdf.open()
+    doc.new_page().insert_text((40, 60), text, fontsize=9)
+    return doc.tobytes()
+
+
+def test_boj_statement_wordings():
+    assert C.boj_rate_from_statement(BOJ_2026_12_18) == 1.5
+    assert C.boj_rate_from_statement(
+        "The Bank will encourage the uncollateralized overnight call rate to remain at "
+        "around 0.5 percent.") == 0.5
+    # the 2024 range is not one rate
+    assert C.boj_rate_from_statement(
+        "The Bank will encourage the uncollateralized overnight call rate to remain at "
+        "around 0 to 0.1 percent.") is None
+
+
+def test_the_boj_row_of_2026_12_18_gets_the_hike():
+    _reset()
+    rows = [{"event": "BoJ Interest Rate Decision", "country": "JP",
+             "time": "2026-12-18T02:53:00", "estimate": 1.5, "prev": 1.25, "actual": None}]
+    get, calls = _fake_get({C.BOJ_FEED_URL: BOJ_FEED, BOJ_STATEMENT_URL: _pdf(BOJ_2026_12_18)})
+    with patch.object(C, "_get", get):
+        out = C.enrich_rows_with_cb_actuals(rows, now=datetime(2026, 12, 18, 13, 0))
+    assert out[0]["actual"] == 1.5 and out[0]["actual_source"] == "boj:release"
+    assert not any(u.endswith("k261218b.pdf") for u in calls)   # the reference copy
+
+
+def test_a_boj_statement_from_another_day_is_not_this_rows_decision():
+    _reset()
+    rows = [{"event": "BoJ Interest Rate Decision", "country": "JP",
+             "time": "2027-01-22T03:00:00", "actual": None}]
+    get, _ = _fake_get({C.BOJ_FEED_URL: BOJ_FEED, BOJ_STATEMENT_URL: _pdf(BOJ_2026_12_18)})
+    with patch.object(C, "_get", get):
+        out = C.enrich_rows_with_cb_actuals(rows, now=datetime(2027, 1, 22, 13, 0))
+    assert out[0]["actual"] is None
+
+
+def test_a_tentative_boj_row_dated_the_day_before_still_matches():
+    _reset()
+    rows = [{"event": "BoJ Interest Rate Decision", "country": "JP",
+             "time": "2026-12-17T05:00:00", "actual": None}]
+    feed = BOJ_FEED.replace(b"Change in the Guideline for Money Market Operations</title>",
+                            b"Statement on Monetary Policy (December 2026 MPM)</title>", 1)
+    get, _ = _fake_get({C.BOJ_FEED_URL: feed, BOJ_STATEMENT_URL: _pdf(BOJ_2026_12_18)})
+    with patch.object(C, "_get", get):
+        out = C.enrich_rows_with_cb_actuals(rows, now=datetime(2026, 12, 18, 13, 0))
+    assert out[0]["actual"] == 1.5

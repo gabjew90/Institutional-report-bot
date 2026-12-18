@@ -645,7 +645,7 @@ def _fetch_economic_events_raw(start, end, patient: bool = False) -> tuple[list[
     except Exception as e:
         log.warning(f"FRED calendar layer failed (non-fatal): {e}")
 
-    # The BoE's and the ECB's decided rate, read from each bank's release
+    # The BoE's, the ECB's and (2026-12-18) the BoJ's decided rate, read from each bank's release
     # (2026-12-17: ForexFactory carries no actuals, and that morning's pulse
     # listed both decisions with only the forecasts). The pulse's context
     # only: /ask's calendar lookup has an 8-second budget.
