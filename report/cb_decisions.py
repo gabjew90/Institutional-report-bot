@@ -1,4 +1,4 @@
-"""The rate the BoE and the ECB decided, read from each bank's own release.
+"""The rate the BoE, the ECB and the BoJ decided, read from each bank's own release.
 
 On 2026-12-17 the pulse listed the BoE (7:00 AM ET) and ECB (8:15 AM ET)
 decisions as released with only the forecasts: the calendar comes from
@@ -20,8 +20,18 @@ before. So the decided rate is read from the release:
   respectively"), which is read for the main refinancing rate, the rate
   ForexFactory's row ("Main Refinancing Rate") is about.
 
-A release is used only when it was published on the row's own day (UTC,
-both banks announce between 12:00 and 13:15 UTC). Anything that does not
+- BoJ (2026-12-18): its "what's new" feed lists the statement, titled
+  "Statement on Monetary Policy" when the guideline is unchanged and
+  "Change in the Guideline for Money Market Operations" when it changes,
+  as a PDF. Its first point gives the guideline: "The Bank will encourage
+  the uncollateralized overnight call rate to remain at around 1.5
+  percent." The "(Reference)" copy of the same title is skipped. The
+  December 2026 decision (a hike to 1.5%) had no figure on that morning's
+  calendar row.
+
+A release is used only when it was published on the row's own day (UTC:
+the BoE and the ECB announce between 12:00 and 13:15 UTC, the BoJ about
+03:00 UTC, which is the UTC day of ForexFactory's row). Anything that does not
 read cleanly leaves the row as it was: an honest gap beats a wrong rate.
 """
 from __future__ import annotations
@@ -32,13 +42,20 @@ import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 log = logging.getLogger(__name__)
 
 BOE_FEED_URL = "https://www.bankofengland.co.uk/rss/news"
 ECB_FEED_URL = "https://www.ecb.europa.eu/rss/press.html"
+BOJ_FEED_URL = "https://www.boj.or.jp/en/rss/whatsnew.xml"
+_BOJ_TITLES = {"statement on monetary policy",
+               "change in the guideline for money market operations"}
+# A single rate. The old "around 0 to 0.1 percent" range does not match.
+_BOJ_RATE_RE = re.compile(
+    r"encourage the uncollateralized overnight call rate to (?:remain|be) at around "
+    r"(-?\d+(?:\.\d+)?) percent", re.I)
 _TIMEOUT_S = 5
 _FEED_TTL_S = 600
 
@@ -60,6 +77,8 @@ _ROW_BANK = {
     "official bank rate": "boe",
     "ecb interest rate decision": "ecb",
     "main refinancing rate": "ecb",
+    "boj interest rate decision": "boj",
+    "boj policy rate": "boj",
 }
 
 
@@ -133,8 +152,25 @@ def ecb_mro_from_release(page: str) -> float | None:
     return None
 
 
+def boj_rate_from_statement(text: str) -> float | None:
+    """The overnight call rate the BoJ's statement sets, or None."""
+    m = _BOJ_RATE_RE.search(re.sub(r"\s+", " ", text or ""))
+    return float(m.group(1)) if m else None
+
+
+def _pdf_text(raw: bytes) -> str | None:
+    try:
+        import pymupdf
+        with pymupdf.open(stream=raw, filetype="pdf") as doc:
+            # the guideline is in the first point, on the first page
+            return doc[0].get_text() if len(doc) else ""
+    except Exception as e:
+        log.warning(f"BoJ statement PDF unreadable: {e}")
+        return None
+
+
 def decided_rate(bank: str, date_iso: str) -> float | None:
-    """The rate `bank` ('boe' or 'ecb') announced on `date_iso` (UTC), or None."""
+    """The rate `bank` ('boe', 'ecb' or 'boj') announced on `date_iso` (UTC), or None."""
     key = (bank, date_iso)
     if key in _DECIDED:
         return _DECIDED[key]
@@ -153,13 +189,29 @@ def decided_rate(bank: str, date_iso: str) -> float | None:
                 if rate is not None:
                     break
                 log.warning(f"ECB decision release of {date_iso} found, rate not read: {link}")
+    elif bank == "boj":
+        # ForexFactory can date a "tentative" BoJ row on the day before the
+        # UTC day of the announcement: a statement from the next day counts
+        # too (meetings are six weeks apart).
+        days = {date_iso, (date.fromisoformat(date_iso) + timedelta(days=1)).isoformat()}
+        for title, pub, link in _feed(BOJ_FEED_URL):
+            low = title.lower().strip()
+            if pub not in days or not link or not low.startswith(tuple(_BOJ_TITLES)):
+                continue
+            raw = _get(link)
+            text = _pdf_text(raw) if raw is not None else None
+            if text is not None:
+                rate = boj_rate_from_statement(text)
+            if rate is not None:
+                break
+            log.warning(f"BoJ statement of {date_iso} found, rate not read: {link}")
     if rate is not None:
         _DECIDED[key] = rate
     return rate
 
 
 def enrich_rows_with_cb_actuals(rows: list[dict], now: datetime | None = None) -> list[dict]:
-    """Fill `actual` on past BoE and ECB decision rows that have none
+    """Fill `actual` on past BoE, ECB and BoJ decision rows that have none
     (mutates + returns). Marks the row with `actual_source`."""
     now_iso = (now or datetime.utcnow()).strftime("%Y-%m-%dT%H:%M:%S")
     for row in rows:
