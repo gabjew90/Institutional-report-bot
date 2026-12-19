@@ -559,7 +559,14 @@ def test_resolve_logos_skips_symbols_with_no_fresh_profile():
     learned nothing about its logo. Caching b'' for it would mark every
     warm-cap name as logoless."""
     from report import calendar_data as cd
-    got = cd._resolve_logos(["NOPROFILE"], {"NOPROFILE": {"cap": 1.0}})
+    # No live Finnhub call: a session with a Finnhub key set would fetch a
+    # real profile and cache its logo (2026-12-19, cloud environment).
+    orig = cd.news_data.fetch_symbol_profiles
+    cd.news_data.fetch_symbol_profiles = lambda syms, **k: {}
+    try:
+        got = cd._resolve_logos(["NOPROFILE"], {"NOPROFILE": {"cap": 1.0}})
+    finally:
+        cd.news_data.fetch_symbol_profiles = orig
     assert "NOPROFILE" not in got
     assert db.get_symbol_logos(["NOPROFILE"]) == {}
 
