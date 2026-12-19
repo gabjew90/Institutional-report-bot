@@ -152,3 +152,16 @@ def test_the_room_measure_counts_a_replanned_answer_under_the_patterns_shape():
     assert "pattern_shape" not in follow_up.record("x", {"route_shape": "price", "pattern_shape": ""}, [])
     src = inspect.getsource(room_outcome.answers)
     assert '(turn or {}).get("pattern_shape") or (turn or {}).get("shape")' in src
+
+
+def test_phase_0_applies_the_ticker_veto_before_the_stock_plan():
+    from discord_bot import bot
+    from scripts import ask_replay
+    src = inspect.getsource(bot)
+    assert src.index("_ask_router.apply_ticker_veto(") < src.index("_ask_router.apply_stock_reading(")
+    assert "settings.ask_ticker_veto_enabled" in src
+    # the replay mirrors phase 0
+    rsrc = inspect.getsource(ask_replay.plan)
+    assert rsrc.index("apply_ticker_veto") < rsrc.index("apply_stock_reading")
+    from config import Settings
+    assert Settings.model_fields["ask_ticker_veto_enabled"].default is True

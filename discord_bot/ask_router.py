@@ -2284,7 +2284,7 @@ def apply_stock_reading(r: Route, question: str, reading: dict | None) -> Route:
                     + [(T_SNAPSHOT, {"symbol": t}) for t in several] + notes,
                     reason=f"reading: {fact}, {len(several)} companies' data and no rundown")
         out.asked = [a for a in (reading.get("asked") or []) if isinstance(a, str)]
-        out.pattern_shape = r.shape
+        out.pattern_shape = r.pattern_shape or r.shape
         out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
         out.context_tickers, out.flags = list(r.context_tickers), r.flags
         return with_market_quotes(out, question)
@@ -2316,7 +2316,7 @@ def apply_stock_reading(r: Route, question: str, reading: dict | None) -> Route:
     else:
         out.reason = f"reading: {fact}, {out.reason}"
     out.asked = [a for a in (reading.get("asked") or []) if isinstance(a, str)]
-    out.pattern_shape = r.shape
+    out.pattern_shape = r.pattern_shape or r.shape
     out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
     out.context_tickers, out.flags = list(r.context_tickers), r.flags
     out = _with_clock_time(out, q)
@@ -2395,6 +2395,90 @@ def apply_event_reading(r: Route, question: str, reading: dict | None,
     out.pattern_shape = r.pattern_shape or r.shape
     out.follow_up, out.follow_symbol, out.follow_asked = r.follow_up, r.follow_symbol, r.follow_asked
     out.reask, out.force_fact = r.reask, True
+    out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
+    out.context_tickers, out.flags = list(r.context_tickers), r.flags
+    return out
+
+
+# ---- the reading's veto over a ticker it does not see (2026-12-19) ---------
+#
+# Two mechanisms of the patterns, each caught by the room on 2026-12-17/18
+# while the structured reading of the same turn had it right:
+#
+# A. A listed symbol typed in capitals is a ticker. "is it worth trading any
+#    0DTE today since its OPEX" was answered about the Tradr OPEX fund, its
+#    follow-up "Right, is it worth to trade any 0dte today bc of this"
+#    carried the fund over after the asker had said he meant quad witching,
+#    and "what can you tell me about the PSA X5.7" (a pistol) about Public
+#    Storage. The reading named no ticker and read the domain as the market
+#    or a general fact each time. The stock plan above leaves a fund alone
+#    and never sees a shape a pattern earned, so nothing used it. Over the
+#    108 ledger turns with a reading, these were the only stock lookups the
+#    reading named no ticker for (the others were index quotes).
+# B. A reply under a message about a stock is a reaction unless its words
+#    are a question about the stock. "check this please" under a member's
+#    claim that Micron gave no guidance got the price only. The reading
+#    called 8 of the 20 such turns in the ledger requests, and the replay
+#    of 989 questions finds the same on 12-09, 12-11 (the warrant terms)
+#    and 12-17.
+#
+# It overrides the patterns' ticker rule and their reaction rule only where
+# the reading contradicts them, and the patterns decide every other route.
+# A cashtag, an index, a coin or a fund under a reaction is never dropped.
+_TICKER_VETO_REASONS = (*_FALLBACK_VIEW_REASONS, "what-does-X-do shape",
+                        "question about the stock the replied-to answer covered")
+_REACTION_REASONS = ("reaction to a message about a ticker: price only",
+                     "reaction to an answer about a ticker: price only")
+
+
+def ticker_veto_wanted(r: Route, question: str) -> bool:
+    """Whether phase 0 waits for the structured reading to confirm the
+    route's ticker: a ticker the patterns took from a bare word or from the
+    message replied to, or a reply they called a reaction."""
+    if r.reask or not r.tickers:
+        return False
+    if r.reason in _REACTION_REASONS:
+        return is_stock(r.tickers[0])
+    if r.reason not in _TICKER_VETO_REASONS or any(t in _KEEP for t in r.tickers):
+        return False
+    return not _tagged(r, question)
+
+
+def _tagged(r: Route, question: str) -> bool:
+    """A cashtag the asker typed, or one in the message replied to for the
+    route's ticker."""
+    tags = {m.upper() for m in _CASHTAG_RE.findall(f"{asker_text(question)} {_parent_text(question)}")}
+    return bool({t.upper() for t in r.tickers} & tags or _CASHTAG_RE.search(asker_text(question) or ""))
+
+
+def apply_ticker_veto(r: Route, question: str, reading: dict | None) -> Route:
+    """`r`, or the route the reading calls for: the catch-all when it names
+    no ticker and reads no stock question (A), the stock's own plan or the
+    catch-all when it reads a reaction as a request (B). The catch-all of B
+    has no reason, so the model reader below reads it as before."""
+    if not ticker_veto_wanted(r, question) or not reading or not reading.get("request"):
+        return r
+    named = {str(t).upper().lstrip("$") for t in (reading.get("tickers") or [])}
+    asked = [a for a in (reading.get("asked") or []) if isinstance(a, str)]
+    if r.reason in _REACTION_REASONS:
+        # a reaction the reading also calls one, or a request about the room
+        if not asked or asked[0] in _NOT_STOCK_FACTS:
+            return r
+        sym = r.tickers[0]
+        if reading.get("domain") == "stock" and (sym in named or not named):
+            # the fallback view, whose fact the stock plan then picks
+            out = Route(shape=TICKER_OPINION, tickers=[sym], reason="ticker from the replied-to message",
+                        prefetch=_stock_prefetch(sym) + [(T_PRICE, {"symbols": [sym]})])
+            out.factual = is_fact_question(asker_text(question), [sym])
+        elif _tagged(r, question):
+            return r
+        else:
+            out = Route(shape=UNKNOWN)
+    else:
+        if named or reading.get("domain") in ("stock", "crypto"):
+            return r
+        out = Route(shape=UNKNOWN, reason=f"reading: no ticker named, {', '.join(r.tickers)} dropped")
+    out.pattern_shape = r.pattern_shape or r.shape
     out.deferred_author, out.deferred_question = r.deferred_author, r.deferred_question
     out.context_tickers, out.flags = list(r.context_tickers), r.flags
     return out

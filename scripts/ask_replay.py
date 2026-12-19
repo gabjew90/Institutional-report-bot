@@ -130,6 +130,8 @@ def plan(row: dict) -> dict:
     if reading:
         if R.league_reading_wanted(r, fantasy_enabled=True, channel_name=ch):
             r = R.apply_league_reading(r, q, reading)
+        if R.ticker_veto_wanted(r, q):
+            r = R.apply_ticker_veto(r, q, reading)
         if R.stock_reading_wanted(r):
             r = R.apply_stock_reading(r, q, reading)
     if R.event_reading_wanted(r, turn):

@@ -4675,6 +4675,25 @@ async def _ask_00_setup_tools_and_context(
                 _ask_route = _lg_route
         except Exception as e:
             log.info(f"/ask: league reading not used (non-fatal, the patterns' route stands): {e!r}")
+    # A ticker the patterns took from a bare word or from the message replied
+    # to, or a reply they called a reaction: the structured reading confirms
+    # it first (ask_router.apply_ticker_veto, 2026-12-19: "since its OPEX"
+    # was answered about a fund and "the PSA X5.7" about Public Storage while
+    # the reading named no ticker, and "check this please" under a claim got
+    # the price only). Before the stock plan, which then plans a reaction the
+    # reading calls a question about the stock. A failed or slow reading
+    # leaves the patterns' route.
+    if (_rq_shadow is not None and settings.ask_ticker_veto_enabled
+            and _ask_router.ticker_veto_wanted(_ask_route, _route_question)):
+        try:
+            _vt_reading = await asyncio.wait_for(asyncio.shield(_rq_shadow), 2.5)
+            _vt_route = _ask_router.apply_ticker_veto(_ask_route, _route_question, _vt_reading)
+            if _vt_route is not _ask_route:
+                log.info(f"/ask: the reading replaced {_ask_route.shape} on {_ask_route.tickers[:2]} "
+                         f"({_ask_route.reason}) with {_vt_route.shape} ({_vt_route.reason or 'nothing recognised'})")
+                _ask_route = _vt_route
+        except Exception as e:
+            log.info(f"/ask: ticker reading not used (non-fatal, the patterns' route stands): {e!r}")
     # A question that names a stock and matched no pattern: the structured
     # reading names the fact asked for, and code picks the plan
     # (ask_router.apply_stock_reading, 2026-12-09: of 73 logged stock
