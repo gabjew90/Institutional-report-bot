@@ -3,6 +3,10 @@
 
     railway ssh "/opt/venv/bin/python scripts/room_outcome_report.py [--days 90] [--examples 15] [--json]"
 
+The nightly job also writes the report to the worker's log with no question
+text (`log_lines`), so a session with no ssh reads it from the production log:
+every line starts with `room outcome report |`.
+
 Read-only: a mode=ro SQLite connection, never `db.get_connection()`. The
 output carries members' questions and a short note on each reaction, so it
 is for the terminal and never for this repository.
@@ -144,7 +148,8 @@ def reliability(db_path: str, days: float, today=None) -> str:
     return f"- Reliability: {', '.join(parts)}. Backup pulses: {sum(d in backups for d in market)}"
 
 
-def render(rows: list[dict], examples: int, measures: list[str] | None = None) -> str:
+def render(rows: list[dict], examples: int, measures: list[str] | None = None,
+           questions: bool = True) -> str:
     if not rows:
         return "No room readings in the window."
     s = summarize(rows)
@@ -173,10 +178,24 @@ def render(rows: list[dict], examples: int, measures: list[str] | None = None) -
         for r in bad:
             what = "no answer" if r["verdict"] not in DNL else r["verdict"].replace("_", " ")
             who = ", by the asker" if r["by_asker"] and r["verdict"] in DNL else ""
-            q = " ".join(_asker_words(r["question"]).split())[:110]
+            q = (" | Q: " + " ".join(_asker_words(r["question"]).split())[:110] if questions
+                 else f" | answer {r['answer_id']}")
             lines.append(f"- {r['answered_at'][:16]} [{r['shape'] or 'unknown'}] {what}{who}: "
-                         f"{r['note'] or ''} | Q: {q}")
+                         f"{r['note'] or ''}{q}")
     return "\n".join(lines)
+
+
+LOG_PREFIX = "room outcome report | "
+
+
+def log_lines(db_path: str, days: float = 30.0, examples: int = 10) -> list[str]:
+    """The report as log lines for the worker's log, read from the cloud
+    without ssh. No member's question goes to the log: an answer that did not
+    land is listed by its id, verdict and the reader's note."""
+    rows = load(db_path, days)
+    measures = [usefulness(rows), reliability(db_path, days)] if rows else None
+    text = render(rows, examples, measures, questions=False)
+    return [LOG_PREFIX + line for line in text.splitlines() if line.strip()]
 
 
 def main() -> None:

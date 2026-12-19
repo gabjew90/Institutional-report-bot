@@ -280,3 +280,21 @@ def test_the_first_run_reads_a_month_back_and_later_runs_a_week(monkeypatch):
                  (ASKER, CH, (old - timedelta(days=1)).strftime("%Y-%m-%d %H:%M:%S")))
     conn.commit()
     assert _run(monkeypatch, _Client(), now)["read"] == 0, "after that, only the last week"
+
+
+def test_the_nightly_log_lines_carry_no_question():
+    """The log is read from the cloud: the report goes there without the
+    members' questions, each line marked so one log filter finds it."""
+    _seed()
+    conn = db.get_connection()
+    a = RO.answers(conn, T0 - timedelta(hours=1), T0 + timedelta(hours=6))
+    db.record_outcome_read(a[0], {"v": RO.VERSION, "verdict": "wrong", "evidence": [2], "by_asker": True,
+                                  "unbacked": False, "note": "contrary fact", "said": "wrong"}, 3)
+    from scripts import room_outcome_report as REP
+    lines = REP.log_lines(os.environ["DB_PATH"], days=4000)
+    assert lines and all(line.startswith(REP.LOG_PREFIX) for line in lines)
+    text = "\n".join(lines)
+    assert "Did not land: 1" in text and f"contrary fact | answer {a[0]['id']}" in text
+    assert "Q:" not in text
+    question = conn.execute("SELECT question FROM ask_bot_answers WHERE id = ?", (a[0]["id"],)).fetchone()[0]
+    assert REP._asker_words(question)[:20] not in text

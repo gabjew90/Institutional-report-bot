@@ -502,6 +502,7 @@ def setup_scheduler(bot=None, role: str = "all") -> AsyncIOScheduler:
             trigger=CronTrigger(hour=4, minute=20, timezone=tz),
             id="ask_outcome_read",
             name="/ask: read how the room took each answer",
+            kwargs={"report": True},
             max_instances=1,
             coalesce=True,
             misfire_grace_time=3600,
@@ -1805,10 +1806,12 @@ def _keep_calendar_png(date_iso: str, png: bytes) -> None:
         log.warning(f"Calendar {date_iso}: could not keep the posted PNG: {e}")
 
 
-async def _ask_outcome_read_job():
+async def _ask_outcome_read_job(report: bool = False):
     """Read the room's reaction to every /ask answer not yet read. A run
     whose every call failed pings ops, because a silent gap here would read
-    as a day with no complaints."""
+    as a day with no complaints. The nightly run then writes the last 30
+    days' report to the log (`room outcome report |` lines), which a cloud
+    session reads without ssh."""
     from discord_bot import room_outcome
     try:
         out = await room_outcome.run()
@@ -1825,6 +1828,20 @@ async def _ask_outcome_read_job():
                             dedupe_key="ask-outcome-read")
         except Exception as e:
             log.warning(f"ask outcome read: ops alert failed ({e})")
+    if report:
+        await _log_room_outcome_report()
+
+
+async def _log_room_outcome_report():
+    import asyncio as _asyncio
+    try:
+        from scripts import room_outcome_report
+        lines = await _asyncio.to_thread(room_outcome_report.log_lines, settings.db_path)
+    except Exception as e:
+        log.warning(f"room outcome report: could not build ({e})")
+        return
+    for line in lines:
+        log.info(line)
 
 
 async def _report_consensus_job():
