@@ -199,33 +199,46 @@ def fetch_earnings_calendar(days_ahead: int = 7) -> str:
             or (ev_date == today_date and hour == "amc" and now_utc.hour >= 21)
         )
 
-        # Sanity guard: Finnhub's free-tier earnings estimates are
-        # sometimes garbage (2026-06-18: MU came back EPS est $20.69 /
-        # Rev est $35.88B — ~10x/4x too high for Micron, relayed verbatim
-        # into the pulse). No name in our whitelist posts a single-quarter
-        # EPS above ~15 or quarterly revenue above ~$200B, so values past
-        # those bounds are bad data — drop the estimate rather than ship a
-        # wrong number a reader trades off.
-        def _bad_eps(v):
+        # Sanity guard on Finnhub's figures. Until 2026-12-18 an EPS
+        # above 15 dropped the row. That bound was written on 2026-06-18,
+        # when MU's estimate of $20.69 was taken for garbage: it was
+        # Micron's real consensus (reported $25.11 on 06-24), and the bound
+        # then hid Micron's actual print of 12-17 ($39.93 and $63.61B, the
+        # 8-K's figures) from the 12-18 pulse. A fixed EPS limit goes stale
+        # as earnings grow, so EPS is now suspect only when it is not a
+        # number, or when the reported figure and its estimate are more
+        # than 3x apart in size (a scale slip; a sign flip is a real
+        # surprise and stays). Revenue had the same kind of fixed limit
+        # ($200B a quarter), which Amazon's Q4 crossed in 2025. A revenue
+        # is now suspect when it is not a positive number, when it is over
+        # $1T (no company reports that much; a figure in a home currency
+        # such as Taiwan dollars can be), or when the reported figure and
+        # its estimate are more than 3x apart.
+        def _num(v):
             try:
-                return v is not None and abs(float(v)) > 15
+                return float(v)
             except (TypeError, ValueError):
-                return True
+                return None
+
+        def _bad_eps(v):
+            return v is not None and _num(v) is None
 
         def _bad_rev(v):
-            try:
-                return v is not None and not (0 < float(v) / 1e9 <= 200)
-            except (TypeError, ValueError):
-                return True
+            f = _num(v)
+            return v is not None and (f is None or not (0 < f / 1e9 <= 1000))
 
-        # If EITHER number on a row is implausible, the whole Finnhub row
-        # is suspect — drop all of its figures rather than ship the
-        # "good-looking" half of a bad row (MU 06-18: EPS $20.69 was
-        # absurd AND rev $35.88B was wrong-for-Micron; dropping only the
-        # EPS would still have shipped the bad revenue).
+        def _far(actual, est):
+            a, e = _num(actual), _num(est)
+            if a is None or e is None or abs(a) < 0.5 or abs(e) < 0.5:
+                return False
+            return not (1 / 3 <= abs(a) / abs(e) <= 3)
+
+        # If EITHER number on a row is suspect, the whole row is dropped
+        # rather than shipping the good-looking half of a bad row.
         row_suspect = (
             _bad_eps(eps_actual) or _bad_rev(rev_actual)
             or _bad_eps(eps_est) or _bad_rev(rev_est)
+            or _far(eps_actual, eps_est) or _far(rev_actual, rev_est)
         )
         if row_suspect:
             log.warning(
