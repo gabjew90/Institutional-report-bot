@@ -208,8 +208,12 @@ def fetch_earnings_calendar(days_ahead: int = 7) -> str:
         # as earnings grow, so EPS is now suspect only when it is not a
         # number, or when the reported figure and its estimate are more
         # than 3x apart in size (a scale slip; a sign flip is a real
-        # surprise and stays). The revenue bound
-        # stays: it also stops a figure in a foreign company's home currency.
+        # surprise and stays). Revenue had the same kind of fixed limit
+        # ($200B a quarter), which Amazon's Q4 crossed in 2025. A revenue
+        # is now suspect when it is not a positive number, when it is over
+        # $1T (no company reports that much; a figure in a home currency
+        # such as Taiwan dollars can be), or when the reported figure and
+        # its estimate are more than 3x apart.
         def _num(v):
             try:
                 return float(v)
@@ -221,7 +225,7 @@ def fetch_earnings_calendar(days_ahead: int = 7) -> str:
 
         def _bad_rev(v):
             f = _num(v)
-            return v is not None and (f is None or not (0 < f / 1e9 <= 200))
+            return v is not None and (f is None or not (0 < f / 1e9 <= 1000))
 
         def _far(actual, est):
             a, e = _num(actual), _num(est)
@@ -234,7 +238,7 @@ def fetch_earnings_calendar(days_ahead: int = 7) -> str:
         row_suspect = (
             _bad_eps(eps_actual) or _bad_rev(rev_actual)
             or _bad_eps(eps_est) or _bad_rev(rev_est)
-            or _far(eps_actual, eps_est)
+            or _far(eps_actual, eps_est) or _far(rev_actual, rev_est)
         )
         if row_suspect:
             log.warning(

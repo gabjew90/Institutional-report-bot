@@ -37,3 +37,22 @@ def test_loss_to_profit_surprise_kept():
     text = _run([{"symbol": "MU", "date": today, "hour": "amc",
                   "epsEstimate": -0.60, "epsActual": 0.70}])
     assert "EPS ACTUAL $0.7" in text
+
+
+def test_amazon_size_quarter_kept():
+    """A quarter over the old $200B limit (Amazon's Q4 2025 was about $213B)."""
+    today = datetime.utcnow().date().isoformat()
+    text = _run([{"symbol": "AMZN", "date": today, "hour": "amc",
+                  "epsEstimate": 2.0, "revenueEstimate": 235e9,
+                  "epsActual": 2.1, "revenueActual": 238e9}])
+    assert "Rev ACTUAL $238.00B" in text
+
+
+def test_revenue_scale_slip_and_backstop_dropped():
+    today = datetime.utcnow().date().isoformat()
+    slip = _run([{"symbol": "AMZN", "date": today, "hour": "amc",
+                  "revenueEstimate": 235e9, "revenueActual": 2.38e9}])
+    assert "2.38B" not in slip
+    huge = _run([{"symbol": "TSM", "date": today, "hour": "bmo",
+                  "revenueEstimate": 1.2e12}])
+    assert "1200" not in huge

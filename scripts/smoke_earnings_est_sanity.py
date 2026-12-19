@@ -4,8 +4,8 @@
 (|EPS| <= 15). It was Micron's real consensus (reported $25.11), and on
 2026-12-18 the same bound hid Micron's real print ($39.93, $63.61B).
 Since then EPS is suspect only when it is not a number or the reported
-figure and its estimate are more than 3x apart. The revenue bound
-(0 < quarterly rev <= $200B) is unchanged.
+figure and its estimate are more than 3x apart. Revenue follows the same
+rule, with a $1T backstop in place of the old $200B limit.
 """
 
 import os
@@ -50,7 +50,7 @@ def test_drops_implausible_keeps_good():
 
 def test_bounds_helpers_via_output():
     """A merely-high-but-real revenue (AAPL ~$95B/qtr) is kept; an
-    absurd one (>$200B/qtr) is dropped."""
+    one over the $1T backstop is dropped."""
     from report import news_data
     from datetime import datetime, timedelta
     soon = (datetime.utcnow().date() + timedelta(days=2)).isoformat()
@@ -58,13 +58,13 @@ def test_bounds_helpers_via_output():
         {"symbol": "AAPL", "date": soon, "hour": "amc",
          "epsEstimate": 1.50, "revenueEstimate": 95.0e9},
         {"symbol": "TSM", "date": soon, "hour": "bmo",
-         "epsEstimate": 2.0, "revenueEstimate": 900.0e9},  # absurd rev
+         "epsEstimate": 2.0, "revenueEstimate": 1200.0e9},  # over the $1T backstop
     ]
     with patch("report.news_data._fetch_json", return_value=_cal(rows)), \
          patch("config.settings.finnhub_api_key", "k"):
         text = news_data.fetch_earnings_calendar(days_ahead=7)
     assert "95.00B" in text, "real ~$95B quarter must be kept"
-    assert "900.00B" not in text, "absurd $900B quarter must be dropped"
+    assert "1200.00B" not in text, "a quarter over $1T must be dropped"
     _ok("earnings calendar: keeps realistic high rev, drops absurd rev")
 
 
