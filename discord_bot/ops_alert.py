@@ -9,6 +9,11 @@ its own alarm. Best-effort by contract: a failed alert only logs.
 State (`_OPS_ALERT_LAST`, `_OPS_ALERT_MIN_INTERVAL_S`) lives here and is
 re-exported by bot.py, so tests that clear `bot._OPS_ALERT_LAST` still
 clear the live dict.
+
+Every alert that reaches Discord is also written to the log at INFO with its
+text (2026-12-19), so a session that can read the worker's log but not the
+ops channel can see what was sent. A caller whose text carries a member's
+words passes `log_text`, a version without them, and that is what is logged.
 """
 import logging
 
@@ -34,6 +39,11 @@ def _should_send(text: str, dedupe_key: str) -> str | None:
     return cid
 
 
+def _logged(text: str, log_text: str | None) -> None:
+    shown = text if log_text is None else log_text
+    log.info("ops alert sent: %s", " ".join(shown[:1900].split()))
+
+
 def _post(cid: str, text: str) -> None:
     import json as _json
     import urllib.request as _rq
@@ -47,7 +57,7 @@ def _post(cid: str, text: str) -> None:
     _rq.urlopen(req, timeout=10)
 
 
-def ops_alert_sync(text: str, dedupe_key: str = "") -> None:
+def ops_alert_sync(text: str, dedupe_key: str = "", log_text: str | None = None) -> None:
     """Blocking variant for worker threads (never call on the loop)."""
     cid = _should_send(text, dedupe_key)
     if not cid:
@@ -56,9 +66,11 @@ def ops_alert_sync(text: str, dedupe_key: str = "") -> None:
         _post(cid, text)
     except Exception as e:
         log.warning(f"ops alert failed: {e}")
+        return
+    _logged(text, log_text)
 
 
-async def ops_alert(text: str, dedupe_key: str = "") -> None:
+async def ops_alert(text: str, dedupe_key: str = "", log_text: str | None = None) -> None:
     """Async variant: the POST runs in a thread so the loop never blocks."""
     cid = _should_send(text, dedupe_key)
     if not cid:
@@ -68,3 +80,5 @@ async def ops_alert(text: str, dedupe_key: str = "") -> None:
         await _aio.to_thread(_post, cid, text)
     except Exception as e:
         log.warning(f"ops alert failed: {e}")
+        return
+    _logged(text, log_text)

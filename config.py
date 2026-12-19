@@ -562,7 +562,10 @@ class Settings(BaseSettings):
     # many MB, and its supervisor starts a fresh one (scheduler/batch_proc.py,
     # Recycling). A fresh one is about 150 MB, a working day about 320 MB, and
     # the nightly profile refresh leaves about 620 MB behind. 0 turns it off.
-    batch_recycle_rss_mb: int = 400
+    # 550 since 2026-12-19: with a large research upload inside the 96-hour
+    # context window a fresh process sits at 460-480 MB after the context
+    # build, and at 400 it recycled every 20 minutes and paged ops.
+    batch_recycle_rss_mb: int = 550
     claude_lane_timeout_minutes: int = 120
 
     # Source priority list (comma-separated, highest priority first)
