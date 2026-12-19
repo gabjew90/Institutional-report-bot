@@ -626,3 +626,73 @@ def test_working_notes_are_cut_and_a_gif_gets_no_print_figures():
     at = datetime(2026, 12, 15, 8, 32, tzinfo=ZoneInfo("America/New_York"))
     assert F.print_note(own, q, at, posts) == ""
     assert F.print_note("how hot is that", q.replace(own, "how hot is that"), at, posts).startswith("PRINT FACTS")
+
+
+def _plain_reading(domain, asked, tickers=(), request=True):
+    return {"v": 3, "request": request, "domain": domain, "tickers": list(tickers), "members": [],
+            "asked": list(asked), "note": ""}
+
+
+def _vetoed(q, reading, ch="stonks-yapping", **kw):
+    r = _route(q, ch, **kw)
+    assert R.ticker_veto_wanted(r, q), (q, r.reason)
+    out = R.apply_ticker_veto(r, q, reading)
+    if R.stock_reading_wanted(out):
+        out = R.apply_stock_reading(out, q, reading)
+    return r, out
+
+
+@finding("room-2026-12-18-opex-psa", "room read 12-18 12:56, 13:00 and 15:04", fix="apply_ticker_veto, 2026-12-19")
+def test_a_capitalised_word_the_reading_does_not_call_a_ticker_is_dropped():
+    # options expiry read as the Tradr OPEX fund, a pistol as Public Storage
+    for q, reading in (("is it worth trading any 0DTE today since its OPEX",
+                        _plain_reading("market", ["trading_rules", "view"])),
+                       ("what can you tell me about the PSA X5.7",
+                        _plain_reading("general", ["definition", "general_fact"]))):
+        r, out = _vetoed(q, reading)
+        assert r.tickers and out.shape == R.UNKNOWN and not out.tickers and not out.prefetch, q
+    # the follow-up after the asker said he meant quad witching kept the fund
+    q = ('[MESSAGE BEING REPLIED TO — from omniwiz — user_id 1]\n"→ Quad witching brings heavy volume.'
+         '\n\nData: Google search"\n\n[Wock\'s message to you]\nRight, is it worth to trade any 0dte today bc of this')
+    turn = {"shape": "follow_up", "tickers": ["OPEX"], "factual": True,
+            "asked": "is it worth trading any 0DTE today since its OPEX"}
+    r, out = _vetoed(q, _plain_reading("market", ["trading_rules", "options_contract"]), turn=turn)
+    assert r.tickers == ["OPEX"] and not out.tickers and not out.prefetch
+    # a ticker the reading names, a stock question, a cashtag, a failed reading: the route stands
+    q = "what can you tell me about the PSA X5.7"
+    r = _route(q, "stonks-yapping")
+    assert R.apply_ticker_veto(r, q, _plain_reading("general", ["what_it_does"], ["PSA"])) is r
+    assert R.apply_ticker_veto(r, q, _plain_reading("stock", ["what_it_does"])) is r
+    assert R.apply_ticker_veto(r, q, None) is r
+    assert not R.ticker_veto_wanted(_route("what is $PSA"), "what is $PSA")
+
+
+@finding("room-2026-12-17-check-this", "room read 12-17 22:29", fix="apply_ticker_veto, 2026-12-19")
+def test_a_request_under_a_claim_is_not_a_reaction():
+    q = ('[MESSAGE BEING REPLIED TO — from Monsoon — user_id 3]\n"Micron said, “we not gonna comment on guidance  “"'
+         "\n\n[Wock's message to you]\ncheck this please")
+    r, out = _vetoed(q, _plain_reading("stock", ["earnings_result", "earnings_expectation"], ["MU"]))
+    assert r.reason.startswith("reaction to a") and out.shape == R.EARNINGS_DATE and out.tickers == ["MU"]
+    assert R.T_NEWS in _tools(out)
+    # a reaction the reading also calls one keeps the price
+    assert R.apply_ticker_veto(r, q, _plain_reading("stock", ["none"], ["MU"], request=False)) is r
+    # a request about the room keeps the price, one about something else is the
+    # catch-all for the model reader to read
+    assert R.apply_ticker_veto(r, q, _plain_reading("stock", ["chat_quote"], ["MU"])) is r
+    out = R.apply_ticker_veto(r, q, _plain_reading("general", ["general_fact"]))
+    assert out.shape == R.UNKNOWN and not out.reason and not out.prefetch
+    # the replay's other cases: a reading that names no ticker keeps the stock
+    out = R.apply_ticker_veto(r, q, _plain_reading("stock", ["earnings_result"]))
+    assert out.tickers == ["MU"] and out.pattern_shape == R.UNKNOWN
+
+
+def test_the_veto_leaves_a_cashtag_an_index_and_a_fund_alone():
+    # a cashtag in the message replied to, for a ticker carried from it
+    q = '[MESSAGE BEING REPLIED TO — from Sam — user_id 3]\n"$PSA breaking out"\n\n[Wock\'s message to you]\nthoughts?'
+    r = _route(q, "stonks-yapping")
+    assert r.tickers == ["PSA"]
+    assert R.apply_ticker_veto(r, q, _plain_reading("general", ["general_fact"])) is r
+    # a reaction under a post about an index or a fund keeps its quote
+    for sym in ("SPX", "SPY"):
+        r = R.Route(shape=R.UNKNOWN, tickers=[sym], reason="reaction to an answer about a ticker: price only")
+        assert not R.ticker_veto_wanted(r, "so what does this mean for tomorrow")
