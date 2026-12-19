@@ -89,3 +89,39 @@ def test_send_failure_never_raises():
 
 if __name__ == "__main__":
     sys.exit("run via: py -3.12 tests/run_tests.py")
+
+
+def test_a_sent_alert_is_logged_with_its_text(caplog):
+    import logging
+    async def go():
+        await B._ops_alert("Batch process restarted\nfour times", dedupe_key="L1")
+    with caplog.at_level(logging.INFO, logger="discord_bot.ops_alert"):
+        _with_patched("123", go)
+    assert "ops alert sent: Batch process restarted four times" in caplog.text
+
+
+def test_log_text_replaces_member_words_in_the_log(caplog):
+    import logging
+    async def go():
+        await B._ops_alert("/ask FAILED: X (q='member words' by someone)",
+                           dedupe_key="L2", log_text="/ask FAILED: X")
+    with caplog.at_level(logging.INFO, logger="discord_bot.ops_alert"):
+        _with_patched("123", go)
+    assert "ops alert sent: /ask FAILED: X" in caplog.text
+    assert "member words" not in caplog.text
+
+
+def test_an_alert_not_sent_is_not_logged_as_sent(caplog):
+    import logging
+    async def go():
+        await B._ops_alert("boom", dedupe_key="L3")
+    with caplog.at_level(logging.INFO, logger="discord_bot.ops_alert"):
+        _with_patched("", go)
+    assert "ops alert sent" not in caplog.text
+
+
+def test_the_crash_alert_keeps_the_question_out_of_the_log():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "discord_bot" / "bot.py").read_text(encoding="utf-8")
+    i = src.index('f"⚠️ /ask FAILED')
+    assert "log_text=" in src[i:i + 400]

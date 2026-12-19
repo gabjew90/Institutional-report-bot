@@ -9494,6 +9494,7 @@ async def _answer_with_gemini(
                 f"(q={question[:60]!r} by {asker_username} "
                 f"in #{channel_name})",
                 dedupe_key=type(e).__name__,
+                log_text=f"⚠️ /ask FAILED: {type(e).__name__}: {str(e)[:140]}",
             )
         except Exception:
             pass
