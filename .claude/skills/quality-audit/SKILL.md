@@ -40,7 +40,7 @@ call.
 
 ```bash
 export MSYS_NO_PATHCONV=1
-railway ssh "/opt/venv/bin/python scripts/room_outcome_report.py" 2>/dev/null
+railway ssh "/opt/venv/bin/python scripts/room_outcome_report.py" 2>/dev/null   # no ssh (cloud): the 4:20 AM ET run logs the last 30 days as "room outcome report |" lines
 railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since <last check> --only prints,calendar,ingestion,grader" 2>/dev/null | grep -v "^Using SSH key"
 ```
 
