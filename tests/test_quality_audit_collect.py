@@ -86,3 +86,34 @@ def test_an_answer_carries_its_trace_line_and_an_unreadable_queue_says_so(monkey
     assert e["trace"] == "id 1 · figures 2 of 3 sourced"
     monkeypatch.setattr(client, "get_file_text", lambda p: (_ for _ in ()).throw(RuntimeError("no token")))
     assert "not read" in Q.collect_grader()
+
+
+def test_the_monthly_sample_has_three_groups_reported_apart():
+    """Owner, 2026-12-21: 15 answers with a figure, 10 without, 5 at risk."""
+    from scripts import quality_audit_collect as Q
+    asks = []
+    for i in range(40):
+        asks.append({"ts": f"2026-12-01 10:{i:02d}:00", "route": "", "trace": "",
+                     "answer": f"→ **AMC** at **$3.{i:02d}**, down **11.6%**\n\nData: Yahoo"})
+        asks.append({"ts": f"2026-12-01 11:{i:02d}:00", "route": "", "trace": "",
+                     "answer": "→ Seven trading days after the cap ended on December 9.\n\nData: Google search"})
+    asks.append({"ts": "2026-12-01 12:00:00", "route": "retry: in-voice:grounded · 13.5s", "trace": "",
+                 "answer": "→ A short report hit the wire today."})
+    asks.append({"ts": "2026-12-01 12:01:00", "route": "", "trace": "figures 1 of 2 sourced · denials 0 of 0 sourced",
+                 "answer": "→ Up 4%."})
+    asks.append({"ts": "2026-12-01 12:02:00", "route": "", "trace": "", "room_read": {"verdict": "wrong"},
+                 "answer": "→ No news today."})
+    one = Q.monthly_sample(asks, "2026-12-01")
+    groups = [a["sample_group"] for a in one]
+    assert groups.count("numeric") == 15 and groups.count("non-numeric") == 10
+    assert groups.count("risk") == 3       # only three answers at risk: no top-up
+    assert len({a["ts"] for a in one}) == len(one)
+    assert all(Q.has_figure(a["answer"]) for a in one if a["sample_group"] == "numeric")
+    assert not any(Q.has_figure(a["answer"]) for a in one if a["sample_group"] == "non-numeric")
+    assert one == Q.monthly_sample(asks, "2026-12-01")
+
+
+def test_a_date_and_the_footer_are_not_figures():
+    from scripts import quality_audit_collect as Q
+    assert not Q.has_figure("→ The cap ended on December 9, 2026.\n\nData: Google search · 2 sources")
+    assert Q.has_figure("→ Bought **$19 billion** of stock.")

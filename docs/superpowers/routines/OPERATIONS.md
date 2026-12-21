@@ -188,13 +188,13 @@ Everything else recovers by itself. Checked 2026-12-16.
 
 **When it happens:** a new Fed chair (`FED_CHAIR` in `world_context.py`). A Gemini or Claude model is retired (`config.py`, `scripts/pilot_config.py`, the Railway variables). The fantasy league gets a new id each season (`SLEEPER_LEAGUE_ID`).
 
-**Accounts to keep in credit or within quota:** Claude's weekly allowance, Gemini's prepaid credit and spend cap, Railway, the bot's Dropbox space (over its quota on 2026-12-15).
+**Accounts to keep in credit or within quota:** Claude's weekly allowance, Gemini's prepaid credit and spend cap, Railway, the bot's Dropbox space. **The bot's Dropbox account is over its quota** (2,313 of 2,048 MB on 2026-12-15). Ingestion was not affected through 2026-12-21: polls succeed and 2,167 and 1,152 notes were registered on 12-15 and 12-20. The bot only reads `/Current`, a folder another account shares with it. Dropbox's help page says an account that stays over its limit is warned by email and then loses its least recently modified files, and a shared folder it does not own is removed from its Dropbox (the folder itself is not deleted). If that happens to `/Current` the polls fail and ops is paged after two in a row. The fix is the owner's: free space in the bot's account or move it to a plan with more.
 
 **Correcting a file that was uploaded wrong:** upload it under a new name. A file at a path the bot already knows is not read again.
 
 **Storage:** the research store grows about 400 MB a month before compression and every job downloads all of it. Look at it when a job's "Checkout pilot-data" step takes over two minutes (8 seconds on 2026-12-15). The worker's disk was 19% full.
 
-**Is it alive?** `https://worker-production-b256.up.railway.app/healthz` answers `{"ok": true}`. GitHub's own check is written for every 30 minutes and really runs every 7 to 21 hours, so an outside monitor has to watch that address.
+**Is it alive?** `https://worker-production-b256.up.railway.app/healthz` answers `{"ok": true}`. GitHub's own check is written for every 30 minutes and really runs every 7 to 21 hours, so an outside monitor has to watch that address. **None does as of 2026-12-21:** Railway's request log for the day before shows only GitHub's runner calling it, four times, up to nine hours apart. The simplest free choice is an UptimeRobot keyword monitor on that address, checking every 5 minutes for `"ok": true` and emailing the owner when it is missing (free plan: 50 monitors, 5-minute interval, email alerts). It also catches a worker that answers with an error. The account is the owner's to create; nothing in this repository changes.
 
 ## The system at rest (2026-12-16)
 
@@ -217,7 +217,7 @@ The end of the stabilization program. From here the intervention policy decides 
 
 | risk | what happens | what to do if it does |
 |---|---|---|
-| Worker down | No page from inside it. GitHub's heartbeat runs every 8 to 14 hours in practice | Add an UptimeRobot check on `/healthz` (owner) |
+| Worker down | No page from inside it. GitHub's heartbeat runs every 8 to 14 hours in practice | An UptimeRobot keyword check on `/healthz` (owner; see "Is it alive?" above) |
 | Claude.ai loses the private repository | No routine pulse; backup pulse at 10:45 ET with an ops page | See "start BLOCKs" above |
 | Claude's weekly allowance runs out | Notes go to Gemini after two hours, the day runs on the backup pulse without the Omnipulse | Nothing; it resets weekly |
 | More than about 600 notes in two hours | The rest go to Gemini, up to 12M tokens a day (about $5) | Nothing |

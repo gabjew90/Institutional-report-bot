@@ -58,16 +58,55 @@ A claim is **verified**, **contradicted**, **unsupported** (its evidence is at
 hand and does not carry it) or **insufficient evidence** (the evidence is
 missing). The last is neither an error nor a pass. Say what was missing.
 
+**No other routine checks.** A further check is added only for an incident,
+and it ends with that incident.
+
+**Verify a change in production** when the event it was built for next
+happens (the next decision day, the next print, the next question of that
+kind), not by a separate run. Write the result on the queue entry or the
+quality-log row it belongs to.
+
+**Search-only retry, through 2027-01-18** (owner, 2026-12-21; the retry was
+left unchanged that day): count the answers whose Route line in the ask logs
+reads `retry: in-voice` or `retry: bare-probe` since the last check (the ask
+logs are on `pulse-data` in the private repository), and for each one say
+whether the posted answer was better, worse or no different from the raw
+model draft above it. Log the counts in the quality-log row. A worse one is
+an incident like any other. Do not remove or narrow the retry because of one:
+reassess its net benefit from the running tally (2026-12-01 to 12-21: 5
+worse, 3 better, 1 wrong both ways, 10 no different, of 19 that replaced the
+draft).
+
 ## The sample (monthly)
 
 ```bash
-railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since <30 days ago> --only asks --sample 30" 2>/dev/null | grep -v "^Using SSH key"
+railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since <30 days ago> --only asks --monthly" 2>/dev/null | grep -v "^Using SSH key"
 ```
 
-Thirty random answers that state a figure. Start with the figures `trace` says
-had no source, and check each claim against its origin, never the answer's own
-footer. Count the answers a reader could act on and be wrong. It is the one
-measure of factual accuracy that does not wait for someone to complain.
+Thirty answers in three groups (owner, 2026-12-21), each answer tagged
+`sample_group`: **15 numeric** (random answers that state a figure), **10
+non-numeric** (random answers with no figure: a date, a cause, a denial, who
+said what) and **5 risk** (drawn from answers a search-only retry replaced,
+answers whose `trace` has an unsourced figure, denial or quote, and answers the
+room read as not landed). Check each claim against its origin, never the
+answer's own footer, and count the answers a reader could act on and be wrong.
+
+Report the three groups apart, each with its size: "numeric 1 of 15". Only
+the two random groups estimate how often the bot is wrong. The risk group is
+picked for trouble, so its error rate says where to look, not how common
+errors are. For the random groups, also count the wrong answers the room
+measure did not flag (no `room_read` verdict of wrong, missed, asked again or
+mocked): that is the measure's miss rate, the false negatives no complaint
+will show.
+
+**Reading the room measure.** Compare a share only within one judge: the
+verdicts through 2026-12-11 are 3.8 Flash's and the later ones Flash-Lite's
+(14.9% of answers flagged from 11-21 to 12-10, 27.7% from 12-11 to 12-20, and
+how much of that gap is the judge is not known). Keep apart the answers the asker or the room
+corrected in their own words (a reply saying it was wrong, the question asked
+again) and the verdicts alone, which include false alarms. Give the number of
+answers and the actual incidents beside every share: one bad week of 40
+answers moves it by several points and is not a trend.
 
 ## How often
 
@@ -79,6 +118,8 @@ failures within 28 days. A wider audit only when the owner asks.
 ## What is written down
 
 In the private repository, branch `pulse-data`, never here: the mark on each
-queue entry, and one row in `ask-qc/quality-log.md` (errors in the sample,
-missed posts, consequential incidents, fixes shipped). Then the date in the
+queue entry, and one row in `ask-qc/quality-log.md` (errors in the sample by
+group, missed posts, consequential incidents, fixes shipped). Every handled
+queue entry gets a mark, `[fixed <commit>]`, `[logged]` or `[false alarm]`,
+with one line on why; an entry investigated and left as it is gets `[logged]`. Then the date in the
 auto-memory file `project_quality_audit_state.md`.
