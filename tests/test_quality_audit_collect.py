@@ -86,3 +86,65 @@ def test_an_answer_carries_its_trace_line_and_an_unreadable_queue_says_so(monkey
     assert e["trace"] == "id 1 · figures 2 of 3 sourced"
     monkeypatch.setattr(client, "get_file_text", lambda p: (_ for _ in ()).throw(RuntimeError("no token")))
     assert "not read" in Q.collect_grader()
+
+
+def test_the_monthly_sample_has_three_groups_reported_apart():
+    """Owner, 2026-12-21: 15 answers with a figure, 10 without, 5 at risk."""
+    from scripts import quality_audit_collect as Q
+    asks = []
+    for i in range(40):
+        asks.append({"ts": f"2026-12-01 10:{i:02d}:00", "route": "", "trace": "",
+                     "answer": f"→ **AMC** at **$3.{i:02d}**, down **11.6%**\n\nData: Yahoo"})
+        asks.append({"ts": f"2026-12-01 11:{i:02d}:00", "route": "", "trace": "",
+                     "answer": "→ Seven trading days after the cap ended on December 9.\n\nData: Google search"})
+    asks.append({"ts": "2026-12-01 12:00:00", "route": "retry: in-voice:grounded · 13.5s", "trace": "",
+                 "answer": "→ A short report hit the wire today."})
+    asks.append({"ts": "2026-12-01 12:01:00", "route": "", "trace": "figures 1 of 2 sourced · denials 0 of 0 sourced",
+                 "answer": "→ Up 4%."})
+    asks.append({"ts": "2026-12-01 12:02:00", "route": "", "trace": "", "room_read": {"verdict": "wrong"},
+                 "answer": "→ No news today."})
+    one = Q.monthly_sample(asks, "2026-12-01")
+    groups = [a["sample_group"] for a in one]
+    assert groups.count("numeric") == 15 and groups.count("non-numeric") == 10
+    assert groups.count("risk") <= 3       # only three answers at risk: no top-up
+    assert len({a["ts"] for a in one}) == len(one)
+    assert all(Q.has_figure(a["answer"]) for a in one if a["sample_group"] == "numeric")
+    assert not any(Q.has_figure(a["answer"]) for a in one if a["sample_group"] == "non-numeric")
+    assert one == Q.monthly_sample(asks, "2026-12-01")
+
+
+def test_a_date_and_the_footer_are_not_figures():
+    from scripts import quality_audit_collect as Q
+    assert not Q.has_figure("→ The cap ended on December 9, 2026.\n\nData: Google search · 2 sources")
+    assert Q.has_figure("→ Bought **$19 billion** of stock.")
+
+
+def test_the_random_groups_are_drawn_before_the_risk_group():
+    """Owner, 2026-12-21: drawing the risk group first took answers at risk out
+    of the random groups. With every answer at risk, the random groups must
+    still be full, and the risk group takes only what is left."""
+    from scripts import quality_audit_collect as Q
+    asks = [{"ts": f"2026-12-01 10:{i:02d}:00", "route": "retry: in-voice:grounded", "trace": "",
+             "answer": f"→ Up **{i}.5%** today."} for i in range(20)]
+    asks += [{"ts": f"2026-12-01 11:{i:02d}:00", "route": "retry: in-voice:grounded", "trace": "",
+              "answer": "→ No news was reported."} for i in range(12)]
+    one = Q.monthly_sample(asks, "seed")
+    groups = [a["sample_group"] for a in one]
+    assert groups.count("numeric") == 15 and groups.count("non-numeric") == 10
+    assert groups.count("risk") == 5 and len({a["ts"] for a in one}) == 30
+    # five numeric answers and two non-numeric were left: the risk group comes from them
+    left = {a["ts"] for a in asks} - {a["ts"] for a in one if a["sample_group"] != "risk"}
+    assert {a["ts"] for a in one if a["sample_group"] == "risk"} <= left
+
+
+def test_an_unread_answer_is_coverage_not_a_miss():
+    from scripts import quality_audit_collect as Q
+    base = {"route": "", "trace": "", "answer": "→ Up **4%**."}
+    rows = [dict(base, ts="1", room_read=None),
+            dict(base, ts="2", room_read={"verdict": "no_signal"}),
+            dict(base, ts="3", room_read={"verdict": "landed"}),
+            dict(base, ts="4", room_read={"verdict": "wrong"})]
+    assert [Q.room_status(a) for a in rows] == ["not_evaluated", "no_reaction", "not_flagged", "flagged"]
+    one = Q.monthly_sample(rows, "s", numeric=4, plain=0, risk=0)
+    assert Q.sample_summary(one) == {"numeric": {"answers": 4, "not_evaluated": 1, "no_reaction": 1,
+                                                 "not_flagged": 1, "flagged": 1}}
