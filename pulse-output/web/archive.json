@@ -1,7 +1,26 @@
 {
-  "updated_at": "2026-12-18T14:13:46.323931Z",
+  "updated_at": "2026-12-21T14:15:52.910451Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-21T14-04-15Z",
+      "filename": "2026-12-21T14-04-15Z.md",
+      "title": "A squeeze, not a bottom",
+      "date_utc": "2026-12-21",
+      "pdf_count": 564,
+      "themes": [
+        "The buying that had to happen",
+        "Micron cleared the quarter, not the bar",
+        "Bitcoin's sellers have already sold",
+        "The war premium came back",
+        "Four central banks moved and none blinked",
+        "What the drawdown is actually pricing"
+      ],
+      "archive_sha": "6fd7397dac870660517083e95b3824f801cbf75c",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-21T14-04-15Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-21T14-04-15Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-18T14-04-16Z",
       "filename": "2026-12-18T14-04-16Z.md",
@@ -530,14 +549,6 @@
       "target_channels": "",
       "archive_sha": "5ea8ea8750b31d82c4d18aca76c71040801a0577",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-28T14-11-39Z.html"
-    },
-    {
-      "ts": "2026-09-25T14-10-17Z",
-      "filename": "2026-09-25T14-10-17Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-25T14-10-17Z.md",
-      "target_channels": "",
-      "archive_sha": "9b4612921c78d16c7bb28a3f7a3503571c906e8d",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-25T14-10-17Z.html"
     }
   ]
 }
