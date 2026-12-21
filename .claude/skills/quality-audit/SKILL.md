@@ -84,20 +84,25 @@ railway ssh "/opt/venv/bin/python scripts/quality_audit_collect.py --since <30 d
 ```
 
 Thirty answers in three groups (owner, 2026-12-21), each answer tagged
-`sample_group`: **15 numeric** (random answers that state a figure), **10
+`sample_group`: **15 numeric** (random answers that state a figure) and **10
 non-numeric** (random answers with no figure: a date, a cause, a denial, who
-said what) and **5 risk** (drawn from answers a search-only retry replaced,
-answers whose `trace` has an unsourced figure, denial or quote, and answers the
-room read as not landed). Check each claim against its origin, never the
+said what), drawn first from every answer, then **5 risk** from the answers
+left (a search-only retry replaced the draft, `trace` has an unsourced figure,
+denial or quote, or the room read it as not landed). Drawing the random groups
+first keeps answers at risk in them at their true share. Check each claim against its origin, never the
 answer's own footer, and count the answers a reader could act on and be wrong.
 
 Report the three groups apart, each with its size: "numeric 1 of 15". Only
 the two random groups estimate how often the bot is wrong. The risk group is
 picked for trouble, so its error rate says where to look, not how common
-errors are. For the random groups, also count the wrong answers the room
-measure did not flag (no `room_read` verdict of wrong, missed, asked again or
-mocked): that is the measure's miss rate, the false negatives no complaint
-will show.
+errors are.
+
+For the random groups, report the room measure two ways. **Coverage** is
+`sample_summary` in the output: how many answers were read at all
+(`room_status` other than `not_evaluated`). **False negatives** are the wrong
+answers that were read and not flagged (`no_reaction` or `not_flagged`). A
+wrong answer the measure never read is a coverage gap, not a false negative,
+and is counted apart.
 
 **Reading the room measure.** Compare a share only within one judge: the
 verdicts through 2026-12-11 are 3.8 Flash's and the later ones Flash-Lite's

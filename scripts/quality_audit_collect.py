@@ -22,9 +22,11 @@ audit needs since a given UTC time:
 
 Each ask carries `trace`, the line that says which of its figures, denials and
 quotes had no source in the turn. `--monthly` keeps the monthly accuracy
-sample: 15 answers with a figure, 10 without one and 5 at risk (a search-only
-retry, an unsourced item in the trace, or a reaction the room read as not
-landed), each tagged `sample_group`. `--sample N` still keeps N answers with a
+sample: 15 answers with a figure and 10 without one, drawn first, then 5 at
+risk from the rest (a search-only retry, an unsourced item in the trace, or a
+reaction the room read as not landed), each tagged `sample_group` and
+`room_status`, with `sample_summary` counting the room measure's coverage per
+group. `--sample N` still keeps N answers with a
 figure in them.
 
 Nothing is written. The database is
@@ -293,11 +295,29 @@ def risky(a: dict) -> bool:
     return ((a.get("room_read") or {}).get("verdict") or "") in _NOT_LANDED
 
 
+def room_status(a: dict) -> str:
+    """How the room measure saw the answer. `not_evaluated`: no reading is
+    stored, so it cannot have missed anything. `no_reaction`: read, and nobody
+    reacted to it. `flagged`: read as not landed. `not_flagged`: read, with a
+    reaction, and not flagged. A wrong answer counts as the measure's false
+    negative only when it was read (the last two of these, or no_reaction)."""
+    r = a.get("room_read")
+    if not r:
+        return "not_evaluated"
+    v = r.get("verdict") or ""
+    if v in _NOT_LANDED:
+        return "flagged"
+    return "no_reaction" if v == "no_signal" else "not_flagged"
+
+
 def monthly_sample(asks: list[dict], seed: str, numeric: int = 15, plain: int = 10,
                    risk: int = 5) -> list[dict]:
     """The three groups, each at random and the same for the same seed, no
-    answer in two. Each answer carries `sample_group`. A group short of
-    answers takes what there is and the others are not topped up."""
+    answer in two. The two random groups are drawn first, from every answer,
+    so answers at risk keep their share of them; the risk group is drawn from
+    what is left (owner, 2026-12-21). Each answer carries `sample_group` and
+    `room_status`. A group short of answers takes what there is and the others
+    are not topped up."""
     rnd = random.Random(seed)
     picked: list[dict] = []
     used: set = set()
@@ -308,11 +328,26 @@ def monthly_sample(asks: list[dict], seed: str, numeric: int = 15, plain: int = 
             used.add(a["ts"])
             picked.append(dict(a, sample_group=group))
 
-    take([a for a in asks if risky(a)], risk, "risk")
     take([a for a in asks if has_figure(a["answer"])], numeric, "numeric")
     take([a for a in asks if body(a["answer"]).strip() and not has_figure(a["answer"])],
          plain, "non-numeric")
+    take([a for a in asks if risky(a)], risk, "risk")
+    for a in picked:
+        a["room_status"] = room_status(a)
     return sorted(picked, key=lambda a: (a["sample_group"], a["ts"]))
+
+
+def sample_summary(picked: list[dict]) -> dict:
+    """Per group: how many answers, and how many the room measure read
+    (coverage), apart from what it flagged. False negatives need a person's
+    check of each answer and are counted in the report, not here."""
+    out: dict = {}
+    for a in picked:
+        g = out.setdefault(a["sample_group"], {"answers": 0, "not_evaluated": 0, "no_reaction": 0,
+                                                "not_flagged": 0, "flagged": 0})
+        g["answers"] += 1
+        g[a["room_status"]] += 1
+    return out
 
 
 def main() -> int:
@@ -334,6 +369,7 @@ def main() -> int:
         enrich_asks(asks)
         if a.monthly:
             asks = monthly_sample(asks, a.since)
+            bundle["sample_summary"] = sample_summary(asks)
         bundle["asks"] = asks
     if "profiles" in want:
         bundle["profiles"] = collect_profiles(since)
