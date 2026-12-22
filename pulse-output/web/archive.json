@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-21T14:15:52.910451Z",
+  "updated_at": "2026-12-22T14:11:51.805897Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-22T14-04-14Z",
+      "filename": "2026-12-22T14-04-14Z.md",
+      "title": "Chip curbs, PCE tomorrow",
+      "date_utc": "2026-12-22",
+      "pdf_count": 564,
+      "themes": [],
+      "archive_sha": "cce71c9a1d2c229fd5982ddafb91e27ae6583384",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-22T14-04-14Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-22T14-04-14Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-21T14-04-15Z",
       "filename": "2026-12-21T14-04-15Z.md",
@@ -541,14 +553,6 @@
       "target_channels": "",
       "archive_sha": "b0e50b51372919f7e61846db5f5f98034ef6db57",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-29T15-09-35Z.html"
-    },
-    {
-      "ts": "2026-09-28T14-11-39Z",
-      "filename": "2026-09-28T14-11-39Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-28T14-11-39Z.md",
-      "target_channels": "",
-      "archive_sha": "5ea8ea8750b31d82c4d18aca76c71040801a0577",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-28T14-11-39Z.html"
     }
   ]
 }
