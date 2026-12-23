@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-22T14:11:51.805897Z",
+  "updated_at": "2026-12-23T14:20:52.522396Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-23T14-14-18Z",
+      "filename": "2026-12-23T14-14-18Z.md",
+      "title": "The dots nobody believes",
+      "date_utc": "2026-12-23",
+      "pdf_count": 29,
+      "themes": [
+        "The argument the curve will settle",
+        "Micron's bar moved, and so did the reason",
+        "Somebody finally turned bullish",
+        "Next year's AI borrowing already has a number",
+        "The share count is the other problem"
+      ],
+      "archive_sha": "ee6d4a637c298449a4dccf6c15eb252cede682f8",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-23T14-14-18Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-23T14-14-18Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-22T14-04-14Z",
       "filename": "2026-12-22T14-04-14Z.md",
@@ -545,14 +563,6 @@
       "target_channels": "",
       "archive_sha": "bddbc254761560af1cffdc2b6a0b322485b21f52",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-30T14-30-55Z.html"
-    },
-    {
-      "ts": "2026-09-29T15-09-35Z",
-      "filename": "2026-09-29T15-09-35Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-29T15-09-35Z.md",
-      "target_channels": "",
-      "archive_sha": "b0e50b51372919f7e61846db5f5f98034ef6db57",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-29T15-09-35Z.html"
     }
   ]
 }
