@@ -85,8 +85,8 @@ _MEDIUM_RELEASES = {
 # 0.3%), an obvious wrong-number mismatch (caught live 2026-06-13).
 # Headline YoY uses the NSA index (the official BLS 12-month figure
 # desks quote); m/m uses the SA index (BLS headline m/m is seasonally
-# adjusted). Quarterly GDP gets a wider staleness window since its
-# print-to-period gap is a full quarter.
+# adjusted). Quarterly GDP is checked by quarter (`reference_quarter`),
+# not by days, since its print-to-period gap runs past five months.
 _STALE_DAYS_MONTHLY = 75
 _STALE_DAYS_QUARTERLY = 160
 
@@ -128,6 +128,8 @@ def _resolve_actual_series(event_name: str):
         series = "RSFSXMV" if core else "RSAFS"  # ex-autos for "core"
         return (series, tf or "mom_pct", "%", _STALE_DAYS_MONTHLY)
     if "gdp" in name or "gross domestic product" in name:
+        if "price" in name or "deflator" in name:
+            return None  # the GDP price index is not real GDP growth
         # Real GDP, QoQ annualized %, already a level
         return ("A191RL1Q225SBEA", "level", "%", _STALE_DAYS_QUARTERLY)
     return None
@@ -415,6 +417,16 @@ def reference_period(row_time_iso: str) -> str:
     return month_shift(row_time_iso[:7], -1)
 
 
+def reference_quarter(row_time_iso: str) -> str:
+    """The quarter a GDP release on `row_time_iso` reports on, as FRED
+    dates it (the quarter's first month): the calendar quarter before
+    the release's. The third estimate of Q3 on 2026-12-23 reports
+    '2026-07'; the advance estimate of Q4 on 2027-01-28 reports '2026-10'."""
+    y, m = int(row_time_iso[:4]), int(row_time_iso[5:7])
+    start = f"{y:04d}-{(m - 1) // 3 * 3 + 1:02d}"
+    return month_shift(start, -3)
+
+
 def enrich_rows_with_fred_actuals(rows: list[dict], patient: bool = False) -> list[dict]:
     """Fill `actual` on past US rows that have none (mutates + returns).
 
@@ -429,8 +441,9 @@ def enrich_rows_with_fred_actuals(rows: list[dict], patient: bool = False) -> li
     the row date. The old rule was "within 75 days", and one minute
     after the August CPI print, before FRED had posted August, it
     attached July's figures to the August row; /ask then reported
-    July's +0.07% headline as the print (BLS: +0.4%). Quarterly series
-    keep the wide window. An honest gap beats a wrong fill.
+    July's +0.07% headline as the print (BLS: +0.4%). A quarterly
+    series must be the quarter before the release's (2026-12-23, see
+    `reference_quarter`). An honest gap beats a wrong fill.
 
     `patient` (the pulse's context, 2026-12-17): a released row whose
     series could not be fetched (a timeout, or skipped after one) gets
@@ -489,9 +502,20 @@ def _fill_row(row: dict, resolved: tuple) -> bool:
     if value is None or not period:
         return False
     try:
+        if max_stale == _STALE_DAYS_QUARTERLY:
+            # Every GDP estimate (advance, second, third) reports the
+            # quarter before the one it is released in. A day window
+            # cannot express that: the third estimate lands about 176
+            # days after its quarter's first day, past the 160-day
+            # limit that stood here until 2026-12-23, so final GDP never
+            # filled (Q3 2026, released Dec 23, dated Jul 1).
+            if period != reference_quarter(t):
+                log.info(f"FRED actual for {row.get('event')!r} on {t[:10]} skipped: "
+                         f"latest observation is {period}, release reports {reference_quarter(t)}")
+                return False
         row_d = datetime.strptime(t[:10], "%Y-%m-%d")
         per_d = datetime.strptime(period + "-01", "%Y-%m-%d")
-        if abs((row_d - per_d).days) > max_stale:
+        if max_stale != _STALE_DAYS_QUARTERLY and abs((row_d - per_d).days) > max_stale:
             return False  # series stale vs event — don't mislabel
         if max_stale == _STALE_DAYS_MONTHLY and period != reference_period(t):
             log.info(f"FRED actual for {row.get('event')!r} on {t[:10]} skipped: "
