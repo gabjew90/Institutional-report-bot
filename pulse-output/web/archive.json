@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-23T14:20:52.522396Z",
+  "updated_at": "2026-12-24T14:10:04.431516Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-24T14-04-18Z",
+      "filename": "2026-12-24T14-04-18Z.md",
+      "title": "Next year rides on chips",
+      "date_utc": "2026-12-24",
+      "pdf_count": 325,
+      "themes": [
+        "The index targets are a bet on chip profits",
+        "The chips arrive before the sockets",
+        "Washington's tool list now reaches the old fabs",
+        "Google's training lead is partly rented",
+        "The bill market's year has two halves"
+      ],
+      "archive_sha": "1d608dbcdcc1c294400316e080463a44a13d7e2d",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-24T14-04-18Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-24T14-04-18Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-23T14-14-18Z",
       "filename": "2026-12-23T14-14-18Z.md",
@@ -555,14 +573,6 @@
       "target_channels": "",
       "archive_sha": "a2a6d5cf8a2f8884670ce981302c0dcd47b89623",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-01T16-54-43Z.html"
-    },
-    {
-      "ts": "2026-09-30T14-30-55Z",
-      "filename": "2026-09-30T14-30-55Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-09-30T14-30-55Z.md",
-      "target_channels": "",
-      "archive_sha": "bddbc254761560af1cffdc2b6a0b322485b21f52",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-09-30T14-30-55Z.html"
     }
   ]
 }
