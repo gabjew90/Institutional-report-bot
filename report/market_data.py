@@ -720,9 +720,65 @@ def _fetch_traditional_markets() -> dict:
     for ticker in _FINNHUB_TICKERS:
         data = _fetch_finnhub_quote(ticker)
         if data:
+            mark_distribution(ticker, data)
             out[ticker] = data
         time.sleep(0.15)  # Finnhub free tier = 60 calls/min; 0.15s is conservative
     return out
+
+
+# ---- a fund's move on its ex-dividend day -----------------------------------
+# A fund's price drops by its distribution on the ex-dividend date, and the
+# feed's previous close is not adjusted for it. On 2026-12-22 the pulse said
+# $UUP "fell 2.62% Monday": 12-21 was its ex-dividend date ($0.7132, its
+# yearly distribution), and counting the payout the fund was down about 0.3%.
+# Every fund the snapshot quotes is checked against Yahoo's dividend record
+# for the day of its last trade.
+
+_DIV_CACHE: dict = {}  # symbol -> (fetched_at, {date_iso: amount})
+_DIV_CACHE_TTL_S = 6 * 3600
+
+
+def recent_distributions(symbol: str) -> dict[str, float]:
+    """{ex-date: amount per share} over the last month, from Yahoo. Empty on
+    any failure: no figure is better than a guessed one."""
+    import time
+    hit = _DIV_CACHE.get(symbol)
+    if hit and time.monotonic() - hit[0] < _DIV_CACHE_TTL_S:
+        return hit[1]
+    found: dict[str, float] = {}
+    try:
+        import yfinance as yf
+        hist = yf.Ticker(symbol).history(period="1mo", auto_adjust=False, actions=True)
+        if hist is not None and "Dividends" in getattr(hist, "columns", []):
+            for idx, amount in hist["Dividends"].items():
+                if amount and float(amount) > 0:
+                    found[str(idx)[:10]] = float(amount)
+    except Exception as e:
+        log.warning(f"dividend lookup failed for {symbol}: {e}")
+        return {}
+    _DIV_CACHE[symbol] = (time.monotonic(), found)
+    return found
+
+
+def mark_distribution(symbol: str, q: dict) -> None:
+    """When the quote's last trade is on the fund's ex-dividend date, put the
+    distribution on the quote and the move with the payout counted back."""
+    from datetime import timezone
+    from zoneinfo import ZoneInfo
+    try:
+        price, prev = float(q["price"]), float(q["prev_close"])
+        day = datetime.fromtimestamp(int(q["as_of"]), timezone.utc).astimezone(
+            ZoneInfo("America/New_York")).date().isoformat()
+    except (KeyError, TypeError, ValueError, OverflowError, OSError):
+        return
+    if not prev:
+        return
+    amount = recent_distributions(symbol).get(day)
+    if not amount:
+        return
+    q["distribution"] = round(amount, 4)
+    q["ex_dividend_date"] = day
+    q["change_with_distribution_pct"] = round((price + amount - prev) / prev * 100.0, 2)
 
 
 def _session_label(now_et: datetime) -> tuple[str, str]:
@@ -909,7 +965,13 @@ def fetch_market_snapshot() -> str:
             if price is None:
                 continue
             pct_str = f"{pct:+.2f}%" if pct is not None else "n/a"
-            lines.append(f"  ${ticker}: ${price:,.2f} ({pct_str} {pct_label})")
+            line = f"  ${ticker}: ${price:,.2f} ({pct_str} {pct_label})"
+            if data.get("distribution"):
+                line += (f" EX-DIVIDEND that session: the price fell by its ${data['distribution']:,.4f} "
+                         f"distribution, so counting the payout the move was "
+                         f"{data['change_with_distribution_pct']:+.2f}%. Report that figure, "
+                         f"not the price change, as the fund's move.")
+            lines.append(line)
         lines.append("")
 
     if yields:
