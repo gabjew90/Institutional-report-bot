@@ -97,7 +97,43 @@ def test_the_0831_scenario_attaches_nothing_when_fred_lags_the_release():
     assert out[1]["actual"] == 0.32
 
 
-def test_quarterly_gdp_keeps_the_wide_window():
+def _gdp_fill(time, pairs, now):
+    rows = [{"event": "Final GDP q/q", "country": "US", "time": time,
+             "actual": None, "unit": "%", "source": "forexfactory"}]
+    a, b = _with(pairs)
+    with a, b, patch("report.fred_data.datetime") as dt:
+        from datetime import datetime as real_dt
+        dt.utcnow.return_value = real_dt(*now)
+        dt.strptime = real_dt.strptime
+        return F.enrich_rows_with_fred_actuals(rows)[0]
+
+
+def test_reference_quarter():
+    assert F.reference_quarter("2026-12-23T13:30:00") == "2026-07"
+    assert F.reference_quarter("2026-10-29T12:30:00") == "2026-07"
+    assert F.reference_quarter("2027-01-28T13:30:00") == "2026-10"
+    assert F.reference_quarter("2026-06-25T12:30:00") == "2026-01"
+
+
+def test_final_gdp_estimate_fills_176_days_after_its_quarter_starts():
+    # 2026-12-23: final Q3 GDP (dated Jul 1, 175 days earlier) was refused
+    # by the old 160-day window and never filled.
+    row = _gdp_fill("2026-12-23T13:30:00", [("2026-07", 4.4), ("2026-04", 3.8)], (2026, 12, 23, 14, 0))
+    assert row["actual"] == 4.4 and row["actual_period"] == "2026-07"
+
+
+def test_gdp_price_index_row_gets_no_real_gdp_figure():
+    assert F._resolve_actual_series("Final GDP Price Index q/q") is None
+    assert F._resolve_actual_series("Final GDP q/q")[0] == "A191RL1Q225SBEA"
+
+
+def test_gdp_release_never_takes_the_previous_quarter():
+    # Advance Q4 estimate before FRED posts Q4: Q3's figure is not that print.
+    row = _gdp_fill("2027-01-28T13:30:00", [("2026-07", 4.4), ("2026-04", 3.8)], (2027, 1, 28, 13, 31))
+    assert row["actual"] is None
+
+
+def test_second_gdp_estimate_fills():
     rows = [{"event": "GDP q/q", "country": "US", "time": "2026-08-28T12:30:00",
              "actual": None, "unit": "%", "source": "forexfactory"}]
     a, b = _with([("2026-04", 3.0), ("2026-01", 2.1)])
