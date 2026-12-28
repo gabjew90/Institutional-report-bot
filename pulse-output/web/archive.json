@@ -1,7 +1,24 @@
 {
-  "updated_at": "2026-12-24T14:10:04.431516Z",
+  "updated_at": "2026-12-28T14:10:04.239665Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-28T14-04-15Z",
+      "filename": "2026-12-28T14-04-15Z.md",
+      "title": "Sixteen Cents Above The Trigger",
+      "date_utc": "2026-12-28",
+      "pdf_count": 187,
+      "themes": [
+        "The index closed on the trigger",
+        "A quarter of the world's growth, halving",
+        "January needs a buyer",
+        "Two reads of one chart"
+      ],
+      "archive_sha": "8766292e793d69434697bb21bd92029db71140e9",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-28T14-04-15Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-28T14-04-15Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-24T14-04-18Z",
       "filename": "2026-12-24T14-04-18Z.md",
@@ -565,14 +582,6 @@
       "target_channels": "",
       "archive_sha": "7d1da536a881745b099f5f4738425aaffec32e80",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-02T14-07-53Z.html"
-    },
-    {
-      "ts": "2026-10-01T16-54-43Z",
-      "filename": "2026-10-01T16-54-43Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-10-01T16-54-43Z.md",
-      "target_channels": "",
-      "archive_sha": "a2a6d5cf8a2f8884670ce981302c0dcd47b89623",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-01T16-54-43Z.html"
     }
   ]
 }
