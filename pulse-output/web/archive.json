@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-28T14:10:04.239665Z",
+  "updated_at": "2026-12-29T14:16:11.422451Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-29T14-04-22Z",
+      "filename": "2026-12-29T14-04-22Z.md",
+      "title": "AI funding window narrows",
+      "date_utc": "2026-12-29",
+      "pdf_count": 73,
+      "themes": [
+        "The AI buildout now depends on lenders, and lenders are charging more",
+        "The power grid ran out of sellers, and existing plants set the price",
+        "Three Fed paths for 2027, and the first test is two weeks out",
+        "The rotation out of AI: what professionals own if not chips",
+        "Memory chip prices: spot is falling while contracts hold"
+      ],
+      "archive_sha": "cb3c12ed8e2d7dd62153c65573dc0fd2db55094e",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-29T14-04-22Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-29T14-04-22Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-28T14-04-15Z",
       "filename": "2026-12-28T14-04-15Z.md",
@@ -574,14 +592,6 @@
       "target_channels": "",
       "archive_sha": "c7f63f9c45e8711323df7afd796a491c8b710f2b",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-05T14-07-40Z.html"
-    },
-    {
-      "ts": "2026-10-02T14-07-53Z",
-      "filename": "2026-10-02T14-07-53Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-10-02T14-07-53Z.md",
-      "target_channels": "",
-      "archive_sha": "7d1da536a881745b099f5f4738425aaffec32e80",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-02T14-07-53Z.html"
     }
   ]
 }
