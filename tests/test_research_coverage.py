@@ -27,6 +27,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(gh, "put_file", lambda p, b, m, ref=None: files.__setitem__(p, b))
     monkeypatch.setattr(RC, "_last_published", None)
     monkeypatch.setattr(RC, "_released", lambda today: [])
+    monkeypatch.setattr(RC, "_closes", lambda today: ["S&P 500: Tue Dec 15 7,200.00"])
     yield files
     db.reset_connections()
 
@@ -153,3 +154,37 @@ def test_a_pulse_discord_already_has_is_not_posted_twice():
     assert not asyncio.run(_already_posted(bot, _channel([([x], 9) for x in e]), e)), "someone else's message"
     assert not asyncio.run(_already_posted(bot, _channel([]), e))
     assert not asyncio.run(_already_posted(bot, NS(id=5), e)), "no history to read: post as before"
+
+
+def test_the_editor_is_given_the_last_closes_and_the_day_in_progress_is_not_one(monkeypatch):
+    """2026-12-28: an edition was built on the S&P close of a week before."""
+    from report import market_data
+    calls = []
+
+    def bars(symbol, start, adjust=True):
+        calls.append(symbol)
+        return [{"date": d, "close": c} for d, c in (("2026-12-21", 7349.16), ("2026-12-24", latest), ("2026-12-28", 7000.0))
+                if c]
+    monkeypatch.setattr(market_data, "fetch_price_history", bars)
+    monkeypatch.setattr(RC, "_closes_cache", None)
+    latest = None                       # the newest close is not in the feed yet: read again next time
+    assert RC._closes(date(2026, 12, 28))[0] == "S&P 500: Mon Dec 21 7,349.16"
+    latest = 7430.93
+    got = RC._closes(date(2026, 12, 28))
+    assert got[0] == "S&P 500: Mon Dec 21 7,349.16, Thu Dec 24 7,430.93" and got[3].endswith("%")
+    n = len(calls)
+    assert RC._closes(date(2026, 12, 28)) == got and len(calls) == n
+    from scripts.pilot_evidence import context_block
+    assert "LATEST CLOSES" in context_block({"closes": got}) and "LATEST CLOSES" not in context_block({})
+
+
+def test_a_failed_price_feed_never_stops_the_record(monkeypatch):
+    from report import market_data
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda *a, **k: 1 / 0)
+    monkeypatch.setattr(RC, "_closes_cache", None)
+    assert RC._closes(date(2026, 12, 28)) == []
+
+
+def test_the_closes_reach_the_file_the_editor_reads(world):
+    RC.reconcile(date(2026, 12, 16))
+    assert json.loads(world["pilot/coverage/published.json"])["closes"] == ["S&P 500: Tue Dec 15 7,200.00"]

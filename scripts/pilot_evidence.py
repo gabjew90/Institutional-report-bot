@@ -421,6 +421,9 @@ def context_block(pub: dict) -> str:
     if pub.get("released"):
         lines += ["## ALREADY RELEASED (a forecast for one of these is history: never present it as open)", ""]
         lines += [f"- {x}" for x in pub["released"]] + [""]
+    if pub.get("closes"):
+        lines += ["## LATEST CLOSES (to test an older level against: never cite or print them)", ""]
+        lines += [f"- {x}" for x in pub["closes"]] + [""]
     for r in pub.get("recent") or []:
         lines += [f"## ALREADY PUBLISHED on {r['date']} (not evidence: never cite it)", "", r["text"].strip(), ""]
     return "\n".join(lines) + ("\n" if lines else "")
