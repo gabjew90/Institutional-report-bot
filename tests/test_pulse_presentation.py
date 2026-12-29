@@ -98,3 +98,11 @@ def test_a_reason_is_not_cut_at_an_abbreviation():
     long = "The U.S. market is growing and " + "memory demand is strong " * 10
     assert _clip_rationale(long).startswith("The U.S. market is growing") and _clip_rationale(long).endswith("…")
     assert _clip_rationale("Margins rose 5%. " + "x " * 120) .startswith("Margins rose 5%.")
+
+
+def test_board_reason_is_plain_english_or_absent():
+    from report.pulse_sections import _plain_reason
+    assert _plain_reason("Self-help is priced in and demand is weak. 2027 EPS of $6.25 is low.") == "Self-help is priced in and demand is weak."
+    assert _plain_reason("SOTP shows 37% upside. Production is flat.") == ""
+    assert _plain_reason("Growth (~4pts upside to 2027E) not in consensus.") == ""
+    assert _plain_reason("") == ""

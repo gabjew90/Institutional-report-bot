@@ -376,6 +376,21 @@ def _clip_rationale(s: str, limit: int = 200) -> str:
     return (cut or s[:limit]) + "…"
 
 
+# desk shorthand a reader of the board cannot be expected to know: "SOTP",
+# "CY28E", "~400bps", "3Q27"
+_SHORTHAND_RE = re.compile(r"~|\b(?!(?:AI|US|FDA|CEO|COVID|ETF)\b)[A-Z]{2,}\b|[A-Z]\d|\d[A-Z]")
+
+
+def _plain_reason(s: str) -> str:
+    """The desk's first sentence when it reads as plain English, else
+    nothing: the reason is extraction output written for the database, and
+    the call stands without it (2026-12-29)."""
+    first = re.split(r"(?<=[a-z0-9%)])(?<!\bInc)(?<!\bCorp)(?<!\bvs)[.!?]\s+(?=[A-Z$\d])", _clean_inline(s))[0].rstrip()
+    if not first or _SHORTHAND_RE.search(first):
+        return ""
+    return _clip_rationale(first if first[-1] in ".!?" else first + ".")
+
+
 def _is_foreign_pt(pt: str) -> bool:
     return bool(_FOREIGN_PT_RE.search(pt or ""))
 
@@ -619,7 +634,7 @@ def _call_line(c: dict) -> str:
                       "downgrade": ("downgraded", "to")}[action]
         said = f"{verb} {name}" + (f" {link} {rating}" if rating else "") + on
         said += f", with a price target of {pt}" if pt else ""
-    why = _clip_rationale(c.get("rationale") or "")
+    why = _plain_reason(c.get("rationale") or "")
     return f"- **{_clean_inline(c.get('source') or '?')}** {said}." + (f" {why}" if why else "")
 
 

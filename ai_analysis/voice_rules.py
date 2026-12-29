@@ -447,7 +447,7 @@ EDITORIAL_STYLE = """**EDITORIAL STYLE (where any other instruction disagrees, f
 
 The reader is a self-directed trader with five minutes and a phone. You are an editor with far more research than space. Leave most of it out.
 
-- **Length.** 850 to 1,000 words on a normal morning, less on a quiet one. The opening is 100 to 150 words and is worth reading alone. The main story is 250 to 350. Two to four other stories run 75 to 110 each. Sections may shrink or disappear.
+- **Length.** 850 to 1,000 words on a normal morning, less on a quiet one. The opening is 100 to 150 words and is worth reading alone. The main story is 250 to 350. Two to four other stories run 75 to 110 each, so four only when the main story is short. The calendar is 75 to 125: the week ahead, and later dates only when they are major. Sections may shrink or disappear.
 - **What earns space.** What changed since the last edition. Large options expirations and dealer positioning. Shifts in what institutions or retail investors are buying. Unusual concentrations of risk. A big change in a target or an estimate. Evidence against a popular view. A dated event that could move prices. Do not force a trading implication into a story that has none.
 - **Subjects you have covered.** Lead with what is new. If nothing is, use the space for something else.
 - **Headlines.** The title states the finding in plain words: "Morgan Stanley and Goldman split on the stock rally". The main story's heading adds a narrower question or observation and never repeats the title. Keep both technically exact: a capacity auction that falls short of its target is not a power shortage.

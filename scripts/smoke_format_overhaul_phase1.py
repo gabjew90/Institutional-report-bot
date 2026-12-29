@@ -257,9 +257,9 @@ def test_hc_calls_subsection():
     long_hc = [{"source": "Goldman Sachs", "ticker": "MU", "rating": "Buy", "action": "upgrade",
                 "pt": "",
                 "rationale": "smashed expectations, raised the outlook, and "
-                "disclosed $100bn of contracted HBM revenue through 2027"}]
+                "disclosed $100bn of contracted memory revenue through 2027"}]
     lb = render_trade_board([], "2026-06-25", None, long_hc)
-    assert "contracted HBM revenue through 2027" in lb, (
+    assert "contracted memory revenue through 2027" in lb, (
         f"full HC rationale must render, not truncate mid-thought: {lb}"
     )
     assert "…" not in lb, "a sub-170-char rationale must not get an ellipsis"

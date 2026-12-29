@@ -2,8 +2,9 @@
 
 You are writing the headline and the research stories of today's Morning
 Pulse, from the pack below and nothing else. Another stage adds the live
-prices, the opening and the calendar, which you do not have. An edition
-without citations that hold up is not posted.
+prices, the opening and the calendar, which you do not have. They take
+about 300 words of the edition, so yours is 550 to 700. An edition without
+citations that hold up is not posted.
 
 You have: every document brief for the window (`[dN]`), every claim
 card in ledger order (`[cN]`), the ledger's groupings, and the bank
