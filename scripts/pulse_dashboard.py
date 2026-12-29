@@ -36,6 +36,12 @@ from pathlib import Path
 
 import markdown
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from report.pulse_sections import display_name  # noqa: E402
+
+# nl2br: a line break in the pulse is a line break, as on Discord (the price
+# snapshot is a label and a line under it).
+MD_EXTENSIONS = ["extra", "sane_lists", "smarty", "nl2br"]
 
 REPO = "gabjew90/Institutional-report-bot"
 BRANCH = "pulse-data"
@@ -316,7 +322,8 @@ def _wrap_sections(body_html: str) -> str:
             cls = "watch"
         else:
             cls = ""
-        return f'<h2 class="{cls}">{m.group(1)}</h2>'
+        # the class comes from the internal name, the reader sees the other
+        return f'<h2 class="{cls}">{display_name(m.group(1))}</h2>'
 
     body_html = re.sub(r"<h2>(.*?)</h2>", _classify, body_html, flags=re.DOTALL)
 
@@ -373,7 +380,7 @@ def render_pulse_fragment(md: str) -> str:
 
     body_html = markdown.markdown(
         body_md,
-        extensions=["extra", "sane_lists", "smarty"],
+        extensions=MD_EXTENSIONS,
     )
     body_html = _cashtag_to_span(body_html)
     body_html = _wrap_sections(body_html)
@@ -546,7 +553,7 @@ def render_dashboard_html(md: str, source_filename: str | None = None) -> str:
 
     body_html = markdown.markdown(
         body_md,
-        extensions=["extra", "sane_lists", "smarty"],
+        extensions=MD_EXTENSIONS,
     )
     body_html = _cashtag_to_span(body_html)
     body_html = _wrap_sections(body_html)

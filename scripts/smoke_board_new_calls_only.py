@@ -45,7 +45,7 @@ def _row(inst, first, last, prev=None, ctx=None, direction="long"):
             "context_snippet": ctx or f"Long ${inst} · thesis"}
 
 
-HC = [{"source": "Deutsche Bank", "ticker": "DASH", "action": "reiterate",
+HC = [{"source": "Deutsche Bank", "ticker": "DASH", "action": "upgrade",
        "pt": "$260", "rating": "Buy",
        "rationale": "Strong execution and accelerating flywheel."}]
 
@@ -80,7 +80,7 @@ def test_the_amat_duplication_is_gone():
         [_row("AMAT", "2026-08-11", "2026-08-11",
               ctx="Long $AMAT · into Thursday print")],
         hc=[{"source": "Bank of America", "ticker": "AMAT",
-             "action": "reiterate", "rating": "Buy", "pt": "$720",
+             "action": "initiate", "rating": "Buy", "pt": "$720",
              "rationale": "Constructive into earnings."}],
         today="2026-08-11", prev="2026-08-10")
     bullets = [l for l in md.splitlines() if l.startswith("- ")]
@@ -119,13 +119,19 @@ def test_desk_calls_have_no_separate_header():
     _ok("desk calls render as one plain list, no sub-header")
 
 
-def test_rating_legend_survives():
-    """Short, conditional, and it exists because OW/UW once shipped with
-    no decode (2026-07-15). Not the boilerplate that was cut."""
-    md = _board([], hc=HC)
-    if "PT = price target" not in md:
-        _fail(f"rating decode was lost:\n{md}")
-    _ok("the conditional rating decode still renders")
+def test_only_a_new_call_renders():
+    """2026-12-29 owner decision: a reiteration, or a rating with no change
+    attached, is not news. Ratings are written in words, so the board needs
+    no legend."""
+    old = [{**HC[0], "action": a} for a in ("reiterate", "")]
+    if _board([], hc=old).strip():
+        _fail("a call with nothing new in it rendered")
+    md = _board([], hc=[{**HC[0], "rating": "OW", "ticker": "MU"}])
+    if "upgraded **Micron Technology ($MU)** to Overweight" not in md:
+        _fail(f"company name or spelled-out rating missing: {md}")
+    if "PT = price target" in md:
+        _fail("the ratings legend is back")
+    _ok("only new calls render, in words, with the company named")
 
 
 def test_no_desk_calls_renders_nothing():
@@ -173,13 +179,13 @@ def test_board_voice_sanitation():
     banned-publication sources are dropped, semicolons and em-dashes in
     rationale/rating strings are rewritten."""
     hc = [
-        {"source": "The Market Ear", "ticker": "META", "action": "",
+        {"source": "The Market Ear", "ticker": "META", "action": "upgrade",
          "pt": "", "rating": "OW",
          "rationale": "Relay of Morgan Stanley's top pick."},
-        {"source": "Goldman Sachs", "ticker": "EOAN", "action": "",
+        {"source": "Goldman Sachs", "ticker": "EOAN", "action": "initiate",
          "pt": "", "rating": "Buy",
          "rationale": "Key GS long; weakness — a buying opportunity."},
-        {"source": "UBS", "ticker": "DTEGY", "action": "",
+        {"source": "UBS", "ticker": "DTEGY", "action": "upgrade",
          "pt": "", "rating": "Most Preferred",
          "rationale": "Best-in-class operator."},
     ]
@@ -190,8 +196,8 @@ def test_board_voice_sanitation():
         _fail("banned-source call itself must be dropped, not re-attributed")
     if ";" in md or "—" in md:
         _fail(f"semicolon/em-dash survived board sanitation: {md}")
-    if "Most Preferr " in md or "Most Preferr·" in md:
-        _fail(f"mid-word rating stub on board: {md}")
+    if "Most Preferred" not in md:
+        _fail(f"the rating is not written in full: {md}")
     if "$EOAN" not in md or "$DTEGY" not in md:
         _fail(f"legit calls were over-filtered: {md}")
     _ok("board: banned sources dropped, semicolons/em-dashes rewritten")
@@ -203,7 +209,7 @@ if __name__ == "__main__":
     test_no_status_labels()
     test_no_legend()
     test_desk_calls_have_no_separate_header()
-    test_rating_legend_survives()
+    test_only_a_new_call_renders()
     test_no_desk_calls_renders_nothing()
     test_desk_calls_alone_render()
     test_tracking_is_unchanged()

@@ -116,7 +116,7 @@ The routine commits about a dozen files per fire, in one commit, to the private 
 | `pulse-output/pending-adjudications/<ts>.json` | Per-theme adjudication: stance counts, consensus_view, facts_agreed, facts_contested, falsifiable_predictions. Archived to `pulse-output/archive-adjudications/<ts>.json`. |
 | `pulse-output/drafts/<ts>.md` | Pre-STITCH DRAFT (post-DRAFT, pre-mechanical-fixes). Forensics — diff vs `stitched/<ts>.md` to see what STITCH did. |
 | `pulse-output/stitched/<ts>.md` | Post-STITCH, pre-EDIT (mechanical fixes applied: foreign cashtag scrub, ETF normalization). Diff vs `archive/<ts>.md` to isolate EDIT's editorial changes from STITCH's mechanical ones. |
-| `pulse-output/lint/<ts>.json` | Lint report: list of `{line, kind, snippet}` issues found in the final markdown. Hard issues (em-dash, banned vocab, source-prefix) should be 0; soft issues (jargon-bare, top-3-theme-missing) are advisory. |
+| `pulse-output/lint/<ts>.json` | Lint report: list of `{line, kind, snippet}` issues found in the final markdown. Hard issues (em-dash, banned vocab) should be 0; soft issues (gloss-density, section-length) are advisory. |
 
 The pulse markdown (and its `daily_reports.report_json` row in the production DB) also embeds the full adjudication via `raw_json["adjudication"]`. So a single SQL query can pull pulse + adjudication together for any past fire.
 
@@ -143,7 +143,7 @@ The pulse markdown (and its `daily_reports.report_json` row in the production DB
 
 **Adjudication produced but empty:** Check the routine session output for `WARNING: theme_map missing` or `Dropping N theme(s) before dispatch — no usable inputs` messages. Most often a theme normalization mismatch (synthesizer.py vs routine norm()) or the corpus genuinely had no cross-bank themes that day.
 
-**Lint reports many issues:** Look at `pulse-output/lint/<ts>.json`. Hard issue kinds (em-dash, semicolon, source-prefix, AI-cliche-verb, etc.) mean the EDIT sub-agent's voice scrub didn't fully apply. Soft issue kinds (jargon-bare, top-3-theme-missing) are advisory — verify the surrounding paragraph has a translation or reasoning, but they don't block commits.
+**Lint reports many issues:** Look at `pulse-output/lint/<ts>.json`. Hard issue kinds (em-dash, semicolon, AI-cliche-verb, etc.) mean the EDIT sub-agent's voice scrub didn't fully apply. Soft issue kinds (gloss-density, section-length) are advisory — verify the surrounding paragraph has a translation or reasoning, but they don't block commits.
 
 **Lint reports zero issues but the pulse still reads wrong:** the patterns in `voice_rules.py` are not exhaustive. If you spot a new pattern that should have been caught, add it as a constant entry — both the AUDIT prompt and the linter pick it up automatically on next module load.
 

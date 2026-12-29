@@ -14,7 +14,7 @@ Example (from the routine):
 Args:
     input_md:   path to the final pulse markdown to scan
     output_json: where to write the structured lint report
-    ctx_json:   optional path to ctx.json — enables soft top-3 theme structural check
+    ctx_json:   optional path to ctx.json (accepted, not used by any current check)
 
 The script also prints a human-readable summary to stdout for the routine
 to read inline.
@@ -76,8 +76,6 @@ SOFT_ISSUE_KINDS = {
     # Document-level readability measure. Soft because the fix is a
     # sentence rewrite, which is EDIT/DRAFT work, not a SCRUB substitution.
     "gloss-density",
-    "top-3-theme-missing",
-    "discovered-theme-missing",
     # Slot-overlap is structural — SCRUB can't fix it (SCRUB rewrites
     # sentences, doesn't partition stats across slots). Surface as a
     # soft warning so QC and human review can act; the next iteration
@@ -348,14 +346,11 @@ def classify_issues(issues: list[dict]) -> tuple[int, int]:
     return hard, soft
 
 
-# Length contract (2026-08-20). Reconciled to the observed good range:
-# four straight published pulses ran MAIN EVENT 407-471w / briefs
-# 125-191w against a prompt saying 250-350 / 80-120, and read well —
-# so the contract numbers moved to 300-450 / 110-180 and this check
-# makes future drift VISIBLE instead of silent. Soft: the fix is
-# DRAFT-time composition, not a SCRUB substitution.
-_ME_RANGE = (250, 500)      # flag outside this tolerance band
-_BRIEF_RANGE = (70, 220)
+# Length guide (owner, 2026-12-29): the main story about 250-350 words and
+# the others about 75-110. The bands are wider, so only real drift shows.
+# Soft: the fix is the editor's cut, not a SCRUB substitution.
+_ME_RANGE = (200, 400)
+_BRIEF_RANGE = (45, 140)
 
 
 def _check_section_lengths(md_text: str) -> list[dict]:
@@ -368,7 +363,7 @@ def _check_section_lengths(md_text: str) -> list[dict]:
         if not lo <= w <= hi:
             out.append({
                 "line": 0, "kind": "section-length",
-                "snippet": (f"MAIN EVENT {w} words (contract ~300-450, "
+                "snippet": (f"MAIN EVENT {w} words (guide ~250-350, "
                             f"flag outside {lo}-{hi})")[:200],
             })
     mb = re.search(r"^## (?:3\. )?BRIEFS\s*$(.*?)(?=^## )",
@@ -382,7 +377,7 @@ def _check_section_lengths(md_text: str) -> list[dict]:
                 out.append({
                     "line": 0, "kind": "section-length",
                     "snippet": (f"brief {bm.group(1)[:40]!r} {w} words "
-                                f"(contract ~110-180, flag outside "
+                                f"(guide ~75-110, flag outside "
                                 f"{lo}-{hi})")[:200],
                 })
     return out
@@ -448,81 +443,6 @@ def lint_markdown(md_text: str, ctx: dict | None = None) -> list[dict]:
     # Stats appearing in 2+ slots reduce the perceived theme breadth.
     issues.extend(_check_slot_stat_overlap(scan_text))
     issues.extend(_check_slot_lean_overlap(scan_text))
-
-    # Coverage checks against the theme_map (passed in ctx).
-    if ctx is not None:
-        theme_map = ctx.get('theme_map') or {}
-        if theme_map:
-            # Two cohorts for coverage tests:
-            #   primary: Phase A theme_stances; banks took a directional view.
-            #     Must appear in INSIGHTS body when top-ranked.
-            #   discovered: Phase B promoted; banks engaged contextually
-            #     without a primary stance. Must appear SOMEWHERE in the
-            #     pulse (INSIGHTS body OR WHAT TO WATCH) when top-ranked.
-            # non_bank_only themes are excluded from BOTH cohorts' top-3
-            # check — they're commentary publications (TME, Bloomberg,
-            # Reuters) without underwritten analytical desks, so promoting
-            # them to lead-insight slots is a category error. The synthesizer
-            # already routes them to a separate "NON-BANK-ONLY" bucket in
-            # the theme_coverage prompt block; this lint mirrors that.
-            primary = {
-                t: i for t, i in theme_map.items()
-                if not i.get('discovered') and not i.get('non_bank_only')
-            }
-            discovered = {
-                t: i for t, i in theme_map.items()
-                if i.get('discovered') and not i.get('non_bank_only')
-            }
-
-            md_lower = md_text.lower()
-            insights_match = re.search(
-                r'##\s+(?:\d+\.\s+)?INSIGHTS.*?(?=^##\s|\Z)',
-                md_text, re.MULTILINE | re.DOTALL | re.IGNORECASE,
-            )
-            insights_text = (insights_match.group(0) if insights_match else md_text).lower()
-
-            def _has_signal(theme_key: str, haystack: str) -> bool:
-                sig_words = [w for w in theme_key.split() if len(w) > 3]
-                if not sig_words:
-                    return True  # too-generic key — don't flag
-                return any(w in haystack for w in sig_words)
-
-            # Combined top-3 ranking across primary + discovered, sorted by
-            # bank count desc. A 12-bank discovered theme (Trump-Xi class)
-            # outranks a 4-bank primary one; ranking by bank count alone
-            # captures "what is most engaged with in this corpus" regardless
-            # of whether banks staked a stance. Without this, the lint
-            # silently missed the 2026-05-12 Trump-Xi miss: 12 banks of
-            # contextual engagement, ranked nowhere in the top-3 primary
-            # because primary-only ranking excluded discovery-promoted.
-            combined = list(primary.items()) + list(discovered.items())
-            combined_ranked = sorted(
-                combined, key=lambda kv: -kv[1].get('banks', 0)
-            )
-            for theme_key, info in combined_ranked[:3]:
-                if info.get('discovered'):
-                    # Discovered themes belong in WHAT TO WATCH; accept
-                    # appearance anywhere in the pulse.
-                    if not _has_signal(theme_key, md_lower):
-                        add(0, 'top-3-theme-missing',
-                            f"top-3 theme '{theme_key}' ({info.get('banks', 0)} banks, discovered) "
-                            f"appears nowhere in the pulse — add a WHAT TO WATCH bullet")
-                else:
-                    if not _has_signal(theme_key, insights_text):
-                        add(0, 'top-3-theme-missing',
-                            f"top-3 primary theme '{theme_key}' ({info.get('banks', 0)} banks) "
-                            f"has no significant word in INSIGHTS section")
-
-            # Heavily-discussed DISCOVERED topics (>=6 banks) must appear
-            # SOMEWHERE in the pulse, even when outside the top-3. Distinct
-            # `kind` so SCRUB knows the fix is to ADD a WHAT TO WATCH bullet
-            # rather than to rewrite an existing INSIGHTS sentence.
-            for theme_key, info in discovered.items():
-                if info.get('banks', 0) >= 6 and not _has_signal(theme_key, md_lower):
-                    add(0, 'discovered-theme-missing',
-                        f"discovered topic '{theme_key}' ({info.get('banks', 0)} banks) "
-                        f"appears nowhere in the pulse — add a WHAT TO WATCH bullet "
-                        f"(no consensus stance — banks discussed without arguing direction)")
 
     return issues
 

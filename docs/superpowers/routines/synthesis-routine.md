@@ -80,20 +80,7 @@ Then read the files in `/tmp/prompts/`: `ADJUDICATION_SYSTEM.txt`, `ADJUDICATION
 
 Reading the raw file gives you the literal `<<...>>` token and silently drops the banned-phrase list, the jargon map and the rewrite-over-gloss rule. The voice contract already failed to reach a model once this way (`compose_audit_voice_block()` sat with zero callers for months while pulses drifted toward a definition in every other sentence). The dump script is what makes that failure loud instead of silent.
 
-Follow the prompts verbatim. Particularly important rules to triple-check before commit:
-
-- **Plain English by default.** No 'duration', 'breakevens', 'long-end', 'GICS', 'consensus underweights', 'navigate', 'leverage' (verb), 'robust', 'delve' without immediate translation.
-- **No source-prefix story-connectors.** ZERO 'The Market Ear says/noted/adds', 'Mizuho keeps hammering', 'Goldman's mid-day color', 'JPM's morning desk', '[Bank] [verb]s that...' patterns. The bank name only earns ink when paired with a specific number/call. Walk every sentence opener after writing and strip preambles.
-- **No subheadings inside insights.** Only the italicized one-line punchline at the top is structure. NO '**The Setup:**', '**Key data:**', '**Bottom line:**', '**Trade Implication:**', '**Hint:**'.
-- **No em-dashes (—). No semicolons (;).** Use commas, periods, parentheses, or split into two sentences.
-- **No AI-tells.** Strip 'it's worth noting', 'importantly', 'notably', 'meanwhile', 'moreover', 'that said', 'of course', 'overall', 'in summary'.
-- **Theme coherence.** Every sentence in a theme body must serve the theme's central thesis.
-- **'What drove the tape' = breaking market news only.** Geopolitics with measurable reaction, big earnings already reported, big macro prints already released. NOT scheduled events like Treasury QRA (those go in WHAT TO WATCH).
-- **Session-aware framing.** The `session_status` field tells you the mode. At the ~10 AM ET scheduled fire, the market has been OPEN ~30 minutes — ETF %s in the snapshot are TODAY'S young session (frame moves as 'half an hour in', not a day's verdict). A manual pre-market fire flips to yesterday's-close framing. Crypto trades 24/7 — always live.
-- **Insight body structure (5 movements, NO labels in output).** Italicized one-line punchline, then 3-5 bullet data points (no header above), then mechanism prose paragraph (2-3 sentences arguing from bullets), then bull/pushback/defense/positioning paragraph with visible transition phrases ('The bull case...', 'The pushback we would anticipate...', 'Even granting that pushback...', 'The cleanest read...'). NO movement labels visible in output.
-- **Trade variety across themes.** No two themes use the same primary instrument.
-- **Foreign cashtag scrub.** $TSCO/$AD/$CNA/$BA/$BT/$RR/$III/$IMB/$CCL/$ORANGE/$REP/$ORA → names.
-- **Cross-bank consensus must lead INSIGHTS** (top 3 by bank count must appear).
+Follow the prompts verbatim. The writing rules are the EDITORIAL STYLE section inside the voice block (`ai_analysis/voice_rules.py`), and it wins where two instructions disagree. Do not add length, theme-count or format rules of your own to a sub-agent's prompt.
 
 ## STEP 2 — Fetch context (with retry + failure reporting)
 
@@ -287,13 +274,11 @@ python3 scripts/pulse_driver.py progress "STEP_4_DONE"
 
 ## STEP 4.5 — Structural validate DRAFT (deterministic check, mandatory)
 
-Run `scripts/pulse_draft_validate.py` against `/tmp/draft.md` + `/tmp/ctx.json`. The validator checks for seven classes of structural violation that the DRAFT prompt is supposed to prevent but historically hasn't reliably honored:
+Run `scripts/pulse_draft_validate.py` against `/tmp/draft.md` + `/tmp/ctx.json`. The validator checks for structural violations that the DRAFT prompt is supposed to prevent but historically hasn't reliably honored:
 
 - **HARD `duplicate-sibling-sections`**: cap-blocked sibling theme pair shipped as two separate INSIGHTS sections instead of folded into one. The 2026-05-29 pulse shipped this; the 2026-06-01 fix held but the fold instruction is advisory at the prompt level — this is the code-level enforcement.
-- **HARD `contrarian-buried-in-appendix`**: a `contrarian_to_lead` theme exists in theme_map but wasn't given its own INSIGHTS section or WATCH bullet. The 2026-06-01 corpus had 5 contrarian titles all folded into the AI bear-case appendix; the contrarian detector ships them as a distinct category but DRAFT can still bury them.
 - **HARD `main-event-lean-missing`**: the MAIN EVENT (lead `###` theme) proposes a trade whose instruments are absent from the `## _LEANS` block, so the board (built mechanically from _LEANS) silently drops the pulse's headline call. The 2026-06-26 pulse shipped a lead "Long $RSP/$IWM, $GLD" rotation that never reached the TRADE BOARD because _LEANS listed only the briefs' trades.
 - **HARD `leans-block-missing`**: no usable `## _LEANS` block (absent or zero lean lines). The board is built ONLY from this block — the prose-scrape fallback was removed 2026-06-30 after it shipped truncated / wrong-ticker rationales ("Long $TLT — Until then the bias is") — so without the block the board is empty. Emit `## _LEANS` with one line per trade, MAIN EVENT first.
-- **SOFT `underweighted-all-dropped`**: zero underweighted_candidate themes appear anywhere in the pulse.
 - **SOFT `stance-split-no-named-debate`**: theme with ≥2 support AND ≥2 skeptical didn't name Bank-A-vs-Bank-B in its section.
 - **SOFT `numeric-scope-drift`**: an INSIGHTS figure (e.g. `119%`) is attached to a subject the source never used for that number — a segment stat re-scoped to a broader subject (a memory figure called "industry sales"). The number is real and present in the corpus, so it's not a fabrication; only its scope drifted. Fuzzy semantic check, so it's soft: it can false-positive on a legitimately-grounded figure that the source really did scope broadly, which is why it never blocks. See the Exit 4 handling — flagged figures get re-verified in the EDIT pass, not silently shipped.
 
@@ -324,9 +309,6 @@ the driver's now):
 
   - [duplicate-sibling-sections] Theme 'X' and its cap-blocked sibling 'Y'
     shipped as separate sections. Fold them into ONE section.
-  - [contrarian-buried-in-appendix] Contrarian theme 'consensus-contrarian'
-    is not given its own section. Promote it to a dedicated INSIGHTS slot.
-    Sample titles: Nobody Wants NVDA / Sell in May / What To Buy If Not AI.
 
   Re-roll the DRAFT addressing these violations and rerun validation.
   ```
@@ -360,12 +342,11 @@ EDIT runs in a fresh `general-purpose` Agent session — NOT in the orchestrator
 
 Build the sub-agent prompt by combining `AUDIT_SYSTEM` + `AUDIT_USER` (with substitutions) from `ai_analysis/prompts.py`. Substitute `{draft_markdown}` with the contents of `/tmp/stitched.md` (post-STITCH, NOT the raw `/tmp/draft.md`). All other substitutions (`{today}`, `{now}`, `{session_status}`, `{market_snapshot}`, `{news_snapshot}`, `{earnings_calendar}`, `{economic_calendar}`, `{prev_consensus_block}`) come from `/tmp/ctx.json`. `{prev_consensus_block}` is the CONSENSUS LEDGER — earnings consensus figures the previous pulse published; the RECAP rewrite must settle these as beat/miss when the name reports and must never claim "no consensus" for a listed name (the `consensus-amnesia` hard validator enforces this at STEP 5.75).
 
-Also substitute `{adjudicated_themes_list}` with a human-readable list of every validated theme from `/tmp/adjudication.json`. Format: one bullet per theme, including the canonical name and bank count. This is what powers the AUDIT prompt's DROPPED-THEME AUDIT (anti-DRAFT-compression) section — without this substitution, EDIT can't audit dropped themes.
+Also substitute `{adjudicated_themes_list}` with a human-readable list of every validated theme from `/tmp/adjudication.json`. Format: one bullet per theme, including the canonical name and bank count. EDIT uses it to check who is on each side of a story. It is not a list of what must appear.
 
 ```python
 # Build the adjudicated_themes_list substitution from /tmp/adjudication.json.
-# Format: one bullet per validated theme with name + bank count, so EDIT can
-# walk the list and check each present in the draft.
+# Format: one bullet per validated theme with name + bank count.
 adj_themes_list_text = ""
 try:
     adj_file = json.load(open('/tmp/adjudication.json'))
@@ -381,7 +362,7 @@ try:
     else:
         adj_themes_list_text = "(none — adjudication produced no validated themes this run)"
 except (FileNotFoundError, json.JSONDecodeError):
-    adj_themes_list_text = "(adjudication file unavailable — DROPPED-THEME AUDIT can't run this fire)"
+    adj_themes_list_text = "(adjudication file unavailable)"
 ```
 
 Save the assembled prompt (SYSTEM + USER concatenated) to `/tmp/agent_io/edit-prompt.txt` BEFORE dispatching, so the QC review can verify substitutions resolved correctly:
@@ -395,7 +376,7 @@ mkdir -p /tmp/agent_io
 locked and will be restored verbatim after you return; edit RECAP and WHAT
 TO WATCH only." The STEP 5.5 lint gate restores the body before linting.
 
-Dispatch ONE Agent call with the assembled prompt. The sub-agent applies the full AUDIT pipeline (RECAP rebuild, Pass A cull, Pass A.5 density, Pass B close, voice scrub) and returns the revised markdown. Save the response to `/tmp/final.md`.
+Dispatch ONE Agent call with the assembled prompt. The sub-agent rebuilds the opening on live data, checks the facts, cuts what does not earn its place, and returns the revised markdown. Save the response to `/tmp/final.md`.
 
 Do not pass any tools to the sub-agent — it doesn't need file access; the prompt is fully self-contained.
 
@@ -405,7 +386,7 @@ python3 scripts/pulse_driver.py progress "STEP_5B_EDIT_DONE"
 
 ## STEP 5.5 — Lint final markdown (deterministic regex scan)
 
-Mechanical check before commit. Single source of truth: `ai_analysis/voice_rules.py` defines the banned-phrase / banned-punctuation / source-prefix lists; both the AUDIT prompt and this linter import from there. Updating a banned pattern in voice_rules.py propagates to both — no drift.
+Mechanical check before commit. Single source of truth: `ai_analysis/voice_rules.py` defines the banned-phrase and banned-punctuation lists; both the AUDIT prompt and this linter import from there. Updating a banned pattern in voice_rules.py propagates to both — no drift.
 
 The repo is already cloned in the routine sandbox via `session_context.sources`, so `scripts/pulse_lint.py` runs directly with `python3` and resolves its `from ai_analysis.voice_rules import ...` against the cloned tree.
 
@@ -431,7 +412,7 @@ This is the layer that closes the voice-enforcement gap: the EDIT sub-agent hand
 
 ### Step 5.7.1 — Decide whether to dispatch (BINDING GATE)
 
-Read the decision sidecar `/tmp/lint_report.json.decision` — pulse_lint's own hard/soft classification. Do NOT re-derive the classification here: the old inline filter (which treated only the top-3-coverage kind as soft) disagreed with pulse_lint's five SOFT_ISSUE_KINDS (`jargon-bare`, `top-3-theme-missing`, `discovered-theme-missing`, `slot-stat-overlap`, `slot-lean-overlap`) and dispatched SCRUB on soft-only lint — including slot overlaps SCRUB structurally cannot fix, reproducing the 2026-05-29 cosmetic-regression class. Also filter the report SCRUB will consume down to hard issues:
+Read the decision sidecar `/tmp/lint_report.json.decision` — pulse_lint's own hard/soft classification. Do NOT re-derive the classification here: the old inline filter (which treated only the top-3-coverage kind as soft) disagreed with pulse_lint's SOFT_ISSUE_KINDS and dispatched SCRUB on soft-only lint — including slot overlaps SCRUB structurally cannot fix, reproducing the 2026-05-29 cosmetic-regression class. Also filter the report SCRUB will consume down to hard issues:
 
 ```bash
 python3 scripts/pulse_driver.py step scrub_decision 2>&1 | tee -a /tmp/routine.log

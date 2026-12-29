@@ -21,7 +21,7 @@ import logging
 import re
 from datetime import date
 
-from ai_analysis.voice_rules import SOURCE_PREFIX_BANKS
+from ai_analysis.voice_rules import BANK_NAMES
 
 log = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ _SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]?")
 def _names_a_desk(sentence: str) -> bool:
     low = sentence.lower()
     return any(re.search(r"\b" + re.escape(b.lower()) + r"\b", low)
-               for b in SOURCE_PREFIX_BANKS)
+               for b in BANK_NAMES)
 
 
 def strip_house_calls(md: str) -> tuple[str, list[str]]:

@@ -137,18 +137,6 @@ def test_high_conviction_section_empty_when_no_calls():
     _ok("section renders empty (not a bare header) on quiet corpora")
 
 
-def test_section_carries_binding_treatment():
-    from report import synthesizer
-    block = synthesizer._format_high_conviction_calls(_mk_analyses())
-    assert "MUST cite the call as evidence" in block, (
-        "the section header must bind the cite-when-it's-your-lean rule"
-    )
-    assert "$400→$900" in block or "$400" in block, (
-        "the header should anchor the concrete 2026-06-09 MU failure"
-    )
-    _ok("section header carries binding treatment + the MU anchor")
-
-
 def test_wired_into_both_theme_coverage_sites():
     from report import synthesizer
     src = inspect.getsource(synthesizer)
@@ -161,26 +149,10 @@ def test_wired_into_both_theme_coverage_sites():
     _ok(f"wired into {n} theme_coverage assembly sites")
 
 
-def test_draft_prompt_annotation_present():
-    from ai_analysis import prompts
-    src = inspect.getsource(prompts)
-    assert "**`HIGH-CONVICTION SINGLE-NAME CALLS`** section" in src, (
-        "DRAFT annotations list needs item 6 for the new section"
-    )
-    assert "two slots closed Long $MU while Goldman's same-day" in src, (
-        "annotation must anchor the 2026-06-09 MU-uncited failure"
-    )
-    assert "surface at least the single strongest remaining call" in src
-    _ok("DRAFT annotation item 6 present with MU anchor + "
-        "strongest-call rule")
-
-
 if __name__ == "__main__":
     print("=== 2026-06-10 fidelity follow-ups smoke ===")
     test_tension_extraction_requires_invalidation()
     test_high_conviction_section_filters_and_renders()
     test_high_conviction_section_empty_when_no_calls()
-    test_section_carries_binding_treatment()
     test_wired_into_both_theme_coverage_sites()
-    test_draft_prompt_annotation_present()
     print("\nALL FIDELITY FOLLOW-UP SMOKE TESTS PASS")

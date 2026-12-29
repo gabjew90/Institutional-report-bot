@@ -27,6 +27,23 @@ import re
 
 log = logging.getLogger(__name__)
 
+# What a reader sees above each section (owner, 2026-12-29). The headers in
+# the markdown keep their old names: the validators, the lint, the Omnipulse
+# splice and the dashboard's CSS classes all key off them.
+DISPLAY_NAMES = {
+    "RECAP": "This morning",
+    "THE MAIN EVENT": "The main event",
+    "BRIEFS": "Elsewhere on Wall Street",
+    "TRADE BOARD": "Analyst calls",
+    "WHAT TO WATCH": "Coming up",
+}
+
+
+def display_name(header: str) -> str:
+    """"4. WHAT TO WATCH" -> "Coming up". A header not listed is unchanged."""
+    bare = re.sub(r"^\d+\.\s+", "", (header or "").strip())
+    return DISPLAY_NAMES.get(bare.upper(), bare)
+
 # US-tradable ticker shape — mirrors the Robinhood-test filters used in
 # the synthesizer (drops Japan numerics like 6981, suffixed Europeans
 # like GIVN.S / TPRO.MI).
@@ -286,35 +303,11 @@ _THEME_SYN = {
 _HC_CALLS_MAX = 10
 _LEDGER_THEMES_MAX = 7
 
-# Ratings normalized to short, fixed-width tokens so the monospace
-# column never mid-truncates ("Overweight" was clipping to "Overweigh",
-# observed 06-17). Anything unmapped is word-boundary clipped.
-_RATING_NORM = {
-    "overweight": "OW", "underweight": "UW", "equal-weight": "EW",
-    "equalweight": "EW", "equal weight": "EW", "market perform": "Hold",
-    "outperform": "OP",
-    "underperform": "UP", "buy": "Buy", "sell": "Sell", "hold": "Hold",
-    "neutral": "Neutral", "add": "Add", "reduce": "Reduce",
-    # UBS house scale + RBC's Hold-equivalent (2026-07-09 board shipped
-    # "Most" for "Most Preferred" — the word-boundary clip kept only the
-    # first word, which reads as gibberish on the board).
-    "most preferred": "Most Pref", "least preferred": "Least Pref",
-    "sector perform": "Hold", "sector outperform": "OP",
-    "strong buy": "Strong Buy",
+# Desk shorthand the extraction sometimes keeps, spelled out for the reader.
+_RATING_WORDS = {
+    "ow": "Overweight", "uw": "Underweight", "ew": "Equal-weight",
+    "op": "Outperform", "up": "Underperform", "mp": "Market Perform",
 }
-
-# Plain-English decode for the compact rating tokens — rendered as a
-# one-line legend under the HC subsection when any of these ship
-# (2026-07-15 review: OW/UW/EW reached readers with no explanation).
-_RATING_LEGEND = {
-    "OW": "overweight (own more than the index does)",
-    "UW": "underweight (own less than the index does)",
-    "EW": "equal-weight (match the index)",
-    "OP": "outperform (expected to beat its sector)",
-    "UP": "underperform (expected to lag its sector)",
-    "PT": "price target",
-}
-_RATING_LEGEND_ORDER = ("OW", "UW", "EW", "OP", "UP", "PT")
 # Non-USD price-target markers — calls with these are foreign-listed
 # names a US options trader can't act on; they were cluttering the board
 # (ZAR280, €21.50 observed 06-17). Drop them from the HC table.
@@ -343,34 +336,36 @@ def _clean_inline(s: str) -> str:
     return re.sub(r"\s+,", ",", re.sub(r",\s*,", ",", s))
 
 
-def _norm_rating(rating: str, action: str) -> str:
-    """Short, clean rating token (rating preferred, action fallback).
-
-    2026-07-09 board shipped "Improvin" (from "Improving") — the old
-    8-char "word-boundary" clip was a plain slice for single words, so
-    it shipped exactly the mid-word stub it claimed to prevent. Rules:
-      - known ratings map to their short form (_RATING_NORM)
-      - a single word ships whole (extraction caps the field at 12)
-      - multi-word falls back to a word-boundary clip with an ellipsis
-        so a dropped word is visible instead of silent
-    """
-    raw = _clean_inline(rating or action or "")
-    key = raw.lower()
-    if key in _RATING_NORM:
-        return _RATING_NORM[key]
-    if " " not in raw:
-        return raw
-    if len(raw) > 12:
-        clipped = raw[:12].rsplit(" ", 1)[0].rstrip(" ,;:") or raw[:12]
-        return clipped + "…"
-    return raw
+def _rating_words(rating: str) -> str:
+    """The rating as the desk words it, or "" when there is none."""
+    raw = _clean_inline(rating)
+    if raw.upper() in ("N/A", "NA", "NONE", "-"):
+        return ""
+    return _RATING_WORDS.get(raw.lower(), raw)
 
 
-def _clip_rationale(s: str, limit: int = 40) -> str:
-    """Word-boundary clip + ellipsis (never mid-word, observed 06-17)."""
+def _company(ticker: str) -> str:
+    """"Ormat Technologies ($ORA)", or "$ORA" when no listing names it."""
+    try:
+        from discord_bot.listed_symbols import name as listed_name
+        full = listed_name(ticker) or ""
+    except Exception as e:
+        log.info(f"company name for {ticker} unavailable: {e}")
+        full = ""
+    short = re.sub(r"(?i)[\s,]+(?:inc|corp|corporation|incorporated|ltd|limited|co|company|holdings?|plc|n\.v|s\.a|"
+                   r"& co|\(the\)|and(?= co))\.?(?=$|[\s,])", "", full).strip(" ,.&")
+    return f"{short} (${ticker})" if short else f"${ticker}"
+
+
+def _clip_rationale(s: str, limit: int = 200) -> str:
+    """The whole sentences that fit, else a word-boundary clip with an
+    ellipsis (never mid-word, observed 06-17)."""
     s = _clean_inline(s)
     if len(s) <= limit:
         return s
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", s[:limit + 1])]
+    if ends:
+        return s[:ends[-1]]
     cut = s[:limit].rsplit(" ", 1)[0].rstrip(" ,;:—-")
     return (cut or s[:limit]) + "…"
 
@@ -546,135 +541,89 @@ def _fmt_since(iso: str) -> str:
         return ""
 
 
-_HC_SUBSECTION_MAX = 6
+# At most three, and only what a desk changed (owner, 2026-12-29): a rating
+# it raised, cut or started, or a new target. A restated rating is not news.
+_HC_SUBSECTION_MAX = 3
+_NEW_CALL_ACTIONS = ("initiate", "upgrade", "downgrade", "price_target_change")
 # Kept in the day's state. Calls an earlier board carried are taken out at
 # post time, so a drop's calls are spread over the mornings after it.
 HC_STATE_MAX = 60
 
 
 def _call_day(iso: str | None) -> str:
-    """" (Dec 3)": the day of the note the call is from."""
+    """" on Dec 3": the day of the note the call is from."""
     try:
         from datetime import date as _date
         d = _date.fromisoformat(iso or "")
-        return f" ({d.strftime('%b')} {d.day})"
+        return f" on {d.strftime('%b')} {d.day}"
     except ValueError:
         return ""
 
 
-_BOARD_LINE_RE = re.compile(r"(?m)^- \*\*(.+?)\*\* \$([A-Z0-9.\-/]+)(?: \([A-Z][a-z]{2} \d{1,2}\))?(?: · ([^·\n]*))?")
-
-
-def _call_key(bank: str, ticker: str, tag: str) -> tuple[str, str, str]:
-    return (" ".join(bank.lower().split()), ticker.upper(), re.sub(r"[^a-z0-9.]+", " ", tag.lower()).strip())
+def _carried(line: str, bank: str, ticker: str, rating: str, pt: str) -> bool:
+    """Whether a line of an earlier board already gave this call. Boards
+    before 2026-12-29 opened "**Bank** $TICKER" with the rating abbreviated,
+    so there the bank, the stock and the target decide."""
+    if f"**{bank}**" not in line or not re.search(rf"\${re.escape(ticker)}(?![A-Za-z])", line) or pt not in line:
+        return False
+    return rating.lower() in line.lower() or bool(re.match(r"- \*\*[^*]+\*\* \$", line))
 
 
 def unpublished_calls(hc_calls: list[dict] | None, past_pulses: list[str]) -> list[dict]:
-    """The desk calls no earlier board carried (2026-12-15). The board says
-    which calls are being made, and on 12-09, 12-10, 12-11 and 12-14 it
-    printed the same six. A call comes back when its rating or target
-    changed, which makes it a different call."""
-    out_before = set()
+    """The desk calls no earlier board carried (2026-12-15). A call comes
+    back when its rating or target changed, which makes it a different one."""
+    before = []
     for md in past_pulses:
         m = re.search(r"(?ms)^## TRADE BOARD\s*$(.*?)(?=^## |\Z)", md or "")
         if m:
-            out_before |= {_call_key(*(x or "" for x in g)) for g in _BOARD_LINE_RE.findall(m.group(1))}
-    kept = []
-    for c in hc_calls or []:
-        line = next((ln for ln in _hc_call_lines([c]) if ln.startswith("- ")), "")
-        g = _BOARD_LINE_RE.match(line)
-        if g and _call_key(*(x or "" for x in g.groups())) in out_before:
-            continue
-        kept.append(c)
-    return kept
+            before += [ln for ln in m.group(1).splitlines() if ln.startswith("- ")]
+    return [c for c in hc_calls or []
+            if not any(_carried(ln, _clean_inline(c.get("source") or "?"), (c.get("ticker") or "?").upper(),
+                                _rating_words(c.get("rating") or ""), _price_target(c)) for ln in before)]
+
+
+def _price_target(c: dict) -> str:
+    pt = _clean_inline(c.get("pt") or "")
+    return "" if pt.upper() in ("N/A", "NA", "NONE", "-") else pt
+
+
+def _call_line(c: dict) -> str:
+    """One new call as a sentence and the desk's reason:
+    "**JPMorgan** upgraded **Ormat Technologies ($ORA)** to Overweight. ..." """
+    name = f"**{_company((c.get('ticker') or '').upper())}**"
+    rating, pt, on = _rating_words(c.get("rating") or ""), _price_target(c), _call_day(c.get("date"))
+    action = (c.get("action") or "").strip().lower()
+    if action == "price_target_change":
+        said = f"set a new price target of {pt} on {name}" if pt else f"changed its price target on {name}"
+        said += on
+        said += f", rated {rating}" if rating else ""
+    else:
+        verb, link = {"initiate": ("started coverage of", "at"), "upgrade": ("upgraded", "to"),
+                      "downgrade": ("downgraded", "to")}[action]
+        said = f"{verb} {name}" + (f" {link} {rating}" if rating else "") + on
+        said += f", with a price target of {pt}" if pt else ""
+    why = _clip_rationale(c.get("rationale") or "")
+    return f"- **{_clean_inline(c.get('source') or '?')}** {said}." + (f" {why}" if why else "")
 
 
 def _hc_call_lines(hc_calls: list[dict] | None) -> list[str]:
-    """Bullet lines for the desks' HIGH-CONVICTION single-name calls as a clean markdown
-    sub-block under the TRADE BOARD (2026-06-24 — brought back from the
-    retired DESK SIGNAL BOARD, per user request). Reuses the desk-board
-    cleaners but renders as bullets, NOT a monospace table — fixing the
-    mid-word truncation / foreign-PT / N-A noise that got the original
-    cut. Empty string when there are no US-actionable HC calls."""
-    # Drop foreign-PT calls AND calls with no usable ticker — the
-    # extractor now blanks the ticker for foreign / collision-risk names
-    # (BAE Systems, Zalando), and a tickerless call has nothing to
-    # cashtag, so it has no place on a US-actionable board (2026-06-30).
-    # Board text is restored verbatim AFTER the routine's lint/SCRUB
-    # stage, so nothing downstream can fix it — the voice contract has
-    # to be enforced HERE (2026-08-20 review: published boards carried
-    # semicolons in rationales and a "The Market Ear" source line, both
-    # hard-banned; lint flagged them but SCRUB's board edits get
-    # overwritten by the verbatim restore).
+    """The desks' new calls on US-listed names, one bullet each.
+
+    Dropped: a restated rating, a target in another currency, a call with no
+    usable ticker (the extractor blanks it for foreign or collision-risk
+    names), and a commentary publication's relay of someone else's view.
+    Board text is added after the routine's lint, so the voice rules are
+    enforced here (`_clean_inline`)."""
     from ai_analysis.voice_rules import BANNED_PUBLICATION_NAMES
 
-    def _banned_source(src: str) -> bool:
-        s = (src or "").lower()
-        return any(p.lower() in s for p in BANNED_PUBLICATION_NAMES)
+    def shown(c: dict) -> bool:
+        src = (c.get("source") or "").lower()
+        return ((c.get("action") or "").strip().lower() in _NEW_CALL_ACTIONS
+                and not _is_foreign_pt(c.get("pt") or "")
+                and bool((c.get("ticker") or "").strip().strip("?").strip())
+                and not any(p.lower() in src for p in BANNED_PUBLICATION_NAMES))
 
-    calls = [
-        c for c in (hc_calls or [])
-        if not _is_foreign_pt(c.get("pt") or "")
-        and (c.get("ticker") or "").strip().strip("?").strip()
-        # TME et al. are non-bank commentary, banned as attribution —
-        # and their "calls" are usually relays of another desk's view
-        # (2026-08-18 board: "The Market Ear $META · Meta is identified
-        # as Morgan Stanley's top pick"). Not a desk call; drop.
-        and not _banned_source(c.get("source"))
-    ]
-    if not calls:
-        return []
-    lines: list[str] = []
-    used_tokens: set[str] = set()
-    for c in calls[:_HC_SUBSECTION_MAX]:
-        bank = _clean_inline(c.get("source") or "?")
-        tk = (c.get("ticker") or "?").upper()
-        # With no rating the action stands in ("upgrade", "initiate"). An
-        # enum is not a word for the reader: "price_target_change, PT $280"
-        # would print once a rating the note never stated is dropped
-        # (report/credited_calls.py, 2026-11-20).
-        action = c.get("action") or ""
-        rd = _norm_rating(c.get("rating") or "", "" if "_" in action else action)
-        if rd.upper() in ("N/A", "NA", "NONE"):
-            rd = ""
-        if rd.upper() in _RATING_LEGEND:
-            used_tokens.add(rd.upper())
-        pt_raw = _clean_inline(c.get("pt") or "")
-        pt = f"PT {pt_raw}" if pt_raw and pt_raw.upper() not in ("N/A", "") else ""
-        if pt:
-            used_tokens.add("PT")
-        tag = ", ".join(x for x in (rd, pt) if x)
-        # 60 was clipping the desk reasoning mid-thought (2026-06-25 QC);
-        # 170 fits a full sentence, word-boundary + ellipsis only when a
-        # rationale is genuinely longer.
-        rat = _clip_rationale(c.get("rationale") or "", 170)
-        parts = [f"**{bank}** ${tk}" + _call_day(c.get("date"))]
-        if tag:
-            parts.append(tag)
-        if rat:
-            parts.append(rat)
-        lines.append("- " + " · ".join(parts))
-    # Reader-facing decode for the rating shorthand (2026-07-15 review:
-    # OW/UW/EW shipped with no legend — exactly the jargon the plain-
-    # English rule exists to kill). One italic line, only the tokens
-    # actually used above.
-    legend_bits = [
-        f"{tok} = {_RATING_LEGEND[tok]}"
-        for tok in _RATING_LEGEND_ORDER if tok in used_tokens
-    ]
-    if legend_bits:
-        lines.append("")
-        lines.append(f"*({', '.join(legend_bits)})*")
-    return lines
-
-
-def _render_hc_subsection(hc_calls: list[dict] | None) -> str:
-    """String form of the HC calls, kept for callers that want the block
-    on its own. The board itself merges the lines into one list now, so
-    the "High-conviction single-name calls" header is gone: every line on
-    the board is a call being made today, desk calls included."""
-    lines = _hc_call_lines(hc_calls)
-    return "\n".join(lines) + "\n" if lines else ""
+    return [_call_line(c) for c in hc_calls or [] if shown(c)][:_HC_SUBSECTION_MAX]
 
 
 def _lean_display_from_row(r: dict) -> str:
@@ -731,7 +680,8 @@ def render_trade_board(
 
     Second, and this is the current contract: the board carries ONLY
     calls a desk explicitly published — a named bank, a rating, usually a
-    price target, and their own reasoning. The pulse's OWN synthesized
+    price target, and their own reasoning (since 2026-12-29, only NEW ones:
+    `_NEW_CALL_ACTIONS`). The pulse's OWN synthesized
     leans (the `## _LEANS` block DRAFT writes, one view assembled across
     the corpus) no longer render here. "Let's not make up longs, let's
     only do it when explicitly called."

@@ -5283,3 +5283,17 @@ The owner graded the 21 answers of 12-21 to 12-28 (8 good, 5 adequate, 8 poor) a
 - **An option price when nothing is quoting.** The chain result names the contract the asker named, the day it last traded and its in-the-money value. The split into in-the-money value and the rest is given on a live quote only, because a last trade and the underlying's price can be hours apart.
 
 Two code review passes found twelve faults in the first version of the last two (Europe's hours answered with New York's, one stock's strike read off another's chain, a January contract priced on today's). Each is a test in `tests/test_ask_review_2026_12_29.py`. Not run: the live harness, which needs the owner's machine.
+
+## 2026-12-29: the pulse is written for a phone, from one style guide
+
+The owner reviewed the pulses of Dec 23, 24, 28 and 29 and four revised editions, and approved five changes. A sixth, checks that could block a pulse, is a separate change whose false positives are measured first.
+
+- **One style guide.** `voice_rules.EDITORIAL_STYLE` reaches the classic writer, the classic editor and the Omnipulse editor. It is 430 words.
+- **Conflicting instructions removed.** The writer's template went from 11,222 words to 1,214 and the editor's rules from 11,498 to 3,495, the shared voice contract included. Gone: the tabloid headline, the dictated opening sentence, the five-part story arc, the three brief shapes, assigned closing styles, the demand that every story end on a trade, level or date, the minimum number of themes, and the rule that each theme covered by three banks must appear. Theme coverage is information now. The lint kind `source-prefix`, which refused "Goldman expects", is gone, and so is the repair that turned it into "In Goldman's view".
+- **Checks deleted, none added.** `contrarian-buried`, `underweighted`, `top-3-theme-missing` and the discovered-theme check each made the writer publish a subject.
+- **Presentation.** The last close and the morning's readings are two labeled groups. The time is in small type. Discord splits a long section between stories. The names readers see are set at display.
+- **Section name.** The routine fires at 14:00 UTC, which is 9 AM in New York in winter and 10 AM in summer, after the open. So the first section is "This morning" and not "Before the bell".
+- **Analyst calls.** Only a call that is new: started coverage, an upgrade, a downgrade, a changed target.
+- **Missing figures.** A release whose time has passed with no figure in hand is "scheduled for 8:30 AM ET, and the figure isn't available here yet". It used to say the number had printed.
+- **A bug found on the way.** The session label compared "9:30" with "10:04" as text, so the backup pulse was never told the market was open.
+- **What the writer is told about earlier editions.** The classic writer gets the stories of the last two editions, as the Omnipulse editor already did.

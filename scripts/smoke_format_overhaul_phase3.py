@@ -154,10 +154,8 @@ def test_draft_prompt_depth_rule():
     src = prompts.DRAFT_USER
     assert "THE MAIN EVENT" in src, "DRAFT must name the lead->MAIN EVENT mapping"
     assert "BRIEFS" in src, "DRAFT must name the rest->BRIEFS mapping"
-    # 2026-08-20: contract reconciled to the observed good range
-    # (four straight pulses ran 407-471 / 125-191 and read well).
-    assert "300-450" in src, "lead theme deep-word target missing"
-    assert re.search(r"110-180|4-6 sentences", src), "brief compression target missing"
+    assert "The main story is 250 to 350" in prompts.DRAFT_SYSTEM, "lead length missing"
+    assert "75 to 110 each" in prompts.DRAFT_SYSTEM, "short-story length missing"
     _ok("DRAFT prompt: position-dependent depth (lead deep, rest compressed)")
 
 

@@ -858,85 +858,6 @@ def _classify_themes(
             }
 
     # =====================================================================
-    # CLOSE-STYLE ASSIGNMENT
-    # =====================================================================
-    # Structural fix for the "identical template across themes" QC flag
-    # (recurring across 2026-05-28 + 2026-05-29 reviews). Without
-    # rotation, every INSIGHTS section ends in the same bull / risk /
-    # resolution / trade-idea shape — readers internalize the template
-    # by section #4 and start skimming.
-    #
-    # The shapes are listed in priority order. The DEFAULT shape
-    # (bull_risk_resolution) lands on the highest-bank-count themes
-    # because forcing-counter-cases is most useful where consensus is
-    # strongest. Lower-rank themes rotate through the alternates so
-    # DRAFT writes structurally different closes for at least some
-    # sections per pulse.
-    #
-    # Five shapes:
-    #   bull_risk_resolution — default; engages counter-cases explicitly.
-    #     "Bulls argue X. Skeptics argue Y. The resolution that matters
-    #      is Z, and the trade against it is W."
-    #   falsifiable_window  — closes with a specific time-bound prediction
-    #     that's clearly verifiable. "If <metric> doesn't print <threshold>
-    #     by <date>, the thesis is dead. The trade until then is X."
-    #   ranked_list         — Hartnett-style: closes with a 3-5 item ordered
-    #     list of what to watch next, ranked by signal strength.
-    #     "Watch in this order: (1) ..., (2) ..., (3) ..."
-    #   single_question     — closes with one sharp falsifiable question
-    #     the trader must answer for themselves. "The question for this
-    #     trade: does <X> break <Y> first or vice versa?"
-    #   asymmetry           — closes by naming the payoff asymmetry
-    #     directly without counter-case framing. "Cost of being wrong:
-    #     X. Cost of missing this if right: Y. Carry: Z."
-    #
-    # Assignment: rank themes by bank count; top-2 always get the
-    # default (bull_risk_resolution); next 3 rotate through the alternates
-    # in a deterministic but pulse-specific order driven by the date.
-    # This way the same theme on consecutive days doesn't get the same
-    # alternate close (variety holds day-over-day too).
-    # ---------------------------------------------------------------------
-    if theme_map:
-        # Deterministic rotation across pulses — feed the day of year as
-        # the seed offset so successive pulses rotate the alternates.
-        _today = datetime.now(timezone.utc).timetuple().tm_yday
-        _alternate_close_styles = [
-            "falsifiable_window",
-            "ranked_list",
-            "single_question",
-            "asymmetry",
-        ]
-        # Ranking (2026-06-09): banks stays primary (cross-bank consensus
-        # is the moat), but at equal bank counts conviction-rich themes
-        # beat neutral consensus, and source-diverse themes beat single-
-        # source-dominated ones. Fixes the observed failure where AI capex
-        # (many banks, mostly neutral mentions, Goldman-heavy) crowded out
-        # higher-conviction themes with the same bank count.
-        _ranked_for_close = sorted(
-            theme_map.items(),
-            key=lambda kv: (
-                -kv[1]["banks"],
-                -kv[1].get("high_conviction", 0),
-                kv[1].get("top_source_share", 0.0),
-                -kv[1]["pdfs"],
-                kv[0],
-            ),
-        )
-        for idx, (theme, info) in enumerate(_ranked_for_close):
-            if info.get("discovered") or info.get("non_bank_only"):
-                # Discovered/non-bank themes go to WHAT-TO-WATCH or are
-                # commentary; no INSIGHTS close to assign.
-                info["close_style"] = None
-                continue
-            if idx < 2:
-                info["close_style"] = "bull_risk_resolution"
-            else:
-                # Rotate alternates; offset by day-of-year so the rotation
-                # phase shifts across pulses.
-                rotation_idx = (idx - 2 + _today) % len(_alternate_close_styles)
-                info["close_style"] = _alternate_close_styles[rotation_idx]
-
-    # =====================================================================
     # UNDERWEIGHTED-CANDIDATE DETECTION
     # =====================================================================
     # Themes with 3+ banks of multi-tier coverage that rank below the
@@ -1113,24 +1034,20 @@ def _format_high_conviction_calls(analyses: list[PdfAnalysis]) -> str:
         return ""
     header = (
         "\nHIGH-CONVICTION SINGLE-NAME CALLS — explicit high-conviction "
-        "calls on US-tradable names extracted from individual reports. "
-        "These lose the bank-count contest by construction (one bank, "
-        "one name) so theme ranking can never surface them — that's why "
-        "they get this dedicated section. Binding treatment: when one of "
-        "these names is ALREADY the trade lean of an INSIGHTS slot, you "
-        "MUST cite the call as evidence in that slot (the 2026-06-09 "
-        "pulse closed two slots on Long $MU while Goldman's same-day "
-        "$400→$900 MU price-target raise sat unused in the corpus — the "
-        "lean was right and the best evidence for it went uncited). For "
-        "the rest, surface at least the strongest one as a WATCH bullet "
-        "or threaded into the most relevant slot. Don't dump the whole "
-        "list — pick what a trader would actually act on:"
+        "calls on US-tradable names extracted from individual reports. One "
+        "bank and one name each, so the bank counts can never show them. "
+        "When one of these names is already part of a story, the call is "
+        "good evidence for it. Use the ones a reader would learn from and "
+        "leave the rest:"
     )
     return header + "\n" + "\n".join(calls[:12])
 
 
 def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
-    """Render theme counts as a forcing-function block for the DRAFT prompt.
+    """Render how widely each theme is discussed, and by whom, for DRAFT.
+
+    Information, not a quota (owner, 2026-12-29): the writer decides what
+    is worth a story.
 
     Two sections — primary themes (Phase-A theme_stance clusters) and
     discovered themes (Phase-B contextual-mention clusters that no bank
@@ -1188,43 +1105,6 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
         ),
     )
 
-    # Close-style guidance shown alongside themes that have one
-    # assigned. Each theme's section in the final pulse should close in
-    # the named shape. Default (bull/risk/resolution) is left implicit
-    # for backward compatibility; alternates are flagged so DRAFT picks
-    # them up. See _CLOSE_STYLE_EXPLAIN below for the prose templates.
-    # 2026-08-12: two templates used to instruct trade-idea closes
-    # ("+ trade idea", "the trade until then is W") — invented house
-    # positions, banned by the Movement 5 rewrite. These steers are
-    # injected per theme, so a stale template here would push DRAFT
-    # toward the exact close the prompt forbids, every single theme.
-    _CLOSE_STYLE_EXPLAIN = {
-        "bull_risk_resolution": (
-            "default close — explicit bull case / risk case / resolution, "
-            "ending on what decides it (a desk call attributed, a level, "
-            "or a dated catalyst — never a house trade)"
-        ),
-        "falsifiable_window": (
-            "close with a time-bound falsifiable prediction "
-            "('if X doesn't print Y by Z, the thesis is dead')"
-        ),
-        "ranked_list": (
-            "close with a 3-5 item ordered list of what to watch next, "
-            "ranked by signal strength ('Watch in this order: (1) ..., "
-            "(2) ..., (3) ...')"
-        ),
-        "single_question": (
-            "close with one sharp falsifiable question the trader must "
-            "answer for themselves ('Does <X> break <Y> first or "
-            "vice versa?')"
-        ),
-        "asymmetry": (
-            "close by naming the payoff asymmetry directly without "
-            "counter-case framing ('Cost of being wrong: X. Cost of "
-            "missing this if right: Y. Carry: Z.')"
-        ),
-    }
-
     def _render_row(theme: str, info: dict, indent: str = "  - ") -> str:
         srcs = info["sources"][:6]
         more = info["banks"] - len(srcs)
@@ -1257,17 +1137,6 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
                 )
         else:
             stance_str = ""
-        # Per-theme close_style guidance. The default shape stays
-        # implicit (no annotation) so DRAFT keeps shipping the existing
-        # template on it; only alternates get an annotation that names
-        # the prescribed close shape.
-        close = info.get("close_style")
-        if close and close != "bull_risk_resolution":
-            close_str = (
-                f" — close in: {close} ({_CLOSE_STYLE_EXPLAIN.get(close, '')})"
-            )
-        else:
-            close_str = ""
         # Conviction marker — themes carrying real directional conviction
         # get flagged so DRAFT leads with them over neutral consensus.
         hc = info.get("high_conviction", 0)
@@ -1288,7 +1157,7 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
             conc_str = ""
         return (
             f"{indent}{theme}: {info['banks']} banks / {info['pdfs']} PDFs "
-            f"({srcs_str}){stance_str}{hc_str}{conc_str}{close_str}"
+            f"({srcs_str}){stance_str}{hc_str}{conc_str}"
         )
 
     for theme, info in ranked:
@@ -1344,7 +1213,7 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
             primary_lines.append(row_block)
 
     out: list[str] = [
-        "THEME COVERAGE — distinct bank counts across the corpus (use this to anchor INSIGHTS ordering; the highest-count themes MUST appear unless conviction-disqualified):",
+        "THEME COVERAGE — distinct bank counts across the corpus. A high count means widely discussed, not that readers need it today:",
     ]
     if primary_lines:
         out.extend(primary_lines)
@@ -1353,7 +1222,7 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
     if discovered_lines:
         out.append("")
         out.append(
-            "DISCOVERED THEMES — heavily mentioned in research as context (risk_factors, geopolitical, macro interpretation) but no single bank promoted them to a primary thesis. Treat as live topics worth surfacing, but do NOT claim consensus stance — the banks discussed these without arguing direction:"
+            "DISCOVERED THEMES — heavily mentioned in research as context (risk_factors, geopolitical, macro interpretation) but no single bank promoted them to a primary thesis. Do NOT claim a consensus stance on them, because the banks discussed these without arguing direction:"
         )
         out.extend(discovered_lines)
     if non_bank_lines:
@@ -1365,90 +1234,37 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
     if underweighted_lines:
         out.append("")
         out.append(
-            "UNDERWEIGHTED CANDIDATES — Tier-1 or multi-tier 3+ bank coverage outside the natural top-6 by bank count. Easy to miss in DRAFT's top-down selection; surface at least one as a WHAT TO WATCH bullet or thread into the most relevant primary INSIGHTS section when it sharpens the call. Each was a notable miss in the 2026-05-29 QC review when the category didn't exist:"
+            "UNDERWEIGHTED CANDIDATES — three or more banks each, below the six most discussed. Easy to miss, and sometimes the freshest subject here:"
         )
         out.extend(underweighted_lines)
     if contrarian_lines:
         out.append("")
         out.append(
-            "CONTRARIAN / ROTATE-OUT SIGNAL — multi-PDF, multi-bank corpus voices explicitly contradicting or warning against the dominant lead theme (AI / consensus narrative). The 2026-06-01 QC review found five contrarian titles in the corpus (Nobody Wants NVDA, Sell in May, IPO BOOM = MARKET TOP?, What To Buy If Not AI, Speculation Nation) all folded into the AI bear-case appendix. When this category surfaces, do NOT bury it in an appendix — give it a dedicated INSIGHTS slot named in the form of the contrarian call, OR a top-of-WATCH bullet naming the specific rotate-out instrument lean. The bullet stance is intentionally skeptical (no support count); the trade lean should be the corresponding rotation."
-        )
-        out.append(
-            "  ROTATE-OUT CLOSE — VARIETY REQUIRED. 2026-06-03 + 2026-06-04 + 2026-06-05 QC reviews all flagged that the contrarian slot keeps closing with `$RSP over $SPY` as the rotation instrument. A reader who reads the pulse daily for a week will recognize the template. Pick the close-lean instrument from the angle the corpus is actually signaling rather than defaulting to equal-weight:"
-        )
-        out.append(
-            "    (a) DEFENSIVE rotation (when corpus argues quality/yield over growth): $XLU utilities, $XLV health care, $XLP staples, $SPLV/$USMV low-vol, $SPYD/$VYM high-yield"
-        )
-        out.append(
-            "    (b) SMALL-CAP rotation (when corpus argues breadth recovery / size factor): $IWM Russell 2k, $VBR small-cap value, $IJR core small-cap"
-        )
-        out.append(
-            "    (c) VALUE-style rotation (when corpus argues style mean-reversion): $VTV vanguard value, $IWD large-cap value, $RPV pure value"
-        )
-        out.append(
-            "    (d) EQUAL-WEIGHT rotation (when corpus argues concentration risk on top-10 names): $RSP equal-weight S&P, $EWS equal-weight S&P sectors"
-        )
-        out.append(
-            "    (e) INTERNATIONAL rotation (when corpus argues US-vs-RoW mean reversion): $EFA developed-ex-US, $EEM emerging, $VEA developed"
-        )
-        out.append(
-            "    (f) COMMODITY-style rotation (when corpus argues hard-asset reflation): $GLD gold, $XLE energy, $DBC broad commodity"
-        )
-        out.append(
-            "    (g) TAIL-HEDGE pair (when corpus argues positioning extreme — pair this WITH one of a-f as a secondary lean): $VIXY VIX short-term, $SPY put spreads with explicit strikes"
-        )
-        out.append(
-            "  Pick (a)-(f) by which angle the corpus is most explicitly arguing; (g) is a permitted addition, not a standalone close. If your only honest read is `$RSP over $SPY`, that's a (d) close — you MUST pair it with at least one secondary instrument from a different category (e.g., `$RSP over $SPY + long $XLU as the defensive complement` or `$RSP over $SPY + $VIXY as the tail hedge`). A single-instrument equal-weight close is the recurring template; the secondary-instrument requirement breaks it without losing the equal-weight read when that IS the right call."
+            "CONTRARIAN / ROTATE-OUT SIGNAL — several notes from more than one bank argue against the dominant story. Evidence that challenges a popular view is often worth more to a reader than more support for it:"
         )
         out.extend(contrarian_lines)
 
-    # MECHANICAL PAIRINGS — forced-pair steering when two themes share
-    # a mechanism the corpus is signaling but DRAFT keeps shipping only
-    # one side. 2026-06-04 QC: AI capex was INSIGHTS #2 but data-center
-    # power demand (ANZ + BofA + RBC + UBS, all promoted by Phase B)
-    # got dropped from INSIGHTS AND WATCH. Power demand is the
-    # mechanically-downstream trade ($XLE / $LNG / $VST / $CEG read-
-    # throughs) — when both sides surface in the corpus, both must
-    # appear in the pulse.
+    # MECHANICAL PAIRINGS: two themes in the corpus where one is the
+    # downstream effect of the other. Information for the writer.
     pairing = _detect_ai_capex_power_demand_pairing(theme_map)
     if pairing:
         ai_srcs = ", ".join((pairing["ai_sources"] or [])[:6])
         pwr_srcs = ", ".join((pairing["power_sources"] or [])[:6])
         out.append("")
         out.append(
-            "MECHANICAL PAIRINGS DETECTED — the corpus is surfacing two "
-            "themes that are mechanically linked (one is the downstream "
-            "trade of the other). When both surface, both MUST appear in "
-            "the pulse — primary as INSIGHTS, downstream as at minimum a "
-            "WATCH bullet that names the read-through instruments. "
-            "Shipping only the upstream side is a recurring coverage miss "
-            "(2026-06-04 QC: AI capex shipped as INSIGHTS #2, power "
-            "demand dropped entirely despite 4-bank promotion):"
+            "MECHANICAL PAIRINGS DETECTED — one of these themes is a "
+            "downstream effect of the other, so they may read best as "
+            "one story:"
         )
         out.append(
             f"  - AI CAPEX (upstream, {pairing['ai_banks']} banks: "
             f"{ai_srcs}) ↔ DATA-CENTER POWER DEMAND (downstream, "
-            f"{pairing['power_banks']} banks: {pwr_srcs}). The capex "
-            f"side is the AI buildout spend; the power side is the "
-            f"electricity / natural gas / utility / data-center-grid "
-            f"demand that AI buildout creates. Required treatment: "
-            f"AI capex as primary INSIGHTS slot (default); power "
-            f"demand as a top-of-WATCH bullet OR as the second half of "
-            f"the AI capex INSIGHTS section's trade lean, naming the "
-            f"actual instruments ($XLE oil/gas equity, $LNG natural-gas "
-            f"export, $VST/$CEG independent power producers, $XLU "
-            f"utility ETF). If you fold power demand into AI capex "
-            f"INSIGHTS rather than spinning a separate slot, the trade "
-            f"lean MUST include at least one power-side instrument."
+            f"{pairing['power_banks']} banks: {pwr_srcs}). The power "
+            f"side trades through $XLE, $LNG, $VST, $CEG and $XLU."
         )
 
-    # CROSS-SLOT INSTRUMENT OVERLAP — DRAFT-time dedup steering (added
-    # 2026-06-09). The 2026-06-09 pulse closed INSIGHTS #1 (AI capex)
-    # AND INSIGHTS #5 (semis positioning) both on `Long $MU`, with the
-    # same $52B stat cited in both — a five-theme pulse with effectively
-    # three distinct trade expressions. Lint catches the stat overlap
-    # post-hoc; this block prevents the LEAN overlap at write time by
-    # showing DRAFT which top themes share instruments.
+    # CROSS-SLOT INSTRUMENT OVERLAP: which top themes turn on the same
+    # stocks, so the writer can see when two stories are really one.
     top_for_overlap = [
         (t, i) for t, i in ranked[:8]
         if not i.get("non_bank_only") and i.get("banks", 0) >= 2
@@ -1467,14 +1283,9 @@ def _format_theme_coverage(theme_map: dict[str, dict]) -> str:
     if overlap_pairs:
         out.append("")
         out.append(
-            "CROSS-SLOT INSTRUMENT OVERLAP — these top themes share "
-            "primary instruments. If both become INSIGHTS slots, their "
-            "trade leans MUST NOT close on the same ticker. Either (a) "
-            "give the shared instrument to ONE slot and find the other "
-            "slot's most natural distinct expression, or (b) merge the "
-            "two themes into one section if they're really the same "
-            "trade. Two slots closing on the same lean reads as padding "
-            "(observed 2026-06-09: slots #1 and #5 both closed Long $MU):"
+            "CROSS-SLOT INSTRUMENT OVERLAP — these themes turn on the same "
+            "stocks. Two stories about the same names usually read as one "
+            "story told twice:"
         )
         out.extend(overlap_pairs)
     return "\n".join(out)
@@ -1678,6 +1489,26 @@ def _render_prev_consensus_block() -> str:
     return "\n".join(groups) if groups else "(none)"
 
 
+def _render_recent_editions(limit: int = 2) -> str:
+    """The stories of the last pulses as posted, for DRAFT's
+    {recent_editions}, so a subject that returns is written as an update
+    (owner, 2026-12-29). The Omnipulse editor already gets the same text
+    in its evidence pack (`research_coverage.published_record`)."""
+    import db as _db
+    from report.research_coverage import _body
+    try:
+        pulses = _db.get_last_daily_pulses(limit=limit + 2)
+    except Exception as e:
+        log.info(f"recent editions skipped (non-fatal): {e}")
+        return "(unavailable)"
+    out = [
+        f"[posted {p.get('report_date', '?')}]\n{text}"
+        for p in pulses
+        if (text := _body(p.get("report_markdown") or ""))
+    ]
+    return "\n\n".join(out[:limit]) or "(none)"
+
+
 def _render_open_reads_block(today: str) -> str:
     """The live directional reads from prior pulses, as a compact text
     block for DRAFT's {open_reads_block} placeholder.
@@ -1792,14 +1623,11 @@ def build_pulse_context(
         + _format_high_conviction_calls(analyses)
     )
 
-    # Each pulse is fully standalone now. We no longer compute prev-pulse
-    # diff context — the corresponding ctx fields (prev_pulse_block,
-    # audit_prev_block) and prompt placeholders ({prev_pulse},
-    # {prev_pulse_themes}) have been removed from DRAFT_USER and AUDIT_USER.
-    # The use_prev_context parameter is retained for API compatibility but
-    # has no effect on output.
-    #
-    # ONE narrow exception, added 2026-08-12: open directional reads.
+    # The use_prev_context parameter is retained for API compatibility and
+    # has no effect on output. What the writer is told about earlier pulses
+    # is three blocks: the stories of the last two (recent_editions, so a
+    # returning subject is an update), the consensus figures they gave, and
+    # open directional reads, added 2026-08-12:
     # Twelve QC reviews split cleanly on the miss-it test, and the
     # biggest single differentiator on the "no" side was the missing
     # accountability loop — the 2026-08-05 review's example: yesterday's
@@ -1817,7 +1645,7 @@ def build_pulse_context(
         market_snapshot = market_snapshot + market_status_note
 
     session_status = "closed (weekend)" if is_weekend else (
-        "market hours — intraday" if "9:30" <= now_label[:5] < "16:00"
+        "market hours — intraday" if "09:30" <= now_label[:5] < "16:00"
         else "pre-market or after-hours"
     )
 
@@ -1838,6 +1666,7 @@ def build_pulse_context(
         # Live directional reads from prior pulses (pulse_leans), for the
         # settlement rule in DRAFT_USER's MAIN EVENT/BRIEFS section.
         "open_reads_block": open_reads_block,
+        "recent_editions": _render_recent_editions(),
         # Consensus figures the previous scheduled pulse published —
         # RECAP must settle these as beat/miss when the name reports
         # (consensus-amnesia guard, 2026-08-20).
@@ -2092,6 +1921,7 @@ async def synthesize_daily_pulse(
         theme_coverage=theme_coverage_block,
         analyses_json=analyses_json,
         open_reads_block=_render_open_reads_block(today_label[:10]),
+        recent_editions=_render_recent_editions(),
         prev_consensus_block=_render_prev_consensus_block(),
     )
     draft_response = await client.aio.models.generate_content(
@@ -2099,7 +1929,7 @@ async def synthesize_daily_pulse(
         contents=draft_prompt,
         config=types.GenerateContentConfig(
             system_instruction=DRAFT_SYSTEM,
-            max_output_tokens=12288,  # room for 1800-2200 word target with 3-6 substantial themes
+            max_output_tokens=12288,
             temperature=0.4,  # slightly higher for creative narrative
         ),
     )
@@ -2113,7 +1943,7 @@ async def synthesize_daily_pulse(
     # ==========================================================
     # Derive a short session_status label for the audit prompt
     session_status = "closed (weekend)" if is_weekend else (
-        "market hours — intraday" if "9:30" <= now_label[:5] < "16:00"
+        "market hours — intraday" if "09:30" <= now_label[:5] < "16:00"
         else "pre-market or after-hours"
     )
     audit_prompt = _fill(

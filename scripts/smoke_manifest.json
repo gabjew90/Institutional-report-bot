@@ -183,10 +183,6 @@
   "tier": "fast",
   "baseline_seconds": 7
  },
- "smoke_contrarian_close_variety": {
-  "tier": "fast",
-  "baseline_seconds": 8
- },
  "smoke_conv_rank_scope": {
   "tier": "fast",
   "baseline_seconds": 6
@@ -230,10 +226,6 @@
  "smoke_economic_calendar_tool": {
   "tier": "fast",
   "baseline_seconds": 9
- },
- "smoke_edit_stance_inversion_carveout": {
-  "tier": "fast",
-  "baseline_seconds": 8
  },
  "smoke_exit_linking": {
   "tier": "fast",
@@ -454,10 +446,6 @@
  "smoke_query_data": {
   "tier": "fast",
   "baseline_seconds": 8
- },
- "smoke_rating_truncation": {
-  "tier": "fast",
-  "baseline_seconds": 1
  },
  "smoke_released_actual_required": {
   "tier": "fast",

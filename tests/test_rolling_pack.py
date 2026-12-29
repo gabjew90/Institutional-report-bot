@@ -346,7 +346,7 @@ def test_a_day_the_editor_skipped_is_not_waited_for():
 # ------------------------------------------------------------ the trade board
 
 def _call(bank, tk, pt, rating="Buy"):
-    return {"source": bank, "ticker": tk, "pt": pt, "rating": rating, "action": "reiterate", "rationale": "why",
+    return {"source": bank, "ticker": tk, "pt": pt, "rating": rating, "action": "upgrade", "rationale": "why",
             "date": "2026-12-03"}
 
 
@@ -358,8 +358,8 @@ def test_a_call_is_on_the_board_once_until_it_changes():
         board = render_trade_board([], TUE, hc_calls=unpublished_calls(calls, past))
         boards.append([ln for ln in board.split("\n") if ln.startswith("- ")])
         past.append(inject_sections("# T\n\n## 1. RECAP\n\nx\n\n## WHAT TO WATCH\n\ny", board))
-    assert [len(b) for b in boards] == [6, 2, 0, 0], "the rest of the drop follows, then nothing is repeated"
-    assert "**Goldman Sachs** $TA (Dec 3) · Buy, PT $100" in boards[0][0]
+    assert [len(b) for b in boards] == [3, 3, 2, 0], "the rest of the drop follows, then nothing is repeated"
+    assert "**Goldman Sachs** upgraded **$TA** to Buy on Dec 3, with a price target of $100." in boards[0][0]
     changed = [{**calls[0], "pt": "$140"}]
     assert unpublished_calls(changed, past) == changed
     # the boards published before calls were dated are read too

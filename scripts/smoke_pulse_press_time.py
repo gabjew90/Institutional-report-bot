@@ -111,8 +111,10 @@ def test_draft_prompt_honors_note():
     # readers ("this morning's core PPI is still propagating"). The
     # framing must be spelled out in plain English, and pipeline words
     # must be named as banned rather than modeled as prose.
-    assert "first desk reads are still coming in" in prompts.DRAFT_USER, \
-        "the printed-not-ingested framing must be spelled out (plain English)"
+    # 2026-12-29: nor may it claim the number is out. The bot cannot know
+    # that; it knows the scheduled time has passed and it has no figure.
+    assert "the figure isn't available here yet" in prompts.DRAFT_USER, \
+        "the no-figure framing must be spelled out (plain English)"
     assert "still propagating at press time" not in prompts.DRAFT_USER, \
         "pipeline jargon must not be modeled as suggested reader prose"
     assert "internal vocabulary" in prompts.DRAFT_USER, \

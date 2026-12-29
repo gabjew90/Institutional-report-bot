@@ -1,33 +1,16 @@
 """Narrow repairs to the locked Omnipulse body (owner option C, 2026-10-06)."""
 from scripts import omnipulse_repair as R
 
-# the 2026-10-05 sentence that shipped
-GS = ("France's budget calls for a record EUR340 billion of bond issuance next year. "
-      "Goldman says the latest leg of the widening is driven by political and budget "
-      "risk premium rather than fresh French fiscal deterioration, and the move is "
-      "spilling into Italian bonds. BofA puts fair value for that spread at 100 to 110 "
-      "basis points.")
-
 # the 2026-09-29 diesel brief shape
 DIESEL = ("### Diesel squeeze\n"
           "Diesel futures rose 91 cents to $6.52. The White House is preparing a 90-day ban "
           "on diesel exports. Refiners are running near capacity.\n")
 
 
-def test_a_source_prefix_opener_keeps_the_bank_and_passes_lint():
-    out, notes = R.fix_voice(GS)
-    assert "Goldman says" not in out
-    assert "In Goldman's view, the latest leg of the widening" in out
-    assert notes and "Goldman" in notes[0]
-    import re
-    from ai_analysis.voice_rules import compose_lint_patterns
-    kinds = [k for rx, k in compose_lint_patterns() if re.search(rx, out, re.I)]
-    assert "source-prefix" not in kinds
-
-
-def test_mid_sentence_prefix_uses_lower_case_and_plural_banks_get_an_apostrophe():
-    out, _ = R.fix_voice("Rates fell, and Barclays notes the curve steepened.")
-    assert out == "Rates fell, and in Barclays' view, the curve steepened."
+def test_a_sentence_opening_with_a_bank_is_left_as_written():
+    # the 2026-10-05 opener, rewritten to "In Goldman's view" until 2026-12-29
+    body = "Goldman says the widening is driven by political risk."
+    assert R.fix_voice(body) == (body, [])
 
 
 def test_dashes_and_semicolons_become_commas_but_tables_are_left_alone():
@@ -67,11 +50,6 @@ def test_a_heading_is_never_cut():
 def test_number_ranges_and_minus_signs_survive_the_dash_fix():
     out, _ = R.fix_voice("Core PCE rose 0.2–0.3% while GDP tracks –0.4%. Rates — finally — fell.")
     assert out == "Core PCE rose 0.2 to 0.3% while GDP tracks -0.4%. Rates, finally, fell."
-
-
-def test_a_banned_publication_opener_is_left_for_lint():
-    out, notes = R.fix_voice("TME notes dealers are short gamma.")
-    assert out == "TME notes dealers are short gamma." and notes == []
 
 
 def test_the_cut_limit_is_what_is_left_of_the_day():

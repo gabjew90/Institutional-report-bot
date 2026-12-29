@@ -263,25 +263,6 @@ def test_desk_counting_meta_narration_lint():
     _ok("lint: desk-counting + corpus-survey phrases flagged; attribution safe")
 
 
-def test_ratings_legend():
-    from report.pulse_sections import _render_hc_subsection, _norm_rating
-    render_hc_subsection = _render_hc_subsection
-    out = render_hc_subsection([
-        {"source": "BofA", "ticker": "AMD", "rating": "Overweight",
-         "pt": "$620", "rationale": "x", "action": ""},
-    ])
-    assert "OW = overweight" in out and "PT = price target" in out, \
-        f"legend must decode the tokens used: {out}"
-    out2 = render_hc_subsection([
-        {"source": "GS", "ticker": "IBM", "rating": "Buy", "pt": "",
-         "rationale": "x", "action": ""},
-    ])
-    assert "OW =" not in out2, "legend only shows tokens actually used"
-    assert _norm_rating("equal weight", "") == "EW", \
-        "space form of equal weight must normalize"
-    _ok("HC section: ratings legend renders used tokens only; 'equal weight' maps")
-
-
 def test_discord_footer_disclaimer():
     src = open(os.path.join(_ROOT, "report", "formatter.py"),
                encoding="utf-8").read()
@@ -358,7 +339,6 @@ if __name__ == "__main__":
     test_truncation_guard_wired()
     test_no_propagating_in_reader_phrasing()
     test_desk_counting_meta_narration_lint()
-    test_ratings_legend()
     test_discord_footer_disclaimer()
     test_cashtag_scrub_collisions_removed()
     test_routine_volume_gate()

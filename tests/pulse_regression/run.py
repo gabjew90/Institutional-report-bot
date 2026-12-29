@@ -8,7 +8,7 @@ Exit code:
 
 Usage:
     python3 tests/pulse_regression/run.py
-    python3 tests/pulse_regression/run.py --fixture 2026-06-01-contrarian-buried
+    python3 tests/pulse_regression/run.py --fixture synthetic-sibling-dup
 """
 from __future__ import annotations
 

@@ -62,13 +62,13 @@ def test_the_formatter_renders_the_note_as_a_section_embed():
                          markdown_content=_light_md())
     embeds = format_report_embeds(report)
     titles = [e.title for e in embeds if getattr(e, "title", None)]
-    assert any("RECAP" in t.upper() for t in titles)
-    assert any("WATCH" in t.upper() for t in titles)
+    assert "This morning" in titles
+    assert "Coming up" in titles
     # The body stays one INSIGHTS embed carrying exactly the note.
     insights = [e for e in embeds if "INSIGHTS" in (e.title or "").upper()]
     assert len(insights) == 1, titles
     assert (insights[0].description or "").strip() == O.LIGHT_BODY_NOTE
-    assert not any("MAIN EVENT" in t.upper() or "BRIEFS" in t.upper() for t in titles), titles
+    assert not any("MAIN EVENT" in t.upper() or "ELSEWHERE" in t.upper() for t in titles), titles
 
 
 def test_the_web_fragment_carries_the_note_under_the_insights_hook():

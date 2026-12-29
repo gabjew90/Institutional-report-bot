@@ -6,8 +6,7 @@ until now, did not fix it either: the fact checker's findings that quote
 the body were recorded and shipped, and lint violations in it stayed.
 2026-09-29 shipped a diesel brief saying the White House "is preparing a
 90-day ban on diesel exports" (the research said "potential" bans; the
-checker flagged it fabricated-event), and 2026-10-05 shipped "Goldman
-says ..." (a banned source-prefix opener).
+checker flagged it fabricated-event).
 
 Two repairs, both mechanical, applied to the routine's saved copy of the
 body (the pilot branch keeps the editor's original for grading):
@@ -17,9 +16,9 @@ body (the pilot branch keeps the editor's original for grading):
                 unsupported-figure, ...) are judgment calls and stay
                 recorded only: across the 25 most recent checker reports
                 they were 33 of 39 findings.
-  fix_voice     em-dashes and semicolons to commas, and a "Bank says X"
-                opener to "In Bank's view, X", which keeps the
-                attribution and passes lint.
+  fix_voice     em-dashes and semicolons to commas. ("Goldman says X" was
+                rewritten to "In Goldman's view, X" until 2026-12-29, when
+                the owner asked for the plain form.)
 """
 from __future__ import annotations
 
@@ -74,25 +73,8 @@ def cut_findings(body: str, findings: list[dict],
     return new, cut
 
 
-def _banks_and_verbs() -> tuple[list[str], list[str], set[str]]:
-    try:
-        from ai_analysis import voice_rules as V
-    except ImportError:
-        import sys
-        from pathlib import Path
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-        from ai_analysis import voice_rules as V
-    return (list(V.SOURCE_PREFIX_BANKS), list(V.SOURCE_PREFIX_VERBS),
-            set(V.BANNED_PUBLICATION_NAMES))
-
-
-def _possessive(bank: str) -> str:
-    return bank + ("'" if bank.endswith("s") else "'s")
-
-
 def fix_voice(body: str) -> tuple[str, list[str]]:
-    """(new body, one note per change). Mirrors the lint's source-prefix
-    pattern (voice_rules), so whatever it rewrites the lint stops flagging."""
+    """(new body, one note per change)."""
     notes: list[str] = []
     out = body
     if "—" in out or "–" in out:
@@ -115,24 +97,4 @@ def fix_voice(body: str) -> tuple[str, list[str]]:
     out = "\n".join(fixed_lines)
     if semis:
         notes.append(f"{semis} semicolon(s) to commas")
-
-    banks, verbs, banned = _banks_and_verbs()
-    # a banned publication (TME, The Market Ear) must not be cited at all;
-    # rewriting its opener would keep the citation, so lint keeps it
-    banks = [b for b in banks if b not in banned]
-    banks_alt = "|".join(re.escape(b) for b in sorted(banks, key=len, reverse=True))
-    verbs_alt = "|".join(re.escape(v) for v in sorted(verbs, key=len, reverse=True))
-    rx = re.compile(rf"\b({banks_alt})(?:'s)?\s+(?:{verbs_alt})\b\s+(?:that\s+)?")
-
-    def repl(m: re.Match) -> str:
-        start = m.start()
-        before = out_ref[0][:start].rstrip(" *")
-        at_start = (not before or before.endswith(("\n", ".", "!", "?", ":"))
-                    or re.search(r"(?m)^\s*[-*]\s*$", before.split("\n")[-1] or "") is not None)
-        lead = "In" if at_start else "in"
-        notes.append(f"'{m.group(0).strip()}' -> '{lead} {_possessive(m.group(1))} view,'")
-        return f"{lead} {_possessive(m.group(1))} view, "
-
-    out_ref = [out]
-    out = rx.sub(repl, out)
     return out, notes

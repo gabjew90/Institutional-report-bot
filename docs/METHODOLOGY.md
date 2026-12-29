@@ -271,15 +271,14 @@ Saved to `/tmp/final.md`.
 - AI-cliche-verbs ("delve", "navigate" as verb)
 - AI-cliche-adjectives ("robust")
 - meta-narration ("cross-bank consensus", "research suggests")
-- source-prefix ("Goldman says", "JPM notes that")
 - banned-publication (TME, Market Ear, FX Daily)
 - jargon (every entry in `JARGON_WITH_TRANSLATIONS`)
-- top-3-theme-missing (soft structural check)
+- section-length (soft)
 
 Output: `/tmp/lint_report.json`.
 
 #### STEP 5.7 — SCRUB (lint-driven sub-agent)
-Conditional. If lint has any HARD issues (kind != `top-3-theme-missing`), dispatch SCRUB. Fresh-context Agent. Prompt: `SCRUB_SYSTEM` + `SCRUB_USER` with lint report + final.md.
+Conditional. If lint has any HARD issues (see `SOFT_ISSUE_KINDS` in `pulse_lint.py`), dispatch SCRUB. Fresh-context Agent. Prompt: `SCRUB_SYSTEM` + `SCRUB_USER` with lint report + final.md.
 
 SCRUB rewrites ONLY the flagged sentences. Doesn't add/remove themes, doesn't change facts. Pre-SCRUB final.md saved as `/tmp/pre_scrub_final.md` for QC visibility.
 
@@ -379,7 +378,6 @@ For each pending pulse:
 - `BANNED_AI_TELLS` — template-default phrases the model latches onto and overuses ("the cleanest read," "the pushback we would anticipate," "the mechanism is straightforward," etc.)
 - `BANNED_META_NARRATION` — "cross-bank consensus is firming," "8+ notes flag," "research suggests"
 - `BANNED_PUBLICATION_NAMES` — TME, Market Ear, FX Daily (never attributed in prose)
-- `SOURCE_PREFIX_BANKS` × `SOURCE_PREFIX_VERBS` — composite pattern catching "Goldman says," "JPM notes that," "Mizuho keeps hammering" patterns
 
 ### 8.2 Tier-1 weighting + non-bank flagging
 
@@ -396,7 +394,7 @@ For each pending pulse:
 1. Strip fenced code blocks
 2. Iterate `compose_lint_patterns()` — each (pattern, kind) becomes a finditer scan
 3. Iterate `compose_jargon_lint_patterns()` — soft hits, surfaced for review
-4. Soft top-3-theme-missing structural check (any significant word from each top theme appears anywhere in INSIGHTS section)
+4. Soft structural checks (section length, gloss density)
 
 Output: `/tmp/lint_report.json` with line + kind + 80-char snippet per issue.
 

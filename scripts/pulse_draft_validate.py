@@ -7,11 +7,6 @@ via the theme_coverage block:
 
   - sibling_canonicals: theme pairs the cap blocked from merging,
     should fold into one INSIGHTS section
-  - underweighted_candidate: 3+ bank multi-tier coverage outside the
-    natural top-6, should at least appear as a WHAT TO WATCH bullet
-  - contrarian_to_lead: multi-bank corpus voices contradicting the
-    dominant theme, should NOT be buried in the lead's bear-case
-    appendix
   - supportive/skeptical/neutral stance counts per theme; when split
     is >=2/>=2, DRAFT should name Bank-A-vs-Bank-B explicitly
 
@@ -33,10 +28,9 @@ to:
 Output is a structured JSON report + non-zero exit code on hard
 violations. Same contract shape as scripts/pulse_lint.py:
   exit 0 = clean, no violations
-  exit 3 = hard violations (duplicate sibling sections,
-           lead contradicts contrarian signal that exists)
-  exit 4 = soft violations (underweighted not surfaced, stance-split
-           not named) — advisory
+  exit 3 = hard violations (duplicate sibling sections, a missing
+           released figure, a missing _LEANS block, ...)
+  exit 4 = soft violations (stance-split not named, ...) — advisory
 
 Usage:
     python3 scripts/pulse_draft_validate.py <draft_md> <ctx_json>
@@ -59,7 +53,6 @@ HARD_VIOLATION_KINDS = {
     # printed. Both shipped on 2026-08-12 (see the check docstrings).
     "released-actual-missing",
     "duplicate-sibling-sections",
-    "contrarian-buried-in-appendix",
     "main-event-lean-missing",
     "leans-block-missing",
     "weekday-date-mismatch",
@@ -1045,114 +1038,6 @@ def validate(md_text: str, ctx: dict) -> list[dict]:
             flagged_pairs.add(pair_key)
 
     # =====================================================================
-    # CHECK 2: contrarian-divergence got promoted, not buried
-    # =====================================================================
-    # When theme_map carries a theme with contrarian_to_lead=True, the
-    # DRAFT output must give that contrarian signal either its own
-    # INSIGHTS section OR a WHAT TO WATCH bullet. Folding into the lead
-    # theme's bear-case appendix is the failure mode the 2026-06-01 QC
-    # flagged ("nobody wants NVDA / sell in May / IPO BOOM = market
-    # top" all buried in the AI section's counter-case).
-    # ---------------------------------------------------------------------
-    for theme, info in theme_map.items():
-        if not info.get("contrarian_to_lead"):
-            continue
-        labels = info.get("contrarian_signal_labels") or []
-        # Has any section explicitly engaged with the contrarian frame?
-        # Looking for the lexical fingerprint of the signal kinds.
-        signal_keywords = {
-            "froth/top": ["froth", "speculation", "bubble", "euphoria"],
-            "calendar/rotation": ["rotate", "rotation", "sell in may", "go away"],
-            "no-bid contrarian": ["nobody wants", "no-bid", "abandoned"],
-            "rotate-out-of-lead": ["rotate out", "if not ai", "scarcity elsewhere", "what to buy"],
-            "mixed-signals": ["hmm", "paradox", "do not add up"],
-            "explicit-top-flag": ["market top", "topping", "rolling over", "peaked"],
-            "lead-theme-bearish": ["ai bubble", "nvda topping", "ai cycle top", "saturation"],
-        }
-        keywords_for_this = []
-        for lab in labels:
-            keywords_for_this.extend(signal_keywords.get(lab, []))
-        if not keywords_for_this:
-            continue
-        # Where does the contrarian content appear?
-        in_dedicated_section = False
-        for s in sections:
-            sl = s.lower()
-            kw_hits = sum(1 for kw in keywords_for_this if kw in sl)
-            # 'Dedicated' = section header itself references the
-            # contrarian frame (top, contrarian, rotation, speculation
-            # in the H3 line) OR the section body has 2+ contrarian
-            # keywords (meaning it's more than a 1-line appendix).
-            header_line = s.split("\n", 1)[0].lower()
-            if any(
-                tag in header_line
-                for tag in ("contrarian", "rotation", "rotate", "speculation",
-                            "market top", "if not", "froth")
-            ):
-                in_dedicated_section = True
-                break
-            if kw_hits >= 2:
-                in_dedicated_section = True
-                break
-        # Or in WHAT TO WATCH?
-        watch_match = re.search(
-            r'##\s+(?:\d+\.\s+)?WHAT\s+TO\s+WATCH.*?(?=^##\s|\Z)',
-            md_text, re.MULTILINE | re.DOTALL | re.IGNORECASE,
-        )
-        in_watch = False
-        if watch_match:
-            watch_lower = watch_match.group(0).lower()
-            if any(kw in watch_lower for kw in keywords_for_this):
-                in_watch = True
-        if not in_dedicated_section and not in_watch:
-            violations.append({
-                "kind": "contrarian-buried-in-appendix",
-                "severity": "hard",
-                "message": (
-                    f"Contrarian theme '{theme}' "
-                    f"(signal kinds: {', '.join(labels)}) is not surfaced "
-                    f"as a dedicated INSIGHTS section or WHAT TO WATCH "
-                    f"bullet. It's likely folded into the lead theme's "
-                    f"counter-case appendix. Promote it to its own slot "
-                    f"with a named rotation instrument lean."
-                ),
-                "theme": theme,
-                "signal_labels": labels,
-            })
-
-    # =====================================================================
-    # CHECK 3: underweighted candidate got at least one mention
-    # =====================================================================
-    # When theme_map flags >=1 underweighted_candidate, at least one
-    # of them should appear in the pulse (any section OR a WHAT TO
-    # WATCH bullet). If ALL underweighted candidates were silently
-    # dropped, soft-flag it.
-    # ---------------------------------------------------------------------
-    underweighted = {
-        theme: info for theme, info in theme_map.items()
-        if info.get("underweighted_candidate")
-    }
-    if underweighted:
-        any_surfaced = False
-        for theme in underweighted:
-            if _theme_in_section(theme, md_text):
-                any_surfaced = True
-                break
-        if not any_surfaced:
-            violations.append({
-                "kind": "underweighted-all-dropped",
-                "severity": "soft",
-                "message": (
-                    f"{len(underweighted)} underweighted-candidate theme(s) "
-                    f"surfaced in theme_coverage but none appear in the "
-                    f"pulse. Examples: "
-                    f"{', '.join(list(underweighted.keys())[:3])}. "
-                    f"Surface at least one as a WHAT TO WATCH bullet."
-                ),
-                "themes": sorted(underweighted.keys()),
-            })
-
-    # =====================================================================
     # CHECK 4: stance-split themes named Bank-A vs Bank-B
     # =====================================================================
     # When a theme has >=2 supportive AND >=2 skeptical banks (the
@@ -1297,8 +1182,6 @@ def validate(md_text: str, ctx: dict) -> list[dict]:
 # WHAT TO WATCH, _LEANS and the release/date checks still apply.
 OMNIPULSE_EXEMPT_KINDS = {
     "duplicate-sibling-sections",
-    "contrarian-buried-in-appendix",
-    "underweighted-all-dropped",
     "stance-split-no-named-debate",
     "numeric-scope-drift",
 }

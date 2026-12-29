@@ -253,7 +253,7 @@ def test_the_editor_rules_name_the_three_accuracy_cases():
     assert "One bank per figure" in ed
     assert "A bank's conditional stays conditional" in ed
     assert "Running figures come from the newest note" in ed
-    assert "never stage a disagreement" in ed
+    assert "never stage one" in ed
     assert "Name the disagreement between banks and the\n  invalidation." not in ed
 
 
