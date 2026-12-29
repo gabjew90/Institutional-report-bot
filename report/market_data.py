@@ -815,8 +815,8 @@ def _session_label(now_et: datetime) -> tuple[str, str]:
     )
     PRE_MARKET_NOTE = (
         "Markets PRE-OPEN (before 9:30 AM ET). US CASH EQUITIES haven't opened yet — "
-        "the stock %s below reflect YESTERDAY'S full session, not today. Phrase stock levels "
-        "as 'heading into today's open' or 'yesterday's close left $SPY up X%'. "
+        "the stock %s below reflect YESTERDAY'S full session, not today. Give them as that "
+        "day's close, by name. "
         "IMPORTANT: do NOT write 'crypto is the only thing trading' / 'the one thing actually "
         "moving' / 'the only market open' — that's WRONG. Equity-index futures, Treasury futures, "
         "oil futures, and FX all trade pre-market; only the US cash stock market is closed. "

@@ -128,6 +128,16 @@ def test_a_cited_sentence_still_needs_its_own_bank():
     assert any("goldman" in r for r in _reasons(md, pack))
 
 
+def test_a_bank_relayed_by_a_news_site_is_the_one_to_credit():
+    """2026-12-29 replay: five sentences crediting the bank failed because
+    the note was filed under the site that reported it."""
+    pack = _pack(("Goldman's desk expects heavy new supply in 2027.", "ZeroHedge"),
+                 ("UBS repeats that Goldman's desk expects heavy new supply.", "UBS"))
+    assert _reasons(_md("Goldman expects heavy new supply in 2027 [c1]."), pack) == []
+    assert any("citi" in r for r in _reasons(_md("Citi expects heavy new supply in 2027 [c1]."), pack))
+    assert any("goldman" in r for r in _reasons(_md("Goldman expects heavy new supply [c2]."), pack))
+
+
 def test_the_shorthand_of_the_analyses_2026_12_15():
     """The first rehearsal on the wide pack: two good sentences were cut
     and the edition came in over the drop limit."""

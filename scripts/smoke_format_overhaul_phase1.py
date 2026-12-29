@@ -100,7 +100,7 @@ def test_render_trade_board_new_vs_live():
     # With a desk call present the board ships, as clean markdown bullets
     # and never a monospace block (de-monospaced 2026-06-19).
     hc = [{"source": "Goldman Sachs", "ticker": "ASML", "rating": "Buy",
-           "pt": "$1,100", "action": "reiterate",
+           "pt": "$1,100", "action": "upgrade",
            "rationale": "Order book supports the upgrade cycle."}]
     board = render_trade_board(rows, "2026-06-10", None, hc)
     assert "## TRADE BOARD" in board
@@ -217,13 +217,13 @@ def test_hc_calls_subsection():
     foreign-PT calls dropped, N/A rating skipped, capped."""
     from report.pulse_sections import render_trade_board
     hc = [
-        {"source": "Goldman Sachs", "ticker": "ASML", "rating": "Buy",
+        {"source": "Goldman Sachs", "ticker": "ASML", "rating": "Buy", "action": "initiate",
          "pt": "", "rationale": "fundamental story strong, EUV demand durable"},
-        {"source": "JPMorgan", "ticker": "JBL", "rating": "", "action": "",
+        {"source": "JPMorgan", "ticker": "JBL", "rating": "", "action": "price_target_change",
          "pt": "$450", "rationale": "accelerating FY27 AI revenue"},
-        {"source": "Barclays", "ticker": "BESI", "rating": "Buy",
+        {"source": "Barclays", "ticker": "BESI", "rating": "Buy", "action": "upgrade",
          "pt": "EUR315", "rationale": "foreign-listed, must be dropped"},
-        {"source": "The Market Ear", "ticker": "CRM", "rating": "N/A",
+        {"source": "The Market Ear", "ticker": "CRM", "rating": "N/A", "action": "downgrade",
          "pt": "N/A", "rationale": "record losing streak"},
     ]
     lean_rows = [{"instrument": "TLT", "direction": "short",
@@ -239,8 +239,8 @@ def test_hc_calls_subsection():
         f"desk calls should merge into the one list:\n{board}"
     assert "```" not in board, "HC calls must NOT be monospace"
     # clean rendering: bank bolded, ticker cashtagged, rating/PT
-    assert "**Goldman Sachs** $ASML · Buy" in board, board
-    assert "**JPMorgan** $JBL · PT $450" in board, board
+    assert "**Goldman Sachs** started coverage of **ASML ($ASML)** at Buy" in board, board
+    assert "**JPMorgan** set a new price target of $450 on **Jabil ($JBL)**" in board, board
     # foreign-PT call dropped, N/A rating not shown as a token
     assert "$BESI" not in board, "foreign-PT (EUR) call must be dropped"
     assert "N/A" not in board, "N/A rating/PT must not render"
@@ -254,12 +254,12 @@ def test_hc_calls_subsection():
         "plain USD price targets must NOT be flagged foreign"
     # 2026-06-25: a full-sentence rationale renders WHOLE, not clipped at
     # 60 mid-word ("disclosed $100bn…").
-    long_hc = [{"source": "Goldman Sachs", "ticker": "MU", "rating": "Buy",
+    long_hc = [{"source": "Goldman Sachs", "ticker": "MU", "rating": "Buy", "action": "upgrade",
                 "pt": "",
                 "rationale": "smashed expectations, raised the outlook, and "
-                "disclosed $100bn of contracted HBM revenue through 2027"}]
+                "disclosed $100bn of contracted memory revenue through 2027"}]
     lb = render_trade_board([], "2026-06-25", None, long_hc)
-    assert "contracted HBM revenue through 2027" in lb, (
+    assert "contracted memory revenue through 2027" in lb, (
         f"full HC rationale must render, not truncate mid-thought: {lb}"
     )
     assert "…" not in lb, "a sub-170-char rationale must not get an ellipsis"
@@ -269,9 +269,9 @@ def test_hc_calls_subsection():
     # 2026-06-30: a call with a BLANK/"?" ticker (the extractor now blanks
     # foreign / collision-risk names like BAE Systems) is dropped — no
     # cashtag, no place on a US-actionable board.
-    blanked = [{"source": "Morgan Stanley", "ticker": "", "rating": "OW",
+    blanked = [{"source": "Morgan Stanley", "ticker": "", "rating": "OW", "action": "upgrade",
                 "pt": "", "rationale": "BAE Systems new Top Pick in EU Defense"},
-               {"source": "UBS", "ticker": "FSLR", "rating": "Buy",
+               {"source": "UBS", "ticker": "FSLR", "rating": "Buy", "action": "upgrade",
                 "pt": "$330", "rationale": "Section 232 tariff upside"}]
     bd = render_trade_board([], "2026-06-30", None, blanked)
     assert "BAE Systems" not in bd, "tickerless (blanked-foreign) call must drop"
@@ -289,7 +289,7 @@ def test_board_caps_rows():
                                        _HC_SUBSECTION_MAX)
     hc = [
         {"source": "Goldman Sachs", "ticker": f"TIC{i}", "rating": "Buy",
-         "pt": f"${100 + i}", "action": "reiterate", "rationale": "x"}
+         "pt": f"${100 + i}", "action": "upgrade", "rationale": "x"}
         for i in range(_HC_SUBSECTION_MAX + 6)
     ]
     board = render_trade_board([], "2026-06-19", None, hc)

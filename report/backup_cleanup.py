@@ -19,9 +19,9 @@ Each fix here is mechanical. The prose itself is not rewritten.
 
 import logging
 import re
-from datetime import date
+from datetime import date, timedelta
 
-from ai_analysis.voice_rules import SOURCE_PREFIX_BANKS
+from ai_analysis.voice_rules import BANK_NAMES
 
 log = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ _SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]?")
 def _names_a_desk(sentence: str) -> bool:
     low = sentence.lower()
     return any(re.search(r"\b" + re.escape(b.lower()) + r"\b", low)
-               for b in SOURCE_PREFIX_BANKS)
+               for b in BANK_NAMES)
 
 
 def strip_house_calls(md: str) -> tuple[str, list[str]]:
@@ -100,10 +100,10 @@ def restructure(md: str) -> str:
     return md[:m.start()] + new + md[m.end():]
 
 
-_WATCH_EARN_RE = re.compile(
-    r"^\s*[-*]\s*\*\*(?:Mon|Tues|Wednes|Thurs|Fri)day,?\s+"
-    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}):?\*\*:?\s*"
-    r"([^;:\n]*?)\s+earnings", re.I)
+# "**Thu, after the close:** ASML earnings", "**Thursday, Oct 15:** ..."
+_WATCH_EARN_RE = re.compile(r"^\s*[-*]\s*\*\*([^*\n]+?):?\*\*:?\s*([^;:\n]*?)\s+earnings", re.I)
+_WEEKDAY_RE = re.compile(r"\b(mon|tue|wed|thu|fri)[a-z]*\b", re.I)
+_MONTH_DAY_RE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b", re.I)
 _MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
@@ -135,10 +135,24 @@ def subject_on_date(subject: str, rows: dict) -> bool:
     return False
 
 
-def drop_misdated_earnings(md: str, year: int, fetch=None,
-                           today_month: int = 0) -> tuple[str, list[str]]:
-    """Drop a WHAT TO WATCH earnings bullet whose company is not on Nasdaq's
-    calendar for the date the bullet gives. Nasdaq unavailable keeps it."""
+def _line_date(label: str, today: date) -> date | None:
+    """The day a WHAT TO WATCH label gives. A bare weekday is its next date."""
+    if m := _MONTH_DAY_RE.search(label):
+        mon = _MONTHS[m.group(1).lower()]
+        # a December pulse naming "Jan 5" means next year
+        try:
+            return date(today.year + (mon < today.month - 6), mon, int(m.group(2)))
+        except ValueError:
+            return None                 # "Feb 30": nothing to check against
+    if m := _WEEKDAY_RE.search(label):
+        day = ["mon", "tue", "wed", "thu", "fri"].index(m.group(1).lower())
+        return today + timedelta(days=(day - today.weekday()) % 7)
+    return None
+
+
+def drop_misdated_earnings(md: str, today: date, fetch=None) -> tuple[str, list[str]]:
+    """Drop a WHAT TO WATCH earnings line whose company is not on Nasdaq's
+    calendar for the day the line gives. Nasdaq unavailable keeps it."""
     if fetch is None:
         from report.news_data import fetch_nasdaq_earnings_rows as fetch
     dropped: list[str] = []
@@ -146,22 +160,16 @@ def drop_misdated_earnings(md: str, year: int, fetch=None,
     out = []
     for line in md.split("\n"):
         m = _WATCH_EARN_RE.match(line)
-        if m:
-            mon = _MONTHS[m.group(1)[:3].lower()]
-            # a December pulse naming "Jan 5" means next year
-            y = year + 1 if today_month and mon < today_month - 6 else year
-            try:
-                iso = date(y, mon, int(m.group(2))).isoformat()
-            except ValueError:
-                out.append(line)   # "Feb 30": nothing to check against
-                continue
+        day = _line_date(m.group(1), today) if m else None
+        if day:
+            iso = day.isoformat()
             if iso not in cache:
                 try:
                     cache[iso] = fetch(iso)
                 except Exception:
                     cache[iso] = None
             rows = cache[iso]
-            subjects = [p for p in re.split(r",|\band\b|&", m.group(3)) if p.strip()]
+            subjects = [p for p in re.split(r",|\band\b|&", m.group(2)) if p.strip()]
             if rows and subjects and not all(subject_on_date(p, rows) for p in subjects):
                 dropped.append(line.strip())
                 continue
@@ -175,7 +183,7 @@ def clean_backup_pulse(md: str, today: date | None = None, fetch=None) -> tuple[
     md, calls = strip_house_calls(md)
     md = clean_punctuation(md)
     md = restructure(md)
-    md, misdated = drop_misdated_earnings(md, today.year, fetch=fetch, today_month=today.month)
+    md, misdated = drop_misdated_earnings(md, today, fetch=fetch)
     md = re.sub(r"\n{3,}", "\n\n", md)
     notes = {"house_calls_dropped": calls, "misdated_earnings_dropped": misdated}
     if calls or misdated:

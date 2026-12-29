@@ -245,7 +245,7 @@ def test_a_fabricated_claim_in_the_body_is_cut_everywhere(tmp_path):
     assert any(h.get("record") == "omnipulse_body_cut" for h in d.state["history"])
 
 
-def test_a_bank_says_opener_in_the_body_is_fixed_before_lint(tmp_path):
+def test_a_bank_says_opener_in_the_body_ships_as_written(tmp_path):
     d = _omni_day(tmp_path)
     bp = tmp_path / "omnipulse_body.md"
     body = bp.read_text(encoding="utf-8")
@@ -254,9 +254,7 @@ def test_a_bank_says_opener_in_the_body_is_fixed_before_lint(tmp_path):
                   encoding="utf-8")
     d.gate_lint()
     final = (tmp_path / "final.md").read_text(encoding="utf-8")
-    assert "Goldman says" not in final
-    assert "In Goldman's view, the move has further to run." in final
-    assert any(h.get("record") == "omnipulse_body_voice" for h in d.state["history"])
+    assert "Goldman says the move has further to run." in final
 
 
 def test_a_morning_with_no_new_research_is_a_light_pulse(tmp_path):

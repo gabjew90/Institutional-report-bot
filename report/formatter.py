@@ -13,6 +13,7 @@ import pytz
 
 from config import settings
 from report.models import DailyReport
+from report.pulse_sections import display_name
 
 log = logging.getLogger(__name__)
 
@@ -119,6 +120,20 @@ def _chunk_text(text: str, max_len: int = MAX_EMBED_CHARS) -> list[str]:
     return chunks
 
 
+def _chunk_section(content: str) -> list[str]:
+    """Split a section between its stories, so no story is cut in half
+    unless it is longer than an embed by itself."""
+    if len(content) <= MAX_EMBED_CHARS:
+        return [content]
+    chunks: list[str] = []
+    for story in re.split(r"\n(?=### )", content):
+        if chunks and len(chunks[-1]) + len(story) + 1 <= MAX_EMBED_CHARS:
+            chunks[-1] += "\n" + story
+        else:
+            chunks += _chunk_text(story)
+    return [c.strip() for c in chunks if c.strip()]
+
+
 def _extract_pulse_title(md: str) -> tuple[str | None, str]:
     """Extract the leading H1 title from pulse markdown.
 
@@ -137,21 +152,13 @@ def _extract_pulse_title(md: str) -> tuple[str | None, str]:
 
 
 def _format_pulse_datetime() -> str:
-    """Day-of-week + date + time in ET as a single header string.
-
-    Example: 'Wednesday, May 7, 2026 — 11:23 PM ET'.
-    """
-    tz = pytz.timezone(settings.timezone)
-    now_local = datetime.now(tz)
-    weekday = now_local.strftime("%A")
-    month = now_local.strftime("%B")
-    day = now_local.day  # no zero-pad
-    year = now_local.year
+    """When the pulse went out: 'Tuesday, December 29 · 9:04 AM ET'."""
+    now_local = datetime.now(pytz.timezone(settings.timezone))
     hour_12 = now_local.hour % 12 or 12
     ampm = "AM" if now_local.hour < 12 else "PM"
-    minute = now_local.minute
-    tzname = now_local.tzname() or "ET"
-    return f"{weekday}, {month} {day}, {year} — {hour_12}:{minute:02d} {ampm} {tzname}"
+    zone = "ET" if settings.timezone == "America/New_York" else now_local.tzname()
+    return (f"{now_local.strftime('%A, %B')} {now_local.day} · "
+            f"{hour_12}:{now_local.minute:02d} {ampm} {zone}")
 
 
 def format_report_header_message(report: DailyReport) -> str:
@@ -166,30 +173,22 @@ def format_report_header_message(report: DailyReport) -> str:
 def format_report_embeds(report: DailyReport) -> list[discord.Embed]:
     """Convert a DailyReport's section content into a list of Discord embeds.
 
-    Layout: a slim gold "date marker" embed (visual stripe under the
-    leading markdown title) + per-section embeds (RECAP / INSIGHTS /
-    WHAT TO WATCH) + footer embed.
-
-    Title itself ships as the leading markdown message via
-    format_report_header_message() — embed titles can't render at
-    markdown-header size, but the gold date embed restores the visual
-    stripe marker the original gold-header-embed used to provide.
+    Layout: a gold embed with the pulse's title and, in the small footer
+    type, when it went out. Then one embed per section and the stats embed.
     """
     embeds: list[discord.Embed] = []
 
-    # Header embed: gold-bordered, contains BOTH the eye-catching title and
-    # the date inside its description. Discord renders `#` and `##` markdown
-    # headers in embed descriptions as large/medium text — so the title gets
-    # big-text treatment AND lives inside the embed (no asymmetry where the
-    # date was embedded but the title wasn't).
+    # Discord renders a `#` header in an embed description at header size,
+    # which an embed title cannot do.
     pulse_title, body_md = _extract_pulse_title(report.markdown_content or "")
     if not pulse_title:
         pulse_title = "Market Pulse"
     header_embed = discord.Embed(
-        description=(f"# {pulse_title}\n## {_format_pulse_datetime()}"
+        description=(f"# {pulse_title}"
                      + (f"\n{report.banner}" if getattr(report, "banner", "") else "")),
         color=0xFFD700,
     )
+    header_embed.set_footer(text=_format_pulse_datetime())
     embeds.append(header_embed)
 
     # Parse markdown into sections and create embeds
@@ -200,12 +199,9 @@ def format_report_embeds(report: DailyReport) -> list[discord.Embed]:
             continue
 
         color = _get_section_color(header)
-        chunks = _chunk_text(content)
-
-        for i, chunk in enumerate(chunks):
-            section_title = header if i == 0 else f"{header} (continued)"
+        for i, chunk in enumerate(_chunk_section(content)):
             embed = discord.Embed(
-                title=section_title,
+                title=display_name(header) if i == 0 else None,
                 description=chunk,
                 color=color,
             )

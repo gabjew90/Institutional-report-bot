@@ -48,12 +48,13 @@ for line in cal.splitlines():
             f"in a Deutsche Bank note for 7 hours while the pulse claimed "
             f"no feed had it). SEARCH analyses_json for this event's "
             f"released figure FIRST and report the ACTUAL with its bank "
-            f"attribution. Only if no analysis carries it: frame as 'the "
-            f"number hit this morning — watch the reaction', NEVER as "
-            f"upcoming, NEVER invent or guess the actual, and NEVER "
+            f"attribution. Only if no analysis carries it: say it was "
+            f"scheduled for that time and the figure isn't available "
+            f"here yet. NEVER as upcoming, NEVER invent or guess the "
+            f"actual, never describe a reaction to it, and NEVER "
             f"narrate pipeline internals to readers (no 'reached our "
-            f"feed', 'propagating', 'ingested', 'snapshot'). In WHAT TO "
-            f"WATCH, the item is the REACTION, not the print."
+            f"feed', 'propagating', 'ingested', 'snapshot'). It does "
+            f"not go in WHAT TO WATCH."
         )
 if notes:
     open('/tmp/press_time_note.txt', 'w').write(

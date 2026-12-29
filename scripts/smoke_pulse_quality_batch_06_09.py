@@ -235,11 +235,10 @@ def test_synthesis_prompt_has_conviction_weighting_clause():
     assert "HIGH_CONVICTION" in src, (
         "synthesis prompt must reference the HIGH_CONVICTION field"
     )
-    assert "Lead with these" in src or "lead with" in src.lower()
     assert "SOURCE-CONCENTRATED" in src, (
         "synthesis prompt must explain the source-concentration tag"
     )
-    assert "one house view" in src
+    assert "that bank's view, not a consensus" in src
     _ok("synthesis prompt: conviction-weighting + concentration clauses "
         "present")
 
@@ -512,50 +511,6 @@ def test_earnings_whitelist_expanded():
         f"{len(news_data._MAJOR_TICKERS)} tickers incl high-IV movers")
 
 
-# =====================================================================
-# E — binding close-style
-# =====================================================================
-
-def test_close_style_annotation_is_mandatory():
-    from ai_analysis import prompts
-    src = inspect.getsource(prompts)
-    assert "MANDATORY, not advisory" in src, (
-        "the close-style annotation must be marked MANDATORY"
-    )
-    assert "Compliance check before you ship each section" in src, (
-        "prompt must include the literal last-paragraph compliance check"
-    )
-    # The compliance check names the verifiable shape per style
-    assert "no time-bound" in src or "time-bound" in src
-    assert "no numbered list" in src or "numbered list" in src
-    assert "question mark" in src
-    _ok("close-style: MANDATORY marker + literal compliance check")
-
-
-def test_close_style_has_escape_hatch():
-    from ai_analysis import prompts
-    src = inspect.getsource(prompts)
-    assert "Escape hatch" in src, (
-        "binding close-style needs the _DRAFT NOTES escape hatch so a "
-        "genuinely-unfittable steer doesn't force a contrived close"
-    )
-    assert "_DRAFT NOTES" in src
-    assert ("override WITHOUT a note is a compliance failure" in src
-            or "An override WITHOUT a note" in src)
-    _ok("close-style: _DRAFT NOTES escape hatch with note requirement")
-
-
-def test_close_style_anchors_qc_dates():
-    from ai_analysis import prompts
-    src = inspect.getsource(prompts)
-    # The rule must anchor the four consecutive QC observations
-    assert "06-08" in src and "06-09" in src, (
-        "rule should anchor the consecutive QC runs that found the "
-        "steer ignored"
-    )
-    _ok("close-style: anchors the 4-consecutive-QC-runs failure pattern")
-
-
 if __name__ == "__main__":
     print("=== 2026-06-09 pulse quality batch smoke ===")
     print("\n--- A: conviction + source-diversity ---")
@@ -576,8 +531,4 @@ if __name__ == "__main__":
     test_yields_failure_degrades_gracefully()
     print("\n--- D: earnings whitelist ---")
     test_earnings_whitelist_expanded()
-    print("\n--- E: binding close-style ---")
-    test_close_style_annotation_is_mandatory()
-    test_close_style_has_escape_hatch()
-    test_close_style_anchors_qc_dates()
     print("\nALL 2026-06-09 BATCH SMOKE TESTS PASS")

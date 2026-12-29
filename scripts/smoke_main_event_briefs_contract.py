@@ -1,25 +1,8 @@
 """Smoke: the 2026-08-12 MAIN EVENT / BRIEFS overhaul is wired end to end.
 
-Research basis (scratchpad main_event_briefs_research.md): 12 QC reviews
-split 8 yes / 4 not-yet on the miss-it test. Every "yes" traces to a
-dated falsifiable stake, a named bank-vs-bank split, or the reader
-tracking an outcome alongside the analyst. Every "not yet" traces to the
-missing accountability loop, ~1 stake across 5 slots, or clone slots.
-
-The overhaul adds, surgically:
-  DRAFT  - Movement 3: corpus split (>=2/>=2) renders as NAMED debate
-         - Movement 5: date the stake when a date exists
-         - BRIEFS: three-beat spine + three named shapes + stake-or-demote
-         - SETTLE resolved reads via the {open_reads_block} placeholder
-         - positioning/flow/trigger data as must-surface
-  AUDIT  - preserve stakes, settlements, named splits, positioning data,
-           and brief shapes; settlement joins stance-inversion as the
-           second sanctioned callback form
-  ctx    - build_pulse_context supplies open_reads_block from pulse_leans
-
-Also pins the removal of a leftover contradiction: DRAFT_USER carried
-example closes ("The bias here is long $TLT.") that were exactly the
-invented house positions banned two paragraphs above them.
+Reduced 2026-12-29 with the shared style guide: the smoke used to pin a
+story arc, three brief shapes and a stake in every story, which the owner
+removed. It keeps the accuracy rules and the context wiring.
 """
 
 import os
@@ -37,75 +20,46 @@ def _fail(msg):
     sys.exit(1)
 
 
-def test_draft_carries_the_new_beats():
+def _need(text, where, *markers):
+    for marker in markers:
+        if marker not in text:
+            _fail(f"{where} is missing {marker!r}")
+
+
+def test_both_stages_carry_what_readers_return_for():
+    """The five-movement arc, the three brief shapes and the demand for a
+    stake in every story went on 2026-12-29 (owner): the writer and editor
+    choose. What stays is accuracy and the two one-sentence callbacks, on
+    both sides, or EDIT deletes what DRAFT was told to write."""
     import ai_analysis.prompts as p
-    d = p.DRAFT_USER
-    for marker, why in (
-        ("staged as disagreement, not blended",
-         "Movement 3 named-debate rule"),
-        ("Date the stake when a date exists",
-         "dated-stake rule"),
-        ("SETTLE resolved reads",
-         "settlement rule"),
-        ("{open_reads_block}",
-         "open-reads placeholder"),
-        ("must carry a stake or it is a WATCH bullet",
-         "stake-or-demote rule"),
-        ("Data brief", "brief shape 1"),
-        ("Debate brief", "brief shape 2"),
-        ("Catalyst brief", "brief shape 3"),
-        ("Positioning, flow and trigger data are must-surface",
-         "positioning priority"),
-    ):
-        if marker not in d:
-            _fail(f"DRAFT_USER missing the {why} ({marker!r})")
-    _ok("DRAFT_USER carries all overhaul beats")
+    _need(p.DRAFT_USER, "DRAFT_USER",
+          "name at least one bank on each side", "SETTLE resolved reads",
+          "{open_reads_block}", "{recent_editions}",
+          "When today's view reverses the one published, say so in one sentence",
+          "No trades of your own")
+    _need(p.AUDIT_SYSTEM, "AUDIT_SYSTEM",
+          "a named bank-against-bank split", "a positioning or options figure",
+          "settles or reverses an earlier edition's read",
+          "No trades of our own")
+    _ok("splits, positioning, settlements and reversals on both sides")
 
 
-def test_invented_positions_only_appear_as_bad_examples():
-    """The old 'positioning close' examples taught the banned behaviour as
-    the ✅ default. They may survive ONLY as ❌ negative examples — every
-    line containing one must be a line that starts by marking it bad."""
+def test_one_style_guide_reaches_every_writer():
+    """The style guide is one text. The classic writer, the classic editor
+    and the Omnipulse editor all get it."""
     import ai_analysis.prompts as p
-    for phrase in ("The bias here is long $TLT",
-                   "Net positioning view",
-                   "Long $BNO captures it"):
-        for line in p.DRAFT_USER.splitlines():
-            if phrase in line and not line.strip().startswith("❌"):
-                _fail(f"house-position phrasing outside a ❌ example: "
-                      f"{line.strip()[:110]}")
-    if "✅ Default (positioning lean only" in p.DRAFT_USER:
-        _fail("the ✅ positioning-lean example block survives")
-    _ok("house positions appear only as ❌ negative examples")
-
-
-def test_settlement_is_the_exception_to_standalone():
-    """Both standalone rules must carve out the settlement callback, or
-    DRAFT is told to write it and told not to in the same prompt."""
-    import ai_analysis.prompts as p
-    if "with ONE exception: the settlement rule" not in p.DRAFT_USER:
-        _fail("DRAFT standalone rule has no settlement carve-out")
-    if "settlement sentences resolving a prior pulse's open read" \
-            not in p.AUDIT_USER and \
-            "settlement sentences resolving a prior pulse's open read" \
-            not in p.AUDIT_SYSTEM:
-        _fail("AUDIT standalone rule has no settlement carve-out — EDIT "
-              "would delete the callback DRAFT was told to write")
-    _ok("settlement is a sanctioned exception on both sides")
-
-
-def test_audit_preserves_the_new_beats():
-    import ai_analysis.prompts as p
-    a = p.AUDIT_SYSTEM
-    for marker, why in (
-        ("Preserve the stakes and the settlements", "preservation block"),
-        ("Preserve each brief's SHAPE", "shape preservation"),
-        ("Named bank-vs-bank splits", "split preservation"),
-        ("Positioning/trigger numbers", "positioning preservation"),
-    ):
-        if marker not in a:
-            _fail(f"AUDIT_SYSTEM missing {why} ({marker!r})")
-    _ok("AUDIT_SYSTEM preserves stakes, settlements, splits, shapes")
+    from ai_analysis.voice_rules import EDITORIAL_STYLE
+    from scripts.pilot_editor_prompt import compose
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as fh:
+        fh.write("PACK")
+    omni = compose(fh.name)
+    os.unlink(fh.name)
+    for name, text in (("DRAFT", p.DRAFT_SYSTEM), ("AUDIT", p.AUDIT_SYSTEM),
+                       ("Omnipulse editor", omni)):
+        if text.count(EDITORIAL_STYLE) != 1:
+            _fail(f"{name} does not carry the style guide exactly once")
+    _ok("one style guide, once each, in all three prompts")
 
 
 def test_ctx_supplies_open_reads():
@@ -184,22 +138,6 @@ def test_theme_map_names_both_sides_of_a_split():
     _ok("theme_map + coverage name banks on both sides of a split")
 
 
-def test_close_style_templates_carry_no_trade_ideas():
-    """E2E review finding #2: the close-style steers injected per theme
-    still instructed '+ trade idea' / 'the trade until then is W' —
-    pushing DRAFT toward the banned close on every steered theme."""
-    import inspect
-    import report.synthesizer as syn
-    src = inspect.getsource(syn)
-    i = src.find("_CLOSE_STYLE_EXPLAIN = {")
-    block = src[i:src.find("}", i)]
-    for stale in ("+ trade idea", "the trade until then is W"):
-        if stale in block:
-            _fail(f"close-style steer still instructs a house trade: "
-                  f"{stale!r}")
-    _ok("close-style steers no longer instruct house trades")
-
-
 def test_qc_can_grade_the_overhaul():
     """E2E review finding #3: the QC loop is the only measurement of
     whether the overhaul works. It must see the open-reads list and be
@@ -208,25 +146,22 @@ def test_qc_can_grade_the_overhaul():
     q = p.QC_USER
     for marker, why in (
         ("{open_reads_block}", "settlement input"),
-        ("Brief shapes", "shape grading"),
+        ("Length and choice", "length grading"),
         ("Named debates", "debate-side grading"),
-        ("Dated stakes", "stake grading"),
+        ("**Dates**", "date grading"),
         ("Settlement", "settlement grading"),
     ):
         if marker not in q:
             _fail(f"QC_USER missing {why} ({marker!r})")
-    _ok("QC grades shapes, debates, stakes and settlement with real input")
+    _ok("QC grades length, debates, dates and settlement with real input")
 
 
 if __name__ == "__main__":
-    test_draft_carries_the_new_beats()
-    test_invented_positions_only_appear_as_bad_examples()
-    test_settlement_is_the_exception_to_standalone()
-    test_audit_preserves_the_new_beats()
+    test_both_stages_carry_what_readers_return_for()
+    test_one_style_guide_reaches_every_writer()
     test_ctx_supplies_open_reads()
     test_open_reads_block_renders_from_leans()
     test_placeholder_is_format_style_not_composition()
     test_theme_map_names_both_sides_of_a_split()
-    test_close_style_templates_carry_no_trade_ideas()
     test_qc_can_grade_the_overhaul()
     print("\nAll MAIN EVENT / BRIEFS contract smoke tests passed.")

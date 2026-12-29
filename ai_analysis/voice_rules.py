@@ -285,8 +285,9 @@ BANNED_META_NARRATION = [
     "in enough detail to",
 ]
 
-# Source-prefix story-connector pattern: "[Bank] [verb]s that..."
-SOURCE_PREFIX_BANKS = [
+# Bank names as they appear in pulse prose. report/backup_cleanup.py uses
+# them to tell a desk's call from a trade of our own.
+BANK_NAMES = [
     # "GS" added 2026-08-07 — "GS desk thinks..." escaped the ban
     # because only the long form was listed.
     "Goldman", "GS", "JPMorgan", "JPM", "Citi", "BofA", "UBS", "RBC",
@@ -296,23 +297,12 @@ SOURCE_PREFIX_BANKS = [
     "Wells Fargo", "Nomura", "MUFG", "Rabobank",
 ]
 
-SOURCE_PREFIX_VERBS = [
-    "says", "said", "notes", "noted", "flags", "flagged",
-    "adds", "added", "argues", "argued", "observes", "observed",
-    "leans on", "keeps hammering", "pushes", "points to",
-    "thinks", "sees", "writes", "reports", "reported", "considers",
-]
-
 # Publication / commentary brands the user explicitly does not want
 # attributed in pulse prose, even as a parenthetical citation.
 # Reason: these are non-bank commentary publications. If their content
 # is the primary source for a data point, present the data without
 # attribution — the data stands on its own. If the model would otherwise
 # write "(per The Market Ear)" or "FX Daily flags...", strip and rewrite.
-#
-# The source-prefix rule (BANKS x VERBS) catches "TME notes that..."
-# style preambles. This list catches the rest: parenthetical "(Market
-# Ear)" attributions, "as flagged in FX Daily" mid-sentence cites, etc.
 BANNED_PUBLICATION_NAMES = [
     "The Market Ear",
     "Market Ear",
@@ -446,6 +436,29 @@ JARGON_WITH_TRANSLATIONS: dict[str, str] = {
 }
 
 
+# === Editorial style (owner, 2026-12-29) ===
+#
+# How an edition reads, in one place. It opens the shared voice block, so
+# DRAFT, AUDIT and the Omnipulse editor all get the same text. These are
+# preferences for a writer, not a checklist: nothing in pulse_lint or the
+# validators enforces them, and a new preference belongs here as a reworded
+# sentence, not as a check or a mandatory section.
+EDITORIAL_STYLE = """**EDITORIAL STYLE (where any other instruction disagrees, follow this)**
+
+The reader is a self-directed trader with five minutes and a phone. You are an editor with far more research than space. Leave most of it out.
+
+- **Length.** 850 to 1,000 words on a normal morning, less on a quiet one. The opening is 100 to 150 words and is worth reading alone. The main story is 250 to 350. Two to four other stories run 75 to 110 each, so four only when the main story is short. The calendar is 75 to 125: the week ahead, and later dates only when they are major. Sections may shrink or disappear.
+- **What earns space.** What changed since the last edition. Large options expirations and dealer positioning. Shifts in what institutions or retail investors are buying. Unusual concentrations of risk. A big change in a target or an estimate. Evidence against a popular view. A dated event that could move prices. Do not force a trading implication into a story that has none.
+- **Subjects you have covered.** Lead with what is new. If nothing is, use the space for something else.
+- **Headlines.** The title states the finding in plain words: "Morgan Stanley and Goldman split on the stock rally". The main story's heading makes a narrower observation, as a statement and only rarely a question, and never repeats the title. Keep both technically exact: a capacity auction that falls short of its target is not a power shortage.
+- **State the fact.** Cut any sentence that only introduces or grades the next one ("The strain is already visible", "The disagreement matters because", "Nobody agrees on", "The next real evidence is"). Write "Goldman and JPMorgan are $300B apart on next year's AI borrowing."
+- **Explain once.** When a story turns on a mechanism, explain it in everyday words, once. Give a number one comparison that shows its size, not three.
+- **Paragraphs.** Two or three sentences, 35 to 65 words, never over 90. No bullet lists inside a story. Do not give every story the same shape. Bold at most one or two facts a story.
+- **Names.** "Goldman expects" is fine. Every forecast, estimate and opinion carries its bank's name. When a news site (ZeroHedge, Reuters) relays a bank's work, credit the bank and never the site. A company is "Micron ($MU)" on first mention. Write ratings in words.
+- **Dates.** Give the date of any level, positioning figure, price or forecast that comes from an earlier day, and drop it if the market has since moved past it.
+- **Your own arithmetic** is welcome when the inputs are comparable (same measure, period and scope), you have checked it, and the text says it is ours ("by our arithmetic")."""
+
+
 # === Helpers for prompt interpolation ===
 
 def compose_audit_voice_block() -> str:
@@ -472,10 +485,12 @@ def compose_audit_voice_block() -> str:
         return ', '.join(f'"{p}"' for p in items)
 
     parts = [
+        EDITORIAL_STYLE,
+        "",
         "**Banned punctuation (rewrite on sight):**",
         '- NO em-dashes (—). Use commas, periods, parentheses, or "but/and" instead.',
         '- NO semicolons (;). Break into two sentences or use "and"/"but".',
-        '- NO subheadings or bolded labels INSIDE an insight body (no "**The Setup:**", "**Key data:**", "**Bottom line:**", "**Trade Implication:**", "**Hint:**"). Only the italicized one-line punchline at the top of an INSIGHT is structural.',
+        '- NO bolded labels or subheadings inside a story ("**The Setup:**", "**Bottom line:**", "**Trade Implication:**").',
         "",
         "**Banned vocabulary (rewrite on sight):**",
         f"- Filler phrases: {quoted_list(BANNED_FILLER_PHRASES)}.",
@@ -487,11 +502,8 @@ def compose_audit_voice_block() -> str:
         f"- Meta-narration: {quoted_list(BANNED_META_NARRATION)}. State views directly without commenting on the corpus.",
         "- Heuristic: if a phrase sounds like ChatGPT writing a LinkedIn post, rewrite it.",
         "",
-        "**Source-prefix story-connectors (rewrite on sight):**",
-        f"For any sentence opening with a bank name from {{{', '.join(SOURCE_PREFIX_BANKS[:6])}, ...}} followed by a generic verb ({', '.join(SOURCE_PREFIX_VERBS[:6])}, ...), rewrite. Either move the attribution to a parenthetical at sentence end, or strip the attribution entirely if a specific number/level isn't being attributed. The bank name should appear ONLY when paired with a specific data point or call.",
-        "",
         "**Banned publication names (strip entirely, do not parenthetical-cite):**",
-        f"Never name {', '.join(repr(p) for p in BANNED_PUBLICATION_NAMES)} in the pulse — not as story-connector preamble, not as parenthetical attribution, not as mid-sentence cite. These are non-bank commentary publications. If their content is the primary source for a data point, present the data without attribution; the data stands on its own. If the model would otherwise write \"(per The Market Ear)\" or \"FX Daily flags...\" or \"as TME points out\", strip and rewrite to a bare statement of the underlying claim.",
+        f"Never name {', '.join(repr(p) for p in BANNED_PUBLICATION_NAMES)} in the pulse — not as a preamble, a parenthetical or a mid-sentence cite. These are non-bank commentary publications. If their content is the primary source for a data point, present the data without attribution; the data stands on its own. If the model would otherwise write \"(per The Market Ear)\" or \"FX Daily flags...\" or \"as TME points out\", strip and rewrite to a bare statement of the underlying claim.",
         "",
         "**Source weighting (binding when banks disagree):**",
         f"Tier-1 banks: {', '.join(TIER_1_BANKS)}. When two banks make conflicting calls, weight the Tier-1 bank's view more heavily and treat the other as supplementary or pushback. When citing supportive consensus, the Tier-1 attribution leads. Other banks (Citi, UBS, RBC, Barclays, etc.) are still cited when they have unique data points — they are NOT excluded — but they are not the primary voice when consensus is split.",
@@ -512,7 +524,7 @@ def compose_audit_voice_block() -> str:
         "",
         "This exception is narrow on purpose. It covers nomenclature a number is computed FROM. It does not cover desk idiom (\"got hit\", \"caught a bid\", \"bear-steeper\", \"the long end\", \"de-grossing\", \"the tape\"), which has no definitional precision to protect and should be rewritten away. If you are glossing something that is not a named metric, you are in rule #1, not the exception.",
         "",
-        "Walk every paragraph in INSIGHTS bodies and RECAP. For each jargon term in the map below, prefer a sentence rewrite over a paren gloss. The full term-to-trader-friendly-equivalent map:",
+        "For each jargon term in the map below, prefer a sentence rewrite over a paren gloss. The full term-to-trader-friendly-equivalent map:",
         "",
     ]
     for term, translation in JARGON_WITH_TRANSLATIONS.items():
@@ -575,11 +587,6 @@ def compose_lint_patterns() -> list[tuple[str, str]]:
         patterns.append((regex, kind))
     for m in BANNED_META_NARRATION:
         patterns.append((word_pat(m), 'meta-narration'))
-
-    # Source-prefix story-connectors — single composite pattern
-    banks_alt = '|'.join(re.escape(b) for b in SOURCE_PREFIX_BANKS)
-    verbs_alt = '|'.join(re.escape(v) for v in SOURCE_PREFIX_VERBS)
-    patterns.append((rf"\b({banks_alt})('s)?\s+({verbs_alt})\b", 'source-prefix'))
 
     # Banned publication names — flag any occurrence, including
     # parentheticals and mid-sentence cites. These should never appear

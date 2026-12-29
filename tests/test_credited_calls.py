@@ -113,19 +113,19 @@ def test_the_pulse_context_and_the_board_read_the_credited_fields():
     block = S._format_high_conviction_calls(credited)
     assert "$NVDA reiterate Buy PT $280" in block and "VLVLY" not in block
     lines = _hc_call_lines(extract_state_from_ctx({"analyses_json": blob})["hc_calls"])
-    assert [ln for ln in lines if ln.startswith("- ")] == [
-        "- **Bank of America** $NVDA · Buy, PT $280 · Compelling valuation and strong growth outlook."]
+    assert lines == []          # a reiteration is not a new call
+    up = [{**c, "action": "upgrade"} for c in extract_state_from_ctx({"analyses_json": blob})["hc_calls"]]
+    assert _hc_call_lines(up) == [
+        "- **Bank of America** upgraded **NVIDIA ($NVDA)** to Buy, with a price target of $280. "
+        "Compelling valuation and strong growth outlook."]
 
 
-def test_an_action_enum_is_not_printed_on_the_board():
+def test_a_target_change_with_no_rating_reads_as_a_sentence():
     from report.pulse_sections import _hc_call_lines
     lines = _hc_call_lines([{"source": "Citi", "ticker": "SPCX", "action": "price_target_change",
                              "rating": "", "pt": "$280", "rationale": "Successful test flight."}])
-    assert lines[0] == "- **Citi** $SPCX · PT $280 · Successful test flight."
-    # a plain action word still stands in for a missing rating
-    up = _hc_call_lines([{"source": "Citi", "ticker": "DELL", "action": "upgrade", "rating": "",
-                          "pt": "$550", "rationale": "x"}])
-    assert up[0].startswith("- **Citi** $DELL · upgrade, PT $550")
+    assert len(lines) == 1 and "price_target_change" not in lines[0]
+    assert "$280" in lines[0] and lines[0].endswith("Successful test flight.")
 
 
 def test_no_ticker_matches_no_line():

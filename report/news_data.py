@@ -1002,11 +1002,11 @@ def fetch_economic_calendar(days_ahead: int = 7) -> str:
             # still coming in").
             if (time or "")[:10] == now_et_date:
                 bits.append(
-                    "PRINTED — actual not ingested yet (frame as 'the number "
-                    "hit this morning and the first desk reads are still "
-                    "coming in — watch the reaction'; NEVER as upcoming, and "
-                    "never use pipeline words like 'propagating' in reader "
-                    "prose)"
+                    f"{PRINTED_TODAY_MARKER} (its time has passed: say it was "
+                    "scheduled for that time and the figure isn't available "
+                    "here yet. NEVER as upcoming, never describe a reaction "
+                    "to it, and never use pipeline words like 'propagating' "
+                    "in reader prose)"
                 )
             else:
                 bits.append(

@@ -155,8 +155,8 @@ def test_section_length_lint():
           f"## 4. WHAT TO WATCH\nx\n")
     kinds = [i["kind"] for i in pl._check_section_lengths(md)]
     assert kinds.count("section-length") == 2, kinds
-    ok_md = ("## 2. THE MAIN EVENT\n\n" + " ".join(["w"] * 400)
-             + "\n\n## 3. BRIEFS\n\n### One\n" + " ".join(["w"] * 150)
+    ok_md = ("## 2. THE MAIN EVENT\n\n" + " ".join(["w"] * 300)
+             + "\n\n## 3. BRIEFS\n\n### One\n" + " ".join(["w"] * 90)
              + "\n\n## 4. WHAT TO WATCH\nx\n")
     assert pl._check_section_lengths(ok_md) == []
     draft_md = "## 2. INSIGHTS & ALPHA\n\n" + " ".join(["w"] * 900) + "\n\n## 4. X\nx\n"
@@ -171,9 +171,10 @@ def test_prompt_wiring():
     assert "{prev_consensus_block}" in p.AUDIT_USER
     assert "{prev_consensus_block}" not in p.AUDIT_SYSTEM, \
         "AUDIT_SYSTEM is never .format()ed — placeholder would ship raw"
-    assert "300-450" in p.DRAFT_USER and "110-180" in p.DRAFT_USER, \
-        "length contract not reconciled"
-    _ok("prompts: placeholder in USER templates only; lengths updated")
+    for prompt in (p.DRAFT_SYSTEM, p.AUDIT_SYSTEM):
+        assert "The main story is 250 to 350" in prompt and "75 to 110 each" in prompt, \
+            "the lengths the lint guides toward are not in the prompt"
+    _ok("prompts: placeholder in USER templates only; lengths in both stages")
 
 
 if __name__ == "__main__":

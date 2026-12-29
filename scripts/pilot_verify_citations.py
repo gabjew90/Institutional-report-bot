@@ -124,6 +124,8 @@ def split_sentences(text: str) -> list[str]:
 KNOWN_BANKS = ["goldman", "morgan stanley", "jpm", "jpmorgan", "citi", "bofa", "bank of america",
                "ubs", "rbc", "barclays", "deutsche", "mizuho", "mufg", "rabobank", "ts lombard",
                "ing", "anz", "market ear", "tme", "hsbc", "wells fargo", "nomura", "jefferies"]
+# publications that report the banks' research rather than write their own
+_RELAY_RE = re.compile(r"zero ?hedge|market ear|\btme\b", re.I)
 # "wells fargo", not "wells": the bank check now reads every sentence, and
 # "drilling fewer wells" is energy prose (2026-09-25 review).
 
@@ -300,7 +302,16 @@ def _check(md: str, pack: dict) -> tuple[dict, list[tuple[int, int]]]:
             # fails, which is the 2026-09-24 case this check was built for.
             if not cites:
                 cited_banks = theme_banks.get(theme) or []
-            if not any(_bank_matches(b, cb) for b in named for cb in cited_banks):
+            # A news site relaying a bank ("Goldman's Ben Snider estimated",
+            # filed under ZeroHedge): the bank its card or title names is
+            # the one to credit. All 5 failures of this rule in the
+            # 2026-12-29 replay were right as written, and the re-ask had
+            # the editor credit the site or nobody.
+            relayed = " ".join(
+                f"{x.get('claim', '')} {x.get('anchor', '')} {x.get('title', '')}"
+                for x in valid_cards + [docs.get(f"d{n}") or {} for k, n in cites if k == "d"]
+                if _RELAY_RE.search(x.get("bank") or ""))
+            if not any(_bank_matches(b, cb) for b in named for cb in [*cited_banks, relayed]):
                 failures.append({"sentence": sent[:200],
                                  "cite": ",".join(f"{k}{n}" for k, n in cites),
                                  "reason": (f"bank named ({named}) is not the bank of any "
