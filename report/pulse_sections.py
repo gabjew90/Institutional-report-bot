@@ -192,7 +192,7 @@ def extract_state_from_ctx(ctx: dict) -> dict:
         })
 
     hc_calls = []
-    seen_calls: set[tuple[str, str]] = set()
+    seen_calls: dict[tuple[str, str], int] = {}
     try:
         analyses = json.loads(ctx.get("analyses_json") or "[]")
     except Exception:
@@ -208,8 +208,12 @@ def extract_state_from_ctx(ctx: dict) -> dict:
             # Dedup by (source, ticker) — the same call often appears in
             # multiple notes from one bank in a single day (observed:
             # Citi's STTK PT change extracted from two PDFs → two
-            # near-identical WHAT CHANGED bullets).
-            if (src, ticker) in seen_calls:
+            # near-identical WHAT CHANGED bullets). A note with a new call
+            # beats one that restates it.
+            is_new = (mm.get("action") or "").strip().lower() in _NEW_CALL_ACTIONS
+            kept = seen_calls.get((src, ticker))
+            if kept is not None and not (
+                    is_new and hc_calls[kept]["action"].strip().lower() not in _NEW_CALL_ACTIONS):
                 continue
             # A call the reader can ACT on carries a rating (Buy/OW/UW)
             # or a price target. Entries with neither are post-hoc
@@ -230,26 +234,26 @@ def extract_state_from_ctx(ctx: dict) -> dict:
                 _pt = ""
             if not _rating and not _pt:
                 continue
-            seen_calls.add((src, ticker))
-            hc_calls.append({
+            call = {
                 "source": src,
                 "ticker": ticker,
                 "action": (mm.get("action") or "")[:40],
                 "pt": (mm.get("price_target") or "")[:20],
                 # rating + rationale power the TRADE BOARD's HC subsection.
-                # Was [:12] — a plain slice that shipped "Most Preferr"
-                # from "Most Preferred" (2026-08-18 board, three times).
-                # Same defect class as the 2026-07-09 "Improvin" fix,
-                # which patched the render site and left this one. 24
-                # covers real rating phrases; _norm_rating does the
-                # word-boundary clip with a visible ellipsis.
-                "rating": (mm.get("rating") or "")[:24],
+                # The rating is kept whole: a slice shipped "Most Preferr"
+                # (2026-08-18 board, three times).
+                "rating": mm.get("rating") or "",
                 # Was [:80] — too tight, the HC rationale rendered mid-word
                 # ("disclosed $100bn…", 2026-06-25 QC). Keep the full desk
                 # reasoning; the render does a generous word-boundary clip.
                 "rationale": (mm.get("rationale") or "")[:280],
                 "date": (a.get("note_date") or "")[:10],
-            })
+            }
+            if kept is None:
+                seen_calls[(src, ticker)] = len(hc_calls)
+                hc_calls.append(call)
+            else:
+                hc_calls[kept] = call
 
     # Rank before any cap: the render slices calls[:_HC_SUBSECTION_MAX],
     # and until 2026-08-05 that slice ran in EXTRACTION order — whatever
@@ -338,7 +342,7 @@ def _clean_inline(s: str) -> str:
 
 def _rating_words(rating: str) -> str:
     """The rating as the desk words it, or "" when there is none."""
-    raw = _clean_inline(rating)
+    raw = _clean_inline(rating).split(" (")[0]     # "Equal-weight (from Underweight)"
     if raw.upper() in ("N/A", "NA", "NONE", "-"):
         return ""
     return _RATING_WORDS.get(raw.lower(), raw)
@@ -363,7 +367,9 @@ def _clip_rationale(s: str, limit: int = 200) -> str:
     s = _clean_inline(s)
     if len(s) <= limit:
         return s
-    ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", s[:limit + 1])]
+    # "U.S. ", "vs. 5" and "Inc. " do not end a sentence
+    ends = [m.end() for m in re.finditer(r"(?<=[a-z0-9%)])(?<!\bInc)(?<!\bCorp)(?<!\bvs)[.!?](?=\s+[A-Z$])", s[:limit + 3])
+            if m.end() <= limit]
     if ends:
         return s[:ends[-1]]
     cut = s[:limit].rsplit(" ", 1)[0].rstrip(" ,;:—-")
@@ -560,13 +566,25 @@ def _call_day(iso: str | None) -> str:
         return ""
 
 
-def _carried(line: str, bank: str, ticker: str, rating: str, pt: str) -> bool:
-    """Whether a line of an earlier board already gave this call. Boards
-    before 2026-12-29 opened "**Bank** $TICKER" with the rating abbreviated,
-    so there the bank, the stock and the target decide."""
-    if f"**{bank}**" not in line or not re.search(rf"\${re.escape(ticker)}(?![A-Za-z])", line) or pt not in line:
+# A board line before 2026-12-29: "- **UBS** $FSLR (Dec 3) · OW, PT $330 · why".
+_OLD_CALL_RE = re.compile(r"- \*\*[^*]+\*\* \$\S+(?: \([^)]*\))? · ([^·]*)")
+
+
+def _carried(line: str, c: dict) -> bool:
+    """Whether a line of an earlier board already gave this call: the same
+    bank and stock, and the rating and target this call states."""
+    bank, ticker = _clean_inline(c.get("source") or "?"), (c.get("ticker") or "?").upper()
+    if f"**{bank}**" not in line or not re.search(rf"\${re.escape(ticker)}(?![A-Za-z])", line):
         return False
-    return rating.lower() in line.lower() or bool(re.match(r"- \*\*[^*]+\*\* \$", line))
+    rating, pt = _rating_words(c.get("rating") or ""), _price_target(c)
+    if old := _OLD_CALL_RE.match(line):
+        had, _, had_pt = old.group(1).partition("PT ")
+        same_rating = _rating_words(had.strip(" ,")).lower() == rating.lower()
+        same_pt = had_pt.strip() == pt
+    else:
+        same_rating = bool(re.search(rf"\b(?:to|at|rated) {re.escape(rating)}(?= on |[.,])", line, re.I))
+        same_pt = bool(re.search(rf"price target of {re.escape(pt)}(?![\d.,]*\d)", line))
+    return bool(rating or pt) and (same_rating or not rating) and (same_pt or not pt)
 
 
 def unpublished_calls(hc_calls: list[dict] | None, past_pulses: list[str]) -> list[dict]:
@@ -578,8 +596,7 @@ def unpublished_calls(hc_calls: list[dict] | None, past_pulses: list[str]) -> li
         if m:
             before += [ln for ln in m.group(1).splitlines() if ln.startswith("- ")]
     return [c for c in hc_calls or []
-            if not any(_carried(ln, _clean_inline(c.get("source") or "?"), (c.get("ticker") or "?").upper(),
-                                _rating_words(c.get("rating") or ""), _price_target(c)) for ln in before)]
+            if not any(_carried(ln, c) for ln in before)]
 
 
 def _price_target(c: dict) -> str:

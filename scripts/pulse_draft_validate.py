@@ -466,7 +466,7 @@ for _m in list(_MONTHS):
     _MONTHS[_m[:3]] = _MONTHS[_m]  # jan/feb/... abbreviations
 
 _WEEKDAY_DATE_RE = re.compile(
-    r"\b(" + "|".join(_WEEKDAYS) + r")\s*,?\s+"
+    r"\b(" + "|".join(f"{d}|{d[:3]}" for d in _WEEKDAYS) + r")\s*,?\s+"
     r"(?:"
     r"(\d{1,2})/(\d{1,2})"                       # 7/22
     r"|"
@@ -515,7 +515,7 @@ def _weekday_date_violations(md_text: str, ctx: dict) -> list[dict]:
         if abs((resolved - today).days) > 120:
             continue  # far-off date — year resolution too uncertain to judge
         actual_weekday = _WEEKDAYS[resolved.weekday()]
-        if actual_weekday != claimed:
+        if not actual_weekday.startswith(claimed):
             key = f"{claimed}|{month}/{day}"
             if key in seen:
                 continue

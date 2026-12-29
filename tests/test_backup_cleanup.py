@@ -93,6 +93,16 @@ def test_subject_matching():
     assert not subject_on_date("ASML", NASDAQ_1015)
 
 
+def test_the_one_line_calendar_format_is_checked_too():
+    """2026-12-29: "**Thu, after the close:**" carries no date."""
+    pulse = ("## WHAT TO WATCH\n- **Thu, after the close:** ASML earnings.\n"
+             "- **Thu, 7 AM ET:** TSMC earnings.\n- **Thu, 8:30 AM ET:** Retail sales.\n")
+    md, notes = clean_backup_pulse(pulse, today=date(2026, 10, 14),
+                                   fetch=lambda iso: NASDAQ_1015 if iso == "2026-10-15" else {})
+    assert "ASML" not in md and "TSMC" in md and "Retail sales" in md
+    assert len(notes["misdated_earnings_dropped"]) == 1
+
+
 def test_review_2026_10_18_cleanup_edges():
     """Code review: "Long-dated $TLT" is prose, an impossible date is left
     alone, and a December pulse's "Jan" means next year."""

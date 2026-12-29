@@ -1494,19 +1494,15 @@ def _render_recent_editions(limit: int = 2) -> str:
     {recent_editions}, so a subject that returns is written as an update
     (owner, 2026-12-29). The Omnipulse editor already gets the same text
     in its evidence pack (`research_coverage.published_record`)."""
-    import db as _db
-    from report.research_coverage import _body
+    from report.research_coverage import published_record
     try:
-        pulses = _db.get_last_daily_pulses(limit=limit + 2)
+        today = date.today()
+        reports = db.recent_daily_reports((today - timedelta(days=30)).isoformat())
+        recent = published_record(reports, [], today)["recent"][:limit]
     except Exception as e:
         log.info(f"recent editions skipped (non-fatal): {e}")
         return "(unavailable)"
-    out = [
-        f"[posted {p.get('report_date', '?')}]\n{text}"
-        for p in pulses
-        if (text := _body(p.get("report_markdown") or ""))
-    ]
-    return "\n\n".join(out[:limit]) or "(none)"
+    return "\n\n".join(f"[posted {r['date']}]\n{r['text']}" for r in recent) or "(none)"
 
 
 def _render_open_reads_block(today: str) -> str:

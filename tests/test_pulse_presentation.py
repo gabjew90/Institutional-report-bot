@@ -49,13 +49,52 @@ def test_the_web_page_has_the_same_names_line_breaks_and_the_old_hooks():
     assert "<strong>Monday close</strong><br" in html
 
 
-def test_the_writer_sees_the_last_two_editions(monkeypatch):
+def test_the_writer_sees_the_last_two_editions_with_research_in_them(monkeypatch):
     import db
-    monkeypatch.setattr(db, "get_last_daily_pulses", lambda limit: [
-        {"report_date": f"2026-12-{d}", "report_markdown": _pulse().replace("Text.", f"Text of {d}.")}
-        for d in (28, 24, 23)])
+    rows = [{"report_date": f"2026-12-{d}", "report_json": f'{{"body_source": "{src}"}}',
+             "report_markdown": _pulse().replace("Text.", f"Text of {d}.")}
+            for d, src in ((29, "light"), (28, "omnipulse"), (24, "classic"), (23, "classic"))]
+    monkeypatch.setattr(db, "recent_daily_reports", lambda since: rows)
     text = S._render_recent_editions()
     assert "[posted 2026-12-28]" in text and "Text of 24." in text
-    assert "Text of 23." not in text and "BTC $48,216" not in text
-    monkeypatch.setattr(db, "get_last_daily_pulses", lambda limit: [])
+    assert "Text of 23." not in text and "Text of 29." not in text and "BTC $48,216" not in text
+    monkeypatch.setattr(db, "recent_daily_reports", lambda since: [])
     assert S._render_recent_editions() == "(none)"
+
+
+def _call(**k):
+    return {"source": "JPMorgan", "ticker": "MU", "action": "upgrade", "rating": "Overweight", "pt": "",
+            "rationale": "", "date": "2026-12-28", **k}
+
+
+def _board(line):
+    return [f"# T\n\n## TRADE BOARD\n\n{line}\n\n## 3. WHAT TO WATCH\n"]
+
+
+def test_a_changed_rating_or_target_is_a_new_call():
+    from report.pulse_sections import _call_line, unpublished_calls as new
+    old = _board("- **JPMorgan** $MU (Dec 3) · Hold, PT $50 · why")
+    assert new([_call()], old) and new([_call(pt="$50")], old)
+    assert not new([_call(rating="Hold", pt="$50")], old)
+    assert not new([_call()], _board("- **JPMorgan** $MU · OW · why"))
+    now = _board(_call_line(_call(action="price_target_change", rating="Buy", pt="$300", rationale="Hold on.")))
+    assert not new([_call(rating="Buy", pt="$300")], now)
+    assert new([_call(rating="Buy", pt="$30")], now) and new([_call(rating="Hold")], now)
+
+
+def test_a_new_call_is_kept_over_the_note_that_restates_it():
+    import json
+    from report.pulse_sections import _hc_call_lines, extract_state_from_ctx
+    def note(action, rating="Equal-weight (from Underweight)"):
+        return {"source": "Goldman Sachs", "market_movers": [
+            {"ticker": "MU", "conviction": "high", "action": action, "rating": rating, "price_target": "$300"}]}
+    ctx = {"analyses_json": json.dumps([note("reiterate"), note("upgrade"), note("reiterate")])}
+    assert _hc_call_lines(extract_state_from_ctx(ctx)["hc_calls"]) == [
+        "- **Goldman Sachs** upgraded **Micron Technology ($MU)** to Equal-weight, with a price target of $300."]
+
+
+def test_a_reason_is_not_cut_at_an_abbreviation():
+    from report.pulse_sections import _clip_rationale
+    long = "The U.S. market is growing and " + "memory demand is strong " * 10
+    assert _clip_rationale(long).startswith("The U.S. market is growing") and _clip_rationale(long).endswith("…")
+    assert _clip_rationale("Margins rose 5%. " + "x " * 120) .startswith("Margins rose 5%.")
