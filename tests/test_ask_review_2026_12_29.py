@@ -191,8 +191,8 @@ def test_beside_the_last_live_summary_the_contract_is_still_a_last_trade(monkeyp
 def test_an_expiry_that_is_not_listed_is_not_answered_with_the_nearest(monkeypatch):
     monkeypatch.setattr(md, "_fetch_yahoo_options_chain", lambda s, expiration_iso=None: _raw())
     asked = {"symbol": "QQQ", "_asked": "qqq 675c jan 15"}
-    assert "asked_contracts" not in asyncio.run(T._execute_options_chain({**asked, "expiration_iso": "2027-01-15"}))
-    assert "asked_contracts" in asyncio.run(T._execute_options_chain({**asked, "expiration_iso": "2026-12-28"}))
+    assert "asked_contracts" not in asyncio.run(T._execute_options_chain({**asked, "expiration": "2027-01-15"}))
+    assert "asked_contracts" in asyncio.run(T._execute_options_chain({**asked, "expiration": "2026-12-28"}))
 
 
 def test_the_askers_words_reach_the_tool_and_stay_out_of_the_trace():
