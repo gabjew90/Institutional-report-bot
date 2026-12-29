@@ -454,7 +454,7 @@ The reader is a self-directed trader with five minutes and a phone. You are an e
 - **State the fact.** Cut any sentence that only introduces or grades the next one ("The strain is already visible", "The disagreement matters because", "Nobody agrees on", "The next real evidence is"). Write "Goldman and JPMorgan are $300B apart on next year's AI borrowing."
 - **Explain once.** When a story turns on a mechanism, explain it in everyday words, once. Give a number one comparison that shows its size, not three.
 - **Paragraphs.** Two or three sentences, 35 to 65 words, never over 90. No bullet lists inside a story. Do not give every story the same shape. Bold at most one or two facts a story.
-- **Names.** "Goldman expects" is fine. Every forecast, estimate and opinion carries its bank's name. A company is "Micron ($MU)" on first mention. Write ratings in words.
+- **Names.** "Goldman expects" is fine. Every forecast, estimate and opinion carries its bank's name. When a news site (ZeroHedge, Reuters) relays a bank's work, credit the bank and never the site. A company is "Micron ($MU)" on first mention. Write ratings in words.
 - **Dates.** Give the date of any level, positioning figure, price or forecast that comes from an earlier day, and drop it if the market has since moved past it.
 - **Your own arithmetic** is welcome when the inputs are comparable (same measure, period and scope), you have checked it, and the text says it is ours ("by our arithmetic")."""
 

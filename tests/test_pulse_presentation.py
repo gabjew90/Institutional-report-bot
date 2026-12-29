@@ -106,4 +106,7 @@ def test_board_reason_is_plain_english_or_absent():
     assert _plain_reason("Self-help is priced in and demand is weak. 2027 EPS of $6.25 is low.") == "Self-help is priced in and demand is weak."
     assert _plain_reason("SOTP shows 37% upside. Production is flat.") == ""
     assert _plain_reason("Growth (~4pts upside to 2027E) not in consensus.") == ""
+    assert _plain_reason("Data center revenue for $NVDA should reach $5B in Q3. Buy.") == "Data center revenue for $NVDA should reach $5B in Q3."
+    assert _plain_reason("The company is now the clear No. 1 supplier of memory.") == ""      # cut at "No."
+    assert _plain_reason("On the Americas Conviction List. More.") == ""
     assert _plain_reason("") == ""

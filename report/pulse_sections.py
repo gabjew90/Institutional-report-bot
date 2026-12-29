@@ -378,16 +378,18 @@ def _clip_rationale(s: str, limit: int = 200) -> str:
 
 
 # desk shorthand a reader of the board cannot be expected to know: "SOTP",
-# "CY28E", "~400bps", "3Q27"
-_SHORTHAND_RE = re.compile(r"~|\b(?!(?:AI|US|FDA|CEO|COVID|ETF)\b)[A-Z]{2,}\b|[A-Z]\d|\d[A-Z]")
+# "CY28E", "~400bps", "3Q27". Cashtags, "$5B" and "Q3" are read as they are.
+_SHORTHAND_RE = re.compile(r"~|(?<!\$)\b(?!(?:AI|US|UK|EU|GDP|FDA|SEC|CEO|COVID|ETF|IPO)\b)[A-Z]{2,}\b"
+                           r"|(?!Q[1-4]\b)[A-Z]\d|\d(?![BMKT]\b)[A-Z]")
+_ABBREVIATION_END_RE = re.compile(r"\b(?:No|approx|est|Co|Ltd|St|Dr|Mr|Ms|incl|excl)$")
 
 
 def _plain_reason(s: str) -> str:
-    """The desk's first sentence when it reads as plain English, else
+    """The desk's first sentence when it is one and reads as plain English, else
     nothing: the reason is extraction output written for the database, and
     the call stands without it (2026-12-29)."""
     first = re.split(r"(?<=[a-z0-9%)])(?<!\bInc)(?<!\bCorp)(?<!\bvs)[.!?]\s+(?=[A-Z$\d])", _clean_inline(s))[0].rstrip()
-    if not first or _SHORTHAND_RE.search(first):
+    if len(first.split()) < 3 or first.startswith("On ") or _SHORTHAND_RE.search(first) or _ABBREVIATION_END_RE.search(first):
         return ""
     return _clip_rationale(first if first[-1] in ".!?" else first + ".")
 
