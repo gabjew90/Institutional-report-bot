@@ -1489,8 +1489,8 @@ def _render_prev_consensus_block() -> str:
     return "\n".join(groups) if groups else "(none)"
 
 
-def _render_recent_editions(limit: int = 2) -> str:
-    """The stories of the last pulses as posted, for DRAFT's
+def _render_recent_editions() -> str:
+    """The stories of the last trading week's pulses as posted, for DRAFT's
     {recent_editions}, so a subject that returns is written as an update
     (owner, 2026-12-29). The Omnipulse editor already gets the same text
     in its evidence pack (`research_coverage.published_record`)."""
@@ -1498,7 +1498,7 @@ def _render_recent_editions(limit: int = 2) -> str:
     try:
         today = date.today()
         reports = db.recent_daily_reports((today - timedelta(days=30)).isoformat())
-        recent = published_record(reports, [], today)["recent"][:limit]
+        recent = published_record(reports, [], today)["recent"]
     except Exception as e:
         log.info(f"recent editions skipped (non-fatal): {e}")
         return "(unavailable)"
@@ -1621,7 +1621,7 @@ def build_pulse_context(
 
     # The use_prev_context parameter is retained for API compatibility and
     # has no effect on output. What the writer is told about earlier pulses
-    # is three blocks: the stories of the last two (recent_editions, so a
+    # is three blocks: the stories of the last week (recent_editions, so a
     # returning subject is an update), the consensus figures they gave, and
     # open directional reads, added 2026-08-12:
     # Twelve QC reviews split cleanly on the miss-it test, and the

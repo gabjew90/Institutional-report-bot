@@ -356,6 +356,7 @@ def _company(ticker: str) -> str:
     except Exception as e:
         log.info(f"company name for {ticker} unavailable: {e}")
         full = ""
+    full = re.sub(r"(?i)\s+(?:(?:american )?depositary|ordinary|common|class [a-c])\s+(?:shares?|stock).*$", "", full)
     short = re.sub(r"(?i)[\s,]+(?:inc|corp|corporation|incorporated|ltd|limited|co|company|holdings?|plc|n\.v|s\.a|"
                    r"& co|\(the\)|and(?= co))\.?(?=$|[\s,])", "", full).strip(" ,.&")
     return f"{short} (${ticker})" if short else f"${ticker}"

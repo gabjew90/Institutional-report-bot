@@ -29,7 +29,7 @@ import db
 log = logging.getLogger(__name__)
 
 LOOK_BACK_DAYS = 30
-RECENT_EDITIONS = 3          # bodies the editor reads, to tell a repeat from a development
+RECENT_EDITIONS = 5          # a trading week of posted stories for both writers, to tell a repeat from a development
 RELEASED_DAYS = 12
 _last_published: str | None = None
 

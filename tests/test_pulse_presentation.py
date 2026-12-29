@@ -49,15 +49,16 @@ def test_the_web_page_has_the_same_names_line_breaks_and_the_old_hooks():
     assert "<strong>Monday close</strong><br" in html
 
 
-def test_the_writer_sees_the_last_two_editions_with_research_in_them(monkeypatch):
+def test_the_writer_sees_the_last_week_of_editions_with_research_in_them(monkeypatch):
     import db
     rows = [{"report_date": f"2026-12-{d}", "report_json": f'{{"body_source": "{src}"}}',
              "report_markdown": _pulse().replace("Text.", f"Text of {d}.")}
-            for d, src in ((29, "light"), (28, "omnipulse"), (24, "classic"), (23, "classic"))]
+            for d, src in ((29, "light"), (28, "omnipulse"), (24, "classic"), (23, "classic"),
+                           (22, "omnipulse"), (21, "omnipulse"), (18, "classic"))]
     monkeypatch.setattr(db, "recent_daily_reports", lambda since: rows)
     text = S._render_recent_editions()
-    assert "[posted 2026-12-28]" in text and "Text of 24." in text
-    assert "Text of 23." not in text and "Text of 29." not in text and "BTC $48,216" not in text
+    assert "[posted 2026-12-28]" in text and "Text of 21." in text
+    assert "Text of 18." not in text and "Text of 29." not in text and "BTC $48,216" not in text
     monkeypatch.setattr(db, "recent_daily_reports", lambda since: [])
     assert S._render_recent_editions() == "(none)"
 
