@@ -529,6 +529,15 @@ def _fetch_yahoo_options_chain(
             except Exception:
                 pass
 
+        def _trade_day(ts) -> str | None:
+            """The New York day a contract last traded, None when not given."""
+            try:
+                if ts is None or ts != ts:
+                    return None
+                return ts.tz_convert("America/New_York").date().isoformat()
+            except Exception:
+                return None
+
         def _df_to_dicts(df):
             """Convert yfinance options DataFrame to list[dict] of just
             the fields we need. yfinance columns: strike, lastPrice, bid,
@@ -567,6 +576,7 @@ def _fetch_yahoo_options_chain(
                         float(row["lastPrice"])
                         if row["lastPrice"] == row["lastPrice"] else None
                     ),
+                    "last_trade_day": _trade_day(row.get("lastTradeDate")),
                 })
             return out
 

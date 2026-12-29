@@ -5273,3 +5273,13 @@ Owner approved a narrow program of five stages after an architecture review: bac
 - Pilot headroom (plan section 5): answered by the 2026-09-15 weekly-limit outage (pilot plus pulse did not fit one week with Opus readers); readers moved to Sonnet 2026-09-16. Runner minutes are measurable and were 630 for readers alone on 2026-09-04.
 - Prompt diet continues as router shapes retire prompt text (policy at the top of this file).
 - Calendar refresh (`CALENDAR_REFRESH_ENABLED`, off): before re-enabling, give the 7:30 AM job a row-level merge that keeps the 3 PM priced moves (`calendar_posts.lineup_json` exists for this and is never written). Rebuilding from pre-market chains downgrades priced rows to dashes.
+
+## 2026-12-29: the owner's review of 21 /ask answers, three fixes
+
+The owner graded the 21 answers of 12-21 to 12-28 (8 good, 5 adequate, 8 poor) and picked three small fixes and a 60-answer sample over a development cycle. No model call and no prompt text added.
+
+- **"U.S." read as a ticker.** `reply_parent_tickers` took a bold "**U.S." in the bot's own answer as Unity (U), and a reply about memory stocks was routed on it. One lookahead. Replayed over 2,524 logged questions since 05-18: 2 routes change, both losing a false ticker (the other was "**C.J." read as Citi).
+- **US market hours.** `world_clock.us_clock_note` gives the hours, holidays and early closes from `world_context`, so the search-only retry stands down. It answers only when the hours are the whole question: 5 of the 2,524, all of them hours questions.
+- **An option price when nothing is quoting.** The chain result names the contract the asker named, the day it last traded and its in-the-money value. The split into in-the-money value and the rest is given on a live quote only, because a last trade and the underlying's price can be hours apart.
+
+Two code review passes found twelve faults in the first version of the last two (Europe's hours answered with New York's, one stock's strike read off another's chain, a January contract priced on today's). Each is a test in `tests/test_ask_review_2026_12_29.py`. Not run: the live harness, which needs the owner's machine.

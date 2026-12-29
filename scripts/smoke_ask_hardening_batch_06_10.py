@@ -104,8 +104,8 @@ def test_dispatch_guards_executor_exceptions():
     import discord_bot.bot as bot_mod
     src = bot_mod._ask_pipeline_source()
     # Since 2026-10-18 the call runs under a deadline (audit A1):
-    # asyncio.wait_for(executor(args), ...)
-    call = "result = await asyncio.wait_for(executor(args),"
+    # asyncio.wait_for(executor(_exec_args), ...)
+    call = "result = await asyncio.wait_for(executor(_exec_args),"
     assert call in src
     # The try/except around the executor call with the degrade message
     anchor = src.find(call)
