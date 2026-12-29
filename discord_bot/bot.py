@@ -5523,7 +5523,10 @@ async def _ask_02_call_model_with_tools(
         _pf_t0 = time.monotonic()
         _pf_deadline = _ASK_PREFETCH_TIMEOUT_BY_TOOL.get(_pf_tool, _ASK_PREFETCH_TIMEOUT_S)
         try:
-            _pf_res = await asyncio.wait_for(_pf_fn(dict(_pf_args)), timeout=_pf_deadline)
+            _pf_call = dict(_pf_args)
+            if _pf_tool == _ask_router.T_CHAIN:
+                _pf_call["_asked"] = _ask_router.asker_text(question) or question
+            _pf_res = await asyncio.wait_for(_pf_fn(_pf_call), timeout=_pf_deadline)
         except asyncio.TimeoutError:
             log.warning(f"/ask: prefetch {_pf_tool} exceeded {_pf_deadline}s; "
                         "continuing without it")
@@ -5824,8 +5827,10 @@ async def _ask_02_call_model_with_tools(
     if _fu_note:
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_fu_note)]))
     # Foreign market hours computed in code (2026-10-26 audit A7)
-    from discord_bot.world_clock import clock_note as _clock_note
-    _clock = _clock_note(_ask_route.reask or _ask_router.asker_text(question) or question)
+    # and the US market's, with its holidays and early closes (2026-12-29)
+    from discord_bot.world_clock import clock_note as _clock_note, us_clock_note as _us_clock_note
+    _clock_q = _ask_route.reask or _ask_router.asker_text(question) or question
+    _clock = _clock_note(_clock_q) or _us_clock_note(_clock_q)
     if _clock:
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=_clock)]))
         _ask_meta["guards"].append("world-clock")
@@ -6090,7 +6095,12 @@ async def _ask_02_call_model_with_tools(
                     result = _query_refusal
                 else:
                     try:
-                        result = await asyncio.wait_for(executor(args),
+                        # the options tool reads a strike the asker names
+                        # from their own words (2026-12-29); the trace keeps
+                        # the model's arguments
+                        _exec_args = ({**args, "_asked": _ask_router.asker_text(question) or question}
+                                      if fc.name == "lookup_options_chain" else args)
+                        result = await asyncio.wait_for(executor(_exec_args),
                                                         timeout=_ASK_TOOL_TIMEOUT_S)
                     except asyncio.TimeoutError:
                         log.warning(f"/ask: tool {fc.name} exceeded {_ASK_TOOL_TIMEOUT_S}s")

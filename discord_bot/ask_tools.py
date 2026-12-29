@@ -2331,8 +2331,109 @@ async def _next_report(symbol: str) -> dict | None:
     return {"date": d.isoformat(), "timing": row.get("timing") or ""}
 
 
+# A strike in the asker's words. Plain ones carry a side or the word beside
+# them ("675c", "$675 call", "strike 675"). A bare number ("0dte qqq 675 is
+# $600") or "675 calls", which can also be a count, is read only when no
+# plain one is there. A dollar amount alone is a price.
+_STRIKE_NUM = r"\d{1,5}(?:\.\d{1,2})?"
+_PLAIN_STRIKE_RE = re.compile(
+    rf"(?<![\w.$/-])\$?(?P<n>{_STRIKE_NUM})(?:\s*(?P<side>[cp])\b|\s*-?\s*strike\s*(?P<side2>call|put)?"
+    rf"|\s*(?P<side3>call|put)\b)"
+    rf"|\bstrike(?:\s+price)?(?:\s+(?:of|at|is))?\s+\$?(?P<n2>{_STRIKE_NUM})\b", re.I)
+_BARE_STRIKE_RE = re.compile(
+    rf"(?<![\w.$/-])(?P<n>{_STRIKE_NUM})(?![\w%/:-]|[.,]\d|\s*%)(?:\s+(?P<side>calls|puts)\b)?"
+    rf"|(?<!\w)\$(?P<n2>{_STRIKE_NUM})\s+(?P<side2>calls|puts)\b", re.I)
+# Words that put the contract on another expiry than the nearest one.
+_OTHER_EXPIRY_RE = re.compile(
+    r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may(?=\s+\d)|june?|july?|aug(?:ust)?|sept?(?:ember)?"
+    r"|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b|\b\d{1,2}/\d{1,2}\b"
+    r"|\b(?:mon|tues|wednes|thurs|fri)day\b|\b(?:tomorrow|tmrw|next|weekly|weeklies|monthly|monthlies|leaps?|opex)\b"
+    r"|\b(?:[1-9]\d*)\s*dte\b|\bexp(?:s|iry|iries|iring|ires?|iration\w*)?\b", re.I)
+
+
+def asked_contracts(raw: dict, words: str, expiry_given: bool = False) -> list[dict]:
+    """The contracts on this chain that the asker names, at most two strikes,
+    each side they name or both. Nothing when it is not certain the chain is
+    theirs: another or a second ticker in the words, or another expiry the
+    model did not pass. A strike must be listed and within 20% of the
+    underlying, so a premium is not read as one."""
+    from discord_bot.ask_router import extract_tickers
+    chain, spot = raw.get("chain") or {}, raw.get("underlying_spot_price")
+    symbol = str(raw.get("underlying_symbol") or "").upper()
+    if not words or not spot or (not expiry_given and _OTHER_EXPIRY_RE.search(words)):
+        return []
+    if set(extract_tickers(words)) - {symbol}:
+        return []
+    calls, puts = re.search(r"\bcalls?\b", words, re.I), re.search(r"\bputs?\b", words, re.I)
+    default = "c" if calls and not puts else "p" if puts and not calls else ""
+
+    def near(n: float) -> bool:
+        return abs(n / spot - 1) <= 0.20
+
+    found = [(float(m["n"] or m["n2"]), (m["side"] or m["side2"] or m["side3"] or default)[:1].lower())
+             for m in _PLAIN_STRIKE_RE.finditer(words)]
+    if not found:
+        found = [(float(m["n"] or m["n2"]), (m["side"] or m["side2"] or default)[:1].lower())
+                 for m in _BARE_STRIKE_RE.finditer(words)
+                 # "10 calls" is a count
+                 if not (m["side"] and float(m["n"]) <= 20)]
+        found = [f for f in found if near(f[0])]
+        if len({n for n, _ in found}) != 1:
+            return []
+    out: list[dict] = []
+    for n, side in dict.fromkeys(f for f in found if near(f[0])):
+        for name, key in (("call", "calls"), ("put", "puts")):
+            hit = next((c for c in chain.get(key) or [] if c.get("strike") == n), None)
+            if (side and side != name[0]) or not hit:
+                continue
+            if any(o["strike"] == n and o["contract_type"] == name for o in out):
+                continue
+            out.append({"symbol": symbol, "strike": n, "contract_type": name,
+                        "expiration_iso": chain.get("expiration_iso"), **contract_worth(hit, name, spot)})
+    return out[:4]
+
+
+def contract_worth(contract: dict, contract_type: str, spot) -> dict:
+    """What a contract's price is made of, in dollars (2026-12-28: "why are
+    these calls so expensive, 0dte qqq 675 is $600", asked before the open,
+    was put down to QQQ's share price. The $675 call was $584 in the money at
+    the last close, and no figure in the turn said so). A last trade and the
+    underlying's price can be hours apart, so only a live quote is split."""
+    out: dict = {}
+    strike, last = contract.get("strike"), contract.get("lastPrice")
+    bid, ask = contract.get("bid") or 0, contract.get("ask") or 0
+    out["live_quote"] = bid > 0 or ask > 0
+    if last is not None:
+        out["last_trade_per_contract"] = round(last * 100)
+    if contract.get("last_trade_day"):
+        out["last_trade_day"] = contract["last_trade_day"]
+    if not strike or not spot:
+        return out
+    inside = max(0.0, (spot - strike) if contract_type == "call" else (strike - spot))
+    out["underlying_price_used"] = round(float(spot), 2)
+    out["in_the_money_per_contract"] = round(inside * 100)
+    if bid > 0 and ask > 0:
+        mid = (bid + ask) / 2
+        out["mid_quote_per_contract"] = round(mid * 100)
+        if mid >= inside:
+            out["mid_quote_above_in_the_money_value"] = round((mid - inside) * 100)
+    return out
+
+
+_STALE_PRICE_NOTE = (
+    " A contract price the asker sees now is most likely its last trade from the last session, not a live "
+    "price (last_trade_day in asked_contracts says when it traded): say so before explaining why it looks "
+    "high or low.")
+_WORTH_NOTE = (
+    " A contract's price is its in-the-money value plus what is paid for time and movement: for a call the "
+    "underlying's price above the strike, for a put the strike above the underlying's price, times 100 shares.")
+
+
 async def _execute_options_chain(args: dict) -> dict:
-    """Run the lookup_options_chain tool call.
+    """Run the lookup_options_chain tool call. `_asked`, set by the caller
+    and never by the model, is the asker's own words: a strike they name
+    comes back in `asked_contracts` even when the model asked for the whole
+    expiration.
 
     Fetches via yfinance (which handles Yahoo's session-crumb gate),
     summarizes via market_data.summarize_options_chain. When
@@ -2477,6 +2578,9 @@ async def _execute_options_chain(args: dict) -> dict:
                 "last_price": match.get("lastPrice"),
                 "underlying_spot_price": raw.get("underlying_spot_price"),
                 "live_quotes": live,
+                **{k: v for k, v in contract_worth(
+                    match, "put" if side == "puts" else "call",
+                    raw.get("underlying_spot_price")).items() if k != "live_quote"},
             },
             "history_note": (
                 "SNAPSHOT ONLY — this is the current OI/volume/IV. No "
@@ -2490,8 +2594,8 @@ async def _execute_options_chain(args: dict) -> dict:
             out["quotes_note"] = (
                 "This contract is not quoting right now (market closed or before the open): "
                 "bid and ask are zero, so implied volatility and open interest are withheld. "
-                "last_price is the last trade from the previous session; say so and never call "
-                "it the current price.")
+                "last_price is the contract's last trade, from last_trade_day when that is given and "
+                "otherwise from an earlier session; say so and never call it the current price." + _WORTH_NOTE)
         return out
 
     summary = _md.summarize_options_chain(raw)
@@ -2501,6 +2605,12 @@ async def _execute_options_chain(args: dict) -> dict:
            "available_expirations": expirations[:12], "as_of": as_of}
     if covers:
         out["covers_earnings"] = covers
+    # Yahoo's nearest expiry comes back when the one asked for is not listed
+    fetched = (raw.get("chain") or {}).get("expiration_iso")
+    contracts = [] if expiration_iso and fetched != expiration_iso else asked_contracts(
+        raw, str(args.get("_asked") or ""), expiry_given=bool(expiration_iso))
+    if contracts:
+        out["asked_contracts"] = contracts
     if summary.get("live_quotes"):
         now = time.monotonic()
         for k, (ts, _s, _a) in list(_LAST_LIVE_CHAIN.items()):
@@ -2514,13 +2624,14 @@ async def _execute_options_chain(args: dict) -> dict:
     hit = _LAST_LIVE_CHAIN.get(key)
     if hit and time.monotonic() - hit[0] < _LAST_LIVE_CHAIN_TTL_S:
         return {**out, "summary": hit[1], "as_of": hit[2],
-                "quotes_note": (f"Options are not quoting right now. These are the last live "
-                                f"quotes, from {hit[2]}; say so.")}
+                "quotes_note": (f"Options are not quoting right now. The summary is the last live "
+                                f"quotes, from {hit[2]}; say so."
+                                + (_STALE_PRICE_NOTE + _WORTH_NOTE if contracts else ""))}
     return {**out, "quotes_note": (
         "Options are not quoting right now (market closed or before the open): there is no "
         "live bid, so implied volatility, open interest and the implied move are unavailable "
         "until quotes return. The volumes are the last session's. Do not quote IV or open "
-        "interest from this.")}
+        "interest from this." + _STALE_PRICE_NOTE + _WORTH_NOTE)}
 
 
 def _build_fantasy_league_tool():

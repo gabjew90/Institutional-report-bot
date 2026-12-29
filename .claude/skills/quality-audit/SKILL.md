@@ -104,6 +104,16 @@ answers that were read and not flagged (`no_reaction` or `not_flagged`). A
 wrong answer the measure never read is a coverage gap, not a false negative,
 and is counted apart.
 
+**Grading (owner's rubric, 2026-12-29).** Read each answer with the whole
+conversation it answers, and grade it good, adequate or poor on: answered the
+actual question 25%, factual accuracy 25%, reasoning and evidence 20%, data
+relevant and fresh 15%, useful to act on 10%, clear 5%. An answer is poor
+whatever its score when it names a market cause nothing supports, gives a
+stale price as live, takes a forecast for a result, is about the wrong
+company or event, or implicates a company without evidence. A room joke or
+roast is graded on whether it answered what was said to it. Report the poor
+ones by cause, and propose a change only for a cause behind three or more.
+
 **Reading the room measure.** Compare a share only within one judge: the
 verdicts through 2026-12-11 are 3.8 Flash's and the later ones Flash-Lite's
 (14.9% of answers flagged from 11-21 to 12-10, 27.7% from 12-11 to 12-20, and

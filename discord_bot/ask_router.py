@@ -3045,8 +3045,10 @@ def reply_parent_tickers(question: str) -> list[str]:
         # "**TICKER" is the subject (2026-10-18 audit A13: DLA was researched
         # and primed as the stock behind an ELMT answer).
         # "**S&P 500**" is not the stock S (2026-11-20: a reply under a
-        # market recap was handed SentinelOne's price)
-        marked = re.findall(r"\$([A-Z]{1,5})\b|\(([A-Z]{1,5})\)|\*\*([A-Z]{1,5})\b(?!&)", text)
+        # market recap was handed SentinelOne's price), and "**U.S. strike**"
+        # is not the stock U (2026-12-28: a reply about memory stocks was
+        # handed Unity's price)
+        marked = re.findall(r"\$([A-Z]{1,5})\b|\(([A-Z]{1,5})\)|\*\*(?![A-Z]\.[A-Z])([A-Z]{1,5})\b(?!&)", text)
         text = " ".join(f"${next(g for g in t if g)}" for t in marked)
     elif not _MARKET_WORD_RE.search(text):
         # A pasted article that says Google indexes Discord ("per TC") is
