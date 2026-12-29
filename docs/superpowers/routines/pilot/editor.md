@@ -17,7 +17,7 @@ concentration.
 
 ## 2. THE MAIN EVENT
 
-### <the question or observation this story takes up, not the headline again>
+### <the narrower point this story makes, not the headline again>
 
 <250 to 350 words on one subject, in short paragraphs>
 
