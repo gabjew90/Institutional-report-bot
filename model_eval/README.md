@@ -33,6 +33,8 @@ Keys: `EVAL_GEMINI_API_KEY` (a separate Google project, never the bot's key), `E
 
 Add a `Config` to `settings.CONFIGS` with the price from the provider's own page and the key's variable name, and add it to `PRIORITY`. A new provider also needs a session class in `providers.py`.
 
+To test instructions and not a model, give the `Config` a `guide`: the name of a `*-guide.md` page in the data folder, added after the bot's own instructions. `flash_lite_styled` is production's Flash-Lite with `style-guide.md`. These run only when named in `--models`.
+
 ## How this differs from the live bot
 
 - The models' own text is graded. Production then runs about 40 checks that add code-built lines, cut sentences or replace the answer. Lines code posted that day are shown to the grader separately.

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import build, judge, report, runner
 from .budget import Budget
-from .settings import CONFIGS, INCUMBENT, PRIORITY, STAGE_QUESTIONS
+from .settings import CONFIGS, INCUMBENT, MODELS, STAGE_QUESTIONS
 
 REPO = Path(__file__).resolve().parents[1]
 # One question of each kind that separates the models most: banter, lore,
@@ -39,7 +39,7 @@ def main(argv=None) -> int:
     p.add_argument("--data", type=Path, required=True, help="the private benchmark folder")
     p.add_argument("--stage", choices=list(STAGE_QUESTIONS), default="calibration")
     p.add_argument("--mode", choices=["evidence", "tools"], default="evidence")
-    p.add_argument("--models", default=",".join(PRIORITY))
+    p.add_argument("--models", default=",".join(MODELS))
     p.add_argument("--questions", help="question ids, comma-separated, instead of the stage's own set")
     p.add_argument("--live", action="store_true", help="call the providers and spend money")
     p.add_argument("--ceiling", type=float, help="lower the spending limit for this run")

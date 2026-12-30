@@ -1,6 +1,7 @@
 """Runs one question through one model, and a whole stage through all of them."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -36,9 +37,12 @@ def check_isolated(env=os.environ) -> None:
         raise RuntimeError("EVAL_GEMINI_API_KEY is production's key. Use one from a separate project.")
 
 
-def build_request(turn: dict, mode: str, bundle: dict) -> tuple[str, list[str], list[dict]]:
-    """(system, user parts, tools): the same for every model."""
+def build_request(turn: dict, mode: str, bundle: dict, guide: str = "") -> tuple[str, list[str], list[dict]]:
+    """(system, user parts, tools): the same for every model. `guide` names a
+    page of extra instructions, for a test of the instructions themselves."""
     system = bundle["system"] + "\n\n---\n\n" + turn["header"] + turn["directives"]
+    if guide:
+        system += "\n\n---\n\n" + bundle["guides"][guide]
     computes = bool(turn.get("wants_chart") or turn.get("analysis"))
     if mode == "evidence":
         system += EVIDENCE_NOTE.format(
@@ -47,14 +51,19 @@ def build_request(turn: dict, mode: str, bundle: dict) -> tuple[str, list[str], 
     return system + TOOLS_NOTE, [turn["prompt"]], [*bundle["tools"], WEB_SEARCH, RUN_PYTHON]
 
 
+def page_mark(bundle: dict, guide: str) -> str:
+    """Which version of the page an answer was written under."""
+    return hashlib.sha256(bundle["guides"][guide].encode()).hexdigest()[:12] if guide else ""
+
+
 def run_one(turn: dict, cfg: Config, mode: str, bundle: dict, budget: Budget, stage: str,
             outdir: Path, api_key: str = "", client=None, sleep=time.sleep) -> dict:
-    system, parts, tools = build_request(turn, mode, bundle)
+    system, parts, tools = build_request(turn, mode, bundle, cfg.guide)
     st = request_settings(cfg, turn["shape"], bool(turn.get("analysis") or turn.get("wants_chart")))
     s = SESSIONS[cfg.provider](cfg, api_key, system, tools, st, client)
     s.start(parts)
     replay = Replay(turn.get("recorded") or [], outdir / "charts" / mode / cfg.key / turn["id"])
-    out = {"turn": turn["id"], "config": cfg.key, "model": cfg.model, "mode": mode, "stage": stage,
+    out = {"turn": turn["id"], "config": cfg.key, "model": cfg.model, "mode": mode, "stage": stage, "guide": page_mark(bundle, cfg.guide),
            "settings": st, "text": "", "status": "", "error": "", "refusal": "", "usd": 0.0,
            "seconds": 0.0, "calls": 0, "retries": 0,
            "usage": {k: 0 for k in ("input", "cached", "cache_write", "output", "thinking")}}
@@ -154,6 +163,11 @@ def run_stage(turns: list[dict], bundle: dict, keys: list[str], mode: str, stage
     cfgs, secrets = [], {}
     for key in [k for k in PRIORITY if k in keys]:
         cfg = CONFIGS[key]
+        if cfg.guide and cfg.guide not in bundle.get("guides", {}):
+            raise RuntimeError(f"{cfg.label} needs {cfg.guide} in the data folder")
+        if cfg.guide and any(r["config"] == key and r.get("guide") != page_mark(bundle, cfg.guide) for r in results):
+            raise RuntimeError(f"{path} holds answers written under another version of {cfg.guide}. "
+                               "Give the new page its own name and Config, so both stay on record.")
         secrets[key] = os.environ.get(cfg.key_env, "") if live else ""
         if live and not secrets[key]:
             raise RuntimeError(f"{cfg.label} needs {cfg.key_env}")
@@ -210,7 +224,7 @@ def estimate(turns: list[dict], bundle: dict, keys: list[str], mode: str,
         exp = hi = 0.0
         shared = (len(bundle["system"]) + (len(json.dumps(bundle["tools"])) if mode == "tools" else 0)) / 4
         for i, t in enumerate(turns):
-            system, parts, tools = build_request(t, mode, bundle)
+            system, parts, tools = build_request(t, mode, bundle, cfg.guide)
             chars = len(system) + sum(map(len, parts)) + len(json.dumps(tools))
             heavy = bool(t.get("analysis") or t.get("wants_chart"))
             st = request_settings(cfg, t["shape"], heavy)

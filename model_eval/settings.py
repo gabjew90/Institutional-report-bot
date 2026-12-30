@@ -40,6 +40,7 @@ class Config:
     policy: str                          # fixed (production today) | adaptive
     efforts: dict = field(default_factory=dict)
     note: str = ""
+    guide: str = ""                      # a page in the data folder, added after the instructions
 
 
 FLASH_LITE = Price(0.30, 2.50, 0.03)
@@ -57,6 +58,9 @@ CONFIGS = {c.key: c for c in (
            note="thinking_budget 2000, temperature 0.3, output limit 5000"),
     Config("flash_lite_tuned", "Gemini 3.5 Flash-Lite, adaptive reasoning", "gemini",
            "gemini-3.5-flash-lite", FLASH_LITE, "EVAL_GEMINI_API_KEY", "adaptive", _GEMINI),
+    Config("flash_lite_styled", "Gemini 3.5 Flash-Lite with the style guide", "gemini",
+           "gemini-3.5-flash-lite", FLASH_LITE, "EVAL_GEMINI_API_KEY", "fixed",
+           note="the same settings as production, plus the page", guide="style-guide.md"),
     Config("helium", "Gemini Helium", "gemini",
            "gemini-helium", HELIUM, "EVAL_GEMINI_API_KEY", "adaptive", _GEMINI),
     Config("grok", "Grok 4.7", "xai",
@@ -69,7 +73,9 @@ CONFIGS = {c.key: c for c in (
 )}
 INCUMBENT = "flash_lite_now"
 # If the money runs short, the run stops here first and never at the incumbent.
-PRIORITY = ["flash_lite_now", "helium", "grok", "luna", "flash_lite_tuned"]
+PRIORITY = ["flash_lite_now", "helium", "grok", "luna", "flash_lite_tuned", "flash_lite_styled"]
+# The models compared by default. An instruction test is asked for by name.
+MODELS = [k for k in PRIORITY if not CONFIGS[k].guide]
 
 MAX_OUTPUT = 5000
 MAX_OUTPUT_ANALYSIS = 8192

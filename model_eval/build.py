@@ -193,4 +193,6 @@ def leak_report(fixtures: list[dict], clean: Sanitizer) -> dict[str, list[str]]:
 def load(folder: Path) -> tuple[list[dict], dict]:
     folder = Path(folder)
     turns = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder / "turns").glob("*.json"))]
-    return turns, json.loads((folder / "bundle.json").read_text(encoding="utf-8"))
+    bundle = json.loads((folder / "bundle.json").read_text(encoding="utf-8"))
+    bundle["guides"] = {p.name: p.read_text(encoding="utf-8") for p in folder.glob("*-guide.md")}
+    return turns, bundle

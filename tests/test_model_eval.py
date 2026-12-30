@@ -13,7 +13,7 @@ from model_eval.budget import Budget, BudgetRefused, cost_of, worst_case
 from model_eval.providers import GeminiSession, ProviderError, Reply, ResponsesSession, XaiSession
 from model_eval.sanitize import Sanitizer
 from model_eval.settings import (CATEGORIES, CATEGORY_TARGET, CONFIGS, HARD_CEILING_USD, INCUMBENT, OVERALL_WEIGHTS,
-                                 PRIORITY, RUBRICS, STAGE_CEILING_USD, request_settings)
+                                 MODELS, PRIORITY, RUBRICS, STAGE_CEILING_USD, request_settings)
 from model_eval.tools import Replay
 
 BUNDLE = {"system": "You are the bot.", "tools": [
@@ -169,13 +169,13 @@ def test_a_short_run_ends_on_whole_questions(tmp_path, monkeypatch):
     turns = [turn(i, category="banter" if i < 4 else "news") for i in range(1, 7)]
     assert [t["id"] for t in runner.mixed(turns)] == ["q01", "q04", "q02", "q05", "q03", "q06"]
     b = books(tmp_path, ceiling=0.15)
-    rows = runner.run_stage(turns, BUNDLE, list(PRIORITY), "evidence", "calibration", b, tmp_path, live=False)
+    rows = runner.run_stage(turns, BUNDLE, list(MODELS), "evidence", "calibration", b, tmp_path, live=False)
     assert b.committed(b.entries()) <= 0.15
     stopped = {r["turn"] for r in rows if r["status"] == "budget"}
     assert len(stopped) == 1
     full = [r for r in rows if r["turn"] not in stopped]
-    assert full and len(full) % len(PRIORITY) == 0
-    more = runner.run_stage(turns, BUNDLE, list(PRIORITY), "evidence", "calibration", books(tmp_path), tmp_path, live=False)
+    assert full and len(full) % len(MODELS) == 0
+    more = runner.run_stage(turns, BUNDLE, list(MODELS), "evidence", "calibration", books(tmp_path), tmp_path, live=False)
     assert len(more) == 30 and [r for r in more if r in full] == full       # continued, nothing paid twice
 
 
@@ -213,6 +213,29 @@ def test_every_model_gets_the_same_material():
     _, parts, tools = runner.build_request(turn(), "tools", BUNDLE)
     assert parts == ["chat before\nquestion 1"] and [t["name"] for t in tools][-2:] == ["web_search", "run_python"]
     assert "posted" not in system and "landed" not in system
+
+
+def test_a_guide_is_the_only_difference_between_the_two_versions(tmp_path):
+    now, styled = CONFIGS["flash_lite_now"], CONFIGS["flash_lite_styled"]
+    assert (now.model, now.price, now.policy) == (styled.model, styled.price, styled.policy)
+    assert "flash_lite_styled" not in MODELS
+    bundle = {**BUNDLE, "guides": {"style-guide.md": "BE FUNNY"}}
+    a, b = (runner.build_request(turn(), "evidence", bundle, c.guide) for c in (now, styled))
+    assert a[1:] == b[1:] and "BE FUNNY" not in a[0]
+    assert b[0].replace("\n\n---\n\nBE FUNNY", "") == a[0]
+    with pytest.raises(RuntimeError, match="style-guide.md"):
+        runner.run_stage([turn()], BUNDLE, ["flash_lite_styled"], "evidence", "style", books(tmp_path), tmp_path, live=False)
+
+
+def test_answers_under_an_edited_guide_are_not_passed_off_as_new(tmp_path):
+    def run(page):
+        b = books(tmp_path)
+        b.approve("style", "owner", "ref")
+        return runner.run_stage([turn()], {**BUNDLE, "guides": {"style-guide.md": page}}, ["flash_lite_styled"],
+                                "evidence", "style", b, tmp_path, live=False)
+    assert run("one")[0]["guide"] and len(run("one")) == 1
+    with pytest.raises(RuntimeError, match="another version"):
+        run("two")
 
 
 @pytest.mark.parametrize("key,cls", [("helium", GeminiSession), ("luna", ResponsesSession), ("grok", XaiSession)])
@@ -329,7 +352,7 @@ def finished(tmp_path, n=3):
     turns = [turn(i, wants_chart=i == 1) for i in range(1, n + 1)]
     rows = []
     for t in turns:
-        for k in PRIORITY:
+        for k in MODELS:
             rows.append({"turn": t["id"], "config": k, "model": CONFIGS[k].model, "text": f"reply {t['id']} {len(k)}{k[0]}",
                          "status": "ok", "chart": "", "usd": 0.01, "seconds": 1.0, "retries": 0, "tools": [], "kind": "fake",
                          "usage": {"input": 1, "cached": 0, "cache_write": 0, "output": 1, "thinking": 0}})

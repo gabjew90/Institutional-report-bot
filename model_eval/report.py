@@ -16,7 +16,8 @@ from .score import decide, pairwise, summary
 from .settings import CATEGORIES, CONFIGS, INCUMBENT, OVERALL_WEIGHTS, PRICES_READ, REGRESSIONS
 
 LETTERS = "ABCDEFGH"
-SHORT = {"flash_lite_now": "Flash-Lite now", "flash_lite_tuned": "Flash-Lite tuned", "helium": "Helium",
+SHORT = {"flash_lite_now": "Flash-Lite now", "flash_lite_tuned": "Flash-Lite tuned",
+         "flash_lite_styled": "Flash-Lite styled", "helium": "Helium",
          "grok": "Grok 4.7", "luna": "GPT-6 Luna"}
 
 
