@@ -31,7 +31,12 @@ log = logging.getLogger(__name__)
 LOOK_BACK_DAYS = 30
 RECENT_EDITIONS = 5          # a trading week of posted stories for both writers, to tell a repeat from a development
 RELEASED_DAYS = 12
+# The indexes desks write levels on. The editor tests an older note's level
+# against them (2026-12-29: an edition was built on a week-old S&P level).
+CLOSE_SYMBOLS = {"^GSPC": "S&P 500", "^NDX": "Nasdaq-100", "^VIX": "VIX", "^TNX": "10-year Treasury yield"}
+CLOSE_SESSIONS = 5
 _last_published: str | None = None
+_closes_cache: tuple[str, list[str]] | None = None
 
 
 def _paths() -> tuple[str, str]:
@@ -70,6 +75,33 @@ def _released(today: date) -> list[str]:
         return sorted(out)
     except Exception as e:
         log.warning(f"research coverage: released prints unavailable: {type(e).__name__}: {e}")
+        return []
+
+
+def _closes(today: date) -> list[str]:
+    """The last sessions' closes, one line an index. Read once a day: a day
+    whose latest close is missing is tried again on the next run."""
+    global _closes_cache
+    day = today.isoformat()
+    if _closes_cache and _closes_cache[0] == day:
+        return _closes_cache[1]
+    try:
+        import world_context
+        from report.market_data import fetch_price_history
+        latest, out, whole = world_context.previous_trading_day(day), [], True
+        for symbol, name in CLOSE_SYMBOLS.items():
+            bars = fetch_price_history(symbol, (today - timedelta(days=14)).isoformat(), adjust=False) or []
+            bars = [b for b in bars if b["date"] < day][-CLOSE_SESSIONS:]
+            whole = whole and bool(bars) and bars[-1]["date"] == latest
+            if bars:
+                unit = "%" if symbol == "^TNX" else ""
+                out.append(f"{name}: " + ", ".join(
+                    f"{date.fromisoformat(b['date']):%a %b %d} {b['close']:,.2f}{unit}" for b in bars))
+        if whole:
+            _closes_cache = (day, out)
+        return out
+    except Exception as e:
+        log.warning(f"research coverage: closes unavailable: {type(e).__name__}: {e}")
         return []
 
 
@@ -121,7 +153,8 @@ def reconcile(today: date | None = None) -> dict:
             out["recorded"] += record_edition(ed, json.loads(raw))
             have.add(ed)
             log.info(f"research coverage: edition {ed} recorded")
-        body = json.dumps(published_record(reports, [e for e in posted if e in have], today), indent=0)
+        record = published_record(reports, [e for e in posted if e in have], today)
+        body = json.dumps({**record, "closes": _closes(today)}, indent=0)
         path = f"{root}/coverage/published.json"
         if _last_published is None:
             _last_published = gh.get_file_text(path, ref=branch) or ""

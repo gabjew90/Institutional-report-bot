@@ -31,8 +31,8 @@ trader would want them>
 
 ## What you have already told the reader
 
-The pack may open with ALREADY RELEASED and ALREADY PUBLISHED. They are
-context, never evidence: cite nothing from them.
+The pack may open with ALREADY RELEASED, LATEST CLOSES and ALREADY
+PUBLISHED. They are context, never evidence: cite nothing from them.
 
 - The pack holds evidence no posted edition has cited, from today's notes
   and from earlier ones. Evidence being unused does not make it news.
@@ -41,6 +41,10 @@ context, never evidence: cite nothing from them.
   Say what changed. Restating the published case is a defect.
 - A forecast for something under ALREADY RELEASED is history. Use it only
   to say how the result compared.
+- Test every index or yield level against LATEST CLOSES. One the market has
+  already passed is no longer a level to watch, and a close it has moved on
+  from is not where the market stands. Leave it out, or say in words what
+  happened since. The opening gives the closes, so print none of them.
 - Every brief and card carries its date. When the day matters to the claim
   (a level, a flow, a position, a view taken before an event), give it:
   "Goldman, writing on December 4". Never present an older note as this
