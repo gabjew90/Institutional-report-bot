@@ -1899,13 +1899,10 @@ async def _daily_calendar_job(bot=None):
     import asyncio as _asyncio
     from datetime import datetime, timezone as _tz
     import db
-    from report.calendar_data import build_calendar_day
-    from report.calendar_render import render_calendar_png
-    from discord_bot.sender import send_file_to_channels
+    from report import calendar_post
 
     import pytz as _pytz
     from world_context import next_trading_day
-    from report.calendar_data import lineup_signature
     today_et = datetime.now(_pytz.timezone(settings.timezone)).strftime("%Y-%m-%d")
     date_iso = next_trading_day(today_et)
     try:
@@ -1913,9 +1910,10 @@ async def _daily_calendar_job(bot=None):
             log.info(f"Calendar {date_iso}: already posted — skipping")
             return
 
-        # build_calendar_day does paced Finnhub I/O (up to ~4 min on a
-        # cold cap cache) — keep it off the event loop.
-        day = await _asyncio.to_thread(build_calendar_day, date_iso)
+        # Paced Finnhub I/O (up to ~4 min on a cold cap cache): keep it off
+        # the event loop.
+        post = await _asyncio.to_thread(calendar_post.build, date_iso)
+        day, png = post.day, post.png
 
         if not day.earnings_available and not day.econ_available:
             # Both feeds down: plain honest line, no empty sheet (§6).
@@ -1944,7 +1942,6 @@ async def _daily_calendar_job(bot=None):
                         log.error(f"Calendar fallback send {cid}: {e}")
             return
 
-        png = await _asyncio.to_thread(render_calendar_png, day)
         if not day.earnings_available:
             log.error(f"Calendar {date_iso}: earnings feed down — "
                       f"posted econ-only sheet")
@@ -1966,10 +1963,8 @@ async def _daily_calendar_job(bot=None):
         )
         sent = len(posts)
         if sent:
-            from report.calendar_data import lineup_json
             try:
-                db.record_calendar_posts(date_iso, posts, lineup_signature(day),
-                                         lineup_json(day))
+                db.record_calendar_posts(date_iso, posts, post.signature(), post.lineup_json())
             except Exception as e:
                 log.error(f"Calendar {date_iso}: could not record posts: {e}")
             _keep_calendar_png(date_iso, png)
@@ -1985,7 +1980,7 @@ async def _daily_calendar_job(bot=None):
             # touches the Discord post.
             try:
                 from report import x_client
-                await _asyncio.to_thread(x_client.post_calendar, date_iso, day, png)
+                await _asyncio.to_thread(x_client.post_calendar, date_iso, post.caption, png)
             except Exception as e:
                 log.error(f"Calendar {date_iso}: X post failed (non-fatal): {e}")
         else:
@@ -2090,17 +2085,15 @@ async def _x_test_post_request_job(bot=None):
         return
     try:
         from world_context import next_trading_day
-        from report.calendar_data import build_calendar_day
-        from report.calendar_render import render_calendar_png
-        from report.calendar_caption import calendar_caption
-        from report import x_client
+        from report import calendar_post, x_client
         today_et = datetime.now(_pytz.timezone(settings.timezone)).strftime("%Y-%m-%d")
         date_iso = next_trading_day(today_et)
-        day = await _asyncio.to_thread(build_calendar_day, date_iso)
-        png = await _asyncio.to_thread(render_calendar_png, day)
-        text = calendar_caption(day)
+        post = await _asyncio.to_thread(calendar_post.build, date_iso)
+        text = post.caption or ""
+        if not text:
+            raise ValueError(f"the sheet for {date_iso} is empty")
         pid = await _asyncio.to_thread(
-            x_client.post_image, text, png,
+            x_client.post_image, text, post.png,
             key="calendar", date_iso=date_iso, force=True)
         outcome = (f"posted {date_iso}: https://x.com/i/status/{pid}" if pid
                    else f"FAILED {date_iso} (already posted, or X refused; "
@@ -2125,8 +2118,7 @@ async def _calendar_refresh_job(bot=None):
     import pytz as _pytz
     import db
     from world_context import is_us_market_holiday
-    from report.calendar_data import build_calendar_day, lineup_signature
-    from report.calendar_render import render_calendar_png
+    from report import calendar_post
     from discord_bot.sender import edit_file_message
 
     date_iso = datetime.now(_pytz.timezone(settings.timezone)).strftime("%Y-%m-%d")
@@ -2137,18 +2129,18 @@ async def _calendar_refresh_job(bot=None):
         if not posts:
             log.info(f"Calendar refresh {date_iso}: no posted sheet to refresh")
             return
-        day = await _asyncio.to_thread(build_calendar_day, date_iso)
+        post = await _asyncio.to_thread(calendar_post.build, date_iso)
+        day, png = post.day, post.png
         if not day.earnings_available and not day.econ_available:
             log.error(f"Calendar refresh {date_iso}: feeds down, keeping the evening sheet")
             return
-        sig = lineup_signature(day)
+        sig = post.signature()
         if all(p["lineup_hash"] == sig for p in posts):
             log.info(f"Calendar refresh {date_iso}: lineup unchanged")
             return
         if bot is None:
             log.warning(f"Calendar refresh {date_iso}: lineup changed but no bot instance")
             return
-        png = await _asyncio.to_thread(render_calendar_png, day)
         edited = 0
         for p in posts:
             ok = await edit_file_message(

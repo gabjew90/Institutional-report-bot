@@ -1886,6 +1886,7 @@ from db_parts.pdf import (  # noqa: E402,F401
     recently_covered_tickers,
     research_for_ticker,
     conference_sessions_for_date,
+    earnings_coverage,
     _index_analysis_entities,
     _today_utc_range,
     clear_pending_queue,

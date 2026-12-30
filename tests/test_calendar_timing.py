@@ -67,12 +67,10 @@ def _run_refresh(posts, day, edits, holiday=False):
     is a weekday)."""
     import scheduler.jobs as J
     import world_context as wc
-    from report import calendar_data as cd
-    from report import calendar_render as cr
+    from report import calendar_post as cp
     from discord_bot import sender
     o = (db.get_calendar_posts, db.mark_calendar_refreshed, db.record_pipeline_event,
-         cd.build_calendar_day, cr.render_calendar_png, sender.edit_file_message,
-         wc.is_us_market_holiday)
+         cp.build, sender.edit_file_message, wc.is_us_market_holiday)
     marked = []
 
     async def fake_edit(bot, cid, mid, png, fn):
@@ -81,15 +79,13 @@ def _run_refresh(posts, day, edits, holiday=False):
         db.get_calendar_posts = lambda d: posts
         db.mark_calendar_refreshed = lambda d, h: marked.append(h)
         db.record_pipeline_event = lambda *a, **k: None
-        cd.build_calendar_day = lambda d: day
-        cr.render_calendar_png = lambda d: b"png"
+        cp.build = lambda d: cp.Post(day, None, b"png", None)
         sender.edit_file_message = fake_edit
         wc.is_us_market_holiday = lambda d: ("Labor Day" if holiday else False)
         asyncio.run(J._calendar_refresh_job(bot=object()))
     finally:
         (db.get_calendar_posts, db.mark_calendar_refreshed, db.record_pipeline_event,
-         cd.build_calendar_day, cr.render_calendar_png, sender.edit_file_message,
-         wc.is_us_market_holiday) = o
+         cp.build, sender.edit_file_message, wc.is_us_market_holiday) = o
     return marked
 
 

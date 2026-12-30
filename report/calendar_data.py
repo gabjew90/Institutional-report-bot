@@ -179,6 +179,18 @@ class ConfRow:
     tickers: list[str]             # admitted names, market-cap descending
     important: bool = False        # any admitted name on the major-ticker list
     slots: int = 0                 # admitted slots behind this row (for QC)
+    # the sessions whose line names something that can carry news: the word
+    # that says so, the first start among them and the companies in them
+    catalyst: str = ""
+    catalyst_time_et: str | None = None
+    catalyst_tickers: list[str] = field(default_factory=list)
+
+
+# Attendance is not a catalyst. The note's own line about the session, or the
+# conference's name, has to name something that can carry news.
+CATALYST_RE = re.compile(
+    r"\bkeynotes?\b|\b(?:investor|analyst|capital markets|AI|battery|autonomy)\s+day\b|\bproduct (?:launch|event|unveil)"
+    r"|\broadmap\b|\bguidance\b|\bstrateg(?:y|ic) update\b|\bPDUFA\b|\bAdComm\b", re.IGNORECASE)
 
 
 def _hhmm_minutes(hhmm: str) -> int:
@@ -208,7 +220,8 @@ def build_conference_rows(sessions: list[dict], date_iso: str,
         if not key:
             continue
         g = by_conf.setdefault(key, {"name": " ".join(str(s.get("conference")).split()),
-                                     "tickers": [], "starts": [], "slots": 0})
+                                     "tickers": [], "starts": [], "slots": 0,
+                                     "word": "", "c_tickers": [], "c_starts": []})
         for t in admitted:
             t = str(t).upper()
             if t not in g["tickers"]:
@@ -217,6 +230,13 @@ def build_conference_rows(sessions: list[dict], date_iso: str,
         if et:
             g["starts"].append(et)
         g["slots"] += 1
+        m = CATALYST_RE.search(f"{g['name']} {s.get('anchor') or ''}")
+        if m:
+            g["word"] = g["word"] or m.group(0).lower().removesuffix("s")
+            named = [t for t in admitted if re.search(rf"\b{re.escape(t)}\b", s.get("anchor") or "")]
+            g["c_tickers"] += [t for t in named or admitted if t not in g["c_tickers"]]
+            if et:
+                g["c_starts"].append(et)
     caps = caps or {}
 
     def _cap(sym: str) -> float:
@@ -232,13 +252,16 @@ def build_conference_rows(sessions: list[dict], date_iso: str,
         rows.append(ConfRow(
             conference=g["name"], time_et=start, tickers=tickers,
             important=any(t in news_data._MAJOR_TICKERS for t in tickers),
-            slots=g["slots"]))
+            slots=g["slots"], catalyst=g["word"],
+            catalyst_time_et=min(g["c_starts"], key=_hhmm_minutes) if g["c_starts"] else None,
+            catalyst_tickers=sorted(g["c_tickers"], key=lambda t: (-_cap(t), t))))
     rows.sort(key=lambda r: (r.time_et is None,
                              _hhmm_minutes(r.time_et) if r.time_et else 0,
                              -len(r.tickers), r.conference.lower()))
     if len(rows) > MAX_CONF_ROWS:
         log.warning(f"calendar: {len(rows)} conferences on {date_iso}; "
                     f"showing {MAX_CONF_ROWS} (admission list too wide?)")
+        rows = sorted(rows, key=lambda r: not r.catalyst)
     return rows[:MAX_CONF_ROWS]
 
 
@@ -1030,8 +1053,12 @@ def one_class_per_company(ranked: list[str]) -> list[str]:
     return out
 
 
-def build_calendar_day(date_iso: str) -> CalendarDay:
-    """Assemble everything the renderer needs for one session date."""
+def build_calendar_day(date_iso: str, full: bool = False) -> CalendarDay:
+    """Assemble everything the renderer needs for one session date.
+
+    `full` returns every reconciled reporting company, with no implied move
+    and no logo: report/calendar_post.py chooses from them and prices only
+    the names it shows."""
     from world_context import bond_market_closed, is_us_market_holiday
     from report.implied_move import reset_chain_presence
 
@@ -1160,7 +1187,7 @@ def build_calendar_day(date_iso: str) -> CalendarDay:
              if confirmed.get(s) or _cap(s) >= MIN_CAP_ALWAYS_SHOW),
             key=lambda s: -_cap(s)
         ))
-        kept = _select_priced(
+        kept = [(s, None) for s in sorted(syms, key=lambda s: -_cap(s))] if full else _select_priced(
             ranked, date_iso,
             always_keep={s for s in ranked
                          if _cap(s) >= MIN_CAP_ALWAYS_SHOW},
@@ -1203,6 +1230,8 @@ def build_calendar_day(date_iso: str) -> CalendarDay:
     day.bmo, day.dropped_bmo = _rank(bmo_syms, "bmo")
     day.amc, day.dropped_amc = _rank(amc_syms, "amc")
 
+    if full:
+        return day
     # Logos for the names that actually made the sheet. Resolved AFTER
     # selection so an excluded name costs no artwork fetch. Cache-first
     # and best-effort: a sheet with no logos is fine, a sheet that
