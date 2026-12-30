@@ -134,6 +134,8 @@ def test_code_decides_from_the_two_readings():
     assert read("reported_event", "how") == read("gear_or_business", "how") == "clear"
     assert read("other", "nothing") == "clear" and read("other", "how") is None
     assert read("maybe", "how") is None and V.parse("[]") is None and V.parse('{"about": "other"}') is None
+    # the part is read before it is judged, so jokes around it do not decide
+    assert V.SCHEMA["property_ordering"] == ["about", "part", "says"]
     for value in V._ABOUT + V._SAYS:
         assert f"- {value}: " in V.INSTRUCTION
 
