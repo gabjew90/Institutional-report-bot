@@ -9422,11 +9422,11 @@ async def _answer_with_gemini(
         # out or in a reply (discord_bot/violence_guard.py, 2026-12-30).
         # Last of the checks: it reads the answer as it would be posted.
         from discord_bot import violence_guard as _vg
-        from discord_bot.ask_router import _parent_text as _vg_parent, asker_text as _vg_asker
-        answer, _vg_label = await _vg.guard(answer, _vg_asker(question), _vg_parent(question))
+        answer, _vg_label = await _vg.guard(answer, question, chat_context,
+                                            _ask_meta.get("route_shape") or "")
         if _vg_label:
             _ask_meta["guards"].append(_vg_label)
-        if answer == _vg.LINE:
+        if answer in (_vg.LINE, _vg.UNCHECKED):
             # no sources, evidence or chart under it
             _ask_meta["withheld"] = True
             _code_images = []
