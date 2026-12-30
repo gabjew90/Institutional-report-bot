@@ -1,6 +1,6 @@
 # Worker heartbeat — the watchdog the worker cannot be for itself.
 #
-# railway.toml restarts the worker at most 5 times and has no health
+# Railway restarts the worker at most 5 times and has no health
 # check, and the in-process ops alert cannot fire for a boot-time crash
 # (bad env var, import error). Until 2026-09-01 the only external signal
 # was daily-qc noticing a missing pulse at 8:20 AM Pacific on weekdays.
