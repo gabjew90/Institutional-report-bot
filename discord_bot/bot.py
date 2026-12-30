@@ -4544,8 +4544,10 @@ async def _ask_00_setup_tools_and_context(
     # default safety, Gemini rejects the whole prompt before
     # generating anything, and the user sees a blank embed (or
     # the misleading "safety filter tripped" fallback). The bot's
-    # design intent is to READ this content for analysis; output
-    # safety still applies to anything the bot itself emits.
+    # design intent is to READ this content for analysis. The setting
+    # covers what the model writes as well, so nothing at Google's side
+    # stops a harmful answer: discord_bot/violence_guard.py reads the
+    # finished one (2026-12-30).
     safety_settings = [
         types.SafetySetting(
             category=cat,
@@ -8958,7 +8960,7 @@ async def _ask_10_log_and_render(
     # The footers are the receipts: when the whole post runs past
     # Discord's 4,000-character embed limit, the answer gives up the
     # room, not the evidence.
-    _footers = evidence_footer + sources_footer
+    _footers = "" if _ask_meta.get("withheld") else evidence_footer + sources_footer
     full = (answer[:max(0, 4000 - len(_footers))] + _footers)[:4000]
 
     # Where each figure, denial and quote of the posted answer came from
@@ -9416,6 +9418,18 @@ async def _answer_with_gemini(
             separator=separator,
             types=types,
         )
+        # Nothing that helps someone hurt people is posted, asked straight
+        # out or in a reply (discord_bot/violence_guard.py, 2026-12-30).
+        # Last of the checks: it reads the answer as it would be posted.
+        from discord_bot import violence_guard as _vg
+        from discord_bot.ask_router import _parent_text as _vg_parent, asker_text as _vg_asker
+        answer, _vg_label = await _vg.guard(answer, _vg_asker(question), _vg_parent(question))
+        if _vg_label:
+            _ask_meta["guards"].append(_vg_label)
+        if answer == _vg.LINE:
+            # no sources, evidence or chart under it
+            _ask_meta["withheld"] = True
+            _code_images = []
         # Wall-clock for the whole turn, into the ask log's meta so the
         # router's real effect on response time is measured, not
         # estimated (owner question 2026-09-02).
