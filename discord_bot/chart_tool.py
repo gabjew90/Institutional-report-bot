@@ -43,6 +43,7 @@ _CARRIED = ("data", "labels", "start", "end", "by", "kind", "invented", "trend",
 _ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 FAILED_LINE = "→ The chart face-planted on the way out. Say \"chart it\" and I'll take another swing."
 INVENTED = "Numbers invented for the bit"
+UNVERIFIED = "Omnibeta estimate, no source verified"
 
 
 @dataclass
@@ -60,6 +61,8 @@ class Turn:
     calls: int = 0
     forced: bool = False
     failed: str = ""                # why the last call drew nothing
+    known: set = field(default_factory=set)    # data whose figures the model has been handed
+    unproven: list = field(default_factory=list)  # replies about an unverified chart: it is no source for itself
     cache: dict = field(default_factory=dict)
     sandbox: list = field(default_factory=list)  # an image the model's own Python drew
 
@@ -174,6 +177,10 @@ def _coin(symbol: str) -> str:
 _YIELDS = {"^IRX": "3-month yield", "^FVX": "5-year yield", "^TNX": "10-year yield", "^TYX": "30-year yield"}
 
 
+def _is_level(symbol: str) -> bool:
+    return symbol in _YIELDS or symbol.startswith("^VIX")
+
+
 def _display(symbol: str) -> str:
     from discord_bot import price_stats
     coin = next((c for c, s in _COINS.items() if s == symbol), "")
@@ -198,7 +205,19 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
         # Yahoo serves the week or month still open a day behind about one time in two
         calls.append(asyncio.to_thread(market_data.fetch_price_history, symbol,
                                        (_today() - timedelta(days=10)).isoformat(), None, "1d", False))
+    begins = period(start, by if by != "year" else "month")
+    midway = begins != start if by == "week" else by != "day" and start[8:10] != "01"
+    if midway:
+        # the bar holding the start opened before it: the week of Jan 1 begins in
+        # December, and its previous bar is no base for a year-to-date change
+        lead_in = (market_data.fetch_price_history, symbol,
+                   (date.fromisoformat(start) - timedelta(days=10)).isoformat(), start, "1d", False)
+        calls.append(asyncio.to_thread(*lead_in))
     bars, *recent = await asyncio.gather(*calls)
+    before = []
+    if midway:
+        near = recent.pop() or await asyncio.to_thread(*lead_in)
+        before = [b for b in near or [] if b["date"][:10] < start]
     if bars and recent and recent[0]:
         now = recent[0][-1]
         if period(now["date"], "month" if by == "year" else by) == period(bars[-1]["date"], "month" if by == "year" else by):
@@ -207,12 +226,11 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
     if not bars:
         raise NoData(f"no price history for {symbol} over that window. Say so, never fill it from memory")
     out, base = {}, None
-    begin = period(start, by if by != "year" else "month")
     for b in bars:
         k = period(b["date"], by if by != "year" else "month")
         if k is None:
             continue
-        if k < begin:
+        if k < begins:
             base = b["close"]
             continue
         if by == "year":
@@ -225,7 +243,8 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
             out[k] = dict(b)
     if not out:
         raise NoData(f"no price history for {symbol} over that window. Say so, never fill it from memory")
-    return {"symbol": symbol, "bars": out, "base": base}
+    return {"symbol": symbol, "bars": out, "base": before[-1]["close"] if before else base,
+            "rough": bool(midway and base and not before)}
 
 
 async def _query(sql: str, start: str, end: str) -> tuple[list, list]:
@@ -309,7 +328,8 @@ def is_market_history(name: str, labels) -> bool:
 def _check_typed(name: str, labels, values, invented: bool, evidence: str, source: str = "") -> bool:
     """True when every value is in what the turn saw. False when the model
     names who published them and the turn cannot show it: the API often
-    returns no trace of a search it ran, so the image says unchecked."""
+    returns no trace of a search it ran, so the image calls them an estimate
+    and credits nobody (a yearly series from memory had gone out as ASPS's)."""
     if is_market_history(name, labels):
         raise ChartError(f"'{name}' is a market series over dates: give its ticker as `symbol` and it is "
                          "fetched. Typed values are not accepted for it, invented or not")
@@ -399,7 +419,7 @@ async def _rows(spec: dict, data: list, start: str, end: str, evidence: str, tod
             out.append({"at": i, "name": name, "unit": _unit(d), "scale": "typed", "labels": labels, "values": vals,
                         "counts": False, "own": _own_bucket(labels)})
             if not spec.get("invented"):
-                sources.append((src or "Figures from this chat") + ("" if known else " (web search, unchecked)"))
+                sources.append((src or "Figures from this chat") if known else UNVERIFIED)
         elif not d.get("symbol"):
             raise ChartError("each series needs one of symbol, sql or values")
     return out, sources
@@ -479,6 +499,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
     found: list = [(r["at"], r, _bucketed(r, by)) for r in rows]
     keys0 = sorted({k for _, _, got in found for k in got}) if by else []
     candles: dict = {}
+    rough: list = []
     if symbols:
         if not start:
             start = ((keys0[0] + "-01-01"[len(keys0[0]) - 4:])[:10] if keys0
@@ -486,13 +507,20 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
         by = by if rows else _range_bars(
             start, end, today, by, any(_coin(str(d["symbol"])) for _, d in symbols))
         prices = await asyncio.gather(*[_price(str(d["symbol"]), start, end, by) for _, d in symbols])
-        many = len(symbols) > 1
+        # a volatility index or a yield is read as a level, in a panel of its own, while there is room for panels
+        level = {g["symbol"] for g in prices if _is_level(g["symbol"])}
+        if len(rows) + len(symbols) > _MAX_PANELS and not all(g["symbol"] in _YIELDS for g in prices):
+            level = set()
+        many = sum(g["symbol"] not in level for g in prices) > 1
         for (i, d), g in zip(symbols, prices):
-            change = str(d.get("show") or ("change" if many and kind != "scatter" else "level")).lower().startswith("change")
+            usual = "change" if many and kind != "scatter" and g["symbol"] not in level else "level"
+            change = str(d.get("show") or usual).lower().startswith("change")
             closes = {k: b["close"] for k, b in g["bars"].items()}
             if len(closes) < 2 and not keys0:
                 raise NoData(f"the feed has a single price for {_display(g['symbol']) or g['symbol']} in that window, not a history. Say so")
             base = g["base"] or next(iter(closes.values()))
+            if change and g.get("rough"):
+                rough.append(g["symbol"])
             got = {k: round((v / base - 1) * 100, 2) for k, v in closes.items()} if change else closes
             if keys0:                                 # only the periods the rows cover
                 # (a count's empty month is a zero, so there the stretch decides)
@@ -500,11 +528,11 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
                 got = {k: v for k, v in got.items() if (keys0[0] <= k <= keys0[-1] if whole else k in keys0)}
                 if not got:
                     raise NoData(f"{g['symbol']} has no bar in the periods of the other series")
-            elif not many:
+            elif len(symbols) == 1:
                 candles = g["bars"]
             unit = "%" if change or g["symbol"] in _YIELDS else ("" if g["symbol"].startswith("^") else "$")
             found.append((i, {"name": str(d.get("name") or "").strip() or _display(g["symbol"]) or g["symbol"].lstrip("^"),
-                              "unit": unit, "scale": "change" if change else g["symbol"], "counts": False,
+                              "unit": unit, "scale": "change" if change else "yield" if g["symbol"] in _YIELDS else g["symbol"], "counts": False,
                               "price": True}, got))
             sources.append("Yahoo Finance")
     found.sort(key=lambda t: t[0])                    # the order the model gave
@@ -541,7 +569,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
         labels = [shown(k, by, years) if by else k for k in keys]
     return {"labels": labels, "keys": keys, "by": by, "series": series,
             "candles": [candles[k] for k in keys if k in candles] if kind == "candles" else [],
-            "sources": list(dict.fromkeys(sources)), "partial": partial}
+            "sources": list(dict.fromkeys(sources)), "partial": partial, "rough": rough}
 
 
 def _unit(d: dict) -> str:
@@ -574,6 +602,8 @@ def figures(res: dict) -> dict:
         hi, lo = max(pts, key=lambda t: t[1]), min(pts, key=lambda t: t[1])
         row = {"name": s.name, "unit": s.unit, "highest": [labels[hi[0]], hi[1]], "lowest": [labels[lo[0]], lo[1]],
                "average": round(sum(v for _, v in pts) / len(pts), 2)}
+        if s.scale == "change":
+            row["measured_from"] = "0% at the start"
         if s.scale == "count" and all(float(v).is_integer() for _, v in pts):
             row["total"] = sum(int(v) for _, v in pts)
             top = hi[1] / row["total"] * 100 if row["total"] else 0
@@ -600,6 +630,30 @@ def figures(res: dict) -> dict:
         out["intraday_high_low"] = [round(hi, 2), round(lo, 2)]
     if res["partial"]:
         out["last_period"] = f"{labels[res['keys'].index(res['partial'])]} is not over: it runs through today"
+    return out
+
+
+def reading(res: dict, figs: dict) -> list[str]:
+    """What the figures say, worked out here so the words need not guess:
+    0.64 over six months had been titled "track closely", and two peaks two
+    months apart "peaking together"."""
+    out, rows = [], figs["series"]
+    if not res["by"]:
+        return out
+    if res.get("rough"):
+        out.append(f"the change is measured from the {res['by']} before the start, because the feed did not give the day "
+                   "before it: say the percentages are approximate")
+    for row in rows:
+        a, b = row["first"][1], row["last"][1]
+        end = b if row.get("measured_from") else b - a
+        out.append(f"{row['name']} ends {'higher than' if end > 0 else 'lower than' if end < 0 else 'level with'} where it starts")
+    corr = figs.get("correlation")
+    if 1 < len(rows) and len({row["highest"][0] for row in rows}) > 1 and not (corr and corr["r"] < 0):
+        out.append("they do not peak together: " + ", ".join(f"{row['name']} on {row['highest'][0]}" for row in rows))
+    if corr:
+        size = abs(corr["r"])
+        word = "strong" if size >= 0.7 else "moderate" if size >= 0.5 else "weak" if size >= 0.3 else "next to none"
+        out.append(f"the correlation is {word}" + (f", but {corr['n']} points prove nothing" if corr["n"] < 12 else ""))
     return out
 
 
@@ -667,6 +721,11 @@ def _data_key(spec: dict) -> str:
     return json.dumps({k: spec.get(k) for k in ("data", "labels", "start", "end", "by", "invented")}
                       | {"kind": _kind(spec)},
                       sort_keys=True, default=str)
+
+
+def _what_key(spec: dict) -> str:
+    """The data alone: a bar and a line of it have the same figures."""
+    return json.dumps({k: spec.get(k) for k in ("data", "labels", "start", "end", "by")}, sort_keys=True, default=str)
 
 
 def settle(answer: str, turn: Turn, evidence: str) -> tuple[str, str]:
@@ -754,10 +813,13 @@ async def execute(args: dict, turn: Turn, today: date | None = None) -> dict:
 async def _execute(args: dict, turn: Turn, today: date) -> dict:
     spec = merged(args, turn.spec or (turn.prior or {}).get("spec"), loose=turn.loose and not turn.spec)
     seen = turn.evidence() if callable(turn.evidence) else ""
+    for own in turn.unproven:
+        seen = seen.replace(own, "")
     if turn.prior:
         # figures made up for the last chart's joke are no source for this one
         seen = seen.replace(earlier_note(turn.prior, turn.loose), "")
-        if not any((turn.prior.get("spec") or {}).get(k) for k in ("invented", "source")):
+        if (turn.prior.get("figures") or {}).get("source_seen") or not any(
+                (turn.prior.get("spec") or {}).get(k) for k in ("invented", "source")):
             seen += "\n" + json.dumps(turn.prior.get("figures") or {}, default=str)
     key = _data_key(spec)
     fresh = key not in turn.cache
@@ -765,10 +827,18 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
         turn.cache[key] = await resolve(spec, seen, today, turn.chat_ok)
     res = turn.cache[key]
     figs = figures(res)
+    if spec.get("source") and not spec.get("invented") and UNVERIFIED not in res["sources"]:
+        figs["source_seen"] = True               # a reply that redraws these values may keep crediting it
     kind = pick_kind(spec, res)
     evidence = _quotable(res, figs) + "\n" + (turn.question or "")
     notes, wrong_note = _notes(spec, res, evidence)
     bad = ["a note"] if wrong_note else []
+    what, prior = _what_key(spec), (turn.prior or {}).get("spec")
+    blind = what not in turn.known and not (prior and what == _what_key(prior))
+    turn.known.add(what)
+    if blind and args.get("title") and any(not d.get("values") for d in spec["data"]):
+        # written before anyone saw the data: "equities grind higher" went over a falling SPY
+        spec.pop("title")
     title, sub = str(spec.get("title") or "").strip(), str(spec.get("subtitle") or "").strip()
     if not spec.get("invented"):
         for part in ("title", "subtitle"):
@@ -795,20 +865,22 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
     turn.spec["kind"] = kind
     turn.figures = figs
     out = {"status": "ok", "drawn": kind, "figures": figs, "sources": res["sources"]}
+    said = reading(res, figs) if not spec.get("invented") else []
+    if UNVERIFIED in res["sources"]:
+        said.append("nothing this turn read carries these values: call them a rough estimate in the reply and credit no publisher")
+    if said:
+        out["reading"] = said
     if bad:
         out["left_off"] = (" and ".join(bad) + " quoted a number the figures above do not carry, so it was left off. "
                            "Call again with only a corrected title, subtitle or notes")
-    elif title and fresh and args.get("title"):
-        out["next"] = ("The chart is attached above your text. Its title was written before these figures came back: "
-                       "if they say something else or something better, call draw_chart once more with only `title`, "
-                       "`subtitle` or `notes`. Then write 1 to 3 sentences in the room's voice: the finding, then the "
-                       "punchline. Quote only these figures. Do not describe the chart.")
     elif not title:
         out["next"] = ("Now call draw_chart once more with only `title` (the finding or the punchline, under 60 "
                        "characters), `subtitle` (what is measured, the dates, the sample) and at most two `notes`.")
     if "next" not in out and not bad:
         out["next"] = ("The chart is attached above your text. Write 1 to 3 sentences in the room's voice: the "
                        "finding, then the punchline. Quote only these figures. Do not describe the chart.")
+    if UNVERIFIED in res["sources"]:
+        turn.unproven.append(str(out))
     return out
 
 
@@ -966,14 +1038,14 @@ def build_tool():
                         "One per entry of `labels`: figures another tool or a search returned, or invented ones.")),
                     "unit": S(type=t.STRING, enum=["count", "$", "%"]),
                     "show": S(type=t.STRING, enum=["level", "change"], description=(
-                        "For a symbol: the price, or the % change since start. Several symbols default to change.")),
+                        "For a symbol: the price, or the % change since start. Several stocks default to change.")),
                 })),
             "labels": S(type=t.ARRAY, items=S(type=t.STRING), description="Only with `values`."),
             "start": S(type=t.STRING, description="YYYY-MM-DD."),
             "end": S(type=t.STRING, description="YYYY-MM-DD, or today. A new chart runs through today without it; a change keeps the last chart's end."),
             "by": S(type=t.STRING, enum=["day", "week", "month", "year"]),
             "add": S(type=t.BOOLEAN, description="Put `data` beside the last chart's series."),
-            "title": S(type=t.STRING, description="The finding or the punchline, under 60 characters. Figures only from this chart."),
+            "title": S(type=t.STRING, description="The finding or the punchline, under 60 characters, set once the figures are back. Figures only from this chart."),
             "subtitle": S(type=t.STRING, description="What is measured, the dates, the sample."),
             "notes": S(type=t.ARRAY, description="At most two short callouts on points worth it.", items=S(
                 type=t.OBJECT, properties={"at": S(type=t.STRING, description="The point's label, or max, min or last."),

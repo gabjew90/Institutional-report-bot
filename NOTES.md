@@ -5348,3 +5348,12 @@ What went wrong in those ten, from the logs:
 - **Two charts were posted under words written after them** by the web-search retry.
 
 The change is the `draw_chart` row in CLAUDE.md. Replayed: the request reader fires on 11 of the 2,557 logged questions, all real requests. The analysis directive now reads the asker's own words and not a quoted article: it fired on 218 logged turns and fires on 108, none of them new, and the 110 dropped all matched quoted text. The analysis directive is about 1,000 characters shorter. The system prompt is unchanged. Three code reviews found 39 faults before the first push. The worst were months drawn as weeks when a reply asked for "weekly", BTC drawn as a trust that trades under that symbol, and refused figures accepted on a second try because the refusal had repeated them. Not measured: the model's use of the tool in the live channel. Later phases (charts nobody asked for, room analytics, a look at the finished image in the morning check) are in the owner's plan and are not built.
+
+**The live test, the same evening (12 questions once through the real pipeline and model on the worker, results in the private repository under `charts-test/results`):** all 12 posted a chart in 5 to 12 seconds, and every follow-up kept its data. Seven were right in the chart and the words. Five were not, so nothing was merged:
+
+- **A year-to-date change started from the wrong day.** Weekly bars took the bar before the week of Jan 1 as the base (the close of Dec 26): the Nasdaq 100 read +7.12% where the year to date was +8.79%. The base is now the last daily close before the first day.
+- **A title said the opposite of its chart:** "equities grind higher" over SPY down 4.42%. The model had sent it with the request, before it saw the data. Such a title is now left off and asked for again.
+- **Two correlation answers oversold r = 0.64 over six months** ("track closely", "peaking together", where the peaks were August and October). Code now hands the model that reading.
+- **Ten yearly prices from the model's memory were credited to a surgeons' society** whose published fees are different figures. Unverified values are now called an estimate and credit nobody.
+
+Not fixed in code: one sentence said Bitcoin spent the whole second half in a deep drawdown, when it was 1.5% below its January level in late September.

@@ -96,7 +96,8 @@ def test_values_nobody_saw_are_refused_unless_they_are_a_joke_or_sourced():
     assert out["status"] == "ok" and "left_off" not in out
     assert turn.png and turn.spec["invented"]
     out, turn = run({**call, "source": "Fed SCF"}, evidence=lambda: "nothing")
-    assert out["sources"] == ["Fed SCF (web search, unchecked)"]
+    # the publisher is the model's word alone, so the image does not carry its name
+    assert out["sources"] == [ct.UNVERIFIED] and any("credit no publisher" in x for x in out["reading"])
     out, turn = run({**call, "source": "Fed SCF"}, evidence=lambda: "104 and 71")
     assert out["sources"] == ["Fed SCF"]
 
@@ -161,10 +162,12 @@ def test_several_symbols_are_compared_by_change(prices):
 
 def test_a_title_quotes_only_the_charts_figures(prices):
     call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
-    out, turn = run({**call, "title": "MU up 300%"})
+    out, turn = run(call)
+    out, turn = run({"title": "MU up 300%"}, turn)
     assert "the title" in out["left_off"] and "300" not in out["left_off"] and "title" in turn.spec and turn.png
     for good in ("S&P 500 members since July 2026", "MU topped at $7,686 in August", "Down 1.3% in six months"):
-        out, _ = run({**call, "title": good})
+        _, turn = run(call)
+        out, _ = run({"title": good}, turn)
         assert "left_off" not in out, good
 
 
@@ -503,3 +506,108 @@ def test_the_log_line_carries_the_figures_and_the_query(messages):
                                "highest Oct 20 720, lowest Oct 1 701")
     assert "20 points kept, every 3th: first" in ct._drawn({**long, "points_shown": "every 3th"})
     assert ct.log_line(None) == ""
+
+
+# ------------------------------------------ the live test of 2026-12-30: 12 charts, the four that were wrong
+
+def test_a_change_since_january_starts_from_the_last_close_of_december(monkeypatch):
+    """Jan 1 2026 is a Thursday. The weekly bar before that week closed on Dec
+    26, and the Nasdaq 100 was posted up 7.12% on the year against 8.79%."""
+    bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
+    monkeypatch.setattr(ct, "_today", lambda: TODAY)
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda sym, a, b, interval, adj: (
+        [bar("2025-12-31", 25249.85), bar("2026-01-01", 1.0)] if interval == "1d" and b
+        else [bar("2026-12-30", 27468.57)] if interval == "1d"
+        else [bar("2025-12-22", 25644.0), bar("2025-12-29", 25206.0), bar("2026-12-28", 27468.57)]))
+    g = asyncio.run(ct._price("^NDX", "2026-01-01", "", "week"))
+    assert g["base"] == 25249.85 and round((g["bars"]["2026-12-28"]["close"] / g["base"] - 1) * 100, 2) == 8.79
+    assert asyncio.run(ct._price("^NDX", "2025-12-29", "", "week"))["base"] == 25644.0      # a Monday: the bar before
+
+
+def test_a_title_written_before_the_data_is_left_off(prices):
+    """"Inverse correlation holds as equities grind higher", over a SPY down 4.42%."""
+    call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
+    out, turn = run({**call, "title": "MU grinds higher"})
+    assert "title" not in turn.spec and "`title`" in out["next"] and turn.png
+    out, turn = run({"title": "MU goes to the moon"}, turn)          # sarcasm over a falling line is the bot's to make
+    assert turn.spec["title"] == "MU goes to the moon"
+    prior = {"spec": turn.spec, "figures": turn.figures}
+    _, again = run({"kind": "bar"}, ct.Turn(wanted=True, prior=prior))
+    assert again.spec["title"] == "MU goes to the moon"              # same data in another form keeps it
+    _, typed = run({"kind": "bar", "labels": ["a", "b"], "invented": True, "title": "Peak IQ",
+                    "data": [{"name": "IQ", "values": [130, 85]}]})
+    assert typed.spec["title"] == "Peak IQ"
+
+
+def test_the_volatility_index_gets_its_own_panel(prices):
+    _, turn = run({"kind": "line", "data": [{"symbol": "SPY"}, {"symbol": "^VIX"}], "start": "2026-07-01", "by": "month"})
+    assert [r["unit"] for r in turn.figures["series"]] == ["$", ""]
+    _, turn = run({"kind": "line", "data": [{"symbol": "SPY"}, {"symbol": "MU"}, {"symbol": "^VIX"}],
+                   "start": "2026-07-01", "by": "month"})
+    assert [r["unit"] for r in turn.figures["series"]] == ["%", "%", ""]
+
+
+def test_the_reading_says_how_much_a_correlation_is_worth(prices):
+    out, _ = run({"kind": "line", "labels": MONTHS, "correlate": True, "data": [
+        {"name": "Messages", "values": [15, 27, 22, 31, 12, 21]}, {"symbol": "SPX"}]},
+        evidence=lambda: "15 27 22 31 12 21")
+    said = " | ".join(out["reading"])
+    assert "the correlation is strong, but 6 points prove nothing" in said and "do not peak together" in said
+    assert "S&P 500 ends lower" in said
+
+
+def test_a_falling_yield_is_not_said_to_rise(monkeypatch):
+    bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda sym, a, b, interval, adj: [
+        bar("2026-07-01", 4.6), bar("2026-08-01", 4.3), bar("2026-09-01", 4.1)])
+    out, _ = run({"kind": "line", "data": [{"symbol": "^TNX"}, {"symbol": "^TYX"}], "start": "2026-07-01",
+                  "end": "2026-09-30", "by": "month"})
+    assert sum("ends lower" in x for x in out["reading"]) == 2
+
+
+def test_four_series_with_a_level_among_them_still_fit(prices):
+    for four in (("SPY", "MU", "QQQ", "^VIX"), ("^IRX", "^FVX", "^TNX", "^TYX")):
+        out, turn = run({"kind": "line", "data": [{"symbol": x} for x in four], "start": "2026-07-01", "by": "month"})
+        assert out["status"] == "ok" and len(turn.figures["series"]) == 4
+
+
+def test_an_unverified_series_does_not_become_its_own_source():
+    call = {"kind": "line", "labels": ["2024", "2025", "2026"], "source": "ASPS",
+            "data": [{"name": "Cost", "unit": "$", "values": [7500, 7700, 7850]}]}
+    out, turn = run(call, evidence=lambda: "")
+    turn.evidence = lambda: str(out)                      # the tool's own reply is in the turn by now
+    again, _ = run({"kind": "bar"}, turn)
+    assert again["sources"] == [ct.UNVERIFIED]
+    turn.evidence = lambda: str({"result": out}) + " a search says 7500, 7700 and 7850"
+    found, _ = run({"kind": "line", "log": True, "end": "2026-12-31"}, turn)
+    assert found["sources"] == ["ASPS"]
+
+
+def test_a_verified_source_survives_a_reply():
+    call = {"kind": "bar", "labels": ["2024", "2025", "2026"], "source": "Fed SCF",
+            "data": [{"name": "Cost", "unit": "$", "values": [7500, 7700, 7850]}]}
+    out, turn = run(call, evidence=lambda: "7500 7700 7850")
+    assert out["sources"] == ["Fed SCF"]
+    out, _ = run({"kind": "line"}, ct.Turn(wanted=True, evidence=lambda: "", prior={"spec": turn.spec, "figures": turn.figures}))
+    assert out["sources"] == ["Fed SCF"]
+
+
+def test_a_title_written_from_the_figures_survives_a_new_form(prices):
+    _, turn = run({"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"})
+    _, turn = run({"kind": "bar", "title": "MU gives it all back"}, turn)
+    assert turn.spec["title"] == "MU gives it all back"
+
+
+def test_a_missing_base_is_asked_for_twice_and_then_said(monkeypatch):
+    bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
+    asked = []
+
+    def fetch(sym, a, b, interval, adj):
+        if interval == "1d":
+            asked.append(b)
+            return None
+        return [bar("2025-12-22", 100.0), bar("2025-12-29", 101.0), bar("2026-01-05", 110.0)]
+    monkeypatch.setattr(market_data, "fetch_price_history", fetch)
+    out, _ = run({"kind": "line", "data": [{"symbol": "MU", "show": "change"}], "start": "2026-01-01",
+                  "end": "2026-01-31", "by": "week"})
+    assert asked == ["2026-01-01"] * 2 and "approximate" in out["reading"][0]
