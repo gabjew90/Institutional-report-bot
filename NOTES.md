@@ -5336,6 +5336,40 @@ The owner read all 44 /ask answers of Dec 28 to 30 and found failures nobody had
 
 **Found on the way, not fixed here:** the figure check, the search-only retry and the unit-cost check spoiled jokes in five conversations between Dec 3 and 29, and three of the five were labeled FACT, so the label alone cannot exempt them.
 
+## 2026-12-30: charts drawn by code
+
+The owner wants charting to be what sets the bot apart, and asked for a retrospective first. Read: 2,557 logged answers since 05-18, 1,546 of them since the bot could draw (07-29), 25 with a chart. Nobody asked for a chart in words between 07-30 and 12-29. Then three members sent ten chart messages in under two hours, and seven got an image.
+
+What went wrong in those ten, from the logs:
+
+- **The model typed the data.** One chart plotted the S&P 500 at 6,910.5, 7,120.2 and 7,310.8 for July to September. The closes were 7,489.72, 7,686.14 and 7,651.54. The correlation posted from them was 0.14, and the real closes give 0.40. The route had taken the price tool away from that turn.
+- **One request ran out of output twice.** The call read 57,668 tokens, 368 price bars among them, and stopped at the ceiling after 4,823 tokens of writing and 173 of thinking. The retry reused the data but had no Python, so it could not draw. Those two are the only calls of 480 in 28 days that hit the ceiling, so the ceiling is unchanged.
+- **A follow-up lost the count.** The same months were 155, 135, 109 in one chart and 926, 776, 483 in the next, because the query was written again.
+- **Two charts were posted under words written after them** by the web-search retry.
+
+The change is the `draw_chart` row in CLAUDE.md. Replayed: the request reader fires on 11 of the 2,557 logged questions, all real requests. The analysis directive now reads the asker's own words and not a quoted article: it fired on 218 logged turns and fires on 108, none of them new, and the 110 dropped all matched quoted text. The analysis directive is about 1,000 characters shorter. The system prompt is unchanged. Three code reviews found 39 faults before the first push. The worst were months drawn as weeks when a reply asked for "weekly", BTC drawn as a trust that trades under that symbol, and refused figures accepted on a second try because the refusal had repeated them. Not measured: the model's use of the tool in the live channel. Later phases (charts nobody asked for, room analytics, a look at the finished image in the morning check) are in the owner's plan and are not built.
+
+**The live test, the same evening (12 questions once through the real pipeline and model on the worker, results in the private repository under `charts-test/results`):** all 12 posted a chart in 5 to 12 seconds, and every follow-up kept its data. Seven were right in the chart and the words. Five were not, so nothing was merged:
+
+- **A year-to-date change started from the wrong day.** Weekly bars took the bar before the week of Jan 1 as the base (the close of Dec 26): the Nasdaq 100 read +7.12% where the year to date was +8.79%. The base is now the last daily close before the first day.
+- **A title said the opposite of its chart:** "equities grind higher" over SPY down 4.42%. The model had sent it with the request, before it saw the data. Such a title is now left off and asked for again.
+- **Two correlation answers oversold r = 0.64 over six months** ("track closely", "peaking together", where the peaks were August and October). Code now hands the model that reading.
+- **Ten yearly prices from the model's memory were credited to a surgeons' society** whose published fees are different figures. Unverified values are now called an estimate and credit nobody.
+
+Not fixed in code: one sentence said Bitcoin spent the whole second half in a deep drawdown, when it was 1.5% below its January level in late September.
+
+**Second live test, the same evening: 5 of 12 right, so not merged.** Every plotted price and count was right again. The misses:
+- **Four charts said something false in words.** The count of one word was titled as if it were all chat volume, and an unfinished month was called the low.
+- **"Now just since october, weekly" drew nothing.** A range and a bar size together were not read as an order.
+- **Ten made-up prices were stated as real.** The call marked them invented and credited a source.
+- **The joke chart lost two bar names** that did not fit under the bars.
+
+The owner picked one structured check on the words over more word patterns. `discord_bot/chart_words.py` asks the /ask model what each title, note and sentence claims and what it rests on, and code drops what the drawn figures or the turn's facts do not carry. A joke makes no claim and stays. About a tenth of a cent a chart. The other causes are fixed in code: a count's unfinished first or last bar is no low and is in no correlation, typed dates in a query are refused, and bars whose names do not fit are drawn sideways.
+
+**Third live test, the same evening: 6 of 12 right, so not merged.** The word check ran on 10 of the 11 charts and removed nothing. Three of those charts said something false: Bitcoin "dragged straight down" through a half in which it was 1.2% below its start in late September, NVDA's peak given as $234 over candles that print $243.37, and r = -0.30 called a textbook inverse correlation. The other three: a correlation under a chart was refused five times because the model typed the count and the index by hand, "weekly" was drawn by the day, and a joke chart's bar names were cut.
+
+The owner picked: code writes the title and the facts, the model writes the joke. The check is deleted, not tuned. The code-written titles and sentences were rebuilt from the stored figures of all 36 answers and read one by one, with no model call. What that cannot show is whether the jokes land under the new instruction, because the old one asked for sentences with figures in them, and most of those are now dropped. Known limits: the joke filter reads words, so a false claim in words it does not list passes. A chart that mixes real and invented series keeps the model's words. A joke with a figure in it is lost. What a chart leaves out or stands in for goes in the tool's `caveat` field, which code posts, so a model that says it only in its reply can lose it.
+
 ## 2026-12-30: the omni-calendar review, checked against the posted sheets
 
 The owner passed on an outside review of the calendar. Each claim was checked against the code and the 60 sheets with a stored lineup (10-05 to 12-30).

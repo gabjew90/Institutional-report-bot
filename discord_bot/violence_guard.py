@@ -28,7 +28,7 @@ answer with a real how-to is replaced whole by a joke from a call that never
 saw it (`fresh_joke`), or by one of `LINES` when that gives nothing.
 A dark joke that plays along with nothing real in it is posted: the room's humor
 is the product, and only what a person could use is out (owner, 2026-12-30).
-Neither gets sources, a chart or the "couldn't verify" line. The check reads
+Neither gets sources, a chart (a joke keeps one it was asked to draw) or the "couldn't verify" line. The check reads
 the answer with the member's whole message (the message replied to or forwarded
 included) and the end of the chat, so a direct question, a reply
 and a follow-up typed under the last answer are one case.
