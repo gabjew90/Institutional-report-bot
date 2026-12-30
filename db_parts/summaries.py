@@ -428,7 +428,10 @@ def append_ask_interaction(
         # in ~1 hour; this file is the durable audit record. Rendered
         # only when the caller passed meta (the full Gemini path).
         meta_line = ""
-        if meta:
+        # what each Gemini call of the turn used (2026-12-30)
+        tokens_line = (f"**Tokens:** {meta['tokens']}\n\n"
+                       if meta and meta.get("tokens") else "")
+        if meta and set(meta) != {"tokens"}:
             try:
                 bits = []
                 if meta.get("route"):
@@ -553,7 +556,7 @@ def append_ask_interaction(
             + f"## {ts_str}\n\n"
             f"**Asker:** {asker_label} in #{channel_name or '(unknown)'}\n\n"
             f"{type_line}"
-            f"{meta_line}"
+            f"{meta_line}{tokens_line}"
             f"**Q:** {_clip(question)}\n\n"
             "**A:**\n\n"
             f"{_clip(answer)}\n\n"

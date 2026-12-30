@@ -5314,6 +5314,16 @@ Replayed on Dec 28 with the same evidence: the edition reported that the index h
 
 The same prompt, rebuilt from the branch as it stood before the edition (169 notes, 1,458 items, the same counts as the live run), was run once on Opus 5.6: one subject in the main story, short paragraphs, dated levels, none of the four faults. It left out the signing of the chip bill, which the live edition had. One run on one morning, so this shows a likely cause and not a measured gain. `MODEL_EDITOR` is now `claude-opus-5-6`.
 
+## 2026-12-30: what /ask's Gemini settings do, measured
+
+The owner reviewed the API settings and asked for three things at once: confirm the live parameters, connect tokens to each question, correct the temperature assumption. Read from `gemini_calls` (28 days, 679 rows under `ask`, 480 of them full answer calls and the rest the two-word classifier) and Google's docs and bill.
+
+- **Temperature does nothing on 3.5 Flash-Lite.** Google's page says in-range values are ignored with a 200 and no warning. /ask's 0.3, the classifier's 0 and the retry's 0.7 were never in effect. The fields are now dropped from requests to 3.5 and later. Answers do not change.
+- **Thinking budget 2,000 is a soft target.** Median 179 thinking tokens a full call, 90th percentile 1,153, highest 4,137.
+- **The 5,000 ceiling was reached twice, both on the chart of 2026-12-29, and not by thinking.** The first call spent 173 tokens thinking and 4,823 writing. The retry, with its thinking budget cut to 512, spent 305 and 4,691. The posted line said it had thought itself in circles.
+- **The ledger was short of the bill on input.** Compared per UTC day with the billing export: output and cached input match to the token on 12-17, 12-18, 12-20, 12-21, 12-22, 12-24, 12-28 and 12-29. Input matches on 12-17, 12-20, 12-21 and 12-22 and is short by 57K, 15K, 28K and 121K tokens on 12-18, 12-24, 12-28 and 12-29. Google reports what its own tools (search, Python) feed back in a field of its own, and the ledger did not read it. That this field is the gap is an inference: check it against the bill once the new rows are a few days old.
+- **Not changed:** the thinking budget, the output ceiling, the empty-answer retry. Levels by kind of question are configuration 2 of the model comparison sandbox, and the chart work owns the retry.
+
 ## 2026-12-30: the daily review becomes the product quality manager
 
 The owner read all 44 /ask answers of Dec 28 to 30 and found failures nobody had reported. He asked for a morning check that owns quality, so that he never has to read the logs, and for the bot's humor and awareness of the room to be protected like its facts. He approved the design on a card the same day.

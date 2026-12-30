@@ -159,11 +159,20 @@ def _cfg():
         thinking_config=_t.ThinkingConfig(thinking_budget=2000))
 
 
-def test_current_models_get_requests_unchanged():
-    for model in ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "models/gemini-3.5-flash-lite",
-                  "gemini-2.5-flash", "some-other-model"):
+def test_models_that_honour_sampling_get_requests_unchanged():
+    for model in ("gemini-3.1-flash-lite", "gemini-2.5-flash", "some-other-model"):
         cfg = _cfg()
         assert _UL.modernize_config(model, cfg) is cfg
+
+
+def test_3_5_loses_the_fields_it_ignores_and_keeps_its_budget():
+    """Google's page for 3.5 Flash-Lite: in-range sampling values are ignored
+    with a 200 and no warning (read 2026-12-30)."""
+    for model in ("gemini-3.5-flash-lite", "models/gemini-3.5-flash-lite"):
+        out = _UL.modernize_config(model, _cfg())
+        assert out.temperature is None and out.top_p is None
+        assert out.thinking_config.thinking_budget == 2000
+        assert out.thinking_config.thinking_level is None and out.max_output_tokens == 500
 
 
 def test_newer_models_lose_sampling_and_get_a_level():
@@ -213,7 +222,8 @@ def test_the_wrapper_adapts_what_it_sends():
     asyncio.run(client.aio.models.generate_content(model="gemini-3.8-flash", contents="x", config=_cfg()))
     client.models.generate_content("gemini-3.5-flash-lite", "x", _cfg())
     assert sent[0].temperature is None and sent[0].thinking_config.thinking_level is not None
-    assert sent[1].temperature == 0.3 and sent[1].thinking_config.thinking_budget == 2000
+    # 3.5 ignores the sampling fields and still takes a budget (2026-12-30)
+    assert sent[1].temperature is None and sent[1].thinking_config.thinking_budget == 2000
 
 
 def test_calls_made_outside_the_bot_are_in_the_spend_report(tmp_path, monkeypatch):
