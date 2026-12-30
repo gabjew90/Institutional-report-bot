@@ -491,10 +491,36 @@ def test_what_the_reader_is_given_of_an_earlier_chart():
         assert "volatility" not in reader.asked[0]["other_facts"]
 
 
-def test_a_claim_from_a_picture_is_kept_and_a_contradiction_is_not():
-    turn = drawn()
-    text = "→ It fell the day after the guidance cut. It halved. Lovely."
-    answer, _ = asyncio.run(cw.check(text, turn, client=Reader([MISSING, WRONG, JOKE]), unseen=True))
-    assert answer == "→ It fell the day after the guidance cut. Lovely."
+def test_the_reader_sees_the_picture_the_model_saw():
+    from google.genai import types
+    pic = types.Part.from_bytes(data=b"x", mime_type="image/png")
+    talk = [types.Content(role="user", parts=[types.Part(text="chart it"), pic]), types.Content(role="model", parts=[pic])]
+    assert cw.pictures(talk) == [pic] and cw.pictures(None) == []
+    class Sees(Reader):
+        async def generate_content(self, model=None, contents=None, config=None):
+            self.parts = contents[0].parts
+            return await super().generate_content(model, contents, config)
+    reader = Sees([MISSING])
+    assert asyncio.run(cw.read([("reply", "It fell.")], "q", {}, [], "", reader, [pic])) == {0}
+    assert reader.parts[-1] is pic
     long = "a" * 20000 + "newest"
     assert cw._clip(long).endswith("newest") and len(cw._clip(long)) < 8100
+
+
+@pytest.mark.parametrize("said", ["don't send me charts like that", "don't give me a chart like last time, just tell me"])
+def test_a_refusal_with_like_is_a_refusal(said):
+    assert not chart_request.wanted(said) and not chart_request.changes(said)
+
+
+def test_a_running_total_inside_a_with_has_no_zeros():
+    assert not ct._counts("WITH t AS (SELECT m, SUM(n) OVER (ORDER BY m) AS total FROM x) SELECT m, total FROM t")
+
+
+def test_candles_of_two_stocks_compare_in_percent(monkeypatch):
+    from report import market_data
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda s, a, b, i, adj: [
+        {"date": f"2026-{m:02d}-01", "open": 100, "high": 130, "low": 90, "close": 101 + m, "volume": 5} for m in range(1, 13)])
+    turn = ct.Turn(wanted=True)
+    asyncio.run(ct.execute({"kind": "candles", "start": "2026-01-01", "by": "month",
+                            "data": [{"symbol": "NVDA"}, {"symbol": "MU"}]}, turn, TODAY))
+    assert turn.png and all(s.unit == "%" for s in turn.chart.series)

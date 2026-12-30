@@ -447,7 +447,8 @@ def _counts(sql: str) -> bool:
     """The query's number is a plain count or sum: a missing month is a zero,
     and two rows of one month add up. A rate or an average is neither."""
     code = re.sub(r"'[^']*'", "''", sql)
-    if any(re.search(r"\bover\s*(?:\(|\w)", x, re.I) for x in _select_list(code)[1:]):
+    if any(re.search(r"\bover\s*(?:\(|\w)", x, re.I) for x in _select_list(code)[1:]) or re.search(
+            r"\b(?:sum|count|total|avg)\s*\([^()]*\)\s*over\b", code, re.I):
         return False                             # a running total has no zeros
     return bool(re.search(r"\b(?:count|sum|total)\s*\(", code, re.I)) and not re.search(r"/|\bavg\s*\(", code, re.I)
 
@@ -602,7 +603,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
         many = sum(g["symbol"] not in level for g in prices) > 1
         for (i, d), g in zip(symbols, prices):
             usual = "change" if many and kind != "scatter" and g["symbol"] not in level else "level"
-            change = kind != "candles" and str(d.get("show") or usual).lower().startswith("change")
+            change = not (kind == "candles" and len(symbols) == 1 and not rows) and str(d.get("show") or usual).lower().startswith("change")
             closes = {k: b["close"] for k, b in g["bars"].items()}
             if len(closes) < 2 and not keys0:
                 raise NoData(f"the feed has a single price for {_display(g['symbol']) or g['symbol']} in that window, not a history. Say so")

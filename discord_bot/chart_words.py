@@ -105,10 +105,9 @@ def _members(chat: str) -> str:
     return "\n".join(out)
 
 
-def false_lines(text: str, n: int, unseen: bool = False) -> set[int] | None:
+def false_lines(text: str, n: int) -> set[int] | None:
     """The numbers of the lines to drop, or None when the reply cannot be
-    used: not JSON, or a line without a reading. `unseen`: the model had a
-    picture this reader did not get, so what is missing here proves nothing."""
+    used: not JSON, or a line without a reading."""
     try:
         rows = json.loads(text)
         got = {int(r["line"]): r for r in rows}
@@ -121,7 +120,7 @@ def false_lines(text: str, n: int, unseen: bool = False) -> set[int] | None:
         r = got[i]
         if str(r.get("claim") or "").strip().lower().rstrip(".") in ("", "none") or r.get("rests_on") == "nothing":
             continue
-        if r.get("rests_on") == "missing" and not unseen or r.get("rests_on") == "chart" and r.get("fits") == "no":
+        if r.get("rests_on") == "missing" or r.get("rests_on") == "chart" and r.get("fits") == "no":
             out.add(i)
     return out
 
@@ -138,6 +137,12 @@ def _clip(x, n: int = 8000) -> str:
 def replied_to(question: str) -> str:
     """The message with what it replies to or quotes, the bot's own posts left out."""
     return _BOT_PARENT_RE.sub("", question or "").strip()
+
+
+def pictures(contents) -> list:
+    """The pictures the members sent, for the reader to see as the model did."""
+    return [p for c in contents or [] if getattr(c, "role", "") == "user" for p in getattr(c, "parts", None) or []
+            if str(getattr(getattr(p, "inline_data", None), "mime_type", "") or "").startswith("image/")][:4]
 
 
 def facts(contents, user_content: str = "", grounded=(), extra=(), chat: str = "") -> str:
@@ -164,7 +169,7 @@ def facts(contents, user_content: str = "", grounded=(), extra=(), chat: str = "
 
 
 async def read(lines: list[tuple[str, str]], asked: str, chart: dict, worked_out: list, other: str = "",
-               client=None, unseen: bool = False) -> set[int] | None:
+               client=None, pictures=()) -> set[int] | None:
     """Which of `lines` (what it is, its text) the figures do not carry."""
     client = client or _get_client()
     if client is None or not lines:
@@ -182,9 +187,9 @@ async def read(lines: list[tuple[str, str]], asked: str, chart: dict, worked_out
         try:
             resp = await asyncio.wait_for(client.aio.models.generate_content(
                 model=settings.ask_gemini_model or settings.gemini_model,
-                contents=[types.Content(role="user", parts=[types.Part.from_text(text=payload)])],
+                contents=[types.Content(role="user", parts=[types.Part.from_text(text=payload), *pictures])],
                 config=config), TIMEOUT_S)
-            got = false_lines((getattr(resp, "text", None) or "").strip(), len(lines), unseen)
+            got = false_lines((getattr(resp, "text", None) or "").strip(), len(lines))
         except Exception as e:
             log.info(f"/ask chart words: no reading ({type(e).__name__})")
             got = None
@@ -194,7 +199,7 @@ async def read(lines: list[tuple[str, str]], asked: str, chart: dict, worked_out
 
 
 async def check(answer: str, turn, other: str = "", client=None, posted=(),
-                unseen: bool = False) -> tuple[str, list[str]]:
+                pictures=()) -> tuple[str, list[str]]:
     """(the words to post, labels). Redraws the chart when its title,
     subtitle or a note is dropped. `posted` are lines code wrote: they are
     not the model's claims and are not read."""
@@ -218,7 +223,7 @@ async def check(answer: str, turn, other: str = "", client=None, posted=(),
     if before.get("figures") and not (before.get("spec") or {}).get("invented") and not before["figures"].get("estimate"):
         other = f"the chart before this one showed: {_clip(json.dumps(before['figures'], default=str), 3000)}\n{other}"
     figs = {"drawn_as": c.kind, "period_of_one_point": turn.figures.get("by"), **turn.figures}
-    bad = await read(lines, turn.question, figs, turn.said, other, client, unseen)
+    bad = await read(lines, turn.question, figs, turn.said, other, client, pictures)
     if bad is None:
         return answer, ["chart-words:no-reading"] if lines else []
     if not bad:

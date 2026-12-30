@@ -56,7 +56,7 @@ _CLEAR_RE = re.compile(
 _NOT_RE = re.compile(
     r"\b(?<!why )(?:do\s?n'?o?t|do\s+not|never|stop|quit)\s+(?:need|want|give|gimme|send|sending|make|making|show|draw|"
     r"drawing|do|post|posting|drop|get|with|bother\s+with)\s+(?:(?:me|us|any|more|an?|the|another|your|that|this|these|"
-    r"those|damn|stupid|\w+ing)\s+){0,4}" + _NOUN + r"\b(?!\s+(?:so|too|like|look)\b)"
+    r"those|damn|stupid|\w+ing)\s+){0,4}" + _NOUN + r"\b"
     r"|\b(?:do\s?n'?o?t|do\s+not|stop)\s+(?:chart|graph|plot)(?:ing)?\b"
     r"|\bno\s+(?:more\s+|need\s+(?:for|to)\s+)?(?:an?\s+|the\s+)?(?:chart|graph|plot)s?\b"
     r"|\bwithout\s+(?:an?\s+|the\s+|any\s+)?" + _NOUN + r"\b", re.I)

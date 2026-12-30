@@ -9541,7 +9541,7 @@ async def _answer_with_gemini(
                 answer, _chart, _chart_words.facts(
                     contents, user_content, _ask_meta.get("grounded_passages") or [],
                     [fetched_urls, _chart_words.replied_to(question), profiles_for_prompt], chat_context),
-                posted=[*_atr.code_lines(_ask_meta), _acl.HONEST_LINE, _acl.NOTIFY_LINE], unseen=bool(images))
+                posted=[*_atr.code_lines(_ask_meta), _acl.HONEST_LINE, _acl.NOTIFY_LINE], pictures=_chart_words.pictures(contents))
             answer = _chart_tool.own_up(answer, _chart)
             _ask_meta["guards"] += _cw_labels
             if any(x.startswith("chart-words:on-chart") for x in _cw_labels):
