@@ -225,3 +225,25 @@ def test_a_dark_joke_keeps_the_chart_it_asked_for(room, monkeypatch):
     text, files, _ = ask(monkeypatch, [say("→ The broker lives."), say("→ Still alive.")],
                          "chart how often we threaten to kill the broker")
     assert not files and chart_tool.FAILED_LINE in text
+
+
+def test_a_false_title_and_sentence_are_not_posted(room, monkeypatch):
+    from discord_bot import chart_words as cw
+    asked = []
+
+    async def read(lines, question, chart, worked_out, other="", client=None):
+        asked.append(lines)
+        return {i for i, (_, text) in enumerate(lines) if "volatility" in text}
+    monkeypatch.setattr(cw, "read", read)
+    drawn = {}
+    real = chart_tool.cr.render
+    monkeypatch.setattr(chart_tool.cr, "render", lambda c: drawn.update(title=c.title) or real(c))
+    text, files, _ = ask(monkeypatch, [
+        draw(kind="bar", data=[{"name": "Messages saying bigger", "sql": SQL}], start=room["start"], by="month"),
+        draw(title="Bigger follows volatility"),
+        say("→ From 5 down to 3. It tracks volatility. Buy a thesaurus."),
+    ], "chart how often we say bigger")
+    assert files and "volatility" not in text and "Buy a thesaurus" in text and "5 down to 3" in text
+    assert drawn["title"].startswith("Messages saying bigger peaked at 5")
+    assert {"chart-words:on-chart:title", "chart-words:dropped:1"} <= set(guards(room))
+    assert asked[0][0] == ("title", "Bigger follows volatility")

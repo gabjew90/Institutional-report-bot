@@ -9535,6 +9535,17 @@ async def _answer_with_gemini(
                 + "\n" + "\n".join(_ask_meta.get("grounded_passages") or []))
             if _ch_label:
                 _ask_meta["guards"].append(_ch_label)
+            # what the words claim, read against the plotted figures
+            from discord_bot import action_claims as _acl, answer_trace as _atr, chart_words as _chart_words
+            answer, _cw_labels = await _chart_words.check(
+                answer, _chart, _chart_words.facts(
+                    contents, user_content, _ask_meta.get("grounded_passages") or [],
+                    [fetched_urls, _chart_words.replied_to(question), profiles_for_prompt], chat_context),
+                posted=[*_atr.code_lines(_ask_meta), _acl.HONEST_LINE, _acl.NOTIFY_LINE])
+            answer = _chart_tool.own_up(answer, _chart)
+            _ask_meta["guards"] += _cw_labels
+            if any(x.startswith("chart-words:on-chart") for x in _cw_labels):
+                _code_images = [(_chart.png, "image/png")] if _chart.png else []
         _code_images = _code_images or list(_chart.sandbox if _chart is not None else [])
         # A chart's title and labels are part of the post. The chart shape has
         # no data plan of its own, so its answers are always read.

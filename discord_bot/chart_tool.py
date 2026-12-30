@@ -65,6 +65,12 @@ class Turn:
     unproven: list = field(default_factory=list)  # replies about an unverified chart: it is no source for itself
     cache: dict = field(default_factory=dict)
     sandbox: list = field(default_factory=list)  # an image the model's own Python drew
+    chart: object = None            # the cr.Chart that was drawn, to redraw without a false title
+    both: bool = False              # told once that invented and source do not go together
+    honest: str = ""                # what code adds to the subtitle when a value is invented
+    plain: str = ""                 # the title code writes from the figures
+    said: list = field(default_factory=list)     # `reading` of the drawn figures
+    dropped: list = field(default_factory=list)  # words chart_words took out
 
 
 # ---------------------------------------------------------------- dates
@@ -132,6 +138,30 @@ def next_period(key: str, by: str) -> str:
         y, m = map(int, key.split("-"))
         return f"{y + m // 12}-{m % 12 + 1:02d}"
     return (date.fromisoformat(key) + timedelta(days=7 if by == "week" else 1)).isoformat()
+
+
+def _first_day(key: str) -> date:
+    return date.fromisoformat((key + "-01-01"[len(key) - 4:])[:10])
+
+
+def short_bars(keys: list, by: str, start: str, end: str, today: date, from_start: bool) -> dict:
+    """{period: why} for the first and last bars of a count that cover only
+    part of their week, month, year or day. Such a bar is no low, starts no
+    trend and is left out of a correlation. One that covers nine tenths of
+    its period counts as whole."""
+    if not by or not keys:
+        return {}
+    out: dict = {}
+    days = lambda k: (_first_day(next_period(k, by)) - _first_day(k)).days
+    if start and from_start:
+        missed = (date.fromisoformat(start) - _first_day(keys[0])).days
+        if missed > days(keys[0]) * 0.1:
+            out[keys[0]] = f"is short: it is counted only from {start}"
+    last = date.fromisoformat(end) if end else today
+    had = (last - _first_day(keys[-1])).days + (1 if end else 0)     # today itself is not over
+    if had < days(keys[-1]) * 0.9:
+        out[keys[-1]] = f"is short: it is counted only to {end}" if end else "is not over: it runs through today"
+    return out
 
 
 def shown(key: str, by: str, years: bool) -> str:
@@ -247,11 +277,17 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
             "rough": bool(midway and base and not before)}
 
 
+_TYPED_BOUND_RE = re.compile(r"posted_at(?:[^()<>=]*\))?\s*(?:[<>]=?|between(?:\s+\S+\s+and)?)\s*'20\d\d-", re.I)
+
+
 async def _query(sql: str, start: str, end: str) -> tuple[list, list]:
     """(labels, [(column, values)]) from a query whose first column is the
     label and whose other columns are numbers."""
     from discord_bot.ask_tools import _execute_query_data
     low = sql
+    if start and _TYPED_BOUND_RE.search(low):
+        raise ChartError("the query has its own dates typed in: set `start` and `end` to the dates you want and write "
+                         ":start and :end in the query")
     for word, val in (("start", start), ("end", end)):
         if re.search(rf":{word}\b", low):
             if not val:
@@ -353,11 +389,9 @@ def _check_typed(name: str, labels, values, invented: bool, evidence: str, sourc
 _RANK = {"day": 0, "week": 1, "month": 2, "year": 3}
 
 
-def _own_bucket(labels: list, sql: str = "") -> str:
-    """What one row stands for: a day, a week, a month, a year, or "" for a
-    category. The label's own expression decides where the labels could be
-    read two ways ("2026-07" is July, or week 7). Date words elsewhere in the
-    query ("since the start of the month") say nothing about the rows."""
+def _label_expr(sql: str) -> str:
+    """The query's own expression for its label, or the whole query when the
+    label is an alias of an inner one."""
     m = re.search(r"\bselect\b(.*?)\bfrom\b", sql, re.I | re.S)
     first, depth = "", 0
     for ch in (m.group(1) if m else ""):
@@ -365,8 +399,15 @@ def _own_bucket(labels: list, sql: str = "") -> str:
         if ch == "," and not depth:
             break
         first += ch
-    if m and "(" not in first:
-        first = sql                              # an alias: its expression is in an inner query
+    return sql if m and "(" not in first else first
+
+
+def _own_bucket(labels: list, sql: str = "") -> str:
+    """What one row stands for: a day, a week, a month, a year, or "" for a
+    category. The label's own expression decides where the labels could be
+    read two ways ("2026-07" is July, or week 7). Date words elsewhere in the
+    query ("since the start of the month") say nothing about the rows."""
+    first = _label_expr(sql)
     by = guess_by(labels)
     if not by:
         return ""
@@ -381,11 +422,24 @@ def _own_bucket(labels: list, sql: str = "") -> str:
     return by
 
 
+def _by_posting(sql: str) -> bool:
+    """The label is the day a message or a trade was posted, not an expiry."""
+    first = _label_expr(sql)
+    return "posted_at" in first.lower() and not (first == sql and re.search(r"\bselect\s+(?:\w+\.)?expiry\b", sql, re.I))
+
+
 def _counts(sql: str) -> bool:
     """The query's number is a plain count or sum: a missing month is a zero,
     and two rows of one month add up. A rate or an average is neither."""
     code = re.sub(r"'[^']*'", "''", sql)
+    if re.search(r"\)\s*over\s*\(", code, re.I):
+        return False                             # a running total has no zeros
     return bool(re.search(r"\b(?:count|sum|total)\s*\(", code, re.I)) and not re.search(r"/|\bavg\s*\(", code, re.I)
+
+
+def _adds(sql: str) -> bool:
+    """Two rows of one period may be summed. Not when each counts people once."""
+    return _counts(sql) and not re.search(r"\bcount\s*\(\s*distinct\b", sql, re.I)
 
 
 async def _rows(spec: dict, data: list, start: str, end: str, evidence: str, today: date, chat_ok: bool) -> tuple:
@@ -405,7 +459,8 @@ async def _rows(spec: dict, data: list, start: str, end: str, evidence: str, tod
             for col, vals in cols:
                 out.append({"at": i, "name": name if name and len(cols) == 1 else str(col).replace("_", " "),
                             "unit": _unit(d), "scale": "count" if counts and not _unit(d) else f"sql{i}", "labels": labels, "values": vals,
-                            "counts": counts, "own": own})
+                            "counts": counts, "adds": counts and _adds(sql), "own": own,
+                            "from_start": ":start" in sql, "to_end": ":end" in sql, "posted": _by_posting(sql)})
             low = sql.lower()
             sources.append("Room trade log" if "trade" in low else "Bank research notes" if "pdf_" in low
                            else "Room chat log")
@@ -436,7 +491,7 @@ def _bucketed(row: dict, by: str) -> dict:
             k = period(k, row["own"]) or k
             if row["own"] != by:
                 k = period(k, by) or k
-        if k in out and not row["counts"]:
+        if k in out and not row.get("adds"):
             if by == "week" and row["own"] == "week":     # %W splits the week of New Year's Day in two
                 raise ChartError(f"'{row['name']}' has two rows for the week of {k}, which %W splits at New Year: "
                                  "label each week by its Monday, date(posted_at, 'weekday 0', '-6 days')")
@@ -497,6 +552,21 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
                              f"query grouped by {by}")
         by = by or most
     found: list = [(r["at"], r, _bucketed(r, by)) for r in rows]
+    for _, r, got in found:
+        if not by or not r.get("posted"):
+            continue                             # typed values and expiries have the dates they were given
+        now, next_day = (period((today + timedelta(days=n)).isoformat(), by) for n in (0, 1))
+        if next_day != now and next_day in got:
+            # messages are stored in UTC, so an evening in New York has some of tomorrow's
+            v = got.pop(next_day)
+            if r["adds"]:
+                got[now] = (got.get(now) or 0) + (v or 0)
+        for k in [k for k in got if start and k < period(start, by) or end and k > period(end, by)]:
+            got.pop(k)                           # the query has dates of its own, and the chart another window
+        if not got:
+            raise NoData("the query returned no rows for that window")
+        if r["counts"] and r["from_start"]:
+            got.setdefault(period(end, by) if end else now, 0)     # gone quiet is a zero, not an earlier end
     keys0 = sorted({k for _, _, got in found for k in got}) if by else []
     candles: dict = {}
     rough: list = []
@@ -560,6 +630,10 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
     if len(scales) > 1 and len(series) > _MAX_PANELS:
         raise ChartError(f"series in different units get a panel each, and one image holds {_MAX_PANELS} panels, not "
                          f"{len(series)}: leave some out, or give prices show='change' so they share one scale")
+    asked = [r for r in rows if r["counts"] and r.get("posted")]
+    short = short_bars(keys, by, start, end if any(r["to_end"] for r in asked) else "", today,
+                       any(r["from_start"] for r in asked)) if asked and (keys or [""])[-1] <= period(
+        end or today.isoformat(), by or "day") else {}
     partial = ""
     if by in ("month", "week", "year") and not end and keys and period(today.isoformat(), by) == keys[-1]:
         partial = keys[-1]
@@ -573,7 +647,8 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
         labels = [shown(k, by, years) if by else k for k in keys]
     return {"labels": labels, "keys": keys, "by": by, "series": series,
             "candles": [candles[k] for k in keys if k in candles] if kind == "candles" else [],
-            "sources": list(dict.fromkeys(sources)), "partial": partial, "rough": rough}
+            "sources": list(dict.fromkeys(sources)), "partial": partial, "rough": rough,
+            "short": short if by else {}, "open": bool(not end and by and keys and keys[-1] >= period((today - timedelta(days=4 if by == "day" else 0)).isoformat(), by))}
 
 
 def _unit(d: dict) -> str:
@@ -599,13 +674,16 @@ def figures(res: dict) -> dict:
     """What the chart shows, for the model's words and for a later reply."""
     out: dict = {"by": res["by"] or "category", "series": []}
     labels = res["labels"]
+    short = {res["keys"].index(k) for k in res.get("short") or {}}
     for s in res["series"]:
         pts = [(i, v) for i, v in enumerate(s.values) if v is not None]
         if not pts:
             continue
-        hi, lo = max(pts, key=lambda t: t[1]), min(pts, key=lambda t: t[1])
+        full = [p for p in pts if p[0] not in short] if s.scale == "count" else pts
+        full = full if len(full) > 1 else pts
+        hi, lo = max(pts, key=lambda t: t[1]), min(full, key=lambda t: t[1])
         row = {"name": s.name, "unit": s.unit, "highest": [labels[hi[0]], hi[1]], "lowest": [labels[lo[0]], lo[1]],
-               "average": round(sum(v for _, v in pts) / len(pts), 2)}
+               "average": round(sum(v for _, v in full) / len(full), 2)}
         if s.scale == "change":
             row["measured_from"] = "0% at the start"
         if s.scale == "count" and all(float(v).is_integer() for _, v in pts):
@@ -614,11 +692,18 @@ def figures(res: dict) -> dict:
             row["highest_share_pct"] = round(top, 1)
         if res["by"]:
             row["first"], row["last"] = [labels[pts[0][0]], pts[0][1]], [labels[pts[-1][0]], pts[-1][1]]
+            if len(full) < len(pts):
+                row["first_full"], row["last_full"] = [[labels[p[0]], p[1]] for p in (full[0], full[-1])]
             if s.unit != "%":
                 pc = lambda a, b: round((b / a - 1) * 100, 1) if a else None
-                row["change_first_to_last_pct"] = pc(pts[0][1], pts[-1][1])
-                row["change_high_to_last_pct"] = pc(hi[1], pts[-1][1])
-                row["change_low_to_last_pct"] = pc(lo[1], pts[-1][1])
+                if len(full) < len(pts):
+                    row["change_first_full_to_last_full_pct"] = pc(full[0][1], full[-1][1])
+                    if hi[0] <= full[-1][0]:
+                        row["change_high_to_last_full_pct"] = pc(hi[1], full[-1][1])
+                else:
+                    row["change_first_to_last_pct"] = pc(pts[0][1], pts[-1][1])
+                    row["change_high_to_last_pct"] = pc(hi[1], pts[-1][1])
+                    row["change_low_to_last_pct"] = pc(lo[1], pts[-1][1])
         step = max(1, -(-len(pts) // _TOLD_POINTS))
         keep = pts[::-1][::step][::-1]
         row["points"] = [[labels[i], v] for i, v in keep]
@@ -626,12 +711,17 @@ def figures(res: dict) -> dict:
             row["points_shown"] = f"every {step}th"
         out["series"].append(row)
     if len(res["series"]) == 2:
-        r = pearson(res["series"][0].values, res["series"][1].values)
+        r = pearson(*[[v for i, v in enumerate(s.values) if i not in short] for s in res["series"]])
         if r:
             out["correlation"] = {"r": round(r[0], 2), "n": r[1]}
     if res["candles"]:
         hi, lo = max(b["high"] for b in res["candles"]), min(b["low"] for b in res["candles"])
         out["intraday_high_low"] = [round(hi, 2), round(lo, 2)]
+        out["wicks"] = [labels[next(i for i, b in enumerate(res["candles"]) if b[k] == v)] for k, v in (("high", hi), ("low", lo))]
+    for k, why in (res.get("short") or {}).items():
+        out["first_period" if k == res["keys"][0] else "last_period"] = f"{labels[res['keys'].index(k)]} {why}"
+    if any(UNVERIFIED == src for src in res["sources"]):
+        out["estimate"] = True
     if res["partial"]:
         out["last_period"] = f"{labels[res['keys'].index(res['partial'])]} is not over: it runs through today"
     return out
@@ -648,9 +738,10 @@ def reading(res: dict, figs: dict) -> list[str]:
         out.append(f"the change is measured from the {res['by']} before the start, because the feed did not give the day "
                    "before it: say the percentages are approximate")
     for row in rows:
-        a, b = row["first"][1], row["last"][1]
+        a, b = row.get("first_full", row["first"])[1], row.get("last_full", row["last"])[1]
         end = b if row.get("measured_from") else b - a
-        out.append(f"{row['name']} ends {'higher than' if end > 0 else 'lower than' if end < 0 else 'level with'} where it starts")
+        out.append(f"{row['name']} ends {'higher than' if end > 0 else 'lower than' if end < 0 else 'level with'} where it starts"
+                   + (f" ({row['first_full'][0]} to {row['last_full'][0]}, the full {res['by']}s)" if row.get("first_full") else ""))
     corr = figs.get("correlation")
     if 1 < len(rows) and len({row["highest"][0] for row in rows}) > 1 and not (corr and corr["r"] < 0):
         out.append("they do not peak together: " + ", ".join(f"{row['name']} on {row['highest'][0]}" for row in rows))
@@ -687,7 +778,30 @@ def _quotable(res: dict, figs: dict) -> str:
     return text if res["by"] else text + "\n" + " ".join(res["labels"])
 
 
-def plain_title(res: dict, spec: dict) -> str:
+def plain_title(res: dict, spec: dict, figs: dict | None = None) -> str:
+    """A title from the figures alone, for a chart whose own was missing or
+    said something the figures do not."""
+    rows = (figs or {}).get("series") or []
+    # the last bar is the present only when the window runs through today and the bar is whole
+    now = lambda v, u: f", now {cr.num(v, u)}" if res.get("open") and "last_period" not in (figs or {}) else ""
+    cap = lambda t: t[:1].upper() + t[1:]
+    if rows and res["candles"]:
+        i = max(range(len(res["candles"])), key=lambda j: res["candles"][j]["high"])
+        u, last = rows[0]["unit"], res["candles"][-1]["close"]
+        return cap(f"{rows[0]['name']} peaked at {cr.num(res['candles'][i]['high'], u)} ({res['labels'][i]})" + (
+            f", now {cr.num(last, u)}" if res.get("open") else ""))
+    pct = lambda v: f"{'up' if v >= 0 else 'down'} {abs(v):.1f}%"
+    if rows and res["by"] and all(r.get("measured_from") for r in rows) and len(rows) < 4:
+        return cap(", ".join(f"{r['name']} {pct(r['last'][1])}" for r in rows))
+    if len(rows) == 1:
+        r = rows[0]
+        top, u = cr.num(r["highest"][1], r["unit"]), r["unit"]
+        if not res["by"]:
+            return cap(f"{r['highest'][0]} leads at {top}")
+        if r["highest"][0] == r["last"][0]:
+            return cap(f"{r['name']} ends at its high, {top}")
+        return cap(f"{r['name']} peaked at {top} in {r['highest'][0]}" if res["by"] in ("month", "year") else
+                   f"{r['name']} peaked at {top} ({r['highest'][0]})" + now(r["last"][1], u))
     names = [s.name for s in res["series"]]
     head = " and ".join(names) if len(names) < 3 else ", ".join(names)
     head = head[:1].upper() + head[1:]
@@ -732,6 +846,46 @@ def _what_key(spec: dict) -> str:
     return json.dumps({k: spec.get(k) for k in ("data", "labels", "start", "end", "by")}, sort_keys=True, default=str)
 
 
+def all_invented(spec: dict | None) -> bool:
+    """Nothing on the chart is real, so its words claim nothing."""
+    data = (spec or {}).get("data") or []
+    return bool((spec or {}).get("invented")) and all(d.get("values") for d in data if isinstance(d, dict))
+
+
+async def redraw_without(turn: Turn, gone: set) -> None:
+    """The same chart without the words in `gone`, (what, text) pairs. The
+    title gives way to the one built from the figures."""
+    c = turn.chart
+    texts = {what.split()[0]: text for what, text in gone}
+    if "title" in texts:
+        c.title = turn.plain
+        turn.spec.pop("title", None)
+    if "subtitle" in texts:
+        c.subtitle = turn.honest                 # what is invented stays said
+        turn.spec.pop("subtitle", None)
+    if "note" in texts:
+        bad = {text for what, text in gone if what.startswith("note")}
+        turn.spec["notes"] = [n for n in turn.spec.get("notes") or [] if isinstance(n, dict)]
+        c.notes = [n for n in c.notes if n[1] not in bad]
+        turn.spec["notes"] = [n for n in turn.spec.get("notes") or [] if str(n.get("text") or "").strip()[:44] not in bad]
+    try:
+        turn.png = await asyncio.to_thread(cr.render, c)
+    except Exception as e:                       # the drawn one, false words and all, is not posted
+        log.warning(f"chart redraw failed: {e}")
+        turn.png, turn.failed = None, "render"
+
+
+_SAYS_ROUGH_RE = re.compile(r"\b(?:(?:rough|my|best|wild|ballpark|unverified|unsourced)\s+(?:own\s+)?(?:estimat\w*|guess\w*|"
+                            r"numbers?|figures?|math)|guesstimat\w*|ballpark|no\s+(?:verified\s+)?source|unverified)\b", re.I)
+
+
+def own_up(answer: str, turn: Turn | None) -> str:
+    """The words under values nobody could vouch for say so."""
+    if not turn or not turn.png or not (turn.figures or {}).get("estimate") or _SAYS_ROUGH_RE.search(answer or ""):
+        return answer
+    return (answer or "").rstrip() + "\n\n→ Those numbers are my rough estimate, no source verified."
+
+
 def settle(answer: str, turn: Turn, evidence: str) -> tuple[str, str]:
     """(text, label): the words under a drawn chart. A line with a figure the
     turn never saw goes, and when every line has one, code writes the caption.
@@ -762,9 +916,24 @@ def pick_kind(spec: dict, res: dict) -> str:
         kind = "line" if res["by"] and n > 16 else "bar"
     if kind == "line" and n == 1:
         kind = "bar"
+    if kind == "bar" and not res["by"] and len(res["series"]) == 1 and n <= cr.MAX_RANKED and not cr.names_fit(res["labels"]):
+        kind = "ranked"                          # every bar keeps its name
     if kind == "bar" and (n > _MAX_BARS or n * len(res["series"]) > 60):
         kind = "line" if res["by"] else "ranked" if len(res["series"]) == 1 else "bar"
     return kind
+
+
+_EXTREME_RE = re.compile(r"\b(?:highs?|lows?|peak(?:ed)?|top|bottom(?:ed)?|trough|ath|max|min)\b", re.I)
+_BAR_WORD_RE = re.compile(r"\b(?:hourly|daily|weekly|monthly|yearly|annual)(?=\s+(?:candle\w*|bars)\b)", re.I)
+
+
+def _true_bars(text: str, res: dict) -> str:
+    """The bar size a price chart is said to have is the one drawn: a year of
+    weekly bars had gone out as "Daily candles"."""
+    word = {"day": "daily", "week": "weekly", "month": "monthly", "year": "yearly"}.get(res["by"])
+    if not word or res["sources"] != ["Yahoo Finance"]:
+        return text
+    return _BAR_WORD_RE.sub(lambda m: word.capitalize() if m.group(0)[0].isupper() else word, text)
 
 
 def _notes(spec: dict, res: dict, evidence: str) -> tuple[list, list]:
@@ -780,6 +949,8 @@ def _notes(spec: dict, res: dict, evidence: str) -> tuple[list, list]:
                   if at.lower() in (str(k).lower(), str(lab).lower()) or (key and key == k)), None)
         if i is None or not text:
             continue
+        if res["candles"] and _EXTREME_RE.search(text):
+            continue                             # the high and the low are printed already, from the wicks
         wrong = [] if spec.get("invented") else _unsourced(text, evidence)
         if wrong:
             bad += wrong
@@ -816,6 +987,15 @@ async def execute(args: dict, turn: Turn, today: date | None = None) -> dict:
 
 async def _execute(args: dict, turn: Turn, today: date) -> dict:
     spec = merged(args, turn.spec or (turn.prior or {}).get("spec"), loose=turn.loose and not turn.spec)
+    if spec.get("invented") and spec.get("source"):
+        # ten years of real prices from memory were marked invented to get past
+        # the source check, and the reply gave them as fact
+        if not turn.both:
+            turn.both = True
+            raise ChartError("`invented` and `source` do not go together. If this is a real thing whose real figures you "
+                             "are recalling, send it without `invented` and the image calls it an estimate. If it is a "
+                             "joke, send it without `source`")
+        spec.pop("source")
     seen = turn.evidence() if callable(turn.evidence) else ""
     for own in turn.unproven:
         seen = seen.replace(own, "")
@@ -844,6 +1024,7 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
         # written before anyone saw the data: "equities grind higher" went over a falling SPY
         spec.pop("title")
     title, sub = str(spec.get("title") or "").strip(), str(spec.get("subtitle") or "").strip()
+    title, sub = _true_bars(title, res), _true_bars(sub, res)
     if not spec.get("invented"):
         for part in ("title", "subtitle"):
             text = title if part == "title" else sub
@@ -860,16 +1041,24 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
     if corr and (spec.get("correlate") or kind == "scatter"):
         unit = {"day": "days", "week": "weeks", "month": "months", "year": "years"}.get(res["by"], "points")
         stat = f"r = {corr['r']:.2f} across {corr['n']} {unit}"
-    chart = cr.Chart(kind=kind, title=title or plain_title(res, spec), subtitle=sub, labels=res["labels"],
+    plain = plain_title(res, spec, figs)
+    chart = cr.Chart(kind=kind, title=title or plain, subtitle=sub, labels=res["labels"],
                      series=res["series"], notes=notes, stat=stat, footer=footer(res, today),
-                     trend=bool(spec.get("trend")), log=bool(spec.get("log")), candles=res["candles"])
+                     trend=bool(spec.get("trend")), log=bool(spec.get("log")), candles=res["candles"],
+                     every=not res["by"], short={res["keys"].index(k) for k in res["short"]})
     turn.png = await asyncio.to_thread(cr.render, chart)
+    turn.chart, turn.plain, turn.honest = chart, plain, say if spec.get("invented") else ""
     turn.failed = ""
     turn.spec = {k: spec[k] for k in _CARRIED if spec.get(k) not in (None, "", [])}
-    turn.spec["kind"] = kind
+    # the form asked for: "ranked" would sort the weekdays when the title comes
+    turn.spec["kind"] = "bar" if kind == "ranked" and _kind(spec) != "ranked" else kind
+    for part, text in (("title", title), ("subtitle", sub)):
+        if not text:
+            turn.spec.pop(part, None)            # it is not on the image
     turn.figures = figs
     out = {"status": "ok", "drawn": kind, "figures": figs, "sources": res["sources"]}
     said = reading(res, figs) if not spec.get("invented") else []
+    turn.said = list(said)
     if UNVERIFIED in res["sources"]:
         said.append("nothing this turn read carries these values: call them a rough estimate in the reply and credit no publisher")
     if said:
@@ -880,6 +1069,8 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
     elif not title:
         out["next"] = ("Now call draw_chart once more with only `title` (the finding or the punchline, under 60 "
                        "characters), `subtitle` (what is measured, the dates, the sample) and at most two `notes`.")
+    if spec.get("invented"):
+        out["made_up"] = "every invented value is a joke: the reply plays it as one and gives none of them as a real figure"
     if "next" not in out and not bad:
         out["next"] = ("The chart is attached above your text. Write 1 to 3 sentences in the room's voice: the "
                        "finding, then the punchline. Quote only these figures. Do not describe the chart.")
@@ -965,7 +1156,7 @@ def log_line(turn: Turn | None) -> str:
         return ""
     f = turn.figures or {}
     r = f.get("correlation")
-    parts = [f"{turn.spec.get('kind')} \"{turn.spec.get('title') or 'plain title'}\"",
+    parts = [f"{turn.chart.kind if turn.chart else turn.spec.get('kind')} \"{turn.spec.get('title') or turn.plain}\"",
              *[_drawn(s) for s in f.get("series") or []]]
     if r:
         parts.append(f"r = {r['r']} over {r['n']}")
@@ -974,6 +1165,7 @@ def log_line(turn: Turn | None) -> str:
     if turn.spec.get("invented"):
         parts.append("invented")
     parts.append(f"{turn.calls} call(s)")
+    parts += [f"dropped {x}" for x in turn.dropped]
     parts += [f"query: {str(d['sql'])[:600]}" for d in turn.spec.get("data") or []
               if isinstance(d, dict) and d.get("sql")]
     return " ".join("; ".join(parts).split())
@@ -987,6 +1179,9 @@ def caption(turn: Turn | None) -> str:
     if not s:
         return ""
     u = s[0].get("unit") or ""
+    if turn.figures.get("wicks"):                # the high and the low the image prints
+        s = [{**s[0], "highest": [turn.figures["wicks"][0], turn.figures["intraday_high_low"][0]],
+              "lowest": [turn.figures["wicks"][1], turn.figures["intraday_high_low"][1]]}]
     return (f"→ **{s[0]['name']}** peaked at **{cr.num(s[0]['highest'][1], u)}** ({s[0]['highest'][0]}), "
             f"low **{cr.num(s[0]['lowest'][1], u)}** ({s[0]['lowest'][0]}).")
 

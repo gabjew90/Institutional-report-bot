@@ -164,7 +164,8 @@ def test_a_title_quotes_only_the_charts_figures(prices):
     call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
     out, turn = run(call)
     out, turn = run({"title": "MU up 300%"}, turn)
-    assert "the title" in out["left_off"] and "300" not in out["left_off"] and "title" in turn.spec and turn.png
+    assert "the title" in out["left_off"] and "300" not in out["left_off"] and turn.png
+    assert "title" not in turn.spec and "300" not in turn.chart.title
     for good in ("S&P 500 members since July 2026", "MU topped at $7,686 in August", "Down 1.3% in six months"):
         _, turn = run(call)
         out, _ = run({"title": good}, turn)
@@ -386,11 +387,11 @@ def test_one_price_is_not_a_chart(monkeypatch):
 
 def test_date_words_in_the_filter_do_not_name_the_bar(messages):
     q = {"name": "m", "sql": "SELECT date(posted_at) AS d, COUNT(*) FROM chat_messages "
-                             "WHERE posted_at >= date('2026-10-01','start of month') GROUP BY d"}
+                             "WHERE posted_at >= date(:start,'start of month') GROUP BY d"}
     assert ct._own_bucket(["2026-12-01", "2026-12-08"], q["sql"]) == "day"
     assert ct._own_bucket(["2026-12-01"], "SELECT strftime('%Y-%m-01', posted_at), COUNT(*) FROM t") == "month"
     assert ct._own_bucket(["2026-12-07"], "SELECT date(posted_at, 'weekday 0', '-6 days'), COUNT(*) FROM t") == "week"
-    _, turn = run({"kind": "bar", "data": [q], "start": "2026-01-01"})
+    _, turn = run({"kind": "bar", "data": [q], "start": "2026-10-01"})
     assert turn.figures["by"] == "day"
 
 
@@ -405,7 +406,7 @@ def test_a_weekly_rate_over_new_year_says_how_to_label_it():
     row = {"name": "rate", "labels": ["2025-52", "2026-00"], "values": [1.0, 2.0], "counts": False, "own": "week"}
     with pytest.raises(ct.ChartError, match="Monday"):
         ct._bucketed(row, "week")
-    assert list(ct._bucketed({**row, "counts": True}, "week").values()) == [3.0]
+    assert list(ct._bucketed({**row, "adds": True}, "week").values()) == [3.0]
 
 
 def test_one_month_by_month_shows_its_days():

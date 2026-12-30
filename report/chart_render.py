@@ -69,6 +69,8 @@ class Chart:
     trend: bool = False
     log: bool = False
     candles: list = field(default_factory=list)  # {open, high, low, close, volume}
+    short: set = field(default_factory=set)     # bars that cover part of their period: no fitted line reads them
+    every: bool = False                         # labels are names, not dates: none is skipped
 
 
 # ---------------------------------------------------------------- text
@@ -257,14 +259,24 @@ def _gutter(p: _Pen, axes) -> float:
     return _M + 14 + max(p.width(s, f) for ax, unit in axes for s in _tick_text(ax.ticks, unit))
 
 
-def _x_labels(p: _Pen, labels, xs, y):
-    """As many labels as fit side by side, the last one always there."""
+def names_fit(labels) -> bool:
+    """Whether every bar can carry its own name under it."""
+    f = _font("Regular", 26)
+    p = _Pen(ImageDraw.Draw(Image.new("RGB", (1, 1))))
+    return max(p.width(clean(s), f) for s in labels) + 22 <= (W - 2 * _M - 90) / max(1, len(labels))
+
+
+def _x_labels(p: _Pen, labels, xs, y, every=False):
+    """As many labels as fit side by side, the last one always there. Names
+    are shortened before one is skipped."""
     f = _font("Regular", 26)
     if not labels:
         return
     widest = max(p.width(s, f) for s in labels)
     gap = (xs[-1] - xs[0]) / max(1, len(xs) - 1) if len(xs) > 1 else W
     step = max(1, math.ceil((widest + 22) / max(gap, 0.1)))
+    if every and step > 1 and gap >= 90:
+        labels, step = [p.fit(s, f, gap - 16) for s in labels], 1
     for i in range(len(labels) - 1, -1, -step):
         half = p.width(labels[i], f) / 2
         x = min(max(xs[i], _M + half), W - _M / 2 - half)
@@ -394,7 +406,7 @@ def _plot_time(p: _Pen, c: Chart, top, bottom):
         _lines(p, ax, xs, c.series, SERIES, x2, True, taken)
     if c.trend:
         for k, s in enumerate(c.series):
-            pts = [(i, v) for i, v in enumerate(s.values) if v is not None]
+            pts = [(i, v) for i, v in enumerate(s.values) if v is not None and i not in c.short]
             if len(pts) > 2:
                 m, b = fit_line([i for i, _ in pts], [v for _, v in pts])
                 lo, hi = pts[0][0], pts[-1][0]
@@ -405,7 +417,7 @@ def _plot_time(p: _Pen, c: Chart, top, bottom):
     if bars and n * len(c.series) <= 16:
         ys = [y - 34 if y is not None else None for y in ys]
     _notes(p, c, xs, ys, x1, x2, taken)
-    _x_labels(p, c.labels, xs, bottom - 38)
+    _x_labels(p, c.labels, xs, bottom - 38, c.every)
 
 
 def _axis_of(s: Series) -> tuple:
@@ -446,7 +458,7 @@ def _plot_panels(p: _Pen, c: Chart, top, bottom):
             vals = [(v, i) for i, v in enumerate(s.values) if v is not None]
             for v, i in {min(vals), max(vals), vals[-1]} if vals else ():
                 _callout(p, xs[i], ax.y(v), num(v, s.unit), x1, x2, taken, below=v == min(vals)[0])
-    _x_labels(p, c.labels, xs, bottom - 38)
+    _x_labels(p, c.labels, xs, bottom - 38, c.every)
 
 
 def _plot_ranked(p: _Pen, c: Chart, top, bottom):
@@ -461,7 +473,7 @@ def _plot_ranked(p: _Pen, c: Chart, top, bottom):
     x2 = W - _M - (side if hi > 0 else 0)
     slot = min((bottom - top) / len(rows), 96)
     thick = min(52.0, slot * 0.66)
-    noted = {i for i, _ in c.notes} or {rows[0][2]}
+    noted = {i for i, _ in c.notes} or {max(rows, key=lambda r: r[1])[2]}
     text = dict(c.notes)
     fn = _font("SemiBold", 26)
     zero = x1 + (0 - lo) / ((hi - lo) or 1) * (x2 - x1)
@@ -485,8 +497,10 @@ def _plot_ranked(p: _Pen, c: Chart, top, bottom):
 
 def _plot_scatter(p: _Pen, c: Chart, top, bottom):
     sx, sy = c.series[0], c.series[1]
-    pts = [(float(a), float(b), i) for i, (a, b) in enumerate(zip(sx.values, sy.values))
-           if a is not None and b is not None]
+    both = [(float(a), float(b), i) for i, (a, b) in enumerate(zip(sx.values, sy.values))
+            if a is not None and b is not None]
+    pts = [p for p in both if p[2] not in c.short]
+    pts = pts if len(pts) > 1 else both
     f, fl = _font("Regular", 26), _font("SemiBold", 27)
     ax = _Axis([b for _, b, _ in pts], top + 66, bottom - 96)
     x1, x2 = _gutter(p, [(ax, sy.unit)]), W - _M
@@ -551,7 +565,7 @@ def _plot_candles(p: _Pen, c: Chart, top, bottom):
     # a note may not sit on the candles
     taken += [(x - slot / 2, ax.y(b["high"]), x + slot / 2, ax.y(b["low"])) for x, b in zip(xs, bars)]
     _notes(p, c, xs, [ax.y(b["high"]) for b in bars], x1, plot_r, taken)
-    _x_labels(p, c.labels, xs, bottom - 38)
+    _x_labels(p, c.labels, xs, bottom - 38, c.every)
 
 
 def fit_line(xs, ys) -> tuple[float, float]:

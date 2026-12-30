@@ -52,6 +52,16 @@ _CLEAR_RE = re.compile(
     r"|\b(?:need|want|get)\s+an?\s+(?:\w+\s+){0,2}" + _NOUN + r"\b", re.I)
 
 
+# "don't give me a chart, just tell me", "no more charts"
+_NOT_RE = re.compile(
+    r"\b(?<!why )(?:do\s?n'?o?t|do\s+not|never|stop|quit)\s+(?:need|want|give|gimme|send|sending|make|making|show|draw|"
+    r"drawing|do|post|posting|drop|get|with|bother\s+with)\s+(?:(?:me|us|any|more|an?|the|another|your|that|this|these|"
+    r"those|damn|stupid|\w+ing)\s+){0,4}" + _NOUN + r"\b"
+    r"|\b(?:do\s?n'?o?t|do\s+not|stop)\s+(?:chart|graph|plot)(?:ing)?\b"
+    r"|\bno\s+(?:more\s+|need\s+(?:for|to)\s+)?(?:an?\s+|the\s+)?(?:chart|graph|plot)s?\b"
+    r"|\bwithout\s+(?:an?\s+|the\s+|any\s+)?" + _NOUN + r"\b", re.I)
+
+
 def wanted(own: str) -> bool:
     """The asker asks for a chart to be drawn."""
     text = re.sub(r"https?://\S+|<[@#:a]\S*?>", " ", own or "").replace("\u2019", "'").strip()
@@ -59,6 +69,7 @@ def wanted(own: str) -> bool:
     text = text[-500:]
     if not text or re.match(r"^\s*fc\s", text, re.I):
         return False
+    text = _NOT_RE.sub(" ", text)                # what is refused is no request, the rest may be one
     hit = (_VERB_RE.search(text) or _ASK_NOUN_RE.search(text) or _FORM_RE.search(text) or _BARE_RE.search(text)
            or _OF_RE.search(text))
     if not hit:
@@ -132,7 +143,7 @@ _PIECE_RE = re.compile(
     _FILLER + r"(?:(?:just|only|instead|for|from|since|as|by|in|over|with|all|the|an?|of)\s+){0,4}(?:" + _DETAIL
     + r"|(?<=as\s)" + _FORM + r"|(?<=as\sa\s)" + _FORM + r"|(?<=in\s)" + _FORM + r"|(?<=with\sa\s)" + _FORM
     + r"|log\s+scale|linear|trend\s?line)"
-    + r"(?:\W+(?:only|instead|please|pls|plz|version|" + _MONTH + r"|20\d\d))*\W*$", re.I)
+    + r"(?:\W+(?:(?:and|by)\s+)?(?:only|instead|please|pls|plz|version|" + _DETAIL + "|" + _MONTH + r"|20\d\d)){0,3}\W*$", re.I)
 
 
 def changes(own: str) -> bool:
@@ -143,6 +154,10 @@ def changes(own: str) -> bool:
     text = re.sub(r"\s+", " ", (own or "").replace("\u2019", "'")).strip()
     if not text or len(text) > 300:
         return False
+    kept = _NOT_RE.sub(" ", text)
+    if kept != text:                             # "don't do the chart by month, do it by week"
+        rest = re.split(r"[,.;!?]\s*|\bbut\b", kept, maxsplit=1)[-1].strip()
+        return bool(rest) and changes(rest)
     if wanted(text) or _PIECE_RE.search(text):
         return True
     if len(text.split()) > 20:
