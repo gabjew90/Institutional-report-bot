@@ -1976,6 +1976,7 @@ from db_parts.summaries import (  # noqa: E402,F401
     vacuum_db,
 )
 from db_parts.usage import (  # noqa: E402,F401
+    cost_report_lines,
     gemini_spend,
     gemini_tokens_today,
     record_gemini_call,

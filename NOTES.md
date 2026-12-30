@@ -5355,3 +5355,12 @@ The owner passed on an outside review of the calendar. Each claim was checked ag
 ## 2026-12-30: the morning check says when Gemini stepped in for Claude
 
 The owner asked why Gemini had to read so many research notes in December and why the health check never said so. The check did not cover it. It now counts, from the worker's log, the notes each of them finished, and reports it when Gemini took at least ten and more than 1 in 20, with the cause. The nightly member profiles are covered the same way. Tried on the seven days to 12-30: Claude 422, Gemini 7, all seven after three failed attempts, so nothing to report. The roughly 305 notes of 12-01 would have been.
+
+## 2026-12-30: cost checks in the morning health check
+
+The owner asked for cost anomaly detection in the health check: "unexpected spending and wasted work across the entire system", quiet when normal, with a weekly summary. The thresholds are the cost audit's of the same day. The worker writes `cost report |` lines from the existing 4:20 AM ET job, and the 8 AM check reads them with Google's billing export and Railway's memory metric. No new job, no paid call.
+
+- **Replayed on December:** daily spend fires on Dec 1, 8, 9, 15 and 16. The theme rebuild loop fires on Dec 8, 9 and 15 to 18. Memory fires on Dec 28, from the weekly cleanup's leftover file. No spend or theme check fires from Dec 19 on. The unrecorded-spend check was tried by hand in the audit (Dec 8, 9 and 15), because the call ledger cannot be read from the cloud.
+- **Dropped as a check of its own:** the same note read by Claude and Gemini. It can only happen when Gemini stepped in, so it is part of that line.
+- **Provisional:** the $5 a month for test runs is the audit's figure, for the owner to change.
+- **Known limit:** the ledger prices cached input as full input, so it runs a little high and a small unrecorded amount can hide behind it.

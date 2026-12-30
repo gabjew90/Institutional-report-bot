@@ -276,3 +276,55 @@ def test_a_script_beside_the_bot_is_counted_as_development_without_asking(tmp_pa
     L.record("pdf_deep", "gemini-3.1-flash-lite", _resp(prompt=1_000_000, out=0))
     rows = [r for r in db.gemini_spend(days=7) if r["development"]]
     assert [(r["caller"], r["calls"]) for r in rows] == [("pdf_deep", 1)]
+
+
+def test_the_nightly_cost_lines_split_production_from_tests_by_utc_day(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import json
+    conn = _fresh()
+    today = datetime.now(timezone.utc).date()
+    day = [(today - timedelta(days=n)).isoformat() for n in range(12)]
+    m = "gemini-3.1-flash-lite"
+    for d, caller, tin in ((day[0], "ask", 9_000_000), (day[1], "ask", 4_000_000),
+                           (day[1], "chat_ocr", 2_000_000), (day[9], "ask", 400_000),
+                           (day[10], "ask", 8_000_000)):
+        conn.execute("INSERT INTO gemini_calls (caller, model, input_tokens, output_tokens, called_at) "
+                     "VALUES (?, ?, ?, 0, ?)", (caller, m, tin, f"{d} 23:59:59"))
+    conn.commit()
+    side = tmp_path / "side.jsonl"
+    side.write_text(json.dumps({"called_at": f"{day[2]} 00:00:00", "caller": "probe", "model": m,
+                                "input_tokens": 4_000_000, "output_tokens": 0}) + "\n"
+                    + json.dumps({"called_at": f"{day[0]} 00:00:01", "caller": "probe", "model": m,
+                                  "input_tokens": 4_000_000, "output_tokens": 0}) + "\n", encoding="utf-8")
+    monkeypatch.setattr(L, "side_file_path", lambda: side)
+    lines = db.cost_report_lines()
+    assert len(lines) == 10 and all(x.startswith("cost report | ") for x in lines)
+    assert lines[8] == f"cost report | {day[1]} | production $1.50 | tests $0.00 | ask $1.00, chat_ocr $0.50"
+    assert lines[7] == f"cost report | {day[2]} | production $0.00 | tests $1.00 | test:probe $1.00"
+    assert lines[6].endswith("| nothing over a cent")
+    assert lines[0].startswith(f"cost report | {day[9]} | production $0.10")
+    # the month so far ends yesterday and holds no day of another month
+    month = day[1][:8] + "01"
+    prod = sum(u for d, u in ((day[1], 1.5), (day[9], 0.1), (day[10], 2.0)) if d >= month)
+    tests = 1.0 if day[2] >= month else 0.0
+    assert lines[9] == f"cost report | {month} to {day[1]} | production ${prod:.2f} | tests ${tests:.2f}"
+
+
+def test_the_nightly_outcome_job_writes_the_cost_lines(monkeypatch):
+    from discord_bot import room_outcome
+    from scheduler import jobs
+    seen = []
+
+    async def ran():
+        return {"judged": 0}
+
+    async def quiet():
+        pass
+    monkeypatch.setattr(room_outcome, "run", ran)
+    monkeypatch.setattr(jobs, "_log_room_outcome_report", quiet)
+    monkeypatch.setattr(jobs.log, "info", lambda m, *a: seen.append(str(m)))
+    monkeypatch.setattr(db, "cost_report_lines", lambda: ["cost report | x"])
+    asyncio.run(jobs._ask_outcome_read_job(report=False))
+    assert "cost report | x" not in seen
+    asyncio.run(jobs._ask_outcome_read_job(report=True))
+    assert "cost report | x" in seen
