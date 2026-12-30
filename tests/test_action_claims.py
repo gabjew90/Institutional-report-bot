@@ -47,3 +47,30 @@ def test_a_question_that_only_reads_like_one_gets_no_line():
               "let me know if nvda is a buy", "what happens once the fed cuts", "who told BK when to sell",
               "remind me to sell at 2"):
         assert A.notify_first("→ answer.", q) == ("→ answer.", False), q
+
+
+def test_a_reminder_asked_for_by_date_gets_the_honest_answer():
+    # 2026-12-29: "remind me next month about this" was answered "noted. January 29, 2027. we'll check"
+    for q in ("remind me next month about this", "remind us 6 months from now how much 10K would be worth",
+              "can you remind me on Friday to sell", "remind me friday to sell", "remind me by Jan 29",
+              "remind me before the close", "remind me this weekend", "remind BK every monday",
+              "remind me later", "remind me friday at 9", "ping me next week", "remind me next month how MU did", "remind me on 1/29", "remind me a week from today"):
+        assert A.guard("noted.", q) == (A.HONEST_LINE, True), q
+
+
+def test_a_question_about_the_past_is_not_a_reminder_request():
+    for q in ("remind me if I have any open calls from the past 7 days", "remind me again what MU guided",
+              "remind me next earnings date for NVDA", "remind me this week's CPI number",
+              "remind me Dec 10 CPI", "remind me friday's close", "remind me who called NBIS",
+              "remind me on what basis you said that", "remind me on Dec 10 what did CPI do",
+              "remind me this year how much is SPY up", "remind me this quarter revenue for NVDA",
+              "remind me on 12/10 what did CPI do", "remind me on the 10th what NVDA closed at",
+              "remind me next quarter earnings date for NVDA", "remind me next week earnings",
+              "remind me before earnings what was NVDA trading at", "remind me on Dec 10, what did CPI print",
+              "remind me Dec 10 at the close what was SPX"):
+        assert A.guard("CPI was 3.1%.", q) == ("CPI was 3.1%.", False), q
+
+
+def test_a_claimed_reminder_is_read_with_either_apostrophe():
+    for a in ("I'll remind you.", "I\u2019ll remind you.", "we\u2019ll ping you then."):
+        assert A.guard(a, "is that reminder still on?") == (A.HONEST_LINE, True), a
