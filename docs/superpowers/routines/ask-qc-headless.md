@@ -136,9 +136,10 @@ period, the wrong place.
 
 The guard `chart-request` means a chart was asked for, `chart-earlier` a reply
 under a chart. The image is not in the log, so never judge layout or readability.
-The `**Chart:**` line gives the kind, the title and the series that were drawn. The
-query and the figures are in the `draw_chart` row and its tool result, which are
-shortened: when they do not reach a figure that matters, flag `unverified`.
+The `**Chart:**` line gives the kind, the title, the plotted figures and each query.
+A series of more than 12 points shows only its first, last, highest and lowest, and
+a query stops at 600 characters: flag a figure or a filter that matters and that the
+line does not carry as `unverified`.
 
 - `chart:missing` means a chart was asked for and none was posted, whatever the
   other guards say. The answer then says it failed or that the data does not
