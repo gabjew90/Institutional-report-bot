@@ -14,9 +14,10 @@ PRICES_READ = "2026-12-30"
 # the spend ledger. The environment and the command line can lower it. Raising
 # it is an edit to this line, which is the owner's decision.
 HARD_CEILING_USD = 10.00
-# The most each stage may add. Calibration is five questions.
-STAGE_CEILING_USD = {"calibration": 2.00, "full": 8.00}
-STAGE_QUESTIONS = {"calibration": 5, "full": 60}
+# The most each stage may add. Calibration is five questions. Style is a quiz
+# of the owner's own taste, on questions named with --questions.
+STAGE_CEILING_USD = {"calibration": 2.00, "style": 1.50, "full": 6.50}
+STAGE_QUESTIONS = {"calibration": 5, "style": 20, "full": 60}
 
 
 @dataclass(frozen=True)

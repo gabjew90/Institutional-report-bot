@@ -457,8 +457,9 @@ def test_chosen_questions_replace_the_stages_own_set(monkeypatch, tmp_path):
     assert seen == {"ids": ["q02", "q04"], "stage": "calibration"}
     cli.main(args)
     assert seen["ids"] == ["q01", "q02"]
-    with pytest.raises(SystemExit):
-        cli.main([*args, "--questions", "q02,q99"])
+    for bad in (["--questions", "q02,q99"], ["--stage", "style"]):
+        with pytest.raises(SystemExit):
+            cli.main([*args, *bad])
 
 
 def test_a_run_of_other_questions_keeps_an_earlier_failure(tmp_path):

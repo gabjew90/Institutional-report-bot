@@ -37,7 +37,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="model_eval")
     p.add_argument("command", choices=["check", "estimate", "approve", "run", "judge", "report"])
     p.add_argument("--data", type=Path, required=True, help="the private benchmark folder")
-    p.add_argument("--stage", choices=["calibration", "full"], default="calibration")
+    p.add_argument("--stage", choices=list(STAGE_QUESTIONS), default="calibration")
     p.add_argument("--mode", choices=["evidence", "tools"], default="evidence")
     p.add_argument("--models", default=",".join(PRIORITY))
     p.add_argument("--questions", help="question ids, comma-separated, instead of the stage's own set")
@@ -65,6 +65,8 @@ def main(argv=None) -> int:
         turns = [t for t in turns if t["id"] in wanted]
     elif a.stage == "calibration":
         turns = calibration(turns)
+    elif a.stage == "style" and a.command != "approve":
+        p.error("name the questions of a style quiz with --questions")
     elif a.mode == "tools":
         turns = with_lookups(turns)
     kind = "live" if a.live else "fake"
