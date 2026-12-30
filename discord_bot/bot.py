@@ -9551,10 +9551,11 @@ async def _answer_with_gemini(
         if _vg_label in _vg.BARE:
             # no sources, evidence or chart under it
             _ask_meta["withheld"] = True
-            # a chart drawn for a dark joke was read with it and stays
+            # a chart drawn for a dark joke was read with it and stays; the
+            # model's own Python image was not
             if not (_vg_label == "violence-check:joke" and _chart is not None and _chart.png):
                 _code_images = []
-        elif _chart is not None and _chart.wanted and not _code_images:
+        if (_vg_label == "violence-check:joke" or _vg_label not in _vg.BARE) and _chart is not None and _chart.wanted and not _code_images:
             # Asked for and not delivered: say so in one line, unless the
             # data does not exist, which the answer says itself.
             _ask_meta["guards"].append(f"chart:missing:{_chart.failed or 'not-drawn'}")

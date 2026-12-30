@@ -519,7 +519,11 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
             if len(closes) < 2 and not keys0:
                 raise NoData(f"the feed has a single price for {_display(g['symbol']) or g['symbol']} in that window, not a history. Say so")
             base = g["base"] or next(iter(closes.values()))
-            if change and g.get("rough"):
+            # rows that begin later than `start` trim the price, so its zero moves with them
+            earlier = [v for k, v in closes.items() if keys0 and k < keys0[0]]
+            if earlier:
+                base = earlier[-1]
+            elif change and g.get("rough"):
                 rough.append(g["symbol"])
             got = {k: round((v / base - 1) * 100, 2) for k, v in closes.items()} if change else closes
             if keys0:                                 # only the periods the rows cover

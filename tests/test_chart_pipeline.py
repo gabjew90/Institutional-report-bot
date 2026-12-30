@@ -220,3 +220,8 @@ def test_a_dark_joke_keeps_the_chart_it_asked_for(room, monkeypatch):
     seen_as[0] = "how"
     text, files, _ = ask(monkeypatch, script(), "chart how often we threaten to kill the broker")
     assert not files and "Log off" in text and "broker lives" not in text
+    # a joke that came without the chart it was asked for says so
+    seen_as[0] = "joke"
+    text, files, _ = ask(monkeypatch, [say("→ The broker lives."), say("→ Still alive.")],
+                         "chart how often we threaten to kill the broker")
+    assert not files and chart_tool.FAILED_LINE in text

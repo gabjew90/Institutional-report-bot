@@ -611,3 +611,18 @@ def test_a_missing_base_is_asked_for_twice_and_then_said(monkeypatch):
     out, _ = run({"kind": "line", "data": [{"symbol": "MU", "show": "change"}], "start": "2026-01-01",
                   "end": "2026-01-31", "by": "week"})
     assert asked == ["2026-01-01"] * 2 and "approximate" in out["reading"][0]
+
+
+def test_a_change_is_measured_from_where_the_line_begins(monkeypatch):
+    """Rows that begin in March trim a price asked for from January. Measured
+    from January it fell from +20% to +5% and read "ends higher"."""
+    bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda *a: [
+        bar("2025-12-01", 100.0), bar("2026-01-01", 110.0), bar("2026-02-01", 125.0),
+        bar("2026-03-01", 120.0), bar("2026-04-01", 105.0)])
+    out, _ = run({"kind": "line", "start": "2026-01-01", "end": "2026-04-30", "by": "month",
+                  "labels": ["2026-03", "2026-04"], "invented": True, "data": [
+        {"name": "Fed rate", "values": [4.0, 4.2]},
+        {"symbol": "MU", "show": "change"}]})
+    row = next(r for r in out["figures"]["series"] if r["name"] != "Fed rate")
+    assert row["first"][1] == -4.0 and row["last"][1] == -16.0
