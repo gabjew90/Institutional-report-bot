@@ -866,16 +866,41 @@ def shown_text(turn: Turn | None) -> str:
                                   *[str(d.get("name") or "") for d in s.get("data") or [] if isinstance(d, dict)]] if x)
 
 
+def _drawn(row: dict) -> str:
+    """One series' figures for the log: every point of a short one, else its
+    ends and extremes with their dates."""
+    pt = lambda p: f"{p[0]} {p[1]:g}" if abs(p[1]) < 1e5 else f"{p[0]} {p[1]}"
+    pts = [p for p in row["points"] if p[1] is not None]
+    if len(pts) <= 12:
+        text = ", ".join(pt(p) for p in pts)
+    else:
+        text = ", ".join(f"{k} {pt(row[k])}" for k in ("first", "last", "highest", "lowest") if row.get(k))
+    if row.get("total") is not None:
+        text += f", total {row['total']}"
+    unit = f" ({row['unit']})" if row.get("unit") else ""
+    thinned = f" kept, {row['points_shown']}" if row.get("points_shown") else ""
+    return f"{row['name']}{unit}, {len(row['points'])} points{thinned}: {text}"
+
+
 def log_line(turn: Turn | None) -> str:
-    """One line for the ask log: what was drawn, for the review."""
+    """One line for the ask log: what was drawn, its figures and the queries
+    behind it, so the review can check the title and the answer against them."""
     if not turn or not turn.png:
         return ""
     f = turn.figures or {}
-    names = "; ".join(f"{s['name']} ({len(s['points'])} points)" for s in f.get("series") or [])
     r = f.get("correlation")
-    return (f"{turn.spec.get('kind')} \"{turn.spec.get('title') or 'plain title'}\": {names}"
-            + (f"; r = {r['r']} over {r['n']}" if r else "")
-            + ("; invented" if turn.spec.get("invented") else "") + f"; {turn.calls} call(s)")
+    parts = [f"{turn.spec.get('kind')} \"{turn.spec.get('title') or 'plain title'}\"",
+             *[_drawn(s) for s in f.get("series") or []]]
+    if r:
+        parts.append(f"r = {r['r']} over {r['n']}")
+    if f.get("intraday_high_low"):
+        parts.append(f"intraday high and low {f['intraday_high_low']}")
+    if turn.spec.get("invented"):
+        parts.append("invented")
+    parts.append(f"{turn.calls} call(s)")
+    parts += [f"query: {str(d['sql'])[:600]}" for d in turn.spec.get("data") or []
+              if isinstance(d, dict) and d.get("sql")]
+    return " ".join("; ".join(parts).split())
 
 
 def caption(turn: Turn | None) -> str:

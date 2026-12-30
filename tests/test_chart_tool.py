@@ -488,3 +488,18 @@ def test_the_open_month_ends_on_the_newest_daily_close(monkeypatch):
         else [bar("2026-10-01", 7580.0), bar("2026-11-01", 7344.7), bar("2026-12-01", 7393.4)]))
     got = asyncio.run(ct._price("^GSPC", "2026-11-01", "", "month"))["bars"]
     assert got["2026-12"]["close"] == 7332.3 and got["2026-12"]["low"] == 7332.3 and got["2026-11"]["close"] == 7344.7
+
+
+def test_the_log_line_carries_the_figures_and_the_query(messages):
+    """The review reads the ask log alone (2026-12-30)."""
+    _, turn = run({"kind": "bar", "by": "month", "data": [_sql("%Y-%m")]})
+    line = ct.log_line(turn)
+    row = turn.figures["series"][0]
+    assert "\n" not in line and "query: SELECT" in line.replace("select", "SELECT")
+    assert all(f"{p[0]} {p[1]:g}" in line for p in row["points"] if p[1] is not None)
+    long = {"name": "SPY", "unit": "$", "points": [[f"Oct {i}", 700 + i] for i in range(1, 21)],
+            "first": ["Oct 1", 701], "last": ["Oct 20", 720], "highest": ["Oct 20", 720], "lowest": ["Oct 1", 701]}
+    assert ct._drawn(long) == ("SPY ($), 20 points: first Oct 1 701, last Oct 20 720, "
+                               "highest Oct 20 720, lowest Oct 1 701")
+    assert "20 points kept, every 3th: first" in ct._drawn({**long, "points_shown": "every 3th"})
+    assert ct.log_line(None) == ""
