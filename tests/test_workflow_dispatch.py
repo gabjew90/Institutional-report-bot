@@ -79,6 +79,7 @@ def test_register_jobs_covers_every_declared_slot():
     assert n == expected == len(s.jobs)
     ids = {j["id"] for j in s.jobs}
     assert "dispatch:pilot-editor.yml:1355:mon-fri" in ids
+    assert "dispatch:ask-qc.yml:1435:*" in ids          # before the 8 AM Pacific check
     assert all(j["max_instances"] == 1 for j in s.jobs)
 
 
@@ -140,7 +141,7 @@ def test_no_pilot_workflow_keeps_a_cron_and_the_worker_covers_every_slot():
     import pathlib
     import yaml
     root = pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows"
-    for wf in ("pilot-readers.yml", "pilot-editor.yml"):
+    for wf in ("pilot-readers.yml", "pilot-editor.yml", "ask-qc.yml"):
         doc = yaml.safe_load((root / wf).read_text(encoding="utf-8"))
         trig = doc.get("on", doc.get(True)) or {}   # PyYAML reads `on:` as True
         assert "schedule" not in trig, f"{wf} still declares a cron"

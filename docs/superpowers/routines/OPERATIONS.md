@@ -204,7 +204,7 @@ The end of the stabilization program. From here the intervention policy decides 
 |---|---|---|
 | Bot: `/ask`, print alerts, calendar, posting the pulse | Railway, the bot process | Discord and X; the database on `/data` |
 | Batch: Dropbox, note analysis, pulse context, profiles, nightly room read, backup | Railway, the batch process | the database; the context and the logs to the private repository |
-| Note triage and analysis, claim cards, the Omnipulse editor, profiles, the daily review | GitHub Actions in this repository (free because it is public), started by the worker's clock except the daily review | the private repository; job logs print counts |
+| Note triage and analysis, claim cards, the Omnipulse editor, profiles, the daily review | GitHub Actions in this repository (free because it is public), started by the worker's clock | the private repository; job logs print counts |
 | The morning pulse | a Claude.ai routine, 14:00 UTC on market days | working files to the private repository; the worker posts the pulse and archives it here |
 | Backup pulse, 10:45 ET | Railway | Discord, when the routine's pulse did not come |
 | Nightly database backup, 3:20 AM ET | Railway | a release asset of the private repository, proven by a restore, 14 kept |
@@ -229,5 +229,5 @@ The end of the stabilization program. From here the intervention policy decides 
 | Third-morning editions | Built from older and MEDIUM notes, they can read stale | `MEDIUM_FILL = False`, no tuning |
 | Wrong file contents from the uploader | A note can carry the wrong bank or date | Upload the right file under a new name |
 | Member names in about 100 public code, test and note files | Accepted by the owner | Nothing |
-| A consequential mistake nobody sees | The daily review reads yesterday's answers and the day's pulse. It misses some (it passed five false answers before 2026-12-16) | The monthly sample |
-| The model's own sentences in `/ask` | Code owns most figures, not the wording: errors still reach the room | The monthly accuracy sample measures it |
+| A consequential mistake nobody sees | The daily review grades every answer and every claim of the day's pulse. It misses some: in the test of 2026-12-30 it caught 27 of 30 poor answers | Tell a session. The 8 AM health check records it and looks for the cause |
+| The model's own sentences in `/ask` | Code owns most figures, not the wording: errors still reach the room | The daily review grades every answer (`ask-qc/summary.md`, private) |

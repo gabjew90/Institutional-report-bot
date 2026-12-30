@@ -1,24 +1,23 @@
-# Daily QC: headless Claude Code, two phases. Phase 1 reads yesterday's
-# /ask answers for consequential mistakes, phase 2 reviews the day's
-# published pulse. One auth, one job.
+# Daily QC: headless Claude Code, two phases. Phase 1 grades every /ask
+# answer since the last complete review, phase 2 reviews the day's published
+# pulse. One auth, one job. The 8 AM Pacific health check reads what it writes.
 #
 # Auth: CLAUDE_CODE_OAUTH_TOKEN repo secret (from `claude setup-token`,
 # billed to the Max subscription — no API key anywhere). The token
 # lives ~a year; the auth-check step below fails LOUDLY when it dies
 # so the job never rots silently.
+#
+# No schedule here: the worker starts it at 14:35 UTC
+# (github_bridge/workflow_dispatch.py). GitHub's clock started it 4 to 9 hours
+# late on each of the 14 days to 2026-12-29, so its report never existed when
+# the morning check ran.
 name: daily-qc
 
 on:
-  schedule:
-    - cron: "0 15 * * *"    # 8:00 AM Pacific (owner call 2026-08-28).
-                            # GitHub cron is UTC-fixed: this is 8 AM
-                            # during PDT and drifts to 7 AM in winter
-                            # PST. The day read (yesterday UTC)
-                            # closed 15h earlier either way.
   workflow_dispatch:
     inputs:
       date:
-        description: "UTC date to grade (YYYY-MM-DD, default yesterday)"
+        description: "One UTC date to grade again (YYYY-MM-DD). Default: every answer since the last review"
         required: false
       phase:
         description: "both | ask | pulse (re-run one phase without redoing the other)"
@@ -35,7 +34,7 @@ concurrency:
 jobs:
   grade:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -67,31 +66,14 @@ jobs:
           # token is handed to the commit step alone
           persist-credentials: false
 
-      - name: Resolve date and check the log exists
+      - name: Resolve the date
         id: date
+        env:
+          ASKED: ${{ github.event.inputs.date }}
         run: |
-          # The day this run is for. GitHub fires scheduled runs late,
-          # sometimes past midnight UTC (the 11-30 slot ran at 05:20 UTC on
-          # 12-01 and looked for the 12-01 pulse, due nine hours later). A
-          # scheduled run before 15:00 UTC is the previous day's slot.
-          SLOT_DATE=$(date -u +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H)" -lt 15 ]; then
-            SLOT_DATE=$(date -u -d "yesterday" +%F)
-            echo "late scheduled run: grading the $SLOT_DATE slot"
-          fi
-          echo "SLOT_DATE=$SLOT_DATE" >> "$GITHUB_ENV"
-          QC_DATE="${{ github.event.inputs.date }}"
-          if [ -z "$QC_DATE" ]; then
-            QC_DATE=$(date -u -d "$SLOT_DATE - 1 day" +%F)
-          fi
-          echo "QC_DATE=$QC_DATE" >> "$GITHUB_ENV"
-          if [ "${{ github.event.inputs.phase }}" = "pulse" ]; then
-            echo "phase=pulse — skipping the ask grade"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          elif [ ! -f "member-data/ask-logs/$QC_DATE.md" ]; then
-            echo "no ask-log for $QC_DATE — nothing to grade"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
+          TODAY=$(date -u +%F)
+          echo "TODAY=$TODAY" >> "$GITHUB_ENV"
+          echo "QC_DATE=${ASKED:-$TODAY}" >> "$GITHUB_ENV"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -102,6 +84,7 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Auth check (fail loudly, not silently)
+        id: auth
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -142,14 +125,12 @@ jobs:
           # PRISTINE tree — phase 1 writes uncommitted files into
           # pulse-data/, and pulling after that invites merge
           # collisions with the publisher's 30-min commits.
-          # The pulse publishes ~7:00-7:45 AM Pacific; this job runs at
-          # 8:00. A slow re-rolled run can still be finishing, so wait
-          # up to 20 minutes for today's driver artifact before grading
-          # -- and if it NEVER lands, fail loudly: a missing pulse at
-          # 8:20 AM is exactly the kind of thing this job should page
-          # about. Weekends/holidays have no pulse; skip quietly.
-          TODAY="$SLOT_DATE"
-          DOW=$(date -u -d "$SLOT_DATE" +%u)
+          # The pulse posts at about 14:04 UTC and this job starts at
+          # 14:35. Wait up to 10 minutes for a slow one, no longer: the
+          # morning check reads this job's report at 8 AM Pacific. If it
+          # never lands, fail loudly (the /ask answers are still graded).
+          # Weekends/holidays have no pulse; skip quietly.
+          DOW=$(date -u -d "$TODAY" +%u)
           if [ "${{ github.event.inputs.phase }}" = "ask" ]; then
             echo "phase=ask — skipping the pulse grade"
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
@@ -168,7 +149,7 @@ jobs:
             echo "$TODAY is $HOL — market closed, no pulse to grade"
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          for i in $(seq 1 21); do
+          for i in $(seq 1 11); do
             cd pulse-data && git pull --quiet origin pulse-data && cd ..
             if [ "$PULSE_FILES" = "member-data" ]; then
               git -C member-data pull --quiet "https://x-access-token:${TOKEN}@github.com/${REPO}.git" pulse-data || true
@@ -197,13 +178,13 @@ jobs:
               echo "ready=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "no pulse artifact for $TODAY yet (poll $i/21)"
+            echo "no pulse artifact for $TODAY yet (poll $i/11)"
             sleep 60
           done
           # A holiday skip is legitimate -- the driver records
           # SKIP_PULSE but commits nothing, so distinguish by day: if
           # no artifact after the wait on a weekday, alert.
-          echo "::error::no pulse driver artifact for $TODAY by 8:20 AM           Pacific — the pulse is late or failed. Check the routine."
+          echo "::error::no pulse driver artifact for $TODAY by $(date -u +%H:%M) UTC — the pulse is late or failed. Check the routine."
           exit 1
 
       - name: Fetch what the pulse was written from
@@ -214,35 +195,39 @@ jobs:
           REPO: ${{ steps.data.outputs.repo }}
         run: python scripts/pulse_review_inputs.py "pulse-data/pulse-output/archive/$QC_PULSE_TS.md" review-inputs
 
-      - name: Grade and triage
-        if: steps.date.outputs.skip != 'true'
+      # A late or missing pulse fails the step above and must not cost the
+      # /ask review, so these run on the auth check alone.
+      - name: Collect the answers to grade
+        id: asks
+        if: ${{ !cancelled() && steps.auth.outcome == 'success' && github.event.inputs.phase != 'pulse' }}
+        env:
+          ASKED: ${{ github.event.inputs.date }}
+        run: python scripts/ask_review.py collect member-data/ask-logs member-data/ask-qc review-inputs --date "$ASKED" >> "$GITHUB_OUTPUT"
+
+      - name: Grade the answers
+        if: ${{ !cancelled() && steps.asks.outcome == 'success' && steps.asks.outputs.answers != '0' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           claude -p "$(cat docs/superpowers/routines/ask-qc-headless.md)" \
             --model sonnet \
             --permission-mode bypassPermissions \
-            --max-turns 80 \
+            --max-turns 150 \
             > qc_run.log 2>&1 || true
           # Only the counts are printed. This log is public, and the judge's
           # report quotes members (found 2026-12-16).
           grep -oE 'QC RESULT: [0-9][0-9a-z/, ]*' qc_run.log | tail -1 || true
-          # Tolerate markdown decoration: on 2026-09-05 the judge wrote
-          # `**QC RESULT: ...**`, a complete grading was marked failed,
-          # and the pulse phase was skipped behind it.
-          grep -qE '^[*#> ]*QC RESULT:' qc_run.log || {
-            tail -40 qc_run.log > "member-data/ask-qc/$QC_DATE.run-failed.log"
-            echo "::error::judge finished without the QC RESULT line — \
-          treating as a failed run (an erroring gate is a failed gate)";
-            exit 1; }
-
-      - name: Verify ask outputs exist
-        if: steps.date.outputs.skip != 'true'
-        run: |
-          test -f "member-data/ask-qc/$QC_DATE.claude.md" || {
-            echo "::error::report file missing"; exit 1; }
-          test -f "member-data/ask-qc/findings-queue.md" || {
-            echo "::error::findings queue missing"; exit 1; }
+          # The ledger decides whether the review is complete, not the
+          # judge's own count: every answer collected above needs its grade.
+          # The report first: `check` moves the marker past these answers.
+          if ! test -s review-inputs/ask-report.md; then
+            echo "::error::the judge wrote no report"
+          elif python scripts/ask_review.py check member-data/ask-qc review-inputs; then
+            cat review-inputs/ask-report.md >> "member-data/ask-qc/$QC_DATE.claude.md"
+            exit 0
+          fi
+          tail -40 qc_run.log > "member-data/ask-qc/$QC_DATE.run-failed.log"
+          exit 1
 
       # !cancelled(): the two phases are independent, so a failed ask
       # grade must not skip the pulse review (2026-09-05). `ready` is
@@ -253,16 +238,16 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          # 120 turns, raised from 80 on 2026-09-08. The judge reads the
-          # pulse, walks the driver gate trail and spot-checks facts with
-          # search, and a cap it reaches costs the ENTIRE review: `claude
+          # 200 turns, raised from 120 on 2026-12-30 with the check of every
+          # claim (80 until 2026-09-08). The judge reads the pulse, walks
+          # the driver gate trail and looks facts up, and a cap it reaches costs the ENTIRE review: `claude
           # -p` emits nothing until it finishes, so an exhausted run has
           # 13 minutes of verification and no report to show for it.
           # Runs that finish take 5-6 minutes; the one that died was the
           # first pulse after a four-day gap (Thursday to Tuesday over
           # Labor Day), which is the shape that recurs after every long
           # weekend. Unused turns cost nothing.
-          claude -p "$(cat docs/superpowers/routines/pulse-qc-headless.md)"             --model sonnet             --permission-mode bypassPermissions             --max-turns 120             > pulse_qc_run.log 2>&1 || true
+          claude -p "$(cat docs/superpowers/routines/pulse-qc-headless.md)"             --model sonnet             --permission-mode bypassPermissions             --max-turns 200             > pulse_qc_run.log 2>&1 || true
           grep -oE 'PULSE QC RESULT: [0-9a-zA-Z][0-9a-zA-Z/,:=() -]*' pulse_qc_run.log | tail -1 | cut -c1-200 || true
           # Show the judge's tail on failure. The 2026-09-01 run died
           # on this grep and the log carried nothing about WHY, so the
@@ -284,6 +269,10 @@ jobs:
           fi
           test -f "$PULSE_FILES/pulse-output/qc-headless/$QC_PULSE_TS.md" || {
             echo "::error::pulse report file missing"; exit 1; }
+
+      - name: Summary for the morning check
+        if: ${{ !cancelled() && steps.auth.outcome == 'success' }}
+        run: python scripts/ask_review.py summary member-data/ask-qc review-inputs
 
       # always(): a LATER phase's failure must not discard an EARLIER
       # phase's completed work. Twice now the ask judge graded a full
@@ -311,7 +300,11 @@ jobs:
           URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
           git -c core.hooksPath=/dev/null commit -q -m "daily-qc: claude judge $QC_DATE"
           for attempt in 1 2 3; do
-            git -c core.hooksPath=/dev/null pull --rebase --quiet "$URL" pulse-data || true
+            # -X theirs keeps this run's lines when the morning check edited
+            # the same ones. A rebase left open would push nothing and say so
+            # nowhere.
+            git -c core.hooksPath=/dev/null pull --rebase -X theirs --quiet "$URL" pulse-data || {
+              git rebase --abort 2>/dev/null || true; sleep 5; continue; }
             if git -c core.hooksPath=/dev/null push --quiet "$URL" HEAD:pulse-data; then exit 0; fi
             sleep 5
           done
