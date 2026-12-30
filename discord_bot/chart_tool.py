@@ -193,7 +193,17 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
     # Yahoo leaves the end date out
     stop = (date.fromisoformat(end) + timedelta(days=1)).isoformat() if end else None
     # closes as printed: adjusted for splits, not for dividends
-    bars = await asyncio.to_thread(market_data.fetch_price_history, symbol, first, stop, interval, False)
+    calls = [asyncio.to_thread(market_data.fetch_price_history, symbol, first, stop, interval, False)]
+    if by != "day" and not end:
+        # Yahoo serves the week or month still open a day behind about one time in two
+        calls.append(asyncio.to_thread(market_data.fetch_price_history, symbol,
+                                       (_today() - timedelta(days=10)).isoformat(), None, "1d", False))
+    bars, *recent = await asyncio.gather(*calls)
+    if bars and recent and recent[0]:
+        now = recent[0][-1]
+        if period(now["date"], "month" if by == "year" else by) == period(bars[-1]["date"], "month" if by == "year" else by):
+            bars = bars[:-1] + [{**bars[-1], "close": now["close"], "high": max(bars[-1]["high"], now["high"]),
+                                 "low": min(bars[-1]["low"], now["low"])}]
     if not bars:
         raise NoData(f"no price history for {symbol} over that window. Say so, never fill it from memory")
     out, base = {}, None

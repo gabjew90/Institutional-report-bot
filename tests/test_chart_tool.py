@@ -477,3 +477,14 @@ def test_a_new_form_is_not_drawn_from_the_old_order():
 def test_a_coin_chart_names_no_stock(prices):
     _, turn = run({"kind": "line", "data": [{"symbol": "BTC-USD"}]})
     assert follow_up.record("chart bitcoin", {"chart": turn}, [])["tickers"] == []
+
+
+def test_the_open_month_ends_on_the_newest_daily_close(monkeypatch):
+    from report import market_data
+    bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
+    monkeypatch.setattr(ct, "_today", lambda: TODAY.replace(year=2026, month=12, day=30))
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda sym, a, b, interval, adj: (
+        [bar("2026-12-29", 7393.4), bar("2026-12-30", 7332.3)] if interval == "1d"
+        else [bar("2026-10-01", 7580.0), bar("2026-11-01", 7344.7), bar("2026-12-01", 7393.4)]))
+    got = asyncio.run(ct._price("^GSPC", "2026-11-01", "", "month"))["bars"]
+    assert got["2026-12"]["close"] == 7332.3 and got["2026-12"]["low"] == 7332.3 and got["2026-11"]["close"] == 7344.7
