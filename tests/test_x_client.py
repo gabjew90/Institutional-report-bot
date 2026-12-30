@@ -245,7 +245,7 @@ def test_the_request_job_is_idle_without_a_flag_and_clears_it_before_posting():
          patch("config.settings.db_path", str(Path(td) / "reports.db")):
         d = jobs._x_request_dir()
         # no flag: nothing built, nothing posted
-        with patch("report.calendar_data.build_calendar_day",
+        with patch("report.calendar_post.build",
                    side_effect=AssertionError("built without a request")):
             asyncio.run(jobs._x_test_post_request_job())
 
@@ -260,9 +260,8 @@ def test_the_request_job_is_idle_without_a_flag_and_clears_it_before_posting():
             seen["force"] = force
             return "777"
 
-        with patch("report.calendar_data.build_calendar_day", return_value=object()), \
-             patch("report.calendar_render.render_calendar_png", return_value=b"png"), \
-             patch("report.calendar_caption.calendar_caption", return_value="caption"), \
+        from report.calendar_post import Post
+        with patch("report.calendar_post.build", return_value=Post(None, None, b"png", "caption")), \
              patch("report.x_client.post_image", side_effect=fake_post):
             asyncio.run(jobs._x_test_post_request_job())
         assert seen == {"flag_present": False, "force": True}
@@ -302,12 +301,11 @@ def test_an_empty_calendar_is_not_posted_to_x():
     from types import SimpleNamespace
     from unittest.mock import patch
     from report import x_client as X
-    empty = SimpleNamespace(bmo=[], amc=[], econ=[])
+    assert X.calendar_is_empty(SimpleNamespace(bmo=[], amc=[], econ=[]))
+    assert not X.calendar_is_empty(SimpleNamespace(bmo=[object()], amc=[], econ=[]))
     with patch.object(X, "post_image") as post:
-        assert X.post_calendar("2026-10-12", empty, b"png") is None
+        assert X.post_calendar("2026-10-12", None, b"png") is None
         post.assert_not_called()
-    busy = SimpleNamespace(bmo=[object()], amc=[], econ=[])
-    with patch.object(X, "post_image", return_value="123") as post, \
-            patch("report.calendar_caption.calendar_caption", return_value="cap"):
-        assert X.post_calendar("2026-10-09", busy, b"png") == "123"
+    with patch.object(X, "post_image", return_value="123") as post:
+        assert X.post_calendar("2026-10-09", "cap", b"png") == "123"
         post.assert_called_once()

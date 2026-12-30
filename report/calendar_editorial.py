@@ -6,16 +6,17 @@ one row, and records every row it leaves out with the reason. The Discord
 sheet and the X caption both draw the Edition it returns. The full day is
 untouched, and /ask never reads this module.
 
-Proposed 2026-12-30 (owner review of the omni-calendar). NOT WIRED: nothing
-in production calls it until the owner approves the rebuilt sheets.
+Owner, 2026-12-30: a short sheet of major events and the earnings names that
+matter, with ceilings and no minimum. NOTES.md of that date has the 60-day
+replay the thresholds come from.
 
-No network, no database and no model call: the caller passes in the room's
-interest and the pool of reporting companies.
+No network, no database and no model call: report/calendar_post.py passes in
+the room's interest and the pool of reporting companies.
 """
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 
 from report import news_data
@@ -73,6 +74,8 @@ RELEASES: tuple[Release, ...] = (
     _r("housing", "Housing Data", ROUTINE, r"^(?:Housing Starts|Building Permits|(?:New|Existing|Pending) Home Sales)"),
 )
 
+NOT_IN_FEED = "on the agency schedule, not in the live feed"
+
 # Keys of ROUTINE releases to show for a while: {"crude"} in an energy shock,
 # {"auctions"} when the bond market is the story. A person sets this.
 PROMOTED: frozenset[str] = frozenset()
@@ -119,6 +122,17 @@ class Edition:
 def _release(name: str) -> Release | None:
     name = (name or "").strip()
     return next((r for r in RELEASES if r.pattern.search(name)), None)
+
+
+def _plain_name(name: str, date_iso: str) -> str:
+    """FRED's schedule, used when ForexFactory does not cover the day, has
+    one name for every estimate of a release. The month says which GDP
+    estimate it is, and the day of the month which sentiment survey."""
+    if name.startswith("GDP (Gross"):
+        return "Advance GDP" if date_iso[5:7] in ("01", "04", "07", "10") else "Revised GDP"
+    if name.startswith("University of Michigan"):
+        return "Prelim UoM Consumer Sentiment" if int(date_iso[8:10]) <= 17 else "Revised UoM Consumer Sentiment"
+    return name
 
 
 def _minutes(t: str | None) -> int:
@@ -183,27 +197,18 @@ def _detail(e: Event) -> str:
 
 
 # ---- key events (the conference rows) ----------------------------------
-# Attendance is not a catalyst. The note's own line about the session has to
-# name something that can carry news.
-_CATALYST_RE = re.compile(
-    r"\bkeynotes?\b|\b(?:investor|analyst|capital markets|AI|battery|autonomy)\s+day\b|\bproduct (?:launch|event|unveil)"
-    r"|\broadmap\b|\bguidance\b|\bstrateg(?:y|ic) update\b|\bPDUFA\b|\bAdComm\b", re.IGNORECASE)
-
-
-def _pick_conferences(confs, anchors, removed) -> list[Event]:
+# Attendance is not a catalyst: calendar_data.CATALYST_RE marks the sessions
+# whose line names a keynote, an investor day, guidance or a launch.
+def _pick_conferences(confs, removed) -> list[Event]:
     out = []
     for c in confs or []:
-        text = f"{c.conference} {(anchors or {}).get(c.conference, '')}"
-        m = _CATALYST_RE.search(text)
-        if not m:
+        if not c.catalyst:
             removed.append(("event", f"{c.conference} ({', '.join(c.tickers)})", "attendance, no scheduled announcement named"))
             continue
-        word = m.group(0).lower().rstrip("s")
-        title = c.conference if word in c.conference.lower() else f"{c.conference} {word}"
-        # the companies the line names, else the largest two on the row
-        named = [t for t in c.tickers if re.search(rf"\b{re.escape(t)}\b", text)]
-        lead = [t for t in (named or c.tickers)[:2] if not re.search(rf"\b{re.escape(t)}\b", title)]
-        out.append(Event(c.time_et, title, detail=", ".join(lead), tier=SELECTIVE, key="event", parts=[c.conference]))
+        title = c.conference if c.catalyst in c.conference.lower() else f"{c.conference} {c.catalyst}"
+        lead = [t for t in c.catalyst_tickers[:2] if not re.search(rf"\b{re.escape(t)}\b", title)]
+        out.append(Event(c.catalyst_time_et, title, detail=", ".join(lead), tier=SELECTIVE, key="event",
+                         parts=[c.conference]))
     return out
 
 
@@ -318,38 +323,40 @@ def next_up(date_iso: str, limit: int = 3) -> list[tuple[str, str]]:
     return sorted(x for x in out if date_iso < x[0] <= end)[:limit]
 
 
-def edit(day, members: dict[str, int] | None = None, houses: dict[str, int] | None = None,
-         anchors: dict[str, str] | None = None) -> Edition:
-    """`day` is a CalendarDay holding every reconciled row (build_calendar_day
-    keeps the 15 largest a session, so the live job has to pass the full pool
-    and price the names after this has chosen them). `members` is how
-    many different members named each symbol in the last ROOM_DAYS days
+def edit(day, members: dict[str, int] | None = None, houses: dict[str, int] | None = None) -> Edition:
+    """`day` is a CalendarDay holding every reconciled row
+    (build_calendar_day with full=True). `members` is how many different
+    members named each symbol in the last ROOM_DAYS days
     before the post, counting a symbol only when one of those mentions is a
     cashtag, a chart command or a logged trade ("ARR" is mostly revenue).
-    `houses` is how many banks wrote earnings content on it. `anchors` is the
-    source note's line on each conference."""
+    `houses` is how many banks wrote earnings content on it."""
     e = Edition(day.date_iso, day.weekday_label, day.is_holiday, getattr(day, "bond_closed", ""),
                 earnings_available=day.earnings_available)
     from world_context import market_close_time
     hh, mm = market_close_time(day.date_iso)
     if (hh, mm) != (16, 0) and not day.is_holiday:
         e.early_close = f"{hh}:{mm:02d}"
-    econ = list(day.econ)
+    econ = [replace(r, event=_plain_name(r.event, day.date_iso)) for r in day.econ]
     have = {(_release(r.event) or Release("", "", 3, re.compile("$^"))).key for r in econ}
-    # The agencies' own dates back up the feed: a CPI, jobs, PPI, PCE, FOMC
-    # or ISM day is on the sheet even when the feed left it out.
+    # The agencies' own dates (typed into the repository once a year) stand in
+    # where the live feed did not cover the day. A feed that answered and does
+    # not list the release wins: an agency that moves a date moves it there.
     from report.calendar_data import EconRow, _to_et_hhmm
+    live, doubtful = day.econ_available and not getattr(day, "econ_partial_reason", ""), False
     sched = news_data.official_major_releases(day.date_iso)
     for r in (sched[0] if sched and not day.is_holiday else []):
         name = r.get("event") or ""
         rel = _release(name)
-        if rel and rel.key not in have:
+        if rel and rel.key not in have and live:
+            e.removed.append(("event", rel.title or name, NOT_IN_FEED))
+            doubtful = True
+        elif rel and rel.key not in have:
             econ.append(EconRow(_to_et_hhmm(r["time"]), name, "high", True))
-    e.events = _pick_events(econ, e.removed) + _pick_conferences(day.conferences, anchors, e.removed)
+    e.events = _pick_events(econ, e.removed) + _pick_conferences(day.conferences, e.removed)
     e.events.sort(key=lambda x: (_minutes(x.time_et), x.tier))
 
     no_date = set(getattr(day, "finnhub_only_kept", None) or [])
-    known, loose, doubtful = {"bmo": [], "amc": []}, [], False
+    known, loose = {"bmo": [], "amc": []}, []
     for s in ("bmo", "amc"):
         for r in getattr(day, s):
             if r.symbol in no_date:

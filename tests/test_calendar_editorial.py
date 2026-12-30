@@ -1,5 +1,4 @@
-"""The proposed selection policy and phone sheet (2026-12-30). Neither is
-called by the live job. No network: every input is built here."""
+"""The selection policy and phone sheet (2026-12-30). No network: every input is built here."""
 import io
 
 import pytest
@@ -8,7 +7,7 @@ from PIL import Image
 from report import calendar_editorial as E
 from report import calendar_sheet as S
 from report.calendar_caption import X_LIMIT, x_length
-from report.calendar_data import CalendarDay, ConfRow, EarnRow, EconRow
+from report.calendar_data import CalendarDay, EarnRow, EconRow, build_conference_rows
 
 QUIET_DAY = "2026-12-08"      # no agency-schedule release that day
 
@@ -60,8 +59,24 @@ def test_a_release_nobody_classified_shows_only_when_the_feed_rates_it_high():
     assert not E.edit(_day(econ=[("10:00", "Brand New Index", "medium")])).events
 
 
-def test_a_scheduled_major_release_shows_when_the_feed_left_it_out():
-    assert [x.title for x in E.edit(_day("2026-12-10")).events] == ["CPI & Core CPI"]
+def test_the_agency_schedule_stands_in_only_where_the_live_feed_did_not_cover_the_day():
+    for kw in ({"econ_available": False}, {"econ_partial_reason": "next_week"}, {"econ_partial_reason": "feed_down"}):
+        assert [x.title for x in E.edit(_day("2026-12-10", **kw)).events] == ["CPI & Core CPI"]
+    e = E.edit(_day("2026-12-10", econ=[("8:30", "Unemployment Claims", "medium")]))
+    assert [x.title for x in e.events] == ["Jobless Claims"] and _why(e, "CPI & Core CPI") == E.NOT_IN_FEED
+    assert not E.edit(_day("2026-12-10")).quiet       # the two disagree: no claim that nothing is due
+
+
+def test_every_release_name_of_the_fallback_schedule_has_a_class():
+    from report import fred_data as F
+    names = list(F._RELEASE_EVENT_MAP.values()) + [n for n, _ in F._MEDIUM_RELEASES.values()]
+    shown = lambda n, d: bool(E.edit(_day(d, econ=[("8:30", n, "medium")], econ_partial_reason="feed_down")).events)
+    routine = {n for n in names if not shown(n, "2026-10-16")}
+    assert routine == {"Housing Starts and Building Permits", "Trade Balance", "Industrial Production",
+                       "New Home Sales", "Existing Home Sales", "Construction Spending"}
+    # one FRED name covers every estimate: the later ones are routine
+    assert not shown("GDP (Gross Domestic Product)", "2026-12-22")
+    assert not shown("University of Michigan Consumer Sentiment", "2026-10-23")
 
 
 def test_each_earnings_reason_and_no_minimum():
@@ -110,12 +125,16 @@ def test_a_day_of_unconfirmed_sessions_is_capped_and_still_has_a_caption():
 
 
 def test_a_conference_needs_a_catalyst():
-    c = [ConfRow("Growth Summit", None, ["NVDA", "INTC"])]
-    assert not E.edit(_day(conf=c)).events
-    e = E.edit(_day(conf=c), anchors={"Growth Summit": "NVDA CEO keynote"})
-    assert (e.events[0].title, e.events[0].detail) == ("Growth Summit keynote", "NVDA")
-    e = E.edit(_day(conf=[ConfRow("Communacopia", None, ["NVDA", "MU"])]), anchors={"Communacopia": "MU keynote"})
-    assert e.events[0].detail == "MU"
+    def rows(*sessions):
+        return build_conference_rows([{"conference": "Growth Summit", "tickers": t, "anchor": a, "time_local": h,
+                                       "tz": "ET"} for t, a, h in sessions], QUIET_DAY)
+    plain = (["INTC"], "INTC fireside chat", "09:00")
+    assert not E.edit(_day(conf=rows(plain))).events
+    # the row is the keynote's: its company and its start, not the first session's
+    (r,) = rows(plain, (["NVDA", "MU"], "NVDA CEO keynotes", "13:00"))
+    assert r.catalyst == "keynote" and r.catalyst_tickers == ["NVDA"] and set(r.tickers) == {"INTC", "NVDA", "MU"}
+    v = E.edit(_day(conf=[r])).events[0]
+    assert (v.title, v.detail, v.time_et) == ("Growth Summit keynote", "NVDA", r.catalyst_time_et)
 
 
 def test_quiet_is_claimed_only_when_the_sources_answered():

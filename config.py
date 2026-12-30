@@ -487,6 +487,9 @@ class Settings(BaseSettings):
     # the calendar from posting anywhere. Set it to route the sheet to a
     # dedicated channel instead of the pulse channels.
     calendar_channel_ids: str = ""
+    # True returns the long sheet that ran until the shorter one replaced it
+    # (report/calendar_post.py): 15 names a session and every release.
+    calendar_full_sheet: bool = False
     # 7:30 AM ET in-place refresh of the posted sheet. Off by owner call
     # 2026-09-02 ("we don't need the confirmation recheck"); the job and
     # its tests stay so it can be turned back on with one variable.

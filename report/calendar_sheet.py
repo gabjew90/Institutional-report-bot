@@ -4,8 +4,7 @@ Discord and X show the 1080 px image at about 390 px on a phone, so a size
 here is about 2.8 times what the reader sees: 40 px reads as 14 px. Nothing
 a reader needs is under 30 px.
 
-Proposed 2026-12-30, NOT WIRED (see calendar_editorial). The palette, the
-fonts and the logo mark are calendar_render's.
+The palette, the fonts and the logo mark are calendar_render's.
 """
 from __future__ import annotations
 

@@ -238,12 +238,11 @@ def calendar_is_empty(day) -> bool:
                 or getattr(day, "econ", None))
 
 
-def post_calendar(date_iso: str, day, png: bytes) -> str | None:
-    """Post the sheet to X, except an empty one (owner, 2026-10-10: the
-    sheet for Columbus Day went out as "Monday's market calendar · 10/12"
-    with nothing under it). Discord still gets the empty sheet."""
-    if calendar_is_empty(day):
+def post_calendar(date_iso: str, caption: str | None, png: bytes) -> str | None:
+    """Post the sheet to X. No caption means the sheet has nothing under its
+    heading (owner, 2026-10-10: the one for Columbus Day went out that way).
+    Discord still gets it."""
+    if not caption:
         log.info(f"X calendar {date_iso}: empty sheet, not posted")
         return None
-    from report.calendar_caption import calendar_caption
-    return post_image(calendar_caption(day), png, key="calendar", date_iso=date_iso)
+    return post_image(caption, png, key="calendar", date_iso=date_iso)

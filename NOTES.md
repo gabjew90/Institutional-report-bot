@@ -5399,21 +5399,42 @@ The owner asked for cost anomaly detection in the health check: "unexpected spen
 - **Provisional:** the $5 a month for test runs is the audit's figure, for the owner to change.
 - **Known limit:** the ledger prices cached input as full input, so it runs a little high and a small unrecorded amount can hide behind it.
 
-## 2026-12-30: a shorter omni-calendar, built and replayed, not wired
+## 2026-12-30: a shorter omni-calendar, built, replayed and wired in
 
 Owner's second calendar review of the day: cut clutter, rebuild the 60 stored
 sheets offline, keep production unchanged until he has seen them.
 `report/calendar_editorial.py` picks the rows and records a reason for each
 one it leaves out. `report/calendar_sheet.py` draws the phone sheet and writes
-the X caption from the same selection. Nothing in production imports either.
+the X caption from the same selection.
 
 - Replay of 10-05 to 12-30: 1,027 rows became 164. All 44 always-show economic
   rows are kept, low-impact rows go from 160 to 7, 15 days read as quiet.
-- The live sheet's 15-largest cut had left off names the room was discussing.
-  Wiring this in means passing `edit` the
-  full reconciled pool and pricing the names after it has chosen them.
+- The old sheet's 15-largest cut had left off names the room was discussing.
 - Room interest uses only messages from the 14 days before the post. Chat after
   the post was used to check the result: of 55 reporting companies three or
   more members then discussed, the new sheets carry 47 and the old carried 42.
 - The $200B line, the three-member rule and the 14 days were set on these same
   60 days. Treasury refunding and foreign central banks are in no feed.
+
+**Wired in the same day, after he had seen the 60 sheets ("Build it as
+proposed").** `report/calendar_post.py :: build` is the one path to a calendar
+post. It takes every reconciled company (`build_calendar_day(full=True)`),
+counts the members and banks that named each one from the database, lets `edit`
+choose, and only then asks Yahoo for implied moves, so a night fetches fewer
+option chains than before. No model call. A signal that fails costs that
+reason and never the sheet. Replayed over the same 60 days the wired path gives
+162 rows: the approved 164 less two mid-size companies whose third "member" had
+only replied to a message naming them. One of the two was then discussed, so the
+later-discussed count is 46 of 55, not 47.
+
+- `calendar_posts.lineup_json` keeps the shown names under `bmo` and `amc`,
+  every release under `econ`, and a new `edition` block with each reason and
+  each row left out. /ask reads the feeds itself and is unchanged.
+- A quiet day now goes to X, because it has something to say (the next major
+  releases). A sheet with nothing under its heading still does not.
+- Found by the code review: one bank under several names counted as several,
+  FRED's names (used when ForexFactory is down) did not match the release table,
+  and a release the agency had moved would have been announced on its old date
+  from the table in `world_context.py`. The live feed now wins that conflict,
+  the release is left out and the log carries a warning.
+- `CALENDAR_FULL_SHEET=true` on the worker returns the long sheet.

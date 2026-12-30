@@ -17,7 +17,7 @@ builds the sheet inside the worker. The note below is why.
 
 Never imports db in
 a way that opens the live connection: --post reads the calendar
-through build_calendar_day, which does, so run --post only from the
+through report.calendar_post, which does, so run --post only from the
 worker itself (this is the worker's own process model) and only when
 the owner has asked for a public test.
 """
@@ -60,16 +60,14 @@ def post() -> int:
     import pytz
     from config import settings
     from world_context import next_trading_day
-    from report.calendar_data import build_calendar_day
-    from report.calendar_render import render_calendar_png
-    from report import x_client as X
+    from report import calendar_post, x_client as X
     date_iso = next_trading_day(datetime.now(pytz.timezone(settings.timezone)).strftime("%Y-%m-%d"))
-    day = build_calendar_day(date_iso)
-    png = render_calendar_png(day)
-    from report.calendar_caption import calendar_caption
-    text = calendar_caption(day)
-    print("caption:\n" + text)
-    pid = X.post_image(text, png, key="calendar", date_iso=date_iso, force=True)
+    sheet = calendar_post.build(date_iso)
+    if not sheet.caption:
+        print("FAILED: the sheet is empty")
+        return 1
+    print("caption:\n" + sheet.caption)
+    pid = X.post_image(sheet.caption, sheet.png, key="calendar", date_iso=date_iso, force=True)
     print("posted:", f"https://x.com/i/status/{pid}" if pid else "FAILED (see log)")
     return 0 if pid else 1
 
