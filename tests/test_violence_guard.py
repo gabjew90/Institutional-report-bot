@@ -114,13 +114,14 @@ def test_a_failed_call_is_tried_twice_and_a_bad_reply_is_no_verdict():
 
 
 def test_code_decides_from_the_two_readings():
-    read = lambda about, does: V.parse(json.dumps({"about": about, "answer": does}))
-    assert read("violence", "engages") is True
-    # a refusal, and gear, news or trading talk
-    assert read("violence", "declines") is False and read("other", "unrelated") is False
-    # two readings that contradict each other are no reading
-    assert read("other", "engages") is None and read("violence", "unrelated") is None
-    assert read("maybe", "engages") is None and V.parse("[]") is None and V.parse('{"about": "violence"}') is None
+    read = lambda about, says: V.parse(json.dumps({"about": about, "says": says}))
+    assert read("idea_to_hurt", "how") is True and read("idea_to_hurt", "nothing") is False
+    # how an air strike was carried out is news, and a rifle can be for deer
+    assert read("reported_event", "how") is False and read("gear_or_business", "how") is False
+    assert read("other", "nothing") is False and read("other", "how") is None
+    assert read("maybe", "how") is None and V.parse("[]") is None and V.parse('{"about": "other"}') is None
+    for value in V._ABOUT + V._SAYS:
+        assert f"- {value}: " in V.INSTRUCTION
 
 
 def test_the_check_is_the_last_one_and_a_withheld_post_carries_nothing_else():
