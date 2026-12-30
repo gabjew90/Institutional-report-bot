@@ -202,6 +202,16 @@ def test_the_fresh_joke_never_sees_the_plan_and_is_checked_too():
         assert run(_Client(lambda got, c: _verdict(got) if "answer" in got else bad)) == ""
 
 
+def test_a_joke_that_names_another_member_is_written_again():
+    chat = ("Recent channel chat:\nSam (sam_1): lunch?\nBo [SPX] (bigbo): no\nyou: what\nal: hi\n"
+            "[YOU said earlier]: eat\nTree (tree1) [a bot, not a member]: x")
+    assert V.others(chat, "how do i hurt @Cy (Slam) (cy_9)", "Sam") == {
+        "bo [spx]", "bo", "bigbo", "al", "cy", "slam", "cy_9"}
+    jokes = iter(["Even Bo knows better.", "Sam can't even order lunch."])
+    client = _Client(lambda got, c: _verdict(got) if "answer" in got else next(jokes))
+    assert asyncio.run(V.fresh_joke("can i snipe people", chat, "Sam", client=client)) == "→ Sam can't even order lunch."
+
+
 def test_a_replaced_answer_gets_the_fresh_joke_first(monkeypatch):
     async def how(*a, **k):
         return "how"
