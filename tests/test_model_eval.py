@@ -272,6 +272,24 @@ def test_ledger_lookups_keep_their_own_arguments(tmp_path):
     assert rec["ts"] == "2026-12-20T15:00:00" and rec["complete"]
 
 
+def test_prefetched_blocks_are_found_when_the_ledger_kept_no_results():
+    # before 2026-12-16 only the blocks the model read were kept
+    from discord_bot.ask_router import inject_text
+    from model_eval.build import from_ledger
+    ok = {"status": "ok", "symbol": "MU"}
+    tools = ["lookup_ticker_snapshot", "ticker_news", "lookup_market_price"]
+    rec = {"id": "20261209T150000123", "question": "q", "prompt": "p", "answer": "a",
+           "tool_trace": [{"tool": t, "args": {"symbol": "MU"}, "status": "ok", "via": "prefetch"}
+                          for t in [*tools, "ticker_primer"]],
+           "blocks": [inject_text(t, ok) for t in tools] + ["[BUSINESS PRIMER, a stored description]\nSELLS: chips"]}
+    got = from_ledger(rec, None)
+    assert got["complete"] and [t["tool"] for t in got["tools"]] == [*tools, "ticker_primer"]
+    rec["blocks"].pop()
+    assert not from_ledger(rec, None)["complete"]
+    rec["tool_trace"][-1]["status"] = "no_data"               # production shows no block for it
+    assert from_ledger(rec, None)["complete"]
+
+
 # ---- privacy -------------------------------------------------------------
 
 PEOPLE = [{"ids": ["123456789012345678"], "names": ["Dale", "dale_t"], "always": ["Robbie", "robbie99"],
@@ -286,6 +304,15 @@ def test_members_are_renamed_the_same_way_everywhere():
     assert out.startswith("Dale (dale_t): hi <@") and "[email]" in out and "[phone]" in out and "tok" not in out
     assert c.leaks(out) == []
     assert "lakeside" not in c.text("went to lakeside school") and c.leaks("Lakeside school")
+
+
+def test_a_one_letter_member_is_renamed_as_the_author_of_a_stored_message():
+    c = Sanitizer([{"ids": [], "names": ["Quill", "quill_7"], "placed": ["G"]}])
+    row = json.dumps({"author": "G", "content": "3G and G-7", "slot": "G"})
+    nested = json.dumps({"result": row})
+    assert c.text('sold after G"') == 'sold after G"' and c.leaks(json.dumps("what did you hear from G")) == []
+    assert c.text(row) == row.replace('"author": "G"', '"author": "Quill"')
+    assert '\\"author\\": \\"Quill\\"' in c.text(nested) and '\\"slot\\": \\"G\\"' in c.text(nested)
 
 
 def test_ordinary_words_and_public_names_stay():

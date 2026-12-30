@@ -71,7 +71,7 @@ def main(argv=None) -> int:
         print(f"{len(turns)} questions, {len(cut)} with evidence cut short: {', '.join(cut) or 'none'}")
         for k in keys:
             print(f"{k}: {CONFIGS[k].key_env} {'set' if os.environ.get(CONFIGS[k].key_env) else 'missing'}")
-        print(f"spent ${budget.committed(budget.entries()):.4f} of ${budget.ceiling:.2f}")
+        print(f"{'spent' if a.live else 'rehearsal, invented spend'} ${budget.committed(budget.entries()):.4f} of ${budget.ceiling:.2f}")
     elif a.command == "estimate":
         total = [0.0, 0.0]
         for r in runner.estimate(turns, bundle, keys, a.mode):
@@ -88,7 +88,7 @@ def main(argv=None) -> int:
             mine = [r for r in rows if r["config"] == k]
             print(f"{k:18} {len(mine)} questions, {sum(r['status'] == 'ok' for r in mine)} ok, "
                   f"${sum(r['usd'] for r in mine):.4f}")
-        print(f"spent ${budget.committed(budget.entries()):.4f} of ${budget.ceiling:.2f}")
+        print(f"{'spent' if a.live else 'rehearsal, invented spend'} ${budget.committed(budget.entries()):.4f} of ${budget.ceiling:.2f}")
         return int(any(r["status"] in ("failed", "budget") for r in rows))
     elif a.command == "judge":
         rows = runner.load_results(runs / f"results-{a.mode}.jsonl")

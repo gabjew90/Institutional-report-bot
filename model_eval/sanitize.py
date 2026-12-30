@@ -51,8 +51,11 @@ class Sanitizer:
                     self.checks.append((a, pat))
             for a in p.get("placed") or []:
                 e = re.escape(a)
+                # the author field of a stored message, in JSON or in JSON kept as a string
+                field = rf'(?<=author": "){e}(?=")|(?<=author\\": \\"){e}(?=\\")'
                 pat = re.compile(rf"(?m)(?:(?<=\*\*)|(?<=@)|(?<=— )|(?<=\()|(?<=^)|(?<=from )|(?<=after )|"
-                                 rf"(?<=replying to )|(?<=with: )|(?<=\[)){e}(?=\*\*|:| \(|\)|'s message| — |:? \")")
+                                 rf"(?<=replying to )|(?<=with: )|(?<=\[)){e}(?=\*\*|:| \(|\)|'s message| — |:? \")"
+                                 rf"|{field}")
                 self.rules.append((pat, show))
                 self.checks.append((a, pat))
         # longest alias first, so "Wizard of X" goes before "Wizard"

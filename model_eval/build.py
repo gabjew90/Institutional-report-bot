@@ -124,6 +124,10 @@ def _text(x) -> str:
     return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
 
 
+# blocks production leaves out unless the lookup was ok, so the title has to be named
+_TITLES = {"ticker_primer": "[BUSINESS PRIMER"}
+
+
 def _prefetched(r: dict, trace: list[dict], blocks: list[str]) -> tuple[list[dict], bool]:
     """The lookups code made before the model ran. They are in the blocks the
     model read, so they are marked as already shown. (records, whether each one
@@ -137,7 +141,11 @@ def _prefetched(r: dict, trace: list[dict], blocks: list[str]) -> tuple[list[dic
     for t in trace:
         if t.get("via") != "prefetch" or t.get("status") == "timeout":
             continue
-        lead = inject_text(t["tool"], {}).split(",")[0][:40]
+        if t["tool"] in _TITLES and t.get("status") != "ok":
+            continue                                         # nothing was shown to the model
+        # the block's title: what follows it differs between a payload that
+        # came back empty and one that did not
+        lead = re.split(r"[:,(]", inject_text(t["tool"], {}) or _TITLES.get(t["tool"], ""))[0].strip()
         at = next((i for i, b in enumerate(left) if lead and lead in b[:200]), None)
         if at is None:
             found_all = False
