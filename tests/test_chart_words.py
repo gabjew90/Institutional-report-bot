@@ -114,7 +114,8 @@ def test_sentences(text, n):
 @pytest.mark.parametrize("q,yes", [
     ("now just since october, weekly", True), ("weekly, since october", True), ("since october by week please", True),
     ("don't do the chart by month, do it by week", True), ("I don't want this chart weekly, make it monthly", True),
-    ("don't show the chart by day, show it by week", True), ("don't chart it", False),
+    ("don't show the chart by day, show it by week", True), ("don't make this chart by day do it by week", True),
+    ("don't do the chart like that do it monthly", True), ("don't chart it", False),
     ("since october my weekly calls are dead", False), ("weekly calls since october", False)])
 def test_two_changes_in_one_reply(q, yes):
     assert chart_request.changes(q) is yes
@@ -421,3 +422,79 @@ def test_what_a_member_wrote_above_counts_and_the_bots_post_does_not():
     q = '[MESSAGE BEING REPLIED TO — from {} — user_id 1]\n"Volatility drives chat."\n\n[abe\'s message to you]\nchart it'
     assert "Volatility" not in cw.replied_to(q.format("omniwiz")) and "chart it" in cw.replied_to(q.format("omniwiz"))
     assert "Volatility" in cw.replied_to(q.format("bob"))
+
+
+# -------------------------------------------------- the fourth code review
+
+NOTES = "SELECT strftime('%Y-%m', uploaded_at) m, {} n FROM pdf_files WHERE uploaded_at >= :start GROUP BY m"
+
+
+@pytest.mark.parametrize("number,unit", [("COUNT(*)", None), ("SUM(cost)", "$")])
+def test_an_open_month_is_no_low_whatever_is_counted(monkeypatch, number, unit):
+    async def rows(q, start, end):
+        return ["2026-09", "2026-10", "2026-11", "2026-12"], [("n", [500, 510, 520, 40])]
+    monkeypatch.setattr(ct, "_query", rows)
+    turn = ct.Turn(wanted=True)
+    asyncio.run(ct.execute({"kind": "bar", "start": "2026-09-01", "data": [
+        {"name": "Notes", "sql": NOTES.format(number), **({"unit": unit} if unit else {})}]}, turn, date(2026, 12, 5)))
+    assert turn.figures["series"][0]["lowest"][1] == 500 and "higher than" in turn.said[0]
+
+
+def test_a_top_three_has_no_zeros(monkeypatch):
+    sql = "SELECT date(posted_at) d, COUNT(*) n FROM chat_messages WHERE posted_at >= :start GROUP BY d ORDER BY n DESC LIMIT {}"
+    days = ["2026-12-01", "2026-12-03", "2026-12-09"]
+    figs, _ = counted(monkeypatch, days, [900, 800, 700], sql=sql.format(3), start="2026-11-01")
+    assert [p[1] for p in figs["series"][0]["points"]] == [900, 800, 700]
+    figs, _ = counted(monkeypatch, days, [900, 800, 700], sql=sql.format(500), start="2026-11-01")
+    assert 0 in [p[1] for p in figs["series"][0]["points"]]          # a limit it did not reach cuts nothing
+
+
+def test_a_count_beside_an_older_series(monkeypatch):
+    m = ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]
+    figs, turn = counted(monkeypatch, m[2:], [12, 100, 110, 120, 130], start="2026-08-28", more=[1, 2, 3, 4, 5, 6, 7], labels=m)
+    assert figs["first_period"].startswith("Aug is short") and turn.chart.series[0].values[:2] == [None, None]
+    assert figs["series"][0]["lowest"] == ["Sep", 100]
+
+
+def test_the_window_of_a_query():
+    case = ("SELECT CASE WHEN posted_at >= '2026-06-01' THEN 'after' ELSE 'before' END w, COUNT(*) n FROM chat_messages "
+            "WHERE posted_at >= :start GROUP BY w")
+    assert ct._select_list(case)[0].startswith("CASE") and len(ct._select_list(case)) == 2
+    inner = ("SELECT d, COUNT(*) FROM (SELECT date(posted_at) d, ROW_NUMBER() OVER (PARTITION BY author_id) r FROM "
+             "chat_messages) WHERE r=1 GROUP BY d")
+    assert ct._counts(inner)
+    assert not ct._counts("SELECT d, SUM(n) OVER w FROM (SELECT date(posted_at) d, COUNT(*) n FROM t GROUP BY d) WINDOW w AS (ORDER BY d)")
+    assert not ct._counts("WITH x AS (SELECT date(posted_at) d, COUNT(*) n FROM t GROUP BY d) SELECT d, SUM(n) OVER (ORDER BY d) FROM x")
+
+
+def test_candles_are_prices_even_when_a_change_was_shown(monkeypatch):
+    from report import market_data
+    monkeypatch.setattr(market_data, "fetch_price_history", lambda s, a, b, i, adj: [
+        {"date": f"2026-{m:02d}-01", "open": 100, "high": 130, "low": 90, "close": 101 + m, "volume": 5} for m in range(1, 13)])
+    turn = ct.Turn(wanted=True)
+    asyncio.run(ct.execute({"kind": "candles", "start": "2026-01-01", "by": "month",
+                            "data": [{"symbol": "NVDA", "show": "change"}]}, turn, TODAY))
+    assert "$130" in turn.plain and "%" not in ct.caption(turn)
+
+
+def test_what_the_reader_is_given_of_an_earlier_chart():
+    from google.genai import types
+    note = ct.earlier_note({"spec": {"title": "Chat follows volatility"}, "figures": {"n": 155}})
+    text = cw.facts([types.Content(role="user", parts=[types.Part(text=note), types.Part(text="[FED FACTS] hiked")])])
+    assert "volatility" not in text and "hiked" in text
+    turn = drawn()
+    for invented in (False, True):
+        turn.prior = {"spec": {"title": "Chat follows volatility", "invented": invented}, "figures": {"n": 155}}
+        reader = Reader([OK])
+        asyncio.run(cw.check("→ Up from 155.", turn, client=reader))
+        assert ("155" in reader.asked[0]["other_facts"]) is not invented
+        assert "volatility" not in reader.asked[0]["other_facts"]
+
+
+def test_a_claim_from_a_picture_is_kept_and_a_contradiction_is_not():
+    turn = drawn()
+    text = "→ It fell the day after the guidance cut. It halved. Lovely."
+    answer, _ = asyncio.run(cw.check(text, turn, client=Reader([MISSING, WRONG, JOKE]), unseen=True))
+    assert answer == "→ It fell the day after the guidance cut. Lovely."
+    long = "a" * 20000 + "newest"
+    assert cw._clip(long).endswith("newest") and len(cw._clip(long)) < 8100

@@ -56,7 +56,7 @@ _CLEAR_RE = re.compile(
 _NOT_RE = re.compile(
     r"\b(?<!why )(?:do\s?n'?o?t|do\s+not|never|stop|quit)\s+(?:need|want|give|gimme|send|sending|make|making|show|draw|"
     r"drawing|do|post|posting|drop|get|with|bother\s+with)\s+(?:(?:me|us|any|more|an?|the|another|your|that|this|these|"
-    r"those|damn|stupid|\w+ing)\s+){0,4}" + _NOUN + r"\b"
+    r"those|damn|stupid|\w+ing)\s+){0,4}" + _NOUN + r"\b(?!\s+(?:so|too|like|look)\b)"
     r"|\b(?:do\s?n'?o?t|do\s+not|stop)\s+(?:chart|graph|plot)(?:ing)?\b"
     r"|\bno\s+(?:more\s+|need\s+(?:for|to)\s+)?(?:an?\s+|the\s+)?(?:chart|graph|plot)s?\b"
     r"|\bwithout\s+(?:an?\s+|the\s+|any\s+)?" + _NOUN + r"\b", re.I)
@@ -156,7 +156,7 @@ def changes(own: str) -> bool:
         return False
     kept = _NOT_RE.sub(" ", text)
     if kept != text:                             # "don't do the chart by month, do it by week"
-        rest = re.split(r"[,.;!?]\s*|\bbut\b", kept, maxsplit=1)[-1].strip()
+        rest = re.split(r"[,.;!?]\s*|\bbut\b|\b(?=(?:do|make|show|give|put)\s+(?:it|that|this|me)\b)", kept, maxsplit=1)[-1].strip()
         return bool(rest) and changes(rest)
     if wanted(text) or _PIECE_RE.search(text):
         return True

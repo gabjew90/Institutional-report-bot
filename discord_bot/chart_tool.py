@@ -153,10 +153,11 @@ def short_bars(keys: list, by: str, start: str, end: str, today: date, from_star
         return {}
     out: dict = {}
     days = lambda k: (_first_day(next_period(k, by)) - _first_day(k)).days
-    if start and from_start:
-        missed = (date.fromisoformat(start) - _first_day(keys[0])).days
-        if missed > days(keys[0]) * 0.1:
-            out[keys[0]] = f"is short: it is counted only from {start}"
+    first = period(start, by) if start and from_start else None
+    if first in keys:
+        missed = (date.fromisoformat(start) - _first_day(first)).days
+        if missed > days(first) * 0.1:
+            out[first] = f"is short: it is counted only from {start}"
     last = date.fromisoformat(end) if end else today
     had = (last - _first_day(keys[-1])).days + (1 if end else 0)     # today itself is not over
     if had < days(keys[-1]) * 0.9:
@@ -285,7 +286,7 @@ async def _query(sql: str, start: str, end: str) -> tuple[list, list]:
     label and whose other columns are numbers."""
     from discord_bot.ask_tools import _execute_query_data
     low = sql
-    if start and _TYPED_BOUND_RE.search(low):
+    if _TYPED_BOUND_RE.search(re.sub(r"\bcase\b.*?\bend\b", "", low, flags=re.I | re.S)):
         raise ChartError("the query has its own dates typed in: set `start` and `end` to the dates you want and write "
                          ":start and :end in the query")
     for word, val in (("start", start), ("end", end)):
@@ -389,17 +390,30 @@ def _check_typed(name: str, labels, values, invented: bool, evidence: str, sourc
 _RANK = {"day": 0, "week": 1, "month": 2, "year": 3}
 
 
+def _select_list(sql: str) -> list[str]:
+    """What the outer query selects, one item a column. Inner queries and the
+    bodies of a WITH are in brackets and are passed over."""
+    depth, start, items = 0, None, []
+    for m in re.finditer(r"[(),]|\b(?:select|from)\b", sql, re.I):
+        t = m.group(0).lower()
+        depth += (t == "(") - (t == ")")
+        if depth or t in "()":
+            continue
+        if t == "select":
+            start = m.end()
+        elif start is not None:
+            items.append(sql[start:m.start()].strip())
+            start = m.end()
+            if t == "from":
+                break
+    return items
+
+
 def _label_expr(sql: str) -> str:
     """The query's own expression for its label, or the whole query when the
     label is an alias of an inner one."""
-    m = re.search(r"\bselect\b(.*?)\bfrom\b", sql, re.I | re.S)
-    first, depth = "", 0
-    for ch in (m.group(1) if m else ""):
-        depth += (ch == "(") - (ch == ")")
-        if ch == "," and not depth:
-            break
-        first += ch
-    return sql if m and "(" not in first else first
+    first = (_select_list(sql) or [""])[0]
+    return sql if first and "(" not in first else first
 
 
 def _own_bucket(labels: list, sql: str = "") -> str:
@@ -423,16 +437,17 @@ def _own_bucket(labels: list, sql: str = "") -> str:
 
 
 def _by_posting(sql: str) -> bool:
-    """The label is the day a message or a trade was posted, not an expiry."""
+    """The label is the day something was posted or filed (posted_at,
+    uploaded_at), not an expiry."""
     first = _label_expr(sql)
-    return "posted_at" in first.lower() and not (first == sql and re.search(r"\bselect\s+(?:\w+\.)?expiry\b", sql, re.I))
+    return bool(re.search(r"\w_at\b", first, re.I)) and not (first == sql and re.search(r"\bselect\s+(?:\w+\.)?expiry\b", sql, re.I))
 
 
 def _counts(sql: str) -> bool:
     """The query's number is a plain count or sum: a missing month is a zero,
     and two rows of one month add up. A rate or an average is neither."""
     code = re.sub(r"'[^']*'", "''", sql)
-    if re.search(r"\)\s*over\s*\(", code, re.I):
+    if any(re.search(r"\bover\s*(?:\(|\w)", x, re.I) for x in _select_list(code)[1:]):
         return False                             # a running total has no zeros
     return bool(re.search(r"\b(?:count|sum|total)\s*\(", code, re.I)) and not re.search(r"/|\bavg\s*\(", code, re.I)
 
@@ -460,7 +475,10 @@ async def _rows(spec: dict, data: list, start: str, end: str, evidence: str, tod
                 out.append({"at": i, "name": name if name and len(cols) == 1 else str(col).replace("_", " "),
                             "unit": _unit(d), "scale": "count" if counts and not _unit(d) else f"sql{i}", "labels": labels, "values": vals,
                             "counts": counts, "adds": counts and _adds(sql), "own": own,
-                            "from_start": ":start" in sql, "to_end": ":end" in sql, "posted": _by_posting(sql)})
+                            "from_start": ":start" in sql, "to_end": ":end" in sql, "posted": _by_posting(sql),
+                            # a list cut to its top N says nothing about the periods it leaves out
+                            "zeros": counts and not re.search(r"\bhaving\b", sql, re.I)
+                            and not re.search(rf"\blimit\s+{len(labels)}\b", sql, re.I)})
             low = sql.lower()
             sources.append("Room trade log" if "trade" in low else "Bank research notes" if "pdf_" in low
                            else "Room chat log")
@@ -565,7 +583,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
             got.pop(k)                           # the query has dates of its own, and the chart another window
         if not got:
             raise NoData("the query returned no rows for that window")
-        if r["counts"] and r["from_start"]:
+        if r["zeros"] and r["from_start"]:
             got.setdefault(period(end, by) if end else now, 0)     # gone quiet is a zero, not an earlier end
     keys0 = sorted({k for _, _, got in found for k in got}) if by else []
     candles: dict = {}
@@ -584,7 +602,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
         many = sum(g["symbol"] not in level for g in prices) > 1
         for (i, d), g in zip(symbols, prices):
             usual = "change" if many and kind != "scatter" and g["symbol"] not in level else "level"
-            change = str(d.get("show") or usual).lower().startswith("change")
+            change = kind != "candles" and str(d.get("show") or usual).lower().startswith("change")
             closes = {k: b["close"] for k, b in g["bars"].items()}
             if len(closes) < 2 and not keys0:
                 raise NoData(f"the feed has a single price for {_display(g['symbol']) or g['symbol']} in that window, not a history. Say so")
@@ -598,7 +616,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
             got = {k: round((v / base - 1) * 100, 2) for k, v in closes.items()} if change else closes
             if keys0:                                 # only the periods the rows cover
                 # (a count's empty month is a zero, so there the stretch decides)
-                whole = any(r["counts"] for r in rows)
+                whole = any(r.get("zeros") for r in rows)
                 got = {k: v for k, v in got.items() if (keys0[0] <= k <= keys0[-1] if whole else k in keys0)}
                 if not got:
                     raise NoData(f"{g['symbol']} has no bar in the periods of the other series")
@@ -612,7 +630,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
     found.sort(key=lambda t: t[0])                    # the order the model gave
     if by:
         keys = sorted({k for _, _, got in found for k in got})
-        if any(r["counts"] for r in rows) and not (by == "day" and symbols):
+        if any(r.get("zeros") for r in rows) and not (by == "day" and symbols):
             k, full = keys[0], []
             while k <= keys[-1] and len(full) <= _MAX_POINTS:
                 full.append(k)
@@ -624,7 +642,9 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
         raise ChartError(f"that is over {_MAX_POINTS} points: group the query by {'month' if by == 'week' else 'week'}"
                          if by else f"that is over {_MAX_POINTS} rows: add a LIMIT")
     years = by != "year" and bool(by) and len({k[:4] for k in keys}) > 1
-    series = [cr.Series(r["name"], [got.get(k, 0 if r["counts"] else None) for k in keys], r["unit"], r["scale"],
+    # no messages is a zero, before the first day counted there is nothing
+    empty = lambda r, k: 0 if r.get("zeros") and not (by and start and r["from_start"] and k < (period(start, by) or "")) else None
+    series = [cr.Series(r["name"], [got.get(k, empty(r, k)) for k in keys], r["unit"], r["scale"],
                         joined=bool(r.get("price"))) for _, r, got in found]
     scales = {(s.unit, s.scale) for s in series}
     if len(scales) > 1 and len(series) > _MAX_PANELS:
@@ -648,6 +668,7 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
     return {"labels": labels, "keys": keys, "by": by, "series": series,
             "candles": [candles[k] for k in keys if k in candles] if kind == "candles" else [],
             "sources": list(dict.fromkeys(sources)), "partial": partial, "rough": rough,
+            "counted": [bool(r["counts"]) for _, r, _ in found],
             "short": short if by else {}, "open": bool(not end and by and keys and keys[-1] >= period((today - timedelta(days=4 if by == "day" else 0)).isoformat(), by))}
 
 
@@ -675,11 +696,11 @@ def figures(res: dict) -> dict:
     out: dict = {"by": res["by"] or "category", "series": []}
     labels = res["labels"]
     short = {res["keys"].index(k) for k in res.get("short") or {}}
-    for s in res["series"]:
+    for s, counted in zip(res["series"], res.get("counted") or [False] * len(res["series"])):
         pts = [(i, v) for i, v in enumerate(s.values) if v is not None]
         if not pts:
             continue
-        full = [p for p in pts if p[0] not in short] if s.scale == "count" else pts
+        full = [p for p in pts if p[0] not in short] if counted else pts
         full = full if len(full) > 1 else pts
         hi, lo = max(pts, key=lambda t: t[1]), min(full, key=lambda t: t[1])
         row = {"name": s.name, "unit": s.unit, "highest": [labels[hi[0]], hi[1]], "lowest": [labels[lo[0]], lo[1]],
@@ -719,7 +740,7 @@ def figures(res: dict) -> dict:
         out["intraday_high_low"] = [round(hi, 2), round(lo, 2)]
         out["wicks"] = [labels[next(i for i, b in enumerate(res["candles"]) if b[k] == v)] for k, v in (("high", hi), ("low", lo))]
     for k, why in (res.get("short") or {}).items():
-        out["first_period" if k == res["keys"][0] else "last_period"] = f"{labels[res['keys'].index(k)]} {why}"
+        out["last_period" if k == res["keys"][-1] else "first_period"] = f"{labels[res['keys'].index(k)]} {why}"
     if any(UNVERIFIED == src for src in res["sources"]):
         out["estimate"] = True
     if res["partial"]:

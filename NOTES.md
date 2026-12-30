@@ -5357,3 +5357,11 @@ The change is the `draw_chart` row in CLAUDE.md. Replayed: the request reader fi
 - **Ten yearly prices from the model's memory were credited to a surgeons' society** whose published fees are different figures. Unverified values are now called an estimate and credit nobody.
 
 Not fixed in code: one sentence said Bitcoin spent the whole second half in a deep drawdown, when it was 1.5% below its January level in late September.
+
+**Second live test, the same evening: 5 of 12 right, so not merged.** Every plotted price and count was right again. The misses:
+- **Four charts said something false in words.** The count of one word was titled as if it were all chat volume, and an unfinished month was called the low.
+- **"Now just since october, weekly" drew nothing.** A range and a bar size together were not read as an order.
+- **Ten made-up prices were stated as real.** The call marked them invented and credited a source.
+- **The joke chart lost two bar names** that did not fit under the bars.
+
+The owner picked one structured check on the words over more word patterns. `discord_bot/chart_words.py` asks the /ask model what each title, note and sentence claims and what it rests on, and code drops what the drawn figures or the turn's facts do not carry. A joke makes no claim and stays. About a tenth of a cent a chart. The other causes are fixed in code: a count's unfinished first or last bar is no low and is in no correlation, typed dates in a query are refused, and bars whose names do not fit are drawn sideways.

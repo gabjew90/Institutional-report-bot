@@ -105,9 +105,10 @@ def _members(chat: str) -> str:
     return "\n".join(out)
 
 
-def false_lines(text: str, n: int) -> set[int] | None:
+def false_lines(text: str, n: int, unseen: bool = False) -> set[int] | None:
     """The numbers of the lines to drop, or None when the reply cannot be
-    used: not JSON, or a line without a reading."""
+    used: not JSON, or a line without a reading. `unseen`: the model had a
+    picture this reader did not get, so what is missing here proves nothing."""
     try:
         rows = json.loads(text)
         got = {int(r["line"]): r for r in rows}
@@ -120,12 +121,18 @@ def false_lines(text: str, n: int) -> set[int] | None:
         r = got[i]
         if str(r.get("claim") or "").strip().lower().rstrip(".") in ("", "none") or r.get("rests_on") == "nothing":
             continue
-        if r.get("rests_on") == "missing" or r.get("rests_on") == "chart" and r.get("fits") == "no":
+        if r.get("rests_on") == "missing" and not unseen or r.get("rests_on") == "chart" and r.get("fits") == "no":
             out.add(i)
     return out
 
 
 _BOT_PARENT_RE = re.compile(r"\[MESSAGE BEING REPLIED TO — from omniwiz[^\]]*\]\s*\n.*?(?=\n\[[^\]\n]*message to you\]|\Z)", re.I | re.S)
+
+
+def _clip(x, n: int = 8000) -> str:
+    """A long result by its start and its end: price bars run oldest first."""
+    s = str(x)
+    return s if len(s) <= n else f"{s[:n // 4]} ... {s[-(n * 3 // 4):]}"
 
 
 def replied_to(question: str) -> str:
@@ -140,23 +147,24 @@ def facts(contents, user_content: str = "", grounded=(), extra=(), chat: str = "
     (linked pages, the message replied to, members' profiles) and what the
     members said in the chat."""
     from discord_bot.chart_tool import TOOL
-    out = [str(g)[:6000] for g in grounded]
+    out = [_clip(g) for g in grounded]
     for c in contents or []:
         own = getattr(c, "role", None) == "model"
         for p in getattr(c, "parts", None) or []:
             fr, ran, text = (getattr(p, k, None) for k in ("function_response", "code_execution_result", "text"))
             if fr is not None and getattr(fr, "name", "") != TOOL:
-                out.append(f"{fr.name}: {getattr(fr, 'response', '')}"[:6000])
+                out.append(f"{fr.name}: {_clip(getattr(fr, 'response', ''))}")
             elif ran is not None and getattr(ran, "output", None):
-                out.append(str(ran.output)[:3000])
-            elif text and not own and str(text) != (user_content or ""):
-                out.append(str(text)[:6000])
-    out += [str(x)[:4000] for x in extra if x]
-    return "\n".join(dict.fromkeys(out))[:24000] + ("\n[recent chat]\n" + _members(chat)[-2500:] if chat else "")
+                out.append(_clip(ran.output))
+            elif text and not own and str(text) != (user_content or "") and not re.match(
+                    r"\s*\[(?:EARLIER|LAST) CHART", str(text)):    # its title is the bot's own claim
+                out.append(_clip(text))
+    out += [_clip(x, 4000) for x in extra if x]
+    return "\n".join(dict.fromkeys(out))[:30000] + ("\n[recent chat]\n" + _members(chat)[-2500:] if chat else "")
 
 
 async def read(lines: list[tuple[str, str]], asked: str, chart: dict, worked_out: list, other: str = "",
-               client=None) -> set[int] | None:
+               client=None, unseen: bool = False) -> set[int] | None:
     """Which of `lines` (what it is, its text) the figures do not carry."""
     client = client or _get_client()
     if client is None or not lines:
@@ -176,7 +184,7 @@ async def read(lines: list[tuple[str, str]], asked: str, chart: dict, worked_out
                 model=settings.ask_gemini_model or settings.gemini_model,
                 contents=[types.Content(role="user", parts=[types.Part.from_text(text=payload)])],
                 config=config), TIMEOUT_S)
-            got = false_lines((getattr(resp, "text", None) or "").strip(), len(lines))
+            got = false_lines((getattr(resp, "text", None) or "").strip(), len(lines), unseen)
         except Exception as e:
             log.info(f"/ask chart words: no reading ({type(e).__name__})")
             got = None
@@ -185,7 +193,8 @@ async def read(lines: list[tuple[str, str]], asked: str, chart: dict, worked_out
     return None
 
 
-async def check(answer: str, turn, other: str = "", client=None, posted=()) -> tuple[str, list[str]]:
+async def check(answer: str, turn, other: str = "", client=None, posted=(),
+                unseen: bool = False) -> tuple[str, list[str]]:
     """(the words to post, labels). Redraws the chart when its title,
     subtitle or a note is dropped. `posted` are lines code wrote: they are
     not the model's claims and are not read."""
@@ -205,8 +214,11 @@ async def check(answer: str, turn, other: str = "", client=None, posted=()) -> t
     spots = [(a, b) for a, ln in enumerate(said) for b, s in enumerate(ln) if re.search(r"\w", s)
              and not ln[0].startswith("→ ⚠️") and re.sub(r"\W+", " ", " ".join(ln)).strip() not in own]
     lines += [("reply", said[a][b]) for a, b in spots]
+    before = turn.prior or {}
+    if before.get("figures") and not (before.get("spec") or {}).get("invented") and not before["figures"].get("estimate"):
+        other = f"the chart before this one showed: {_clip(json.dumps(before['figures'], default=str), 3000)}\n{other}"
     figs = {"drawn_as": c.kind, "period_of_one_point": turn.figures.get("by"), **turn.figures}
-    bad = await read(lines, turn.question, figs, turn.said, other, client)
+    bad = await read(lines, turn.question, figs, turn.said, other, client, unseen)
     if bad is None:
         return answer, ["chart-words:no-reading"] if lines else []
     if not bad:

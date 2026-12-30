@@ -231,7 +231,7 @@ def test_a_false_title_and_sentence_are_not_posted(room, monkeypatch):
     from discord_bot import chart_words as cw
     asked = []
 
-    async def read(lines, question, chart, worked_out, other="", client=None):
+    async def read(lines, question, chart, worked_out, other="", client=None, unseen=False):
         asked.append(lines)
         return {i for i, (_, text) in enumerate(lines) if "volatility" in text}
     monkeypatch.setattr(cw, "read", read)
