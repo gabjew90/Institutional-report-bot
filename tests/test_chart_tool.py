@@ -90,7 +90,8 @@ def test_a_projection_may_be_typed():
 def test_values_nobody_saw_are_refused_unless_they_are_a_joke_or_sourced():
     call = {"kind": "bar", "labels": ["Before", "After"], "data": [{"name": "IQ", "values": [104, 71]}]}
     out, turn = run(call, evidence=lambda: "nothing")
-    assert out["status"] == "error" and "104" in out["error"] and turn.failed == "data"
+    assert out["status"] == "error" and "2 of the 2" in out["error"] and turn.failed == "call"
+    assert "104" not in out["error"]         # or the same call would find its own values in the evidence
     out, turn = run({**call, "invented": True, "title": "Chat costs 33 points of IQ"}, evidence=lambda: "nothing")
     assert out["status"] == "ok" and "left_off" not in out
     assert turn.png and turn.spec["invented"]
@@ -161,7 +162,7 @@ def test_several_symbols_are_compared_by_change(prices):
 def test_a_title_quotes_only_the_charts_figures(prices):
     call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
     out, turn = run({**call, "title": "MU up 300%"})
-    assert "300%" in out["left_off"] and "title" in turn.spec and turn.png
+    assert "the title" in out["left_off"] and "300" not in out["left_off"] and "title" in turn.spec and turn.png
     for good in ("S&P 500 members since July 2026", "MU topped at $7,686 in August", "Down 1.3% in six months"):
         out, _ = run({**call, "title": good})
         assert "left_off" not in out, good
@@ -246,3 +247,233 @@ def test_a_month_still_running_is_marked(prices):
     res = asyncio.run(ct.resolve({"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"},
                                  "", TODAY))
     assert res["partial"] == "2026-12" and ct.footer(res, TODAY) == "Yahoo Finance. Through Dec 30, 2026"
+
+
+# ---------------------------------------------------------------- the review of 2026-12-30
+
+def _sql(fmt, extra=""):
+    return {"name": "moon", "sql": f"SELECT strftime('{fmt}', posted_at) AS p, COUNT(*) AS n FROM chat_messages "
+                                   f"WHERE content = 'moon' {extra} GROUP BY p"}
+
+
+def test_monthly_rows_are_never_shown_as_weeks(messages):
+    """A reply "do it weekly" over a query grouped by month had drawn July to
+    December as six weeks of February and March."""
+    _, first = run({"kind": "bar", "data": [_sql("%Y-%m")]})
+    out, _ = run({"by": "week"}, prior=ct.stored(first))
+    assert out["status"] == "error" and "grouped by week" in out["error"]
+    out, turn = run({"by": "week", "data": [_sql("%Y-%W")]}, prior=ct.stored(first))
+    assert out["status"] == "ok" and turn.figures["by"] == "week" and turn.figures["series"][0]["total"] == 10
+
+
+def test_week_labels_are_read_from_the_query():
+    assert ct._own_bucket(["2026-01", "2026-12"], "strftime('%Y-%W', posted_at)") == "week"
+    assert ct._own_bucket(["2026-01", "2026-12"], "strftime('%Y-%m', posted_at)") == "month"
+    assert ct._own_bucket(["2026-01-05", "2026-02-09"], "date(posted_at)") == "day"
+    assert ct._own_bucket(["Kyle", "BK"], "author_id") == ""
+
+
+def test_a_ranking_replaces_a_monthly_chart(messages):
+    _, first = run({"kind": "bar", "data": [MOON], "start": "2026-01-01", "by": "month"})
+    who = {"name": "moon", "sql": "SELECT content, COUNT(*) FROM chat_messages GROUP BY content"}
+    out, turn = run({"kind": "ranked", "data": [who]}, prior=ct.stored(first))
+    assert out["drawn"] == "ranked" and points(turn) == [("moon", 10.0), ("rug", 9.0)]
+    out, _ = run({"kind": "ranked", "data": [who], "by": "month"}, prior=ct.stored(first))
+    assert out["status"] == "ok"
+    out, _ = run({"kind": "bar", "by": "month", "invented": True, "labels": ["Jan", "Feb"],
+                  "data": [{"name": "Brain cells", "values": [9, 2]}]})
+    assert out["status"] == "ok"
+
+
+def test_a_rate_is_neither_filled_nor_summed(messages):
+    rate = {"name": "rate", "unit": "%", "sql": "SELECT strftime('%Y-%m', posted_at) AS m, 100.0*SUM(content='moon')/"
+                                                "COUNT(*) AS r FROM chat_messages WHERE posted_at >= :start GROUP BY m"}
+    _, turn = run({"kind": "line", "data": [rate], "start": "2026-01-01"})
+    assert len(points(turn)) == 4 and turn.figures["series"][0]["lowest"] == ["Dec", 10.0]
+    daily = {**rate, "sql": rate["sql"].replace("%Y-%m", "%Y-%m-%d")}
+    out, _ = run({"kind": "line", "data": [daily], "start": "2026-01-01", "by": "month"})
+    assert "several rows" in out["error"]
+    out, turn = run({"kind": "bar", "data": [_sql("%Y-%m-%d")], "by": "month"})     # a count adds up
+    assert turn.figures["series"][0]["total"] == 10 and turn.figures["by"] == "month"
+
+
+def test_the_bar_fits_the_window_and_nothing_is_cut():
+    assert ct._range_bars("2020-02-01", "2020-04-30", TODAY, "") == "day"
+    assert ct._range_bars("2020-02-01", "", TODAY, "day") == "week"
+    assert ct._range_bars("1950-01-01", "", TODAY, "week") == "year"
+
+
+def test_a_long_bar_chart_becomes_a_ranking_in_order():
+    n = 60
+    call = {"kind": "bar", "labels": [f"T{i}" for i in range(n)], "invented": True,
+            "data": [{"name": "x", "values": list(range(n))}]}
+    out, turn = run(call)
+    assert out["drawn"] == "ranked" and points(turn)[0] == ("T59", 59.0)
+
+
+def test_five_series_are_refused_aloud_and_four_drawn(prices):
+    five = [{"symbol": x} for x in ("MU", "NVDA", "AMD", "INTC", "AVGO")]
+    out, _ = run({"kind": "line", "data": five})
+    assert "at most 4" in out["error"]
+    out, turn = run({"kind": "line", "data": five[:4]})
+    assert len(turn.figures["series"]) == 4
+
+
+def test_a_coin_is_the_coin(prices):
+    out, turn = run({"kind": "line", "data": [{"symbol": "BTC"}]})
+    assert prices[-1][0] == "BTC-USD" and turn.figures["series"][0]["name"] == "Bitcoin"
+
+
+def test_a_companys_figures_may_be_typed_when_seen():
+    call = {"kind": "bar", "labels": ["2024", "2025", "2026"], "data": [{"name": "NVDA revenue", "values": [61, 130, 216]}]}
+    out, _ = run(call, evidence=lambda: "revenue 61 130 216")
+    assert out["status"] == "ok"
+    assert ct.is_market_history("NVDA close", ["2024", "2025"])
+
+
+def test_refused_values_do_not_become_their_own_source():
+    turn = ct.Turn(wanted=True)
+    said = []
+    turn.evidence = lambda: "\n".join(said)
+    call = {"kind": "bar", "labels": ["A", "B"], "data": [{"name": "Rate", "values": [41.7, 33.2]}]}
+    for _ in range(2):
+        out, _ = run(call, turn)
+        said.append(str(out))
+        assert out["status"] == "error"
+
+
+def test_an_invented_chart_is_no_source_for_the_next():
+    joke = {"kind": "bar", "labels": ["A", "B"], "invented": True, "data": [{"name": "Rate", "values": [41.7, 33.2]}]}
+    _, first = run(joke)
+    prior = ct.stored(first)
+    turn = ct.Turn(wanted=True, prior=prior, evidence=lambda: ct.earlier_note(prior))
+    out, _ = run({"data": [{"name": "Real rate", "values": [41.7, 33.2]}], "labels": ["A", "B"]}, turn)
+    assert out["status"] == "error"
+
+
+def test_the_end_can_be_moved_to_today():
+    base = {"data": [MOON], "start": "2026-01-01", "end": "2026-06-30"}
+    assert ct._iso(ct.merged({"end": "today"}, base)["end"]) == ""
+    assert "end" not in ct.merged({"start": "2026-08-01"}, base)
+
+
+def test_a_reply_under_a_stock_chart_knows_the_stock(prices):
+    _, turn = run({"kind": "line", "data": [{"symbol": "MU"}, {"symbol": "^GSPC"}]})
+    assert follow_up.record("Chart MU", {"chart": turn}, [])["tickers"] == ["MU"]
+
+
+@pytest.mark.parametrize("vals,unit", [([4.0, 4.05, 4.1, 4.15, 4.2], "%"), ([0.05, 0.055, 0.06, 0.065, 0.07], "$"),
+                                       ([1e-5, 1.1e-5, 1.2e-5], "$"), ([0, 25, 50], "%"), ([0, 5000, 10000], "")])
+def test_axis_labels_are_all_different(vals, unit):
+    text = cr._tick_text(vals, unit)
+    assert len(set(text)) == len(vals)
+
+
+def test_a_yield_keeps_its_basis_points():
+    assert cr.num(5.06, "%") == "5.06%" and cr.num(4.2, "%") == "4.2%" and cr.num(12.34, "%") == "12.3%"
+
+
+def test_one_price_is_not_a_chart(monkeypatch):
+    async def one(symbol, start, end, by):
+        return {"symbol": symbol, "bars": {"2026-12-30": {"open": 1, "high": 1, "low": 1, "close": 1}}, "base": None}
+    monkeypatch.setattr(ct, "_price", one)
+    out, turn = run({"kind": "line", "data": [{"symbol": "TON"}]})
+    assert "single price" in out["error"] and turn.failed == "data" and not turn.png
+
+
+def test_date_words_in_the_filter_do_not_name_the_bar(messages):
+    q = {"name": "m", "sql": "SELECT date(posted_at) AS d, COUNT(*) FROM chat_messages "
+                             "WHERE posted_at >= date('2026-10-01','start of month') GROUP BY d"}
+    assert ct._own_bucket(["2026-12-01", "2026-12-08"], q["sql"]) == "day"
+    assert ct._own_bucket(["2026-12-01"], "SELECT strftime('%Y-%m-01', posted_at), COUNT(*) FROM t") == "month"
+    assert ct._own_bucket(["2026-12-07"], "SELECT date(posted_at, 'weekday 0', '-6 days'), COUNT(*) FROM t") == "week"
+    _, turn = run({"kind": "bar", "data": [q], "start": "2026-01-01"})
+    assert turn.figures["by"] == "day"
+
+
+def test_months_can_be_ranked(messages):
+    _, turn = run({"kind": "ranked", "by": "month", "data": [{"name": "all", "sql":
+                   "SELECT strftime('%Y-%m', posted_at) m, COUNT(*) FROM chat_messages GROUP BY m"}]})
+    got = [v for _, v in points(turn)]
+    assert got == sorted(got, reverse=True)
+
+
+def test_a_weekly_rate_over_new_year_says_how_to_label_it():
+    row = {"name": "rate", "labels": ["2025-52", "2026-00"], "values": [1.0, 2.0], "counts": False, "own": "week"}
+    with pytest.raises(ct.ChartError, match="Monday"):
+        ct._bucketed(row, "week")
+    assert list(ct._bucketed({**row, "counts": True}, "week").values()) == [3.0]
+
+
+def test_one_month_by_month_shows_its_days():
+    assert ct._range_bars("2026-12-01", "", TODAY.replace(month=12, day=30), "month") == "day"
+    assert ct._range_bars("2026-10-01", "", TODAY.replace(month=12, day=30), "month") == "month"
+
+
+@pytest.mark.parametrize("name,yes", [("S&P 500 close, earnings season", True), ("NVDA share price after earnings", True),
+                                      ("NVDA price after earnings", True), ("NVDA earnings", False), ("gold demand", False),
+                                      ("S&P 500 during earnings season", True), ("10-year Treasury yield on auction days", True),
+                                      ("VIX around earnings", True), ("Bitcoin price vs ETF demand", True),
+                                      ("S&P 500 EPS", False), ("Change in the S&P 500", True), ("Trades in NVDA", False)])
+def test_a_price_is_a_price_whatever_else_the_name_says(name, yes):
+    assert ct.is_market_history(name, ["2026-07", "2026-08"]) is yes
+
+
+def test_two_counts_share_one_axis(messages):
+    rug = {"name": "rug", "sql": MOON["sql"].replace("moon", "rug")}
+    out, turn = run({"kind": "bar", "data": [MOON, rug], "start": "2026-01-01", "by": "month"})
+    assert out["status"] == "ok"
+    res = asyncio.run(ct.resolve(turn.spec, "", TODAY))
+    assert len({s.scale for s in res["series"]}) == 1
+
+
+def test_four_panels_are_refused(messages, prices):
+    out, _ = run({"kind": "bar", "by": "month", "start": "2026-01-01",
+                  "data": [MOON, {"symbol": "MU"}, {"symbol": "^GSPC", "show": "level"}, {"symbol": "^TNX"}]})
+    assert "panel" in out["error"]
+
+
+def test_a_text_answer_under_a_chart_is_not_about_its_stock(prices):
+    _, first = run({"kind": "line", "data": [{"symbol": "MU"}]})
+    turn = ct.Turn(prior=ct.stored(first))
+    trace = [{"tool": "lookup_ticker_snapshot", "status": "ok", "args": {"symbol": "NVDA"}}]
+    assert follow_up.record("any NVDA news", {"chart": turn}, trace)["tickers"] == ["NVDA"]
+    _, oil = run({"kind": "line", "data": [{"symbol": "CL=F"}]})
+    assert follow_up.record("chart oil", {"chart": oil}, [])["tickers"] == []
+
+
+def test_a_ranking_of_months_has_no_first_or_last(messages):
+    _, turn = run({"kind": "ranking", "by": "month", "start": "2026-01-01", "data": [MOON]})
+    row = turn.figures["series"][0]
+    assert "last" not in row and "change_first_to_last_pct" not in row and row["highest"][1] == max(v for _, v in points(turn))
+
+
+def test_a_week_named_in_an_inner_query_is_a_week():
+    q = "SELECT wk, COUNT(*) FROM (SELECT date(posted_at,'weekday 0','-6 days') AS wk FROM chat_messages) GROUP BY wk"
+    assert ct._own_bucket(["2026-12-07", "2026-12-14"], q) == "week"
+
+
+def test_typed_units_keep_their_own_axis():
+    out, turn = run({"kind": "bar", "labels": ["A", "B"], "invented": True, "data": [
+        {"name": "Cope", "unit": "$", "values": [61e9, 130e9]}, {"name": "Hope", "unit": "%", "values": [60, 71]}]})
+    assert out["status"] == "ok"
+    s = asyncio.run(ct.resolve(turn.spec, "", TODAY))["series"]
+    assert cr._axis_of(s[0]) != cr._axis_of(s[1])
+
+
+def test_a_coin_trades_every_day():
+    assert ct._range_bars("2025-10-01", "", TODAY.replace(year=2026, month=12, day=30), "day", True) == "week"
+    assert ct._coin("$btc") == "BTC-USD" and ct._coin("MU") == ""
+
+
+def test_a_new_form_is_not_drawn_from_the_old_order():
+    call = {"kind": "bar", "labels": [f"Wk {i}" for i in range(60)], "invented": True,
+            "data": [{"name": "x", "values": list(range(60))}]}
+    _, turn = run(call)
+    _, turn = run({"kind": "line"}, turn)
+    assert points(turn)[-1] == ("Wk 59", 59.0)
+
+
+def test_a_coin_chart_names_no_stock(prices):
+    _, turn = run({"kind": "line", "data": [{"symbol": "BTC-USD"}]})
+    assert follow_up.record("chart bitcoin", {"chart": turn}, [])["tickers"] == []

@@ -160,3 +160,40 @@ def test_an_ordinary_question_gets_no_chart_line(room, monkeypatch):
     text, files, client = ask(monkeypatch, [say("→ yes, terrible")], "is this room cooked")
     assert not files and chart_tool.FAILED_LINE not in text
     assert not any(g.startswith("chart") for g in guards(room))
+
+
+def test_a_chart_of_a_count_is_not_answered_in_text(room, monkeypatch):
+    """The count shortcut answered before the chart request was read."""
+    text, files, client = ask(monkeypatch, [
+        draw(kind="bar", data=[{"name": "Messages saying bigger", "sql": SQL}], start=room["start"], by="month"),
+        say("→ 5, then 3."),
+    ], "graph how many times abe said bigger in the last 60 days")
+    assert files
+
+
+def test_the_retrys_words_are_checked_against_the_chart(room, monkeypatch):
+    text, files, client = ask(monkeypatch, [
+        draw(kind="bar", data=[{"name": "Messages saying bigger", "sql": SQL}], start=room["start"], by="month"),
+        _resp(finish="MAX_TOKENS"),
+        say("→ up 412% since July"),
+    ], "show me a chart of how often we say bigger")
+    assert files and "412" not in text
+
+
+def test_a_failed_call_is_owned_up_to(room, monkeypatch):
+    bad = draw(kind="bar", data=[{"name": "x", "sql": "SELECT nope, COUNT(*) FROM chat_messages GROUP BY nope"}])
+    text, files, client = ask(monkeypatch, [bad, bad, say("→ lol")] + [say("→ lol")] * 3, "show me a chart of nope")
+    assert not files and chart_tool.FAILED_LINE in text
+
+
+def test_a_reply_under_a_chart_may_draw_and_need_not(room, monkeypatch):
+    """Anything that is not plainly a change is the model's call: it has the
+    chart's data and the tool, and is not made to draw."""
+    prior = {"spec": {"kind": "bar", "data": [{"name": "Messages saying bigger", "sql": SQL}], "start": room["start"],
+                      "by": "month"}, "figures": {"by": "month", "series": []}}
+    turn = {"tickers": [], "shape": "chart", "chart": prior}
+    text, files, client = ask(monkeypatch, [say("→ skill issue")], "damn we are cooked in here", turn=turn)
+    assert not files and "skill issue" in text and chart_tool.FAILED_LINE not in text
+    assert "draw_chart" in client.seen[0]["names"]
+    text, files, client = ask(monkeypatch, [draw(start=room["this"]), say("→ just this month.")], "ok and how bout only the recent stuff", turn=turn)
+    assert files

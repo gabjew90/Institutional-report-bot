@@ -7,8 +7,8 @@ that fetches or checks data is in discord_bot/chart_tool.py.
 Pillow and the Inter files in assets/fonts are already deployed for the
 calendar sheet (report/calendar_render.py), so this adds no dependency.
 
-The look: Discord's dark charcoal, one green for the subject, blue and amber
-for comparisons, gray for context. The title carries the finding, the line
+The look: Discord's dark charcoal, one green for the subject, blue, amber
+and a muted gray for comparisons. The title carries the finding, the line
 under it what was measured, the footer the source and the date. Discord shows
 the image about 400 points wide on a phone, a third of its size, so nothing is
 set smaller than 25 pixels. Two series in different units get two panels on
@@ -38,7 +38,8 @@ TEXT = "#F2F3F5"
 SUB = "#B5BAC1"
 MUTED = "#8E9297"
 GREEN, BLUE, AMBER = "#23A559", "#4C8DF0", "#C98A12"
-SERIES = (GREEN, BLUE, AMBER)
+GRAY = "#9AA0A8"
+SERIES = (GREEN, BLUE, AMBER, GRAY)
 CONTEXT = "#5F6570"         # bars that are not the point of the chart
 DOWN = "#E0474C"            # a candle that closed lower
 
@@ -52,6 +53,7 @@ class Series:
     values: list            # numbers, None for a gap
     unit: str = ""         # "$", "%" or ""
     scale: str = ""        # series that share a scale share a plot; others get panels
+    joined: bool = False   # a price: the line runs on over days its market was closed
 
 
 @dataclass
@@ -101,6 +103,8 @@ def num(v, unit: str = "", short: bool = True) -> str:
     a = abs(float(v))
     if unit == "%" and 0 < a < 0.1:
         return f"{sign}{a:.2g}%"
+    if unit == "%" and a < 10:                       # a yield of 5.06% is not 5.1%
+        return f"{sign}{a:.2f}".rstrip("0").rstrip(".") + "%"
     if unit == "%":
         return f"{sign}{a:,.1f}%" if a < 100 and round(a, 1) != round(a) else f"{sign}{a:,.0f}%"
     pre = "$" if unit == "$" else ""
@@ -113,7 +117,7 @@ def num(v, unit: str = "", short: bool = True) -> str:
     elif a >= 1:
         body = f"{a:,.2f}" if unit == "$" else f"{a:,.4g}"
     else:
-        body = f"{a:.2f}" if a >= 0.01 or a == 0 else f"{a:.3g}"
+        body = f"{a:.2f}" if a >= 0.1 or a == 0 else f"{a:.{2 - math.floor(math.log10(a))}f}"
     return f"{sign}{pre}{body}"
 
 
@@ -229,10 +233,12 @@ def _tick_text(vals, unit) -> list[str]:
         pre = "$" if unit == "$" else ""
         return [("-" if v < 0 else "") + (f"{pre}{abs(v) / 1000:g}K" if v else f"{pre}0") for v in vals]
     step = min((abs(b - a) for a, b in zip(vals, vals[1:])), default=1)
-    if unit != "%" and step < 1 and big < 1e6:
-        places = 1 if abs(step * 10 - round(step * 10)) < 1e-9 else 2
-        pre = "$" if unit == "$" else ""
-        return [("-" if v < 0 else "") + f"{pre}{abs(v):.{places}f}" for v in vals]
+    if step and big < 10_000:
+        # as many decimals as the spacing needs, so no two lines read the same
+        places = next((n for n in range(9) if abs(step * 10 ** n - round(step * 10 ** n)) < 1e-6), 9)
+        if places:
+            pre, post = ("$" if unit == "$" else ""), ("%" if unit == "%" else "")
+            return [("-" if v < 0 else "") + f"{pre}{abs(v):,.{places}f}{post}" for v in vals]
     return [num(v, unit) for v in vals]
 
 
@@ -267,6 +273,8 @@ def _x_labels(p: _Pen, labels, xs, y):
 
 def _legend(p: _Pen, names, y, colors=SERIES) -> float:
     f, x = _font("SemiBold", 27), _M
+    room = (W - 2 * _M) / max(1, len(names)) - 66
+    names = names if sum(p.width(n, f) + 66 for n in names) <= W - 2 * _M else [p.fit(n, f, room) for n in names]
     for name, col in zip(names, colors):
         p.bar(x, y + 6, x + 22, y + 28, col)
         p.text(x + 32, y + 17, name, f, TEXT, "lm")
@@ -315,6 +323,8 @@ def _lines(p, ax, xs, series, colors, x2, name_ends, taken):
         run = []
         for i, v in enumerate(s.values):
             if v is None:
+                if s.joined:
+                    continue
                 if len(run) > 1:
                     p.line(run, colors[k], 5)
                 run = []
@@ -398,6 +408,11 @@ def _plot_time(p: _Pen, c: Chart, top, bottom):
     _x_labels(p, c.labels, xs, bottom - 38)
 
 
+def _axis_of(s: Series) -> tuple:
+    """Two series with the same one are read against one axis."""
+    return s.unit, s.scale
+
+
 def _plot_panels(p: _Pen, c: Chart, top, bottom):
     """Two or three series in different units: one panel each, one time axis."""
     k = len(c.series)
@@ -405,8 +420,10 @@ def _plot_panels(p: _Pen, c: Chart, top, bottom):
     each = area / k
     axes = []
     for j, s in enumerate(c.series):
-        bars = j == 0 and c.kind == "bar"
-        axes.append(_Axis(s.values, top + j * each + 78, top + (j + 1) * each - 16, zero=bars, want=3))
+        bars = c.kind == "bar" and _axis_of(s) == _axis_of(c.series[0])
+        # two counts are read against one scale even in two panels
+        same = [v for o in c.series if _axis_of(o) == _axis_of(s) for v in o.values]
+        axes.append(_Axis(same, top + j * each + 78, top + (j + 1) * each - 16, zero=bars, want=3))
     x1 = _gutter(p, [(ax, s.unit) for ax, s in zip(axes, c.series)])
     x2, n = W - _M, len(c.labels)
     f = _font("SemiBold", 28)
@@ -418,11 +435,12 @@ def _plot_panels(p: _Pen, c: Chart, top, bottom):
         p.text(_M + 32, head + 18, s.name, f, TEXT, "lm")
         _grid(p, ax, x1, x2, s.unit)
         taken: list = []
-        if j == 0 and c.kind == "bar":
-            noted = {i for i, _ in c.notes} or None
+        if c.kind == "bar" and _axis_of(s) == _axis_of(c.series[0]):
+            noted = {i for i, _ in c.notes if j == 0} or None
             _bars(p, ax, xs, slot, [s], SERIES[j:], n <= 13, taken, point=noted)
             ys = [_highest([s], i, ax) for i in range(n)]
-            _notes(p, c, xs, [y - 34 if y is not None and n <= 13 else y for y in ys], x1, x2, taken)
+            if j == 0:
+                _notes(p, c, xs, [y - 34 if y is not None and n <= 13 else y for y in ys], x1, x2, taken)
         else:
             _lines(p, ax, xs, [s], SERIES[j:], x2, False, taken)
             vals = [(v, i) for i, v in enumerate(s.values) if v is not None]
@@ -576,7 +594,7 @@ def render(c: Chart) -> bytes:
     img = Image.new("RGB", (W * _S, H * _S), GROUND)
     p = _Pen(ImageDraw.Draw(img))
     c = Chart(**{**c.__dict__, "labels": [clean(x) for x in c.labels],
-                 "series": [Series(clean(s.name), s.values, s.unit, s.scale) for s in c.series[:3]],
+                 "series": [Series(clean(s.name), s.values, s.unit, s.scale, s.joined) for s in c.series[:4]],
                  "notes": [(i, clean(t)) for i, t in c.notes if clean(t)]})
     y = 44
     ft = _font("Bold", 50)
@@ -597,7 +615,7 @@ def render(c: Chart) -> bytes:
         p.text(_M + 16, y + 23, t, fb, TEXT, "lm")
         y += 50
     top, bottom = y + 20, H - 92
-    scales = {(s.unit, s.scale) for s in c.series}
+    scales = {_axis_of(s) for s in c.series}
     if c.kind == "candles":
         _plot_candles(p, c, top, bottom)
     elif c.kind == "ranked":

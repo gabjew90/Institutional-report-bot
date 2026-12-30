@@ -35,9 +35,22 @@ def test_no_chart_is_asked_for(q):
 @pytest.mark.parametrize("q,yes", [
     ("Do it from January to December", True), ("for all of 2026", True),
     ("now correlate that with the S&P 500", True), ("can you do this for the word lunch", True),
-    ("what about bigger", True), ("make it log", True), ("Add NVDA", True), ("last year only", True),
+    ("what about bigger", False), ("make it log", True), ("Add NVDA", True), ("last year only", True),
     ("Wow we're getting less racist in here?", False), ("lol", False), ("this is wrong", False),
-    ("why did it spike in october", False), ("nice chart", False)])
+    ("why did it spike in october", False), ("nice chart", False),
+    ("what about 2025", True), ("now do BK's", True), ("as a pie", True), ("without the bots", True),
+    ("same thing but last year", True), ("extend it to 2024", True), ("zoom in on October", True),
+    ("lol only BK would do that", False), ("how about you shut up", False), ("add me on discord", False),
+    ("since last month I've been up 40%", False), ("without a doubt", False), ("nice bars bro", False),
+    ("what about AMD earnings", False), ("for the love of god", False), ("make me a sandwich", False),
+    ("the last one was better", False), ("go LFG", False),
+    ("vs nvda", True), ("vs the S&P 500", True), ("what about the word lunch", True), ("I want it by week", True),
+    ("can I get it weekly", True), ("against the Nasdaq", True), ("with Bitcoin", True),
+    ("put 500 on NVDA in january", False), ("make sure you sell in january", False), ("start buying in march", False),
+    ("give it to BK", False), ("show it to HR", False), ("last year was better", False), ("how about now?", False),
+    ("nice bars", False), ("lol bars", False), ("I do it for the money", False), ("do it for the culture bro", False),
+    ("now do a backflip", False), ("how about never", False), ("do it for the word lunch", True), ("in candles", True),
+    ("how about since 2020", True), ("log scale", True)])
 def test_a_reply_that_changes_the_chart(q, yes):
     assert C.changes(q) is yes
 
@@ -62,3 +75,12 @@ def test_a_quoted_message_does_not_ask_for_analysis():
     quoted = "[MESSAGE BEING REPLIED TO — from newsbot]\nRevenue up 12% compared to a year ago\n\n[dana's message to you]\n"
     assert not B._is_analysis_request(quoted + "lol")
     assert B._is_analysis_request(quoted + "compare that with NVDA")
+
+
+@pytest.mark.parametrize("q,yes", [
+    ("how many times has abe said show me the chart this week", False),
+    ("how many messages with charts has BK sent today", False),
+    ("how many times has abe said moon, chart it", True), ("how often do we say moon as a bar chart", True),
+    ("chart how many times abe said moon", True), ("graph BK's win rate", True)])
+def test_a_count_of_chart_talk_stays_a_count(q, yes):
+    assert C.over_text(q) is yes

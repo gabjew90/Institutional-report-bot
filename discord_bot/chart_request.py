@@ -67,34 +67,93 @@ def wanted(own: str) -> bool:
         r"\b(?:analy[sz]e|rate|explain|interpret|read)\b", text, re.I))
 
 
-_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
-_CHANGE_RE = re.compile(
-    # its range
-    r"\b" + _MONTH + r"\s*(?:to|thru|through|until|till|-)\s*(?:" + _MONTH + r"|now|today)\b"
+# "how many times has abe said show me the chart": the chart is in the words
+# being counted
+_COUNT_FIRST_RE = re.compile(r"^\W*(?:(?:ok|okay|now|so|and|hey|yo|bro|omni\w*)\W+)*how\s+(?:many|often|much)\b", re.I)
+_THEN_CHART_RE = re.compile(r"(?:[.,!?;]\s*(?:and\s+|then\s+|now\s+)*|\band\s+(?:then\s+)?)(?:chart|graph|plot|show|make|give|draw|put)\b",
+                            re.I)
+
+
+def over_text(own: str) -> bool:
+    """A chart is asked for of a count or a record the bot would otherwise
+    answer in lines of text with no model call."""
+    text = re.sub(r"https?://\S+|<[@#:a]\S*?>", " ", own or "").strip()
+    return wanted(own) and not (_COUNT_FIRST_RE.search(text) and not _FORM_RE.search(text)
+                                and not _THEN_CHART_RE.search(text))
+
+
+_MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|"
+          r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_FORM = (r"(?:linear|log(?:arithmic)?(?:\s+scale)?|trend\s?line|bars?|pie|scatter|candles\w*|line\s+(?:chart|graph)|"
+         r"per\s+capita|percent(?:age)?s?)")
+# a range of dates, a bar size or a form
+_DETAIL = (
+    r"(?:\b" + _MONTH + r"\s*(?:to|thru|through|until|till|-)\s*(?:" + _MONTH + r"|now|today)\b"
     r"|\b(?:from|since)\s+(?:" + _MONTH + r"|20\d\d|last|the\s+start|inception|the\s+beginning)\b"
-    r"|\b(?:all\s+of|for|in|the\s+(?:whole|entire|full))\s+(?:the\s+)?(?:20\d\d|year)\b"
+    r"|\b(?:all\s+of|for|in|the\s+(?:whole|entire|full))\s+(?:the\s+)?(?:(?:whole|full|entire)\s+)?(?:20\d\d|year)\b(?!\s+of\b)"
+    r"|\b(?:in|to|until|through|on)\s+(?:" + _MONTH + r"|20\d\d)\b"
     r"|\b(?:last|past)\s+(?:\d+|few|two|three|six|twelve)?\s*(?:days?|weeks?|months?|years?|quarters?)\b"
-    r"|\b(?:ytd|year\s+to\s+date|all[\s-]time|by\s+(?:day|week|month|year|hour)|(?:daily|weekly|monthly|yearly))\b"
-    # its form
-    r"|\b(?:linear|log(?:arithmic)?|trend\s?line|bars?|pie|scatter|candles\w*|line\s+(?:chart|graph)|overlay|"
-    r"zoom|sort|normali[sz]e|per\s+capita|percent(?:age)?s?)\b"
-    # its data
-    r"|\b(?:correlate|compare|add|include|exclude|remove|without|only|instead|versus|vs\.?|redo|re-?run|"
-    r"now\s+(?:do|show|with|for|use)|do\s+(?:it|that|this|the\s+same|one)|same\s+(?:thing|one|but)|"
-    r"(?:what|how)\s+about)\b", re.I)
-_NOT_CHANGE_RE = re.compile(
-    r"\b(?:only\s+(?:fair|you|makes?)|remove\s+(?:me|him|her|them|yourself|this\s+bot)|"
-    r"without\s+a\s+doubt|in\s+the\s+bars?)\b", re.I)
+    r"|\b(?:ytd|year\s+to\s+date|all[\s-]time|by\s+(?:day|week|month|year|hour|member|person|user|channel|ticker)|"
+    r"daily|weekly|monthly|yearly)\b)")
+_WHAT = r"(?:" + _DETAIL + r"|\b" + _FORM + r"\b)"
+_IT = r"(?:it|this|that|these|those|them)(?:\s+(?:one|chart|graph))?"
+_FILLER = r"^\W*(?:(?:ok|okay|now|and|but|also|then|please|pls|plz|bro|yo|lol|nice|cool|good|great|hey|omni\w*)\W+)*"
+_ASK = r"(?:(?:can|could|will|would)\s+(?:you|u|we)\s+)?(?:please\s+)?"
+_NAME = r"(?:the\s+)?(?:s\s?&\s?p(?:\s*500)?|spx|spy|qqq|nasdaq|dow|russell|vix|bitcoin|btc|gold|oil)\b"
+_NOBODY = r"(?!(?:it|that|this|me|you|u|him|her|them|us|no|we|i|now|then)\b)"
+_CHANGE_RE = re.compile("|".join((
+    # "do it from January to December", "make that weekly", "I want it by week"
+    _FILLER + r"(?:" + _ASK + r"(?:do|redo|make|show|give|gimme|get|run|turn|switch|change|start|extend|put|keep|pull|use|try)"
+              r"(?:\s+(?:me|us))?|(?:i|we)\s+(?:want|need)|can\s+i\s+(?:get|have|see)|(?:let|lem)\s?me\s+see)\s+"
+            + _IT + r"\b.{0,60}?" + _WHAT,
+    # "start in january", "extend to 2024", "zoom in on October"
+    _FILLER + _ASK + r"(?:start|extend|expand|go\s+back|zoom(?:\s+(?:in|out))?|switch|cut)\s+(?=(?:in|at|from|to|on|back|until)\b)"
+            r".{0,30}?" + _DETAIL,
+    # "do it for BK", "same thing but last year", "now do BK's"
+    _FILLER + _ASK + r"do\s+(?:" + _IT + r"|one|the\s+same(?:\s+(?:thing|one))?)\s+(?:again\s+)?"
+              r"(?:for\s+(?:the\s+(?:word|last|past|whole|full|same)\b|(?!the\b|me\b|us\b|fun\b)\w)|(?:with|by|from|but|over|without|vs)\b)",
+    r"^\W*(?:\w+\W+){0,3}?same\s+(?:(?:thing|one)\s+)?(?:but|for|with|by|in)\b",
+    r"\bnow\s+do\s+(?:\w+'s\b|the\s+word\b|" + _NAME + r")",
+    r"\b(?:redo|re-?run)\s+(?:" + _IT + r"|with|for|from|by|in)\b",
+    r"\b(?:compare|correlate|overlay|normali[sz]e|sort)\s+(?:" + _IT + r"|with|against|by)\b",
+    # "add the S&P", "remove the trend line"
+    _FILLER + _ASK + r"(?:add|include|overlay)\s+(?:" + _NAME + r"|(?:an?\s+|the\s+)?" + _FORM + r"\b)",
+    _FILLER + _ASK + r"(?:remove|exclude|drop|take\s+out)\s+(?:the\s+)?(?:" + _FORM + "|" + _MONTH + r"|bots?|labels?|legend|title)\b",
+    # "vs nvda", "against the Nasdaq", "without the bots"
+    _FILLER + r"(?:vs\.?|versus)\s+" + _NOBODY + r"(?:the\s+)?[\w$&^.]+(?:\s+\d+)?\W*$",
+    _FILLER + r"(?:against|with|for)\s+" + _NAME + r"\W*$",
+    _FILLER + r"without\s+(?!a\s+doubt)(?:the\s+)?\w+\W*$",
+    # "what about bigger", "what about the word lunch"
+    _FILLER + r"(?:what|how)\s+about\s+" + r"(?:the\s+word\s+\w+|" + _NAME + r"|(?:(?:in|since|for)\s+)?(?:20\d\d|" + _MONTH + r"))\W*$",
+)), re.I)
+_ADD_TICKER_RE = re.compile(r"^\W*(?:\w+\W+){0,3}?(?:[Aa]dd|[Vv]s\.?|[Ww]ith|[Aa]gainst)\s+\$?([A-Z]{1,5})\b")
+# "for all of 2026", "last year only", "as a pie": the detail and little else
+_PIECE_RE = re.compile(
+    _FILLER + r"(?:(?:just|only|instead|for|from|since|as|by|in|over|with|all|the|an?|of)\s+){0,4}(?:" + _DETAIL
+    + r"|(?<=as\s)" + _FORM + r"|(?<=as\sa\s)" + _FORM + r"|(?<=in\s)" + _FORM + r"|(?<=with\sa\s)" + _FORM
+    + r"|log\s+scale|linear|trend\s?line)"
+    + r"(?:\W+(?:only|instead|please|pls|plz|version|" + _MONTH + r"|20\d\d))*\W*$", re.I)
 
 
 def changes(own: str) -> bool:
-    """A reply under a chart that asks for the chart to be changed: another
-    range, another form, a series more. "Wow we're getting less racist in
-    here?" is a remark about it."""
-    text = (own or "").strip()
+    """A reply under a chart that plainly orders a change to it: another
+    range, another form, a series more. Only the plain ones, since a yes
+    makes the turn draw. Every other reply under a chart is still given the
+    chart's data and the tool, and the model decides."""
+    text = re.sub(r"\s+", " ", (own or "").replace("\u2019", "'")).strip()
     if not text or len(text) > 300:
         return False
-    return wanted(text) or bool(_CHANGE_RE.search(text) and not _NOT_CHANGE_RE.search(text))
+    if wanted(text) or _PIECE_RE.search(text):
+        return True
+    if len(text.split()) > 20:
+        return False
+    if _CHANGE_RE.search(text):
+        return True
+    m = _ADD_TICKER_RE.search(text)
+    if not m or len(text.split()) > 6:
+        return False
+    from discord_bot import listed_symbols
+    return bool(listed_symbols.is_listed(m.group(1)))
 
 
 _POINTS_RE = re.compile(r"\b(?:it|this|that|same|again|instead|now|those|these|them)\b", re.I)

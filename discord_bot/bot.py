@@ -4792,6 +4792,10 @@ async def _ask_00_setup_tools_and_context(
     # on the route the turn ends up with: the reader above may have replaced it
     if _ask_route.shape != _ask_router.CHART and _is_analysis_request(question):
         _ask_route.chart = "analysis"
+    # a reply under a chart that is not plainly a change to it: the model has
+    # the chart's data and the tool, and draws only if the message asks
+    if not _ask_route.chart and _ch_prior:
+        _ask_route.chart = "earlier"
     _ask_route.chart_prior, _ask_route.chart_loose = _ch_prior, _ch_loose
     if _rq_shadow is not None:
         _ask_route.request_task = _rq_shadow
@@ -5893,7 +5897,9 @@ async def _ask_02_call_model_with_tools(
         wanted=_ask_route.chart == "asked",
         question=_ask_router.asker_text(question) or question,
         prior=getattr(_ask_route, "chart_prior", None), loose=getattr(_ask_route, "chart_loose", False),
-        chat_ok=_ask_meta["chat_allowed"],
+        # a chart of the room's messages can be changed whatever shape the
+        # reply was read as
+        chat_ok=_ask_meta["chat_allowed"] or bool(getattr(_ask_route, "chart_prior", None)),
         evidence=lambda: (_ask_evidence_text(contents, None, question, user_content) + "\n"
                           + "\n".join(_ask_meta.get("grounded_passages") or [])))
     _ask_meta["chart"] = _chart
@@ -8693,7 +8699,7 @@ async def _ask_09_rank_and_regen_guards(
     # The chart was drawn and the model wrote nothing: code writes the line
     # under it from the plotted figures.
     if getattr(_ask_meta.get("chart"), "png", None) and (
-            not (answer or "").strip() or _ask_meta.get("empty_retry") == "failed"
+            not (answer or "").strip() or "failed" in (_ask_meta.get("empty_retry"), _ask_meta.get("filter_retry"))
             or "No response came back (reason" in answer):
         answer = _chart_tool.caption(_ask_meta["chart"]) or answer
         _ask_meta["guards"].append("chart-text:caption")
@@ -9232,7 +9238,10 @@ async def _answer_with_gemini(
     # count from being the model's guess (discord_bot/chat_count.py).
     from discord_bot import chat_count as _chat_count
     from discord_bot.ask_router import asker_text as _cc_asker
-    _cc_spec = _chat_count.parse(_cc_asker(question))
+    # the answers below are lines of text: a chart of the same count or record
+    # goes to the model, which draws it
+    _wants_chart = _chart_request.over_text(_cc_asker(question))
+    _cc_spec = None if _wants_chart else _chat_count.parse(_cc_asker(question))
     if _cc_spec:
         log.info(f"/ask: chat-count short-circuit attempt "
                  f"(asker_id={user_id}, q={question[:80]!r})")
@@ -9252,7 +9261,7 @@ async def _answer_with_gemini(
     # subject is in the message replied to, and the model takes it.
     from discord_bot import trade_tally as _trade_tally
     try:
-        _tt_spec = _trade_tally.parse(_cc_asker(question), channel_id)
+        _tt_spec = None if _wants_chart else _trade_tally.parse(_cc_asker(question), channel_id)
         if "[MESSAGE BEING REPLIED TO" in question and not _trade_tally.stands_alone(_tt_spec):
             _tt_spec = None
     except Exception as e:
@@ -9277,7 +9286,7 @@ async def _answer_with_gemini(
     try:
         _hq_text = _cc_asker(question)
         # not in the football channel: "who owns X" there is a roster question
-        if _holdings.shape(_hq_text) and not _trade_tally._fantasy_channel(channel_id):
+        if not _wants_chart and _holdings.shape(_hq_text) and not _trade_tally._fantasy_channel(channel_id):
             _hq_spec = _holdings.parse(_hq_text, await asyncio.to_thread(db.logged_tickers))
     except Exception as e:
         log.warning(f"/ask: holdings parse failed, handing to the model: {e}")
@@ -9465,13 +9474,7 @@ async def _answer_with_gemini(
             user_content=user_content,
         )
         _chart = _ask_meta.get("chart")
-        if _chart is not None and _chart.png:
-            answer, _ch_label = _chart_tool.settle(
-                answer, _chart, _ask_evidence_text(contents, response, question, user_content)
-                + "\n" + "\n".join(_ask_meta.get("grounded_passages") or []))
-            if _ch_label:
-                _ask_meta["guards"].append(_ch_label)
-        elif _code_images and str(_ask_meta.get("ground_retry") or "").startswith(
+        if _chart is not None and not _chart.png and _code_images and str(_ask_meta.get("ground_retry") or "").startswith(
                 ("in-voice:grounded", "in-voice:price-tool", "in-voice:hedged", "bare-probe")):
             # the words were rewritten from the web after Python drew the
             # chart, so the two no longer say the same thing
@@ -9518,6 +9521,13 @@ async def _answer_with_gemini(
         # out or in a reply (discord_bot/violence_guard.py, 2026-12-30).
         # Last of the checks: it reads the answer as it would be posted.
         from discord_bot import violence_guard as _vg
+        if _chart is not None and _chart.png:
+            # after every step that can write the words under the chart
+            answer, _ch_label = _chart_tool.settle(
+                answer, _chart, _ask_evidence_text(contents, response, question, user_content)
+                + "\n" + "\n".join(_ask_meta.get("grounded_passages") or []))
+            if _ch_label:
+                _ask_meta["guards"].append(_ch_label)
         _code_images = _code_images or list(_chart.sandbox if _chart is not None else [])
         # A chart's title and labels are part of the post. The chart shape has
         # no data plan of its own, so its answers are always read.

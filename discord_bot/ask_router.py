@@ -109,7 +109,8 @@ T_ROOM_SAID = "room_said"
 # reported event or deal a question is about (2026-12-12).
 T_EVENT = "event_search"
 # Draws a chart from named data (discord_bot/chart_tool.py, 2026-12-30).
-# Offered only on a turn that asks for a chart or an analysis (Route.chart).
+# Offered only on a turn that asks for a chart or an analysis, or that
+# replies to a chart (Route.chart).
 T_DRAW = "draw_chart"
 ALL_TOOLS = {T_GOOGLE, T_CHAT, T_PROFILE, T_TRADES, T_PRICE, T_CHAIN, T_ECON, T_EDATE,
              T_SLATE, T_QUERY, T_HISTORY, T_FANTASY, T_ROOM, T_RESEARCH, T_SNAPSHOT,
@@ -208,7 +209,8 @@ class Route:
     # out of the shape.
     pattern_shape: str = ""
     # "asked": the asker wants a chart, or changes one. "analysis": an
-    # analysis that may draw one. Set by the caller (chart_route).
+    # analysis that may draw one. "earlier": a reply under a chart, which may
+    # ask to change it. Set by the caller (chart_route).
     chart: str = ""
 
     @property

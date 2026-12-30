@@ -33,7 +33,10 @@ log = logging.getLogger(__name__)
 
 TOOL = "draw_chart"
 MAX_CALLS = 5
+MAX_SERIES = 4
+_MAX_PANELS = 3             # series in different units get one each
 _MAX_POINTS = 400           # drawn
+_MAX_BARS = 45              # categories a bar chart can label
 _TOLD_POINTS = 60           # listed back to the model and stored for a reply
 _CARRIED = ("data", "labels", "start", "end", "by", "kind", "invented", "trend", "log", "correlate",
             "source", "subtitle", "title", "notes")
@@ -152,12 +155,29 @@ class ChartError(Exception):
     """Told to the model, which can fix the call."""
 
 
+class NoData(ChartError):
+    """The series does not exist for that window: the reply says so itself."""
+
+
+# Yahoo lists other things under BTC (a trust) and TON-USD (another token)
+_COINS = {c: f"{c}-USD" for c in ("BTC", "ETH", "SOL", "DOGE", "ADA", "AVAX", "XRP", "BNB", "LINK", "LTC", "DOT", "TRX",
+                                  "NEAR", "OP")} | {"SUI": "SUI20947-USD", "TON": "TON11419-USD", "ARB": "ARB11841-USD",
+                                                    "APT": "APT21794-USD"}
+
+
+def _coin(symbol: str) -> str:
+    """Yahoo's symbol for a coin, or ""."""
+    s = (symbol or "").strip().lstrip("$").upper()
+    return _COINS.get(s.removesuffix("-USD")) or (s if s.endswith("-USD") else "")
+
+
 _YIELDS = {"^IRX": "3-month yield", "^FVX": "5-year yield", "^TNX": "10-year yield", "^TYX": "30-year yield"}
 
 
 def _display(symbol: str) -> str:
     from discord_bot import price_stats
-    return _YIELDS.get(symbol) or price_stats._DISPLAY.get(symbol) or ""
+    coin = next((c for c, s in _COINS.items() if s == symbol), "")
+    return _YIELDS.get(symbol) or price_stats._DISPLAY.get(symbol) or coin
 
 
 async def _price(symbol: str, start: str, end: str, by: str) -> dict:
@@ -166,6 +186,7 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
     from discord_bot.ask_tools import _index_alias
     from report import market_data
     symbol = _index_alias(symbol.strip().lstrip("$").upper())
+    symbol = _coin(symbol) or symbol
     interval = {"day": "1d", "week": "1wk"}.get(by, "1mo")
     lead = {"day": 10, "week": 21}.get(by, 62)
     first = (date.fromisoformat(start) - timedelta(days=lead)).isoformat()
@@ -174,7 +195,7 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
     # closes as printed: adjusted for splits, not for dividends
     bars = await asyncio.to_thread(market_data.fetch_price_history, symbol, first, stop, interval, False)
     if not bars:
-        raise ChartError(f"no price history for {symbol} over that window. Say so, never fill it from memory")
+        raise NoData(f"no price history for {symbol} over that window. Say so, never fill it from memory")
     out, base = {}, None
     begin = period(start, by if by != "year" else "month")
     for b in bars:
@@ -193,7 +214,7 @@ async def _price(symbol: str, start: str, end: str, by: str) -> dict:
         else:
             out[k] = dict(b)
     if not out:
-        raise ChartError(f"no price history for {symbol} over that window. Say so, never fill it from memory")
+        raise NoData(f"no price history for {symbol} over that window. Say so, never fill it from memory")
     return {"symbol": symbol, "bars": out, "base": base}
 
 
@@ -212,7 +233,7 @@ async def _query(sql: str, start: str, end: str) -> tuple[list, list]:
         raise ChartError(str(res.get("error") or "the query failed"))
     rows, cols = res.get("rows") or [], res.get("columns") or []
     if not rows:
-        raise ChartError("the query returned no rows for that window")
+        raise NoData("the query returned no rows for that window")
     if res.get("truncated"):
         raise ChartError("the query returned more rows than are read at once: group by week or month, or add a LIMIT")
     if len(cols) < 2:
@@ -242,6 +263,17 @@ _MARKET_WORD_RE = re.compile(
     r"(?:share|stock|closing|close)\s+prices?|closes?|index\s+level)\b", re.I)
 
 
+_PRICE_WORD_RE = re.compile(r"\b(?:prices?|clos(?:e|es|ing)|index\s+level)\b", re.I)
+# "S&P 500 during earnings season", "Bitcoin price vs ETF demand": what the
+# series is comes before the preposition
+_CUT_RE = re.compile(r"\s*(?:[,(:]|\b(?:during|around|after|before|on|vs\.?|versus|into|through|since|per|by|for)\b).*$", re.I | re.S)
+_FUNDAMENTAL_RE = re.compile(
+    r"\b(?:revenues?|sales|eps|earnings|profits?|income|margins?|cash|capex|debt|costs?|cogs|expenses?|spending|orders|"
+    r"units?|users?|subscribers?|customers?|headcount|employees|dividends?|buybacks?|shares\s+out\w*|short\s+interest|"
+    r"holdings|bid[\s-]to[\s-]cover|auctions?|production|reserves|demand|supply|imports?|exports?|inventor\w+|"
+    r"mentions?|messages?|posts?|trades|alerts|wins?|loss(?:es)?|estimates?|forecasts?|targets?|guidance)\b", re.I)
+
+
 def is_market_history(name: str, labels) -> bool:
     """A market series over dates: it is fetched, never made up or recalled."""
     dated = bool(guess_by(labels)) or sum(bool(re.match(
@@ -251,10 +283,16 @@ def is_market_history(name: str, labels) -> bool:
         return False
     if any(int(y) > _today().year for x in labels for y in re.findall(r"\b(20\d\d)\b", str(x))):
         return False                 # a projection, not history
-    if _MARKET_WORD_RE.search(name or ""):
+    name = name or ""
+    head = _CUT_RE.sub("", name) or name
+    if not _MARKET_WORD_RE.search(head) and not _FUNDAMENTAL_RE.search(head):
+        head = name
+    if _FUNDAMENTAL_RE.search(head) and not _PRICE_WORD_RE.search(head):
+        return False                 # a company's or a room's figure that names a ticker
+    if _MARKET_WORD_RE.search(head):
         return True
     from discord_bot import listed_symbols
-    return any(listed_symbols.is_listed(t.lstrip("$")) for t in re.findall(r"\$[A-Za-z]{1,5}\b|\b[A-Z]{3,5}\b", name or "")
+    return any(listed_symbols.is_listed(t.lstrip("$")) for t in re.findall(r"\$[A-Za-z]{1,5}\b|\b[A-Z]{3,5}\b", head)
                if t.lstrip("$").upper() not in ("CEO", "IQ", "GDP", "CPI", "ROI"))
 
 
@@ -274,21 +312,129 @@ def _check_typed(name: str, labels, values, invented: bool, evidence: str, sourc
     if bad and source:
         return False
     if bad:
-        raise ChartError("these values are in nothing this turn has read: "
-                         + ", ".join(f"{v:g}" for v in bad[:6])
-                         + ". Look them up first (a data tool, `sql`, `symbol`, or Google with who published them as "
+        # the values are not repeated here: this text is evidence for the next call
+        raise ChartError(f"{len(bad)} of the {len(values)} values of '{name}' are in nothing this turn has read. Look them up "
+                         "first (a data tool, `sql`, `symbol`, or Google with who published them as "
                          "`source`). If the chart is a joke "
                            "or a hypothetical, pass invented=true and the image says the numbers are made up")
     return True
 
 
-_COUNTS_RE = re.compile(r"\b(?:count|sum|total)\s*\(", re.I)
+_RANK = {"day": 0, "week": 1, "month": 2, "year": 3}
+
+
+def _own_bucket(labels: list, sql: str = "") -> str:
+    """What one row stands for: a day, a week, a month, a year, or "" for a
+    category. The label's own expression decides where the labels could be
+    read two ways ("2026-07" is July, or week 7). Date words elsewhere in the
+    query ("since the start of the month") say nothing about the rows."""
+    m = re.search(r"\bselect\b(.*?)\bfrom\b", sql, re.I | re.S)
+    first, depth = "", 0
+    for ch in (m.group(1) if m else ""):
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and not depth:
+            break
+        first += ch
+    if m and "(" not in first:
+        first = sql                              # an alias: its expression is in an inner query
+    by = guess_by(labels)
+    if not by:
+        return ""
+    if re.fullmatch(r"\d{4}-W?\d{2}", str(labels[0]).strip()):
+        return "week" if re.search(r"%[WVU]", sql) else by
+    if by != "year" and sql:
+        if re.search(r"'weekday\s", first, re.I):
+            return "week"
+        if re.search(r"%Y-%m-01|start\s+of\s+month", first, re.I):
+            return "month"
+        return "day"
+    return by
+
+
+def _counts(sql: str) -> bool:
+    """The query's number is a plain count or sum: a missing month is a zero,
+    and two rows of one month add up. A rate or an average is neither."""
+    code = re.sub(r"'[^']*'", "''", sql)
+    return bool(re.search(r"\b(?:count|sum|total)\s*\(", code, re.I)) and not re.search(r"/|\bavg\s*\(", code, re.I)
+
+
+async def _rows(spec: dict, data: list, start: str, end: str, evidence: str, today: date, chat_ok: bool) -> tuple:
+    """The queried and typed series as {name, unit, scale, labels, values,
+    counts, own}, and where they came from."""
+    out, sources = [], []
+    for i, d in enumerate(data):
+        name = str(d.get("name") or "").strip()
+        if d.get("sql"):
+            sql = str(d["sql"])
+            if not chat_ok and "chat_messages" in sql.lower():
+                raise ChartError("the room's messages are not a source for this question")
+            # a message is stored with its time in UTC: the last day counts whole
+            through = end or (today + timedelta(days=1)).isoformat()
+            labels, cols = await _query(sql, start, f"{through}T23:59:59")
+            own, counts = _own_bucket([x for x in labels if x is not None], sql), _counts(sql) and _unit(d) != "%"
+            for col, vals in cols:
+                out.append({"at": i, "name": name if name and len(cols) == 1 else str(col).replace("_", " "),
+                            "unit": _unit(d), "scale": "count" if counts and not _unit(d) else f"sql{i}", "labels": labels, "values": vals,
+                            "counts": counts, "own": own})
+            low = sql.lower()
+            sources.append("Room trade log" if "trade" in low else "Bank research notes" if "pdf_" in low
+                           else "Room chat log")
+        elif d.get("values"):
+            labels = [str(x) for x in (spec.get("labels") or [])]
+            vals = [_number(v) for v in d["values"]]
+            if len(labels) != len(vals):
+                raise ChartError(f"'{name}' has {len(vals)} values for {len(labels)} labels")
+            src = str(spec.get("source") or "").strip()[:40]
+            known = _check_typed(name, labels, vals, bool(spec.get("invented")), evidence, src)
+            out.append({"at": i, "name": name, "unit": _unit(d), "scale": "typed", "labels": labels, "values": vals,
+                        "counts": False, "own": _own_bucket(labels)})
+            if not spec.get("invented"):
+                sources.append((src or "Figures from this chat") + ("" if known else " (web search, unchecked)"))
+        elif not d.get("symbol"):
+            raise ChartError("each series needs one of symbol, sql or values")
+    return out, sources
+
+
+def _bucketed(row: dict, by: str) -> dict:
+    """{period: value} for one series, its rows read as what they are."""
+    out: dict = {}
+    for lab, v in zip(row["labels"], row["values"]):
+        if lab is None:
+            continue
+        k = str(lab).strip()
+        if by:
+            k = period(k, row["own"]) or k
+            if row["own"] != by:
+                k = period(k, by) or k
+        if k in out and not row["counts"]:
+            if by == "week" and row["own"] == "week":     # %W splits the week of New Year's Day in two
+                raise ChartError(f"'{row['name']}' has two rows for the week of {k}, which %W splits at New Year: "
+                                 "label each week by its Monday, date(posted_at, 'weekday 0', '-6 days')")
+            raise ChartError(f"'{row['name']}' has several rows for {k}" + (f": group the query by {by}" if by else ""))
+        out[k] = (out[k] or 0) + (v or 0) if k in out else v
+    return out
+
+
+def _range_bars(start: str, end: str, today: date, by: str, every_day: bool = False) -> str:
+    """The bar for a price: the one asked for, unless it is too many bars."""
+    first, last = date.fromisoformat(start), date.fromisoformat(end) if end else today
+    by = by or coarser(start, last)
+    if period(start, by) == period(last.isoformat(), by):
+        by = coarser(start, last)                # December "by month" is one bar: show its days
+    days = (last - first).days
+    if by == "day" and days * (1 if every_day else 0.7) > _MAX_POINTS:
+        by = "week"
+    if by == "week" and days / 7 > _MAX_POINTS:
+        by = "month"
+    if by == "month" and days / 30.4 > _MAX_POINTS:
+        by = "year"
+    return by
 
 
 async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) -> dict:
     """The spec with its data: {"labels", "keys", "by", "series", "candles",
     "sources", "partial"}. Raises ChartError."""
-    data = [d for d in (spec.get("data") or []) if isinstance(d, dict)][:3]
+    data = [d for d in (spec.get("data") or []) if isinstance(d, dict)]
     if not data:
         raise ChartError("`data` is empty: name at least one series with symbol, sql or values")
     start, end = _iso(spec.get("start")), _iso(spec.get("end"))
@@ -299,107 +445,91 @@ async def resolve(spec: dict, evidence: str, today: date, chat_ok: bool = True) 
     by = str(spec.get("by") or "").strip().lower().rstrip("s")
     by = {"daily": "day", "weekly": "week", "monthly": "month", "yearly": "year", "1d": "day", "1wk": "week",
           "1mo": "month"}.get(by, by)
-    by = by if by in ("day", "week", "month", "year") else ""
-    kind = spec.get("kind")
-    found, sources = [], []      # found: (name, unit, scale, {key: value}, order)
-    # the queries and typed values first: their buckets set the price bars'
-    for d in data:
-        name = str(d.get("name") or "").strip()
-        if d.get("sql"):
-            if not chat_ok and "chat_messages" in str(d["sql"]).lower():
-                raise ChartError("the room's messages are not a source for this question")
-            # a message is stored with its time in UTC: the last day counts whole
-            through = end or (today + timedelta(days=1)).isoformat()
-            labels, cols = await _query(str(d["sql"]), start, f"{through}T23:59:59")
-            got = guess_by(labels) if by not in ("week", "year") or guess_by(labels) in ("", "day") else by
-            if got and not by:
-                by = got
-            keys = [(period(x, by) if by and got else None) or str(x) for x in labels]
-            fill = bool(_COUNTS_RE.search(str(d["sql"]))) and not re.search(r"\bavg\s*\(", str(d["sql"]), re.I)
-            for col, vals in cols:
-                rows: dict = {}
-                for k, v in zip(keys, vals):
-                    rows[k] = v if k not in rows or not fill else (rows[k] or 0) + (v or 0)
-                found.append([name if name and len(cols) == 1 else str(col).replace("_", " "),
-                              _unit(d), f"sql{'' if _unit(d) else len(data)}", rows, fill])
-            low = str(d["sql"]).lower()
-            sources.append("Room trade log" if "trade" in low else "Bank research notes" if "pdf_" in low
-                           else "Room chat log")
-        elif d.get("values"):
-            labels = [str(x) for x in (spec.get("labels") or [])]
-            vals = [_number(v) for v in d["values"]]
-            if len(labels) != len(vals):
-                raise ChartError(f"'{name}' has {len(vals)} values for {len(labels)} labels")
-            src = str(spec.get("source") or "").strip()[:40]
-            known = _check_typed(name, labels, vals, bool(spec.get("invented")), evidence, src)
-            got = guess_by(labels)
-            by = by or got
-            keys = [(period(x, by) if got else None) or x for x in labels]
-            found.append([name, _unit(d), "typed", dict(zip(keys, vals)), False])
-            if not spec.get("invented"):
-                sources.append((src or "Figures from this chat") + ("" if known else " (web search, unchecked)"))
-        elif not d.get("symbol"):
-            raise ChartError("each series needs one of symbol, sql or values")
-    symbols = [d for d in data if d.get("symbol") and not d.get("sql") and not d.get("values")]
+    by = by if by in _RANK else ""
+    kind = _kind(spec)
+    # the queries and typed values first: their rows decide the price bars
+    rows, sources = await _rows(spec, data, start, end, evidence, today, chat_ok)
+    symbols = [(i, d) for i, d in enumerate(data) if d.get("symbol") and not d.get("sql") and not d.get("values")]
+    if len(rows) + len(symbols) > MAX_SERIES:
+        raise ChartError(f"at most {MAX_SERIES} series fit one chart, this has {len(rows) + len(symbols)}: "
+                         "leave some out and say which in the reply")
+    owns = {r["own"] for r in rows}
+    if "" in owns:
+        if symbols:
+            raise ChartError("a price series can only join rows labelled by date (YYYY-MM or YYYY-MM-DD)")
+        if len(owns) > 1:
+            raise ChartError("one series is labelled by date and another is not: give both the same labels")
+        by = ""                                  # people or things: there is no period
+    elif owns:
+        most = max(owns, key=_RANK.get)
+        if by and _RANK[by] < _RANK[most]:
+            raise ChartError(f"the rows are by {most}, so they cannot be shown by {by}: send `data` again with the "
+                             f"query grouped by {by}")
+        by = by or most
+    found: list = [(r["at"], r, _bucketed(r, by)) for r in rows]
+    keys0 = sorted({k for _, _, got in found for k in got}) if by else []
     candles: dict = {}
     if symbols:
-        keys0 = sorted({k for f in found for k in f[3]})
-        if keys0 and not by:
-            raise ChartError("a price series can only join rows labelled by date (YYYY-MM or YYYY-MM-DD)")
         if not start:
             start = ((keys0[0] + "-01-01"[len(keys0[0]) - 4:])[:10] if keys0
                      else (today - timedelta(days=183)).isoformat())
-        by = by or coarser(start, today)
-        got = await asyncio.gather(*[_price(str(d["symbol"]), start, end, by) for d in symbols])
+        by = by if rows else _range_bars(
+            start, end, today, by, any(_coin(str(d["symbol"])) for _, d in symbols))
+        prices = await asyncio.gather(*[_price(str(d["symbol"]), start, end, by) for _, d in symbols])
         many = len(symbols) > 1
-        for d, g in zip(symbols, got):
+        for (i, d), g in zip(symbols, prices):
             change = str(d.get("show") or ("change" if many and kind != "scatter" else "level")).lower().startswith("change")
             closes = {k: b["close"] for k, b in g["bars"].items()}
+            if len(closes) < 2 and not keys0:
+                raise NoData(f"the feed has a single price for {_display(g['symbol']) or g['symbol']} in that window, not a history. Say so")
             base = g["base"] or next(iter(closes.values()))
-            rows = {k: round((v / base - 1) * 100, 2) for k, v in closes.items()} if change else closes
-            unit = "%" if change or g["symbol"] in _YIELDS else ("" if g["symbol"].startswith("^") else "$")
-            nm = str(d.get("name") or "").strip() or _display(g["symbol"]) or g["symbol"].lstrip("^")
-            if keys0:                                 # only the periods both have
+            got = {k: round((v / base - 1) * 100, 2) for k, v in closes.items()} if change else closes
+            if keys0:                                 # only the periods the rows cover
                 # (a count's empty month is a zero, so there the stretch decides)
-                whole = any(f[4] for f in found)
-                rows = {k: v for k, v in rows.items() if (keys0[0] <= k <= keys0[-1] if whole else k in keys0)}
-                if not rows:
-                    raise ChartError(f"{g['symbol']} has no bar in the periods of the other series")
-            found.append([nm, unit, "change" if change else g["symbol"], rows, False])
-            if not many and not found[:-1]:
+                whole = any(r["counts"] for r in rows)
+                got = {k: v for k, v in got.items() if (keys0[0] <= k <= keys0[-1] if whole else k in keys0)}
+                if not got:
+                    raise NoData(f"{g['symbol']} has no bar in the periods of the other series")
+            elif not many:
                 candles = g["bars"]
+            unit = "%" if change or g["symbol"] in _YIELDS else ("" if g["symbol"].startswith("^") else "$")
+            found.append((i, {"name": str(d.get("name") or "").strip() or _display(g["symbol"]) or g["symbol"].lstrip("^"),
+                              "unit": unit, "scale": "change" if change else g["symbol"], "counts": False,
+                              "price": True}, got))
             sources.append("Yahoo Finance")
-    # the order the model gave
-    if symbols and len(symbols) < len(data):
-        rank = {id(d): i for i, d in enumerate(data)}
-        lead = [d for d in data if d not in symbols] + symbols
-        if len(lead) == len(found):
-            found = [f for _, f in sorted(zip([rank[id(d)] for d in lead], found), key=lambda t: t[0])]
-    found = found[:3]
+    found.sort(key=lambda t: t[0])                    # the order the model gave
     if by:
-        keys = sorted({k for f in found for k in f[3]})
-        # a day or a month with no rows is a zero for a count, a gap otherwise
-        if any(f[4] for f in found) and by != "day" or (by == "day" and any(f[4] for f in found) and not symbols):
+        keys = sorted({k for _, _, got in found for k in got})
+        if any(r["counts"] for r in rows) and not (by == "day" and symbols):
             k, full = keys[0], []
             while k <= keys[-1] and len(full) <= _MAX_POINTS:
                 full.append(k)
                 k = next_period(k, by)
-            keys = full if keys[-1] in full else keys
+            keys = full
     else:
-        keys = list(dict.fromkeys(k for f in found for k in f[3]))
-    keys = keys[-_MAX_POINTS:]
+        keys = list(dict.fromkeys(k for _, _, got in found for k in got))
+    if len(keys) > _MAX_POINTS:
+        raise ChartError(f"that is over {_MAX_POINTS} points: group the query by {'month' if by == 'week' else 'week'}"
+                         if by else f"that is over {_MAX_POINTS} rows: add a LIMIT")
     years = by != "year" and bool(by) and len({k[:4] for k in keys}) > 1
-    series = [cr.Series(n, [rows.get(k, 0 if fill else None) for k in keys], u, sc)
-              for n, u, sc, rows, fill in found]
-    if kind == "ranked" and len(series) == 1:
+    series = [cr.Series(r["name"], [got.get(k, 0 if r["counts"] else None) for k in keys], r["unit"], r["scale"],
+                        joined=bool(r.get("price"))) for _, r, got in found]
+    scales = {(s.unit, s.scale) for s in series}
+    if len(scales) > 1 and len(series) > _MAX_PANELS:
+        raise ChartError(f"series in different units get a panel each, and one image holds {_MAX_PANELS} panels, not "
+                         f"{len(series)}: leave some out, or give prices show='change' so they share one scale")
+    partial = ""
+    if by in ("month", "week", "year") and not end and keys and period(today.isoformat(), by) == keys[-1]:
+        partial = keys[-1]
+    if len(series) == 1 and (kind == "ranked" or not by and kind != "line" and len(keys) > _MAX_BARS):
         order = sorted((i for i, v in enumerate(series[0].values) if v is not None),
                        key=lambda i: -series[0].values[i])
         keys = [keys[i] for i in order]
         series[0].values = [series[0].values[i] for i in order]
-    partial = ""
-    if by in ("month", "week", "year") and not end and keys and period(today.isoformat(), by) == keys[-1]:
-        partial = keys[-1]
-    return {"labels": [shown(k, by, years) if by else k for k in keys], "keys": keys, "by": by, "series": series,
+        labels, by = [shown(k, by, years) if by else k for k in keys], ""    # best first is no time order
+    else:
+        labels = [shown(k, by, years) if by else k for k in keys]
+    return {"labels": labels, "keys": keys, "by": by, "series": series,
             "candles": [candles[k] for k in keys if k in candles] if kind == "candles" else [],
             "sources": list(dict.fromkeys(sources)), "partial": partial}
 
@@ -434,7 +564,7 @@ def figures(res: dict) -> dict:
         hi, lo = max(pts, key=lambda t: t[1]), min(pts, key=lambda t: t[1])
         row = {"name": s.name, "unit": s.unit, "highest": [labels[hi[0]], hi[1]], "lowest": [labels[lo[0]], lo[1]],
                "average": round(sum(v for _, v in pts) / len(pts), 2)}
-        if s.scale.startswith("sql") and all(float(v).is_integer() for _, v in pts):
+        if s.scale == "count" and all(float(v).is_integer() for _, v in pts):
             row["total"] = sum(int(v) for _, v in pts)
             top = hi[1] / row["total"] * 100 if row["total"] else 0
             row["highest_share_pct"] = round(top, 1)
@@ -459,7 +589,7 @@ def figures(res: dict) -> dict:
         hi, lo = max(b["high"] for b in res["candles"]), min(b["low"] for b in res["candles"])
         out["intraday_high_low"] = [round(hi, 2), round(lo, 2)]
     if res["partial"]:
-        out["last_period"] = f"{labels[-1]} is not over: it runs through today"
+        out["last_period"] = f"{labels[res['keys'].index(res['partial'])]} is not over: it runs through today"
     return out
 
 
@@ -509,21 +639,23 @@ def merged(args: dict, base: dict | None, loose: bool = False) -> dict:
         return args
     out = {k: base[k] for k in _CARRIED if base.get(k) not in (None, "", [])}
     if add and args.get("data") and out.get("data"):
-        args["data"] = (list(out["data"]) + [d for d in args["data"] if d not in out["data"]])[:3]
+        args["data"] = list(out["data"]) + [d for d in args["data"] if d not in out["data"]]
     if any(k in args and args[k] != base.get(k) for k in ("data", "labels", "start", "end", "by")):
         for k in ("title", "subtitle", "notes"):
             out.pop(k, None)
     if "data" in args and not add:
         # a new subject keeps the dates and drops what described the old one
-        for k in ("invented", "source", "kind", "labels", "correlate") + (("start", "end", "by") if loose else ()):
+        for k in ("invented", "source", "kind", "labels", "correlate", "by") + (("start", "end") if loose else ()):
             out.pop(k, None)
     out.update(args)
+    if "start" in args and "end" not in args and out.get("end") and str(args["start"]) > str(out["end"]):
+        out.pop("end")
     return out
 
 
 def _data_key(spec: dict) -> str:
     return json.dumps({k: spec.get(k) for k in ("data", "labels", "start", "end", "by", "invented")}
-                      | {"k": spec.get("kind") in ("ranked", "candles") and spec.get("kind")},
+                      | {"kind": _kind(spec)},
                       sort_keys=True, default=str)
 
 
@@ -542,18 +674,22 @@ def settle(answer: str, turn: Turn, evidence: str) -> tuple[str, str]:
     return answer, ""
 
 
+def _kind(spec: dict) -> str:
+    kind = str(spec.get("kind") or "").lower().strip()
+    return {"bars": "bar", "column": "bar", "columns": "bar", "candle": "candles", "candlestick": "candles",
+            "candlesticks": "candles", "ranking": "ranked", "leaderboard": "ranked", "lines": "line"}.get(kind, kind)
+
+
 def pick_kind(spec: dict, res: dict) -> str:
     """The form asked for when the data can take it."""
-    kind = str(spec.get("kind") or "").lower().strip()
-    kind = {"bars": "bar", "column": "bar", "columns": "bar", "candle": "candles", "candlestick": "candles",
-            "candlesticks": "candles", "ranking": "ranked", "leaderboard": "ranked", "lines": "line"}.get(kind, kind)
+    kind = _kind(spec)
     n = len(res["labels"])
     if kind == "scatter" and len(res["series"]) != 2 or kind == "ranked" and len(res["series"]) != 1 \
             or kind == "candles" and not res["candles"] or kind not in cr.KINDS:
         kind = "line" if res["by"] and n > 16 else "bar"
     if kind == "line" and n == 1:
         kind = "bar"
-    if kind == "bar" and (n > 45 or n * len(res["series"]) > 60):
+    if kind == "bar" and (n > _MAX_BARS or n * len(res["series"]) > 60):
         kind = "line" if res["by"] else "ranked" if len(res["series"]) == 1 else "bar"
     return kind
 
@@ -593,8 +729,11 @@ async def execute(args: dict, turn: Turn, today: date | None = None) -> dict:
     today = today or _today()
     try:
         return await _execute(args, turn, today)
-    except ChartError as e:
+    except NoData as e:
         turn.failed = "data"
+        return {"status": "error", "error": str(e)}
+    except ChartError as e:
+        turn.failed = "call"
         return {"status": "error", "error": str(e)}
     except Exception as e:
         log.warning(f"draw_chart failed: {e}", exc_info=True)
@@ -605,6 +744,11 @@ async def execute(args: dict, turn: Turn, today: date | None = None) -> dict:
 async def _execute(args: dict, turn: Turn, today: date) -> dict:
     spec = merged(args, turn.spec or (turn.prior or {}).get("spec"), loose=turn.loose and not turn.spec)
     seen = turn.evidence() if callable(turn.evidence) else ""
+    if turn.prior:
+        # figures made up for the last chart's joke are no source for this one
+        seen = seen.replace(earlier_note(turn.prior, turn.loose), "")
+        if not any((turn.prior.get("spec") or {}).get(k) for k in ("invented", "source")):
+            seen += "\n" + json.dumps(turn.prior.get("figures") or {}, default=str)
     key = _data_key(spec)
     fresh = key not in turn.cache
     if fresh:
@@ -613,21 +757,22 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
     figs = figures(res)
     kind = pick_kind(spec, res)
     evidence = _quotable(res, figs) + "\n" + (turn.question or "")
-    notes, bad = _notes(spec, res, evidence)
+    notes, wrong_note = _notes(spec, res, evidence)
+    bad = ["a note"] if wrong_note else []
     title, sub = str(spec.get("title") or "").strip(), str(spec.get("subtitle") or "").strip()
     if not spec.get("invented"):
         for part in ("title", "subtitle"):
             text = title if part == "title" else sub
             wrong = _unsourced(text, evidence) if text else []
             if wrong:
-                bad += wrong
+                bad.insert(0, f"the {part}")
                 title, sub = ("", sub) if part == "title" else (title, "")
     if spec.get("invented"):
         made = [str(d.get("name") or "") for d in spec["data"] if d.get("values")]
         say = INVENTED if len(made) == len(spec["data"]) else f"{' and '.join(made)}: invented for the bit"
         sub = f"{sub.rstrip('.')}. {say}" if sub and "invent" not in sub.lower() else sub or say
     corr = figs.get("correlation")
-    stat = ""
+    stat = f"Top {cr.MAX_RANKED} of {len(res['labels'])}" if kind == "ranked" and len(res["labels"]) > cr.MAX_RANKED else ""
     if corr and (spec.get("correlate") or kind == "scatter"):
         unit = {"day": "days", "week": "weeks", "month": "months", "year": "years"}.get(res["by"], "points")
         stat = f"r = {corr['r']:.2f} across {corr['n']} {unit}"
@@ -641,8 +786,8 @@ async def _execute(args: dict, turn: Turn, today: date) -> dict:
     turn.figures = figs
     out = {"status": "ok", "drawn": kind, "figures": figs, "sources": res["sources"]}
     if bad:
-        out["left_off"] = ("the title, subtitle or note quoted " + ", ".join(dict.fromkeys(bad))[:120]
-                           + ", which the figures do not carry. Call again with only a corrected title, subtitle or notes")
+        out["left_off"] = (" and ".join(bad) + " quoted a number the figures above do not carry, so it was left off. "
+                           "Call again with only a corrected title, subtitle or notes")
     elif title and fresh and args.get("title"):
         out["next"] = ("The chart is attached above your text. Its title was written before these figures came back: "
                        "if they say something else or something better, call draw_chart once more with only `title`, "
@@ -682,6 +827,7 @@ def earlier_note(prior: dict | None, loose: bool = False) -> str:
     return (head + "\n"
             f"draw_chart call: {json.dumps(spec, default=str)[:3000]}\n"
             f"figures it showed: {json.dumps(prior.get('figures') or {}, default=str)[:3500]}\n"
+            "If the message asks for no change to the chart, answer it from these figures and draw nothing. "
             "To change its dates or its form, call draw_chart with only what changes: everything left out stays the "
             "same, so the count keeps the same words and the same filter. To put another series beside it, pass that "
             "series in `data` with add=true. Its figures are true only for the dates they carry.")
@@ -772,7 +918,7 @@ def build_tool():
                 "bar: amounts by month or by category. line: a series over time, or several compared. ranked: "
                 "people or things in order. scatter: whether two series move together, one dot per period. "
                 "candles: one ticker's price with volume.")),
-            "data": S(type=t.ARRAY, description="One to three series. Leave out to keep the last chart's.", items=S(
+            "data": S(type=t.ARRAY, description="One to four series. Leave out to keep the last chart's.", items=S(
                 type=t.OBJECT, properties={
                     "name": S(type=t.STRING, description="What the reader sees, e.g. 'Messages saying bigger'."),
                     "symbol": S(type=t.STRING, description="Ticker or index (MU, ^GSPC, ^VIX, BTC-USD). Prices are fetched."),
@@ -789,7 +935,7 @@ def build_tool():
                 })),
             "labels": S(type=t.ARRAY, items=S(type=t.STRING), description="Only with `values`."),
             "start": S(type=t.STRING, description="YYYY-MM-DD."),
-            "end": S(type=t.STRING, description="YYYY-MM-DD, leave out for today."),
+            "end": S(type=t.STRING, description="YYYY-MM-DD, or today. A new chart runs through today without it; a change keeps the last chart's end."),
             "by": S(type=t.STRING, enum=["day", "week", "month", "year"]),
             "add": S(type=t.BOOLEAN, description="Put `data` beside the last chart's series."),
             "title": S(type=t.STRING, description="The finding or the punchline, under 60 characters. Figures only from this chart."),

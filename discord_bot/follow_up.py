@@ -195,9 +195,16 @@ def record(own: str, meta: dict, trace: list | None) -> dict:
     # that changes the dates runs the same count (chart_tool.py). A text
     # answer under a chart hands that chart on.
     from discord_bot import chart_tool
+    from discord_bot.ask_router import is_stock as _is_stock
     chart = chart_tool.kept(meta.get("chart"))
     if chart:
         out_league["chart"] = chart
+    # the stocks this turn's own chart plots are what the answer is about
+    # (not an index, a coin or a future: CL=F is no stock called CL)
+    for d in ((chart_tool.stored(meta.get("chart")) or {}).get("spec") or {}).get("data") or []:
+        sym = str(d.get("symbol") or "").upper().lstrip("$")
+        if _SYMBOL_RE.fullmatch(sym) and _is_stock(sym) and not chart_tool._coin(sym) and sym not in tickers:
+            tickers.append(sym)
     return {**out_league,
             "shape": shape,
             "tickers": tickers[:6],
