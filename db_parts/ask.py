@@ -233,6 +233,19 @@ def ask_turn_of_answer(channel_id: int, text: str, hours: int = 72) -> dict | No
     return None
 
 
+def recent_chart(channel_id: int, minutes: int = 30) -> dict | None:
+    """The last chart the bot drew in this channel, for "make this same chart
+    but ..." asked without a reply (discord_bot/chart_tool.py)."""
+    row = _db.get_connection().execute(
+        "SELECT turn_json FROM ask_bot_answers WHERE channel_id = ? AND turn_json LIKE '%\"chart\": {%' "
+        "AND answered_at >= datetime('now', ?) ORDER BY id DESC LIMIT 1",
+        (int(channel_id), f"-{int(minutes)} minute")).fetchone()
+    try:
+        return (json.loads(row[0]) or {}).get("chart") if row else None
+    except ValueError:
+        return None
+
+
 def asker_of_bot_answer(channel_id: int, text: str, hours: int = 48) -> int | None:
     """Who asked the bot answer whose text is `text` (a reply's parent), by
     matching its opening against the bot's recent answers in the channel.

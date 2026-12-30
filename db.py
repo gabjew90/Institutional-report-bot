@@ -1810,6 +1810,7 @@ from db_parts.analyst import (  # noqa: E402,F401
 )
 from db_parts.ask import (  # noqa: E402,F401
     ask_turn_of_answer,
+    recent_chart,
     asker_of_bot_answer,
     count_ask_queries_today_for_user,
     get_recent_bot_answers_in_channel,
@@ -1976,6 +1977,7 @@ from db_parts.summaries import (  # noqa: E402,F401
     vacuum_db,
 )
 from db_parts.usage import (  # noqa: E402,F401
+    cost_report_lines,
     gemini_spend,
     gemini_tokens_today,
     record_gemini_call,
