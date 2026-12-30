@@ -5351,3 +5351,22 @@ The owner passed on an outside review of the calendar. Each claim was checked ag
 **True of the code, no effect in production.** The refresh faults: the refresh has been off since 09-02, by the owner's choice, and there is one channel. CLAUDE.md said it was running, which is corrected. Finnhub down means no earnings section: 0 of 60 sheets.
 
 **Left for the owner:** the redesign, past earnings moves, room relevance, a weekly sheet, conferences beyond the Nasdaq-100. For November 2027: `fed_projections.PROJECTION_MONTHS` expects a December meeting, and the Fed's 2027 calendar has none.
+
+## 2026-12-30: a shorter omni-calendar, built and replayed, not wired
+
+Owner's second calendar review of the day: cut clutter, rebuild the 60 stored
+sheets offline, keep production unchanged until he has seen them.
+`report/calendar_editorial.py` picks the rows and records a reason for each
+one it leaves out. `report/calendar_sheet.py` draws the phone sheet and writes
+the X caption from the same selection. Nothing in production imports either.
+
+- Replay of 10-05 to 12-30: 1,027 rows became 164. All 44 always-show economic
+  rows are kept, low-impact rows go from 160 to 7, 15 days read as quiet.
+- The live sheet's 15-largest cut had left off names the room was discussing.
+  Wiring this in means passing `edit` the
+  full reconciled pool and pricing the names after it has chosen them.
+- Room interest uses only messages from the 14 days before the post. Chat after
+  the post was used to check the result: of 55 reporting companies three or
+  more members then discussed, the new sheets carry 47 and the old carried 42.
+- The $200B line, the three-member rule and the 14 days were set on these same
+  60 days. Treasury refunding and foreign central banks are in no feed.
