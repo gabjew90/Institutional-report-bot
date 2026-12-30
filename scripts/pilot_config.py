@@ -94,7 +94,9 @@ SCOREBOARD_PATH = f"{PILOT_ROOT}/scoreboard.md"
 # split by it, and it keeps the option to put Opus back on one tier.
 MODEL_READER_TOP = "claude-sonnet-5"    # GS/MS/JPM/Citi/DB/BofA
 MODEL_READER_REST = "claude-sonnet-5"   # everything else
-MODEL_EDITOR = "claude-opus-5"
+# 2026-12-30: the style guide was tested on Opus 5.6 and production ran Opus 5.
+# See NOTES.md of that day.
+MODEL_EDITOR = "claude-opus-5-6"
 
 # Reader tiering (plan §3.2 — this plan's deviation, recorded).
 # Matches the multimodal trigger's top-bank line so the two tier
