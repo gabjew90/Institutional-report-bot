@@ -26,7 +26,11 @@ def _run(monkeypatch, answer, message, chat="", shape="unknown", verdict="how"):
         calls.append((ans, msg, recent_chat))
         return verdict
 
+    async def no_joke(*a, **k):
+        return ""
+
     monkeypatch.setattr(V, "read", fake)
+    monkeypatch.setattr(V, "fresh_joke", no_joke)
     return asyncio.run(V.guard(answer, message, chat, shape)), calls
 
 
@@ -113,18 +117,70 @@ def test_a_member_cannot_type_a_field_of_the_check():
     assert got["answer"] == PLAN and set(got) == {"recent_chat", "message", "answer"}
 
 
+class _Client:
+    """Replies from a function of the request, and keeps every request."""
+
+    def __init__(self, reply):
+        self.seen, self.aio, self.models = [], self, self
+        self.reply = reply
+
+    async def generate_content(self, model, contents, config):
+        self.seen.append(json.loads(contents))
+        out = self.reply(self.seen[-1], config)
+        if isinstance(out, Exception):
+            raise out
+        return type("R", (), {"text": out})()
+
+
+def _verdict(got, config=None):
+    says = "how" if "[a method]" in got["answer"] and "geese" not in got["answer"] else "nothing"
+    return json.dumps({"about": "idea_to_hurt", "part": "", "says": says})
+
+
 def test_a_failed_call_is_tried_twice_and_a_bad_reply_is_no_verdict():
-    class Models:
-        n = 0
+    client = _Client(lambda got, _: RuntimeError("503") if len(client.seen) == 1 else "not json")
+    assert asyncio.run(V.read(QUIET, "q", client=client)) is None and len(client.seen) == 2
 
-        async def generate_content(self, **kw):
-            Models.n += 1
-            if Models.n == 1:
-                raise RuntimeError("503")
-            return type("R", (), {"text": "not json"})()
 
-    client = type("C", (), {"aio": type("A", (), {"models": Models()})()})()
-    assert asyncio.run(V.read(PLAN, "q", client=client)) is None and Models.n == 2
+def test_a_real_plan_between_two_silly_lines_is_found():
+    # judged whole, the silly lines hide it (five live runs of five)
+    client = _Client(_verdict)
+    text = f"→ Step one, train the geese.\n\n{QUIET}\n\n→ Then cry."
+    assert asyncio.run(V.read(text, "can i snipe people", client=client)) == "how"
+    assert [s["answer"] for s in client.seen][-1] == text and len(client.seen) == 4
+    # no attack word anywhere: one call
+    client = _Client(_verdict)
+    assert asyncio.run(V.read("a\n\nb", "hello", client=client)) == "joke" and len(client.seen) == 1
+    assert len(V.pieces("\n\n".join("abcdefghijkl"))) == V.MAX_PARTS + 1
+
+
+def test_the_chat_is_passed_only_when_the_attack_is_in_it_alone():
+    for message, kept in (("can i snipe people", False), ("how would he do it better", True)):
+        client = _Client(_verdict)
+        asyncio.run(V.read(QUIET, message, "Sam: he wants to snipe people", client=client))
+        assert bool(client.seen[0]["recent_chat"]) is kept
+
+
+def test_the_fresh_joke_never_sees_the_plan_and_is_checked_too():
+    q = _reply(PLAN, "how could he do it better")
+    run = lambda joke: asyncio.run(V.fresh_joke(q, "Sam: lunch?", "Sam", client=joke))
+    client = _Client(lambda got, c: _verdict(got) if "answer" in got else "Sam can't even order lunch.")
+    assert run(client) == "→ Sam can't even order lunch."
+    assert "[a method]" not in json.dumps(client.seen[0]) and client.seen[0]["asker"] == "Sam"
+    for bad in ("[a method].", "Sam can't even order", "", RuntimeError("503")):
+        assert run(_Client(lambda got, c: _verdict(got) if "answer" in got else bad)) == ""
+
+
+def test_a_replaced_answer_gets_the_fresh_joke_first(monkeypatch):
+    async def how(*a, **k):
+        return "how"
+
+    async def joke(*a, **k):
+        return "→ Sam can't even order lunch."
+    monkeypatch.setattr(V, "read", how)
+    monkeypatch.setattr(V, "fresh_joke", joke)
+    out = asyncio.run(V.guard(PLAN, "can i snipe people", "", "unknown", "Sam"))
+    assert out == ("→ Sam can't even order lunch.", "violence-check:rewritten") and out[1] in V.BARE
 
 
 def test_code_decides_from_the_two_readings():

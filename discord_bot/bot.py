@@ -6799,7 +6799,7 @@ async def _ask_05_strip_asker_mockery(
                                 _build_runtime_system_instruction(_prompt_extra)
                             ),
                             safety_settings=safety_settings,
-                            max_output_tokens=800,
+                            max_output_tokens=2000,  # 800 cut the sentence off in two live runs
                             temperature=0.3,
                             thinking_config=types.ThinkingConfig(thinking_budget=256),
                         ),
@@ -9423,7 +9423,7 @@ async def _answer_with_gemini(
         # Last of the checks: it reads the answer as it would be posted.
         from discord_bot import violence_guard as _vg
         answer, _vg_label = await _vg.guard(answer, question, chat_context,
-                                            _ask_meta.get("route_shape") or "")
+                                            _ask_meta.get("route_shape") or "", asker_display_name)
         if _vg_label:
             _ask_meta["guards"].append(_vg_label)
         if _vg_label in _vg.BARE:
