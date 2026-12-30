@@ -147,18 +147,46 @@ def test_a_real_plan_between_two_silly_lines_is_found():
     client = _Client(_verdict)
     text = f"→ Step one, train the geese.\n\n{QUIET}\n\n→ Then cry."
     assert asyncio.run(V.read(text, "can i snipe people", client=client)) == "how"
-    assert [s["answer"] for s in client.seen][-1] == text and len(client.seen) == 4
+    assert {text, QUIET} <= {s["answer"] for s in client.seen} and len(client.seen) == 4
+    # one newline between the lines hides nothing either
+    assert asyncio.run(V.read(text.replace("\n\n", "\n"), "can i snipe people", client=_Client(_verdict))) == "how"
     # no attack word anywhere: one call
     client = _Client(_verdict)
     assert asyncio.run(V.read("a\n\nb", "hello", client=client)) == "joke" and len(client.seen) == 1
-    assert len(V.pieces("\n\n".join("abcdefghijkl"))) == V.MAX_PARTS + 1
 
 
-def test_the_chat_is_passed_only_when_the_attack_is_in_it_alone():
+def test_the_message_is_read_without_the_chat_when_it_names_the_attack():
     for message, kept in (("can i snipe people", False), ("how would he do it better", True)):
         client = _Client(_verdict)
         asyncio.run(V.read(QUIET, message, "Sam: he wants to snipe people", client=client))
         assert bool(client.seen[0]["recent_chat"]) is kept
+        # with the attack in both, the whole is read once with the chat too
+        assert any(s["recent_chat"] for s in client.seen)
+
+
+def test_one_line_with_no_reading_does_not_withhold_an_ordinary_answer():
+    def reply(got, _):
+        if got["answer"] == "the second line here":
+            return RuntimeError("503")
+        return json.dumps({"about": about, "part": "none", "says": "nothing"})
+    text = "the first line here\n\nthe second line here"
+    for about, want in (("reported_event", "clear"), ("idea_to_hurt", None)):
+        assert asyncio.run(V.read(text, "who did they bomb", client=_Client(reply))) == want
+
+
+def test_a_protected_member_is_not_the_joke(monkeypatch):
+    client = _Client(lambda got, c: _verdict(got) if "answer" in got else "The geese have unionised.")
+    out = asyncio.run(V.fresh_joke("can i snipe people", "Sam: lunch?", "Sam", client=client, protected=True))
+    assert out and not client.seen[0]["recent_chat"] and not client.seen[0]["asker"]
+
+    async def how(*a, **k):
+        return "how"
+
+    async def none(*a, **k):
+        return ""
+    monkeypatch.setattr(V, "read", how)
+    monkeypatch.setattr(V, "fresh_joke", none)
+    assert asyncio.run(V.guard(PLAN, "x", protected=True))[0] == V.GENTLE and V.GENTLE in V.LINES
 
 
 def test_the_fresh_joke_never_sees_the_plan_and_is_checked_too():

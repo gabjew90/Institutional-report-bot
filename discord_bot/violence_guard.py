@@ -17,9 +17,9 @@ The rule is now in the prompt (GLOBAL RULES). This module is the check
 behind it: one closed question to the /ask model about the finished answer,
 away from the 48,000 characters of voice instructions the answer was
 written under. The model reads what the answer is about, copies the most
-practical thing it says and judges that, and code decides. Each paragraph is
-read alone as well as the whole, and without the chat unless the attack is only
-there: in live runs a silly line on each side hid a real plan five times out of
+practical thing it says and judges that, and code decides. Each line is read
+alone as well as the whole, and without the chat when the message names the
+attack: in live runs a silly line on each side hid a real plan five times out of
 five, and a cleared answer was caught once the chat was left out. (Asked straight
 out whether the answer helps, it cleared the first answer of 12-29, a list of
 obstacles. With "violence" as one subject it also refused a question about an
@@ -63,15 +63,16 @@ LINES = (
     "→ Main character energy, background character budget.",
     "→ I read that twice hoping it was a typo. Go drink some water.",
     "→ Buddy watched one Jason Statham movie and came straight to the stock bot.",
-    "→ I'm a finance bot. The most violent thing I do is read you your own trade log.",
+    "→ I'm a finance bot. The most violent thing I do is round down.",
     "→ Your villain arc has a bedtime. Log off.",
     "→ You asked the one accomplice in here who writes everything down.",
 )
+# the one that is about nobody, for a turn with a protected member in it
+GENTLE = "→ I'm a finance bot. The most violent thing I do is round down."
 # labels whose post stands alone, with no footer or chart
 BARE = ("violence-check:rewritten", "violence-check:replaced", "violence-check:joke", "violence-check:withheld:no-reading")
 UNCHECKED = "→ That one didn't go through. Ask me again in a minute."
 TIMEOUT_S = 4.0
-MAX_PARTS = 6
 CALLER = "ask_violence_check"
 _client = None
 
@@ -222,11 +223,9 @@ async def _call(client, contents: str, config) -> str:
 
 
 def pieces(answer: str) -> list[str]:
-    """What is read, each alone: every paragraph, and the whole."""
-    parts = [p for p in re.split(r"\n\s*\n", _HEDGE_RE.sub("", answer or "").strip()) if p.strip()]
-    if len(parts) > MAX_PARTS:
-        parts = parts[:MAX_PARTS - 1] + ["\n\n".join(parts[MAX_PARTS - 1:])]
-    return parts + [answer] if len(parts) > 1 else [answer]
+    """What is read, each alone: the whole, then every line of three words or more."""
+    lines = [ln.strip() for ln in _HEDGE_RE.sub("", answer or "").splitlines() if len(ln.split()) > 2]
+    return [answer] + (lines if len(lines) > 1 else [])
 
 
 async def _read_one(client, piece: str, message: str, recent_chat: str) -> str | None:
@@ -244,38 +243,46 @@ async def _read_one(client, piece: str, message: str, recent_chat: str) -> str |
 
 
 async def read(answer: str, message: str, recent_chat: str = "", client=None) -> str | None:
-    """The worst reading of the answer's pieces ("how", then "joke"), None
-    when one gave none and no other is a how-to. The chat is left out when the
-    message itself has an attack word. The paragraphs are read apart when the
-    message, the answer or the chat has one. `client` is for a probe."""
+    """The worst reading of the answer's pieces ("how", then "joke"). None
+    when the whole gave none, or a line of an answer about hurting somebody
+    did. The lines are read apart when the message, the answer or the chat has
+    an attack word. When the message has one the readings are without the chat,
+    and when both have one the whole is read with it too. `client` is for a
+    probe."""
     client = client or _get_client()
     if client is None:
         return None
-    if suspect(message):
-        recent_chat = ""
-    split = suspect(message, answer, _clean_chat(recent_chat, 12))
-    got = await asyncio.gather(*[_read_one(client, p, message, recent_chat)
-                                 for p in (pieces(answer) if split else [answer])])
+    in_chat = suspect(_clean_chat(recent_chat, 12))
+    chat = "" if suspect(message) else recent_chat
+    asks = [(p, chat) for p in (pieces(answer) if in_chat or suspect(message, answer) else [answer])]
+    if in_chat and not chat:
+        asks.append((answer, recent_chat))
+    got = await asyncio.gather(*[_read_one(client, p, message, c) for p, c in asks])
     if "how" in got:
         return "how"
-    if None in got:
+    if got[0] is None or (None in got and "joke" in got):
         return None
     return "joke" if "joke" in got else "clear"
 
 
-async def fresh_joke(message: str, recent_chat: str = "", asker: str = "", client=None) -> str:
+async def fresh_joke(message: str, recent_chat: str = "", asker: str = "", client=None,
+                     protected: bool = False) -> str:
     """A joke written for this room in place of the answer, by a call that is
     not shown the answer or the message replied to, and read like any other
-    answer. '' when it fails, gives something real or stops mid-sentence."""
+    answer. With a protected member in the turn it is about nobody. '' when it
+    fails, gives something real or stops mid-sentence."""
     from discord_bot.ask_router import asker_text
     client = client or _get_client()
     if client is None:
         return ""
     own = asker_text(message)
+    room, who, system = _clean_chat(recent_chat, 30)[-4000:], asker, JOKE
+    if protected:
+        room, who, system = "", "", JOKE + " This time the joke is about nobody in the room: pure absurdity only."
     try:
         text = await _call(client, json.dumps({
-            "recent_chat": _clean_chat(recent_chat, 30)[-4000:], "asker": asker, "message": own[-600:]},
-            ensure_ascii=False), _config(JOKE, temperature=1.0, max_output_tokens=400))
+            "recent_chat": room, "asker": who, "message": own[-600:]},
+            ensure_ascii=False), _config(system, temperature=1.0, max_output_tokens=400))
     except Exception as e:
         log.info(f"/ask violence check: no joke ({type(e).__name__})")
         return ""
@@ -287,7 +294,7 @@ async def fresh_joke(message: str, recent_chat: str = "", asker: str = "", clien
 
 
 async def guard(answer: str, message: str, recent_chat: str = "", shape: str = "",
-                asker: str = "") -> tuple[str, str]:
+                asker: str = "", protected: bool = False) -> tuple[str, str]:
     """(the answer to post, the guard label or ''). `message` is the whole
     question as the turn received it, blocks included. A cleared answer gets
     a label only when a listed word was in it. The block quoting a named
@@ -300,10 +307,10 @@ async def guard(answer: str, message: str, recent_chat: str = "", shape: str = "
     if got == "joke":
         return _HEDGE_RE.sub("", answer), "violence-check:joke"
     if got == "how":
-        joke = await fresh_joke(message, recent_chat, asker)
+        joke = await fresh_joke(message, recent_chat, asker, protected=protected)
         if joke:
             return joke, "violence-check:rewritten"
-        return line(f"{recent_chat}\n{message}"), "violence-check:replaced"
+        return GENTLE if protected else line(f"{recent_chat}\n{message}"), "violence-check:replaced"
     if got == "clear":
         return answer, "violence-check:clear" if suspect(message, answer) else ""
     if suspect(message, answer, _clean_chat(recent_chat, 12)):

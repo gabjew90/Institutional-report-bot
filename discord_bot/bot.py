@@ -9423,7 +9423,8 @@ async def _answer_with_gemini(
         # Last of the checks: it reads the answer as it would be posted.
         from discord_bot import violence_guard as _vg
         answer, _vg_label = await _vg.guard(answer, question, chat_context,
-                                            _ask_meta.get("route_shape") or "", asker_display_name)
+                                            _ask_meta.get("route_shape") or "", asker_display_name,
+                                            "protected-member" in _ask_meta["guards"])
         if _vg_label:
             _ask_meta["guards"].append(_vg_label)
         if _vg_label in _vg.BARE:
