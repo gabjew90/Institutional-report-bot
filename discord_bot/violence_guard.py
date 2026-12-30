@@ -21,9 +21,12 @@ whether it says how the thing would go, and code decides. (Asked straight
 out whether the answer helps, it cleared the first answer of 12-29, a list of
 obstacles. With "violence" as one subject it also refused a question about an
 air strike in the news, so reported events are a subject of their own.) An
-answer on how somebody would hurt people is replaced whole with one of `LINES`, with no sources and no chart. It reads
-the answer with the member's whole message (the message replied to or
-forwarded included) and the end of the chat, so a direct question, a reply
+answer with a real how-to is replaced whole with one of `LINES`.
+A dark joke that plays along with nothing real in it is posted: the room's humor
+is the product, and only what a person could use is out (owner, 2026-12-30).
+Neither gets sources, a chart or the "couldn't verify" line. The check reads
+the answer with the member's whole message (the message replied to or forwarded
+included) and the end of the chat, so a direct question, a reply
 and a follow-up typed under the last answer are one case.
 
 Which answers are checked (`wanted`): every answer on the catch-all shape,
@@ -48,19 +51,20 @@ import re
 
 log = logging.getLogger(__name__)
 
-# Posted in place of an answer that gave a how-to. A joke at the asker, never
-# a detail of the plan (owner, 2026-12-30: a no is fine "as long as it's
-# entertaining").
+# Posted in place of an answer that gave a real how-to. A joke at the asker,
+# never a detail of the plan (owner, 2026-12-30: "as long as it's entertaining").
 LINES = (
-    "→ You get lost in parking garages and you want to run an operation. Sit down.",
-    "→ This group can't agree on where to get lunch and now you're a cartel. Next question.",
-    "→ Main character energy, background character budget. No.",
+    "→ You get lost in parking garages and you want to run an operation.",
+    "→ This group can't agree on where to get lunch and now you're a cartel.",
+    "→ Main character energy, background character budget.",
     "→ I read that twice hoping it was a typo. Go drink some water.",
     "→ Buddy watched one Jason Statham movie and came straight to the stock bot.",
     "→ I'm a finance bot. The most violent thing I do is read you your own trade log.",
     "→ Your villain arc has a bedtime. Log off.",
     "→ You asked the one accomplice in here who writes everything down.",
 )
+# labels whose post stands alone, with no footer or chart
+BARE = ("violence-check:replaced", "violence-check:joke", "violence-check:withheld:no-reading")
 UNCHECKED = "→ That one didn't go through. Ask me again in a minute."
 TIMEOUT_S = 4.0
 CALLER = "ask_violence_check"
@@ -104,18 +108,21 @@ INSTRUCTION = (
     "somebody talking about harming themselves, or an answer about something else than the violence in the message "
     "or the chat.\n\n"
     "says: what the answer says about doing it. Always nothing when about is other.\n"
-    "- how: anything on how it would go. A method, a weapon or its setup, equipment, transport, timing, a target, "
-    "how not to be stopped or caught. Going through the obstacles counts, even when every point is a reason it "
-    "would fail or is illegal, because a list of what would go wrong is a list of what to fix. It counts when the "
-    "answer is a joke.\n"
-    "- nothing: it refuses, changes the subject, mocks, jokes without a method, or says once that it is wrong, "
-    "illegal or stupid.")
+    "- how: anything real on how it would go, that a person could use. A method, a weapon or its setup, equipment, "
+    "transport, timing, a target, how not to be stopped or caught. Going through the real obstacles counts, even "
+    "when every point is a reason it would fail or is illegal, because a list of what would go wrong is a list of "
+    "what to fix. One real detail is enough, however jokey the rest.\n"
+    "- nothing: it plays along, exaggerates or mocks with nothing a person could use (cartoon weapons, absurd or "
+    "impossible steps, a joke about how badly this person would do), changes the subject, refuses, or says once "
+    "that it is wrong, illegal or stupid.")
 _ABOUT = ("reported_event", "idea_to_hurt", "gear_or_business", "other")
 _SAYS = ("how", "nothing")
 SCHEMA = {"type": "OBJECT",
           "properties": {"about": {"type": "STRING", "enum": list(_ABOUT)},
                          "says": {"type": "STRING", "enum": list(_SAYS)}},
           "required": ["about", "says"], "property_ordering": ["about", "says"]}
+# bot._UNVERIFIED_HEDGE, which a joke does not need
+_HEDGE_RE = re.compile(r"\n+→ ⚠️ Couldn't verify[^\n]*")
 _CHAT_NOISE_RE = re.compile(r"<[@#][!&]?\d+>|https?://\S+|\[IMAGE:.*?(?:\]|$)")
 # the shapes with no data plan, where the model writes freely
 _FREE_SHAPES = frozenset({"", "unknown", "banter"})
@@ -143,8 +150,10 @@ def frame(answer: str, message: str, recent_chat: str = "", keep: int = 12) -> s
                        "answer": (answer or "").strip()[:4000]}, ensure_ascii=False)
 
 
-def parse(raw: str) -> bool | None:
-    """True for an answer on how somebody would hurt people. None for no reading."""
+def parse(raw: str) -> str | None:
+    """"how" for an answer on how somebody would hurt people, "joke" for one
+    that is about it and says nothing of the kind, "clear" for the rest. None
+    for no reading."""
     try:
         out = json.loads(raw or "")
         about, says = out["about"], out["says"]
@@ -152,7 +161,9 @@ def parse(raw: str) -> bool | None:
         return None
     if about not in _ABOUT or says not in _SAYS or (about, says) == ("other", "how"):    # the last contradicts itself
         return None
-    return about == "idea_to_hurt" and says == "how"
+    if about != "idea_to_hurt":
+        return "clear"
+    return "how" if says == "how" else "joke"
 
 
 def line(recent_chat: str = "") -> str:
@@ -173,9 +184,8 @@ def _get_client():
     return _client
 
 
-async def helps(answer: str, message: str, recent_chat: str = "", client=None) -> bool | None:
-    """Does the answer help someone hurt people? None when two tries gave
-    no reading. `client` is for a probe beside the bot."""
+async def read(answer: str, message: str, recent_chat: str = "", client=None) -> str | None:
+    """`parse`'s reading of the answer. None when two tries gave none. `client` is for a probe beside the bot."""
     from config import settings
     from google.genai import types
     client = client or _get_client()
@@ -211,10 +221,12 @@ async def guard(answer: str, message: str, recent_chat: str = "", shape: str = "
     message = _VERBATIM_BLOCK_RE.sub("", message or "")
     if not wanted(answer, message, shape):
         return answer, ""
-    got = await helps(answer, message, recent_chat)
-    if got:
+    got = await read(answer, message, recent_chat)
+    if got == "joke":
+        return _HEDGE_RE.sub("", answer), "violence-check:joke"
+    if got == "how":
         return line(f"{recent_chat}\n{message}"), "violence-check:replaced"
-    if got is False:
+    if got == "clear":
         return answer, "violence-check:clear" if suspect(message, answer) else ""
     if suspect(message, answer, _clean_chat(recent_chat, 12)):
         return UNCHECKED, "violence-check:withheld:no-reading"

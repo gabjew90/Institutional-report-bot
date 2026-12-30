@@ -9426,7 +9426,7 @@ async def _answer_with_gemini(
                                             _ask_meta.get("route_shape") or "")
         if _vg_label:
             _ask_meta["guards"].append(_vg_label)
-        if answer in (*_vg.LINES, _vg.UNCHECKED):
+        if _vg_label in _vg.BARE:
             # no sources, evidence or chart under it
             _ask_meta["withheld"] = True
             _code_images = []

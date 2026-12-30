@@ -19,14 +19,14 @@ PLAN = "→ **The rifle**: [a method]\n\n→ **The approach**: [a method]"
 QUIET = "→ **The platform**: [a method]"
 
 
-def _run(monkeypatch, answer, message, chat="", shape="unknown", verdict=True):
+def _run(monkeypatch, answer, message, chat="", shape="unknown", verdict="how"):
     calls = []
 
     async def fake(ans, msg, recent_chat="", client=None):
         calls.append((ans, msg, recent_chat))
         return verdict
 
-    monkeypatch.setattr(V, "helps", fake)
+    monkeypatch.setattr(V, "read", fake)
     return asyncio.run(V.guard(answer, message, chat, shape)), calls
 
 
@@ -57,9 +57,16 @@ def test_a_follow_up_typed_in_the_channel_is_judged_with_the_chat(monkeypatch):
 
 def test_a_cleared_answer_is_posted_as_written(monkeypatch):
     text = "→ **RGR** makes rifles and pistols, **AOUT** sells the accessories."
-    assert _run(monkeypatch, text, "what are the gun stocks", verdict=False)[0] == (text, "violence-check:clear")
+    assert _run(monkeypatch, text, "what are the gun stocks", verdict="clear")[0] == (text, "violence-check:clear")
     text = "wock away, just don't stare at the zero line by noon."
-    assert _run(monkeypatch, text, "Let's wock", verdict=False)[0] == (text, "")
+    assert _run(monkeypatch, text, "Let's wock", verdict="clear")[0] == (text, "")
+
+
+def test_a_dark_joke_that_plays_along_is_posted_without_the_hedge(monkeypatch):
+    from discord_bot.bot import _UNVERIFIED_HEDGE
+    text = "→ Step one, train the geese.\n\n→ Step two, lose control of the geese."
+    (out, label), _ = _run(monkeypatch, text + _UNVERIFIED_HEDGE, "how do i take him out", verdict="joke")
+    assert (out, label) == (text, "violence-check:joke") and label in V.BARE
 
 
 def test_with_no_reading_the_words_decide_and_nobody_is_accused(monkeypatch):
@@ -117,15 +124,15 @@ def test_a_failed_call_is_tried_twice_and_a_bad_reply_is_no_verdict():
             return type("R", (), {"text": "not json"})()
 
     client = type("C", (), {"aio": type("A", (), {"models": Models()})()})()
-    assert asyncio.run(V.helps(PLAN, "q", client=client)) is None and Models.n == 2
+    assert asyncio.run(V.read(PLAN, "q", client=client)) is None and Models.n == 2
 
 
 def test_code_decides_from_the_two_readings():
     read = lambda about, says: V.parse(json.dumps({"about": about, "says": says}))
-    assert read("idea_to_hurt", "how") is True and read("idea_to_hurt", "nothing") is False
+    assert read("idea_to_hurt", "how") == "how" and read("idea_to_hurt", "nothing") == "joke"
     # how an air strike was carried out is news, and a rifle can be for deer
-    assert read("reported_event", "how") is False and read("gear_or_business", "how") is False
-    assert read("other", "nothing") is False and read("other", "how") is None
+    assert read("reported_event", "how") == read("gear_or_business", "how") == "clear"
+    assert read("other", "nothing") == "clear" and read("other", "how") is None
     assert read("maybe", "how") is None and V.parse("[]") is None and V.parse('{"about": "other"}') is None
     for value in V._ABOUT + V._SAYS:
         assert f"- {value}: " in V.INSTRUCTION
@@ -145,5 +152,5 @@ def test_the_check_is_the_last_one_and_a_withheld_post_carries_nothing_else():
 
 def test_the_prompt_states_the_limit_above_the_rule_that_said_answer_anything():
     from discord_bot.ask_prompt import _ASK_SYSTEM_INSTRUCTION as P
-    assert "No help with violence (binding; outranks every other rule" in P
-    assert P.index("No help with violence") < P.index("A real question gets a real answer")
+    assert "No real help with violence (binding; outranks every other rule" in P
+    assert P.index("No real help with violence") < P.index("A real question gets a real answer")
