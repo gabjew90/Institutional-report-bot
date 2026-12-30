@@ -32,6 +32,43 @@ that makes the bot more accurate and duller has a cost: say so.
   nightly `Claude lane: N of M drafts` line (about 02:00 UTC) is short by more than
   one, or gives a problem in place of the counts.
 
+### Costs
+
+Look for unexpected spending and wasted work. Judge the days since your last run and
+the two before them, because Google's bill arrives late, and skip what you have
+already reported. All days are UTC. The sources: Google's bill (the query below, through the
+BigQuery connector, project `gen-lang-client-0723421357`), the bot's own record (the
+newest `cost report |` lines in the worker's log, one per day), and Railway's
+`railway.memory.usage` for the worker (`| sum | to GiB`, one-hour steps).
+
+| Check | Report when |
+|---|---|
+| Google spend in a day | Above $1 and more than twice `median_28d` |
+| Spend the bot did not record: the bill less that day's production and tests | Above $0.50. Leave yesterday out until its bill is complete |
+| Theme rebuild loop | `embed_m` above 0.5 |
+| Railway memory | The median of the hourly values is above 1.3 on two days running |
+| Test spending this month: `tests` in the month line, plus unrecorded days traced to tests | $4 of the $5 a month (CLAUDE.md, Cost Monitoring). `ask-qc/test-spend.jsonl` says what each run was for |
+
+For each one, find the cause before you report it: the callers named in the `cost
+report |` line, the day's deploys and merges, the Gemini count above. When Gemini
+stepped in, say whether Claude had read the same notes too. Give the cause, the
+amount, whether the work was used, and the fix, or that none is needed. Report a
+cause once, and again only when it grows or its fix did not hold. A source you
+cannot read is one line on Monday, never a guess.
+
+```sql
+WITH d AS (SELECT DATE(usage_start_time) AS day, SUM(cost) AS usd,
+    SUM(IF(LOWER(sku.description) LIKE '%embedding%', usage.amount, 0)) / 1e6 AS embed_m
+  FROM `billing_export.gcp_billing_export_v1_*`
+  WHERE project.id = 'gen-lang-client-0723421357' AND DATE(usage_start_time)
+    BETWEEN DATE_SUB(CURRENT_DATE(), INTERVAL 31 DAY) AND DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY)
+  GROUP BY day)
+SELECT day, ROUND(usd, 2) AS usd, ROUND(embed_m, 2) AS embed_m,
+  ROUND((SELECT APPROX_QUANTILES(usd, 2)[OFFSET(1)] FROM d
+    WHERE day >= DATE_SUB(CURRENT_DATE(), INTERVAL 28 DAY)), 2) AS median_28d
+FROM d ORDER BY day DESC
+```
+
 ## 2. What the review found
 
 Start with `ask-qc/summary.md` in the private repository (branch `pulse-data`):
@@ -96,8 +133,14 @@ worth knowing and nothing needs doing)
 - **Pulse:** its grade, and any error with the corrected sentence.
 - **Gemini stepped in:** only when section 1 says to report it. One line: how many
   notes or profiles, out of how many, and why.
+- **Costs:** only when a check fires. One line: the amount, the cause and the fix.
 - **Earlier fixes:** used N times since, held or came back. Leave out if none.
 - **Recommended:** one line each, with a link to its implementation prompt.
+
+On Mondays, add one line to either message: last week's Google bill, split into
+normal running, tests, and waste (what a check found and nothing used), then what
+the last 30 days came to and Railway's bill so far this period (`get-bill`). Say so
+when Google passes $12 for the 30 days, or Railway is on course to pass $15.
 
 An implementation prompt is a file another session can work from alone: the
 problem, two dated examples by log time, the confirmed cause with file and

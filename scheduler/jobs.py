@@ -1811,7 +1811,7 @@ async def _ask_outcome_read_job(report: bool = False):
     whose every call failed pings ops, because a silent gap here would read
     as a day with no complaints. The nightly run then writes the last 30
     days' report to the log (`room outcome report |` lines), which a cloud
-    session reads without ssh."""
+    session reads without ssh, and the ledger's daily spend beside it."""
     from discord_bot import room_outcome
     try:
         out = await room_outcome.run()
@@ -1830,6 +1830,22 @@ async def _ask_outcome_read_job(report: bool = False):
             log.warning(f"ask outcome read: ops alert failed ({e})")
     if report:
         await _log_room_outcome_report()
+        await _log_cost_report()
+
+
+async def _log_cost_report():
+    """The call ledger's daily spend as `cost report |` lines, which the
+    morning health check reads beside Google's bill."""
+    import asyncio as _asyncio
+
+    import db
+    try:
+        lines = await _asyncio.to_thread(db.cost_report_lines)
+    except Exception as e:
+        log.warning(f"cost report: could not build ({e})")
+        return
+    for line in lines:
+        log.info(line)
 
 
 async def _log_room_outcome_report():
