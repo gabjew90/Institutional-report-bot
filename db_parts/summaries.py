@@ -478,6 +478,9 @@ def append_ask_interaction(
                 # (discord_bot/answer_trace.py, read by scripts/ask_trace.py)
                 if meta.get("trace"):
                     meta_line += f"**Trace:** {meta['trace']}\n\n"
+                # what the chart shows (discord_bot/chart_tool.py)
+                if meta.get("chart_line"):
+                    meta_line += f"**Chart:** {meta['chart_line']}\n\n"
             except Exception:
                 meta_line = ""
 

@@ -97,6 +97,8 @@ from discord_bot.ask_tools import (  # noqa: E402,F401  re-exported: call sites,
 )
 from discord_bot.news_tool import _execute_ticker_news  # noqa: E402
 from discord_bot.primer_tool import _execute_ticker_primer  # noqa: E402
+from discord_bot import chart_request as _chart_request, chart_tool as _chart_tool  # noqa: E402
+from discord_bot.chart_tool import build_tool as _build_chart_tool  # noqa: E402
 from discord_bot.chat_count import is_count_question as _chat_count_question  # noqa: E402
 from discord_bot.snapshot_tool import (  # noqa: E402,F401  re-exported for the fixture harness
     _build_snapshot_tool,
@@ -1141,7 +1143,10 @@ def _is_analysis_request(question: str) -> bool:
     the ask)."""
     if not question:
         return False
-    tail = question.strip()[-600:]
+    # the asker's own words: a quoted article that says "compared with last
+    # year" asks for nothing (2026-12-30)
+    from discord_bot.ask_router import asker_text
+    tail = (asker_text(question) or question).strip()[-600:]
     if _ANALYSIS_REQUEST_RE.search(tail):
         return True
     # Ranking the room by a trait is analysis even with no keyword.
@@ -1159,36 +1164,19 @@ _ASK_ANALYSIS_DIRECTIVE = (
     "This asks for analysis. Pull the data with the tools FIRST, then "
     "WRITE AND RUN Python to compute every figure — do NOT calculate "
     "win rates, averages, or any stat in your head or estimate them; "
-    "run the code so the numbers are real. Produce ONE sourced visual "
-    "in whatever form best fits (chart, scatter, heatmap, distribution, "
-    "quadrant/2x2, ranked table, matrix — quant or qual); it posts "
-    "ABOVE your text, so let it lead. **VISUAL QUALITY — veteran "
-    "consultant, not a default matplotlib dump:** BOTH axes labeled "
-    "with what they are AND units; a real title AND a one-line subtitle "
-    "with the takeaway; every point/bar annotated with its value and "
-    "the member/label it belongs to; a legend when there's more than "
-    "one series; light gridlines; `figsize` wide enough and "
-    "`plt.tight_layout()` so there is NO wasted whitespace and nothing "
-    "clipped; readable font sizes; annotate the key finding (the trend "
-    "r-value, the outlier, the peak) right on the chart. **For a PRICE "
-    "chart of a ticker, draw real CANDLESTICKS with a volume panel "
-    "underneath — that is the visual language this room already reads.** "
-    "Pull OHLC from `lookup_price_history`; plain matplotlib does it "
-    "(per bar: a thin high-low line plus a fatter open-close body, green "
-    "when close>=open else red; volume as a bar subplot sharing the "
-    "x-axis, height ratios ~3:1) — mplfinance is NOT in the sandbox. "
-    "Mark the levels that matter (recent high/low, the level in play). "
-    "Non-price analyses use whatever form fits. Every number "
-    "and label must come from the tool data or the code output — never "
-    "invented. **This includes EVERY series in a multi-series chart:** "
-    "for MARKET price history use `lookup_price_history` (daily/weekly "
-    "OHLC; indices take the caret form ^GSPC/^NDX/^VIX) — pull the "
-    "real series, never type index levels from memory. The code sandbox "
-    "has NO network, so every series must arrive via a tool first. If a "
-    "series genuinely isn't available (`status: no_data`), analyze what "
-    "you CAN source and say the rest isn't available — do NOT fabricate "
-    "numbers to fill a second axis. Do not write markdown "
-    "image tags (`![...](...)`) in your reply — the chart is attached "
+    "run the code so the numbers are real. Produce ONE sourced visual; it "
+    "posts ABOVE your text, so let it lead. Draw it with `draw_chart` (bars, "
+    "lines, rankings, scatter, candlesticks with volume for one ticker), which fetches, computes "
+    "and styles it. Plot in Python only for a form it lacks (heatmap, "
+    "distribution, quadrant, matrix): both axes labeled with units, every "
+    "mark labeled, a title and a one-line subtitle, `plt.tight_layout()`. "
+    "Every number and label must come from the tool data or the code output, "
+    "never invented. **This includes EVERY series in a multi-series chart.** "
+    "The code sandbox has NO network, so every series must arrive via a tool "
+    "first (market history: `lookup_price_history`). If a series genuinely "
+    "isn't available (`status: no_data`), analyze what you CAN source and "
+    "say the rest isn't available; do NOT fabricate numbers to fill it. "
+    "Write no image tags (`![...](...)`): the chart is attached "
     "automatically. If the asker did NOT specify what to analyze, pick "
     "most revealing angle and deliver veteran-consultant rigor; don't "
     "ask them what they meant."
@@ -4636,6 +4624,22 @@ async def _ask_00_setup_tools_and_context(
         asker_manager=_asker_manager,
         channel_id=channel_id,
         names_member=_names_a_member(_route_question))
+    # A chart asked for outright, or a change to the chart replied to
+    # (discord_bot/chart_request.py, 2026-12-30). Decided before the readings
+    # below, which plan a stock or league answer.
+    try:
+        _ch_own = _ask_router.asker_text(question) or question
+        _ch_prior, _ch_loose = (_reply_turn or {}).get("chart"), False
+        _ch_wanted = _chart_request.wanted(_ch_own) or bool(_ch_prior and _chart_request.changes(_ch_own))
+        if _ch_wanted and not _ch_prior and channel_id and _chart_request.points_back(_ch_own):
+            _ch_prior = await asyncio.to_thread(db.recent_chart, channel_id)
+            _ch_loose = not re.search(r"\bsame\b", _ch_own, re.I)
+        if _ch_wanted:
+            _ask_route = _ask_router.chart_route(_ask_route)
+        _ch_prior, _ch_loose = _ch_prior or None, _ch_loose and bool(_ch_prior)
+    except Exception as e:
+        log.warning(f"/ask: chart request not read (non-fatal): {e}")
+        _ch_prior, _ch_loose = None, False
     # In shadow: one structured reading of the question (domain, tickers,
     # members, the facts asked for), started here and stored on the turn's
     # ledger record at the end. It decides nothing (discord_bot/ask_request.py,
@@ -4786,6 +4790,9 @@ async def _ask_00_setup_tools_and_context(
         except Exception as e:
             log.info(f"/ask: event plan not used (non-fatal, the route stands): {e!r}")
     # on the route the turn ends up with: the reader above may have replaced it
+    if _ask_route.shape != _ask_router.CHART and _is_analysis_request(question):
+        _ask_route.chart = "analysis"
+    _ask_route.chart_prior, _ask_route.chart_loose = _ch_prior, _ch_loose
     if _rq_shadow is not None:
         _ask_route.request_task = _rq_shadow
     # Replying "thoughts?" to your OWN earlier message hands over nothing:
@@ -4833,6 +4840,7 @@ async def _ask_00_setup_tools_and_context(
             _build_research_tool(),
             _build_snapshot_tool(),
             _build_treasury_auctions_tool(),
+            _build_chart_tool(),
             # Sleeper fantasy tool only exists when a league is
             # configured — an unregistered tool costs no schema
             # tokens and can't be miscalled.
@@ -5169,7 +5177,11 @@ async def _ask_01_build_prompt(
     _analysis_extra = (
         _ASK_ANALYSIS_DIRECTIVE if _is_analysis_request(question) else ""
     )
-    if _analysis_extra:
+    if _ask_route.chart == "asked":
+        # its own directive, and the same exemptions from the roast checks
+        _analysis_extra = _chart_tool.DIRECTIVE
+        _ask_meta["guards"].append("chart-request")
+    elif _analysis_extra:
         _ask_meta["guards"].append("analysis-directive")
     log.info(
         f"/ask: intent-router → "
@@ -5708,7 +5720,7 @@ async def _ask_02_call_model_with_tools(
                                    complaint=(_ask_router.asker_text(question)
                                               if _ask_route.follow_up == _follow_up.COMPLAINT else ""),
                                    context=_ab_ctx)
-        if _blk:
+        if _blk and _ask_route.shape != _ask_router.CHART:
             _pf_text += _answer_block.note(_blk)
             _ask_meta.setdefault("answer_blocks", []).append(_blk)
         contents.append(types.Content(
@@ -5874,6 +5886,21 @@ async def _ask_02_call_model_with_tools(
         contents.append(types.Content(role="user", parts=[types.Part.from_text(
             text=_ask_router.subject_note(_ask_route.context_tickers))]))
         _ask_meta["guards"].append("subject-from-context")
+    # The turn's chart (discord_bot/chart_tool.py), and the one a reply is
+    # about, with its query and its figures: "for all of 2026" runs the same
+    # count over other dates (2026-12-30).
+    _chart = _chart_tool.Turn(
+        wanted=_ask_route.chart == "asked",
+        question=_ask_router.asker_text(question) or question,
+        prior=getattr(_ask_route, "chart_prior", None), loose=getattr(_ask_route, "chart_loose", False),
+        chat_ok=_ask_meta["chat_allowed"],
+        evidence=lambda: (_ask_evidence_text(contents, None, question, user_content) + "\n"
+                          + "\n".join(_ask_meta.get("grounded_passages") or [])))
+    _ask_meta["chart"] = _chart
+    if _chart.prior:
+        contents.append(types.Content(role="user", parts=[types.Part.from_text(
+            text=_chart_tool.earlier_note(_chart.prior, _chart.loose))]))
+        _ask_meta["guards"].append("chart-earlier")
     _round_gm_chunks: list = []
     for round_idx in range(_CHAT_SEARCH_MAX_ROUNDS + 1):
         # Contents-size guard: fail CLEANLY (friendly reply + a log
@@ -5926,19 +5953,32 @@ async def _ask_02_call_model_with_tools(
         except Exception:
             pass
         # Pull function_call parts off the response, if any.
-        function_calls = []
-        response_parts = []
-        try:
-            response_parts = list(
-                response.candidates[0].content.parts or []
-            )
-        except (AttributeError, IndexError, TypeError):
-            response_parts = []
-        for p in response_parts:
-            fc = getattr(p, "function_call", None)
-            if fc and getattr(fc, "name", None):
-                function_calls.append(fc)
-                _ask_tool_log.append(fc.name)
+        def _calls_of(_resp):
+            try:
+                _parts = list(_resp.candidates[0].content.parts or [])
+            except (AttributeError, IndexError, TypeError):
+                _parts = []
+            return _parts, [fc for fc in (getattr(p, "function_call", None) for p in _parts)
+                            if fc and getattr(fc, "name", None)]
+        # an image the model's own Python drew, in whichever round
+        _chart.sandbox = _extract_code_images(response) or _chart.sandbox
+        response_parts, function_calls = _calls_of(response)
+        if not function_calls and round_idx < _CHAT_SEARCH_MAX_ROUNDS:
+            # A chart was asked for and the model answered without one: one
+            # call that can only be draw_chart (2026-12-29: "Thought myself
+            # in circles" under "show me chart to show correlation").
+            _forced = await _chart_tool.force_call(
+                client, ask_model, contents, _chart, types, safety_settings)
+            if _forced is not None:
+                response = _forced
+                response_parts, function_calls = _calls_of(response)
+                _ask_meta["guards"].append("chart:forced")
+                try:
+                    _ask_actual_total += ((_forced.usage_metadata.prompt_token_count or 0)
+                                          + (_forced.usage_metadata.candidates_token_count or 0))
+                except Exception:
+                    pass
+        _ask_tool_log.extend(fc.name for fc in function_calls)
         if not function_calls:
             break  # No more tool calls — final answer is in response.text
         if round_idx >= _CHAT_SEARCH_MAX_ROUNDS:
@@ -5954,10 +5994,16 @@ async def _ask_02_call_model_with_tools(
             # tool having succeeded (2026-07-29). Make ONE more call
             # with tools DISABLED so the model must write prose from
             # the results already in `contents`.
+            _cap_chart = ""
+            for fc in function_calls:
+                # a chart call left hanging is still drawn: it is the answer
+                if fc.name == _chart_tool.TOOL and not _chart.png:
+                    _cap_chart = str(await _chart_tool.execute(dict(fc.args or {}), _chart))
             try:
                 _cap_contents = list(contents) + [types.Content(
                     role="user",
                     parts=[types.Part.from_text(text=(
+                        (f"[CHART] {_cap_chart}\n" if _cap_chart else "") +
                         "[ANSWER NOW] You've used your tool budget. "
                         "Do NOT request more data. Write the answer "
                         "from what you already retrieved above. If "
@@ -6051,6 +6097,7 @@ async def _ask_02_call_model_with_tools(
             "lookup_research": _execute_research,
             "lookup_ticker_snapshot": _execute_snapshot,
             "lookup_treasury_auctions": _execute_treasury_auctions,
+            "draw_chart": lambda _a: _chart_tool.execute(_a, _chart),
         }
         tool_response_parts = []
         for fc in function_calls:
@@ -6265,7 +6312,14 @@ async def _ask_03_assemble_response(
     # attached to the reply at the send site. Text still carries
     # the composed answer + passes every downstream guard.
     _code_images = _extract_code_images(response) if response else []
-    if _code_images:
+    _chart = _ask_meta.get("chart")
+    if _chart is not None and _chart.png:
+        # drawn in code from fetched data: it wins over a sandbox image
+        _code_images = [(_chart.png, "image/png")]
+        _ask_meta["guards"].append(f"chart:drawn:{_chart.spec['kind']}")
+    elif not _code_images and _chart is not None:
+        _code_images = list(_chart.sandbox)
+    if _code_images and not (_chart is not None and _chart.png):
         _ask_meta["guards"].append(f"code-charts:{len(_code_images)}")
 
     # Repetition check: record only (owner, 2026-11-13). It used to retry
@@ -7245,6 +7299,14 @@ async def _ask_07_validation_ladder(
         # (2026-10-26 audit A8).
         _ground_trigger_web = _ground_trigger_shape = False
         _ask_meta["guards"].append("grounding:world-clock")
+    # Under a drawn chart the words are about its figures, which code fetched:
+    # a web search must not rewrite them (2026-12-29, 2026-12-30: two charts
+    # were posted under text written after they were drawn).
+    # chart_tool.settle checks the figures instead.
+    if getattr(_ask_meta.get("chart"), "png", None) and (
+            _ground_trigger_shape or _ground_trigger_web or _ground_trigger_calendar):
+        _ground_trigger_shape = _ground_trigger_web = _ground_trigger_calendar = False
+        _ask_meta["guards"].append("grounding:chart-drawn")
     if answer and (_ground_trigger_shape or _ground_trigger_web
                    or _ground_trigger_calendar):
         _ground_trigger_name = (
@@ -8559,9 +8621,17 @@ async def _ask_09_rank_and_regen_guards(
             # answer and their quota.
             retry_succeeded = False
             try:
+                # A chart or analysis turn with no image yet keeps Python too:
+                # it runs server-side like the search, and without it the
+                # retry could not finish what was asked (2026-12-29 22:40).
+                _short_chart = _ask_meta.get("chart")
+                _short_python = bool(_short_chart is not None and not _short_chart.png
+                                     and not _short_chart.sandbox and "chart-request" in _ask_meta["guards"]
+                                     or "analysis-directive" in _ask_meta["guards"])
                 _short_tools = [
                     t for t in (config.tools or [])
                     if getattr(t, "google_search", None) is not None
+                    or (_short_python and getattr(t, "code_execution", None) is not None)
                 ] or None
                 _short_cfg = config.model_copy(update={
                     "tools": _short_tools,
@@ -8585,6 +8655,8 @@ async def _ask_09_rank_and_regen_guards(
                     short_answer = (short_resp.text or "").strip()
                 except Exception:
                     short_answer = ""
+                if _short_chart is not None and not _short_chart.png:
+                    _short_chart.sandbox = _extract_code_images(short_resp) or _short_chart.sandbox
                 if short_answer:
                     short_answer, _ = _clean_voice_violations(short_answer)
                     answer = short_answer
@@ -8617,6 +8689,14 @@ async def _ask_09_rank_and_regen_guards(
                 f"→ No response came back (reason: {finish_reason}). "
                 f"Try again or rephrase."
             )
+
+    # The chart was drawn and the model wrote nothing: code writes the line
+    # under it from the plotted figures.
+    if getattr(_ask_meta.get("chart"), "png", None) and (
+            not (answer or "").strip() or _ask_meta.get("empty_retry") == "failed"
+            or "No response came back (reason" in answer):
+        answer = _chart_tool.caption(_ask_meta["chart"]) or answer
+        _ask_meta["guards"].append("chart-text:caption")
 
     from discord_bot import stock_outline as _so
     if "outline" in _ask_meta.get("guards", []) and answer:
@@ -8998,6 +9078,7 @@ async def _ask_10_log_and_render(
             "pre_retry_draft": _ask_meta.get("pre_retry_draft"),
             "request": _ask_meta.get("request_reading"),
             "prefetch": _ask_meta.get("prefetch"),
+            "chart": _chart_tool.stored(_ask_meta.get("chart")),
             "route": {k: _ask_meta.get(k) for k in ("route", "kind", "route_shape",
                                                       "route_reason", "guards")},
             "tool_trace": _ask_tool_trace, "tools": _at_tools, "blocks": _at_blocks,
@@ -9069,6 +9150,7 @@ async def _ask_10_log_and_render(
                         len(_q_urls), len(_uris), question[:80])
         except Exception:
             pass
+        _ask_meta["chart_line"] = _chart_tool.log_line(_ask_meta.get("chart"))
         await asyncio.to_thread(
             db.append_ask_interaction,
             asker_display_name=asker_display_name,
@@ -9382,6 +9464,20 @@ async def _answer_with_gemini(
             types=types,
             user_content=user_content,
         )
+        _chart = _ask_meta.get("chart")
+        if _chart is not None and _chart.png:
+            answer, _ch_label = _chart_tool.settle(
+                answer, _chart, _ask_evidence_text(contents, response, question, user_content)
+                + "\n" + "\n".join(_ask_meta.get("grounded_passages") or []))
+            if _ch_label:
+                _ask_meta["guards"].append(_ch_label)
+        elif _code_images and str(_ask_meta.get("ground_retry") or "").startswith(
+                ("in-voice:grounded", "in-voice:price-tool", "in-voice:hedged", "bare-probe")):
+            # the words were rewritten from the web after Python drew the
+            # chart, so the two no longer say the same thing
+            _code_images = []
+            _chart.sandbox = []
+            _ask_meta["guards"].append("chart:dropped-stale")
         (answer, grounding_metadata, response) = await _ask_08_technical_analysis_guard(
             _ask_meta=_ask_meta,
             _ask_tool_trace=_ask_tool_trace,
@@ -9422,14 +9518,28 @@ async def _answer_with_gemini(
         # out or in a reply (discord_bot/violence_guard.py, 2026-12-30).
         # Last of the checks: it reads the answer as it would be posted.
         from discord_bot import violence_guard as _vg
-        answer, _vg_label = await _vg.guard(answer, question, chat_context,
-                                            _ask_meta.get("route_shape") or "")
+        _code_images = _code_images or list(_chart.sandbox if _chart is not None else [])
+        # A chart's title and labels are part of the post. The chart shape has
+        # no data plan of its own, so its answers are always read.
+        _vg_shape = _ask_meta.get("route_shape") or ""
+        _vg_shown = _chart_tool.shown_text(_chart)
+        _vg_read = f"{answer}\n\n[on the chart] {_vg_shown}" if _vg_shown else answer
+        _vg_out, _vg_label = await _vg.guard(_vg_read, question, chat_context,
+                                             "" if _vg_shape == "chart" else _vg_shape)
+        if _vg_out != _vg_read:
+            answer = _vg_out
         if _vg_label:
             _ask_meta["guards"].append(_vg_label)
         if answer in (_vg.LINE, _vg.UNCHECKED):
             # no sources, evidence or chart under it
             _ask_meta["withheld"] = True
             _code_images = []
+        elif _chart is not None and _chart.wanted and not _code_images:
+            # Asked for and not delivered: say so in one line, unless the
+            # data does not exist, which the answer says itself.
+            _ask_meta["guards"].append(f"chart:missing:{_chart.failed or 'not-drawn'}")
+            if _chart.failed != "data" and _chart_tool.FAILED_LINE not in answer:
+                answer = (answer.rstrip() + "\n\n" + _chart_tool.FAILED_LINE).strip()
         # Wall-clock for the whole turn, into the ask log's meta so the
         # router's real effect on response time is measured, not
         # estimated (owner question 2026-09-02).

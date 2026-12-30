@@ -5313,3 +5313,16 @@ Replayed on Dec 28 with the same evidence: the edition reported that the index h
 **The replays of 12-29 ran on Claude Opus 5.6. Production's editor was pinned to Opus 5, and that was not noticed until the first live edition.** That edition had the new layout and 944 words, but its stories read like the old ones: several subjects in the main story, lines that only grade the next one, and briefs in one block. Read against its sources it also had one statement backwards (hedge funds "have leaned less long on roughly 93% of days", where the note says they lean less long now than on 93% of days), two stock prices from the week before (Equinix and Arista, which the closes do not cover), and a basis trade's "flat to negative" turned into "flat to nothing". The citation check passed all of it, because every figure is in a cited card.
 
 The same prompt, rebuilt from the branch as it stood before the edition (169 notes, 1,458 items, the same counts as the live run), was run once on Opus 5.6: one subject in the main story, short paragraphs, dated levels, none of the four faults. It left out the signing of the chip bill, which the live edition had. One run on one morning, so this shows a likely cause and not a measured gain. `MODEL_EDITOR` is now `claude-opus-5-6`.
+
+## 2026-12-30: charts drawn by code
+
+The owner wants charting to be what sets the bot apart, and asked for a retrospective first. Read: 2,557 logged answers since 05-18, 1,546 of them since the bot could draw (07-29), 25 with a chart. Nobody asked for a chart in words between 07-30 and 12-29. Then three members sent ten chart messages in under two hours, and seven got an image.
+
+What went wrong in those ten, from the logs:
+
+- **The model typed the data.** One chart plotted the S&P 500 at 6,910.5, 7,120.2 and 7,310.8 for July to September. The closes were 7,489.72, 7,686.14 and 7,651.54. The correlation posted from them was 0.14, and the real closes give 0.40. The route had taken the price tool away from that turn.
+- **One request ran out of output twice.** The call read 57,668 tokens, 368 price bars among them, and stopped at the ceiling after 4,823 tokens of writing and 173 of thinking. The retry reused the data but had no Python, so it could not draw. Those two are the only calls of 480 in 28 days that hit the ceiling, so the ceiling is unchanged.
+- **A follow-up lost the count.** The same months were 155, 135, 109 in one chart and 926, 776, 483 in the next, because the query was written again.
+- **Two charts were posted under words written after them** by the web-search retry.
+
+The change is the `draw_chart` row in CLAUDE.md. Replayed: the request reader fires on 11 of the 2,557 logged questions, all real requests. The analysis directive now reads the asker's own words and not a quoted article: it fired on 218 logged turns and fires on 108, none of them new, and the 110 dropped all matched quoted text. The analysis directive is about 1,000 characters shorter. The system prompt is unchanged. Not measured: the model's use of the tool in the live channel. Later phases (charts nobody asked for, room analytics, a look at the finished image in the morning check) are in the owner's plan and are not built.

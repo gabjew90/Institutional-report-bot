@@ -353,3 +353,13 @@ TOOL_DOCS["lookup_treasury_auctions"] = (
     "auction result, and a tail needs the when-issued yield, which this "
     "feed does not carry."
 )
+
+TOOL_DOCS["draw_chart"] = (
+    "Draws the chart posted above your reply, in the house style, and "
+    "returns every plotted figure with its total, high, low, change and, "
+    "for two series, Pearson's r. It fetches prices and runs the SQL "
+    "itself. Calling it again with only what changes redraws the last "
+    "chart: a new `start`, another `kind`, a better `title`.\n"
+    "A market series is always a `symbol`; typed values for one are "
+    "refused. For a leaderboard use kind=ranked, sorted by the system."
+)

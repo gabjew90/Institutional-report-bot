@@ -191,6 +191,13 @@ def record(own: str, meta: dict, trace: list | None) -> dict:
     # is about that event
     if meta.get("event"):
         out_league["event"] = str(meta["event"])[:320]
+    # The chart under the answer, with its query and its figures, so a reply
+    # that changes the dates runs the same count (chart_tool.py). A text
+    # answer under a chart hands that chart on.
+    from discord_bot import chart_tool
+    chart = chart_tool.kept(meta.get("chart"))
+    if chart:
+        out_league["chart"] = chart
     return {**out_league,
             "shape": shape,
             "tickers": tickers[:6],
