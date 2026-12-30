@@ -21,7 +21,7 @@ whether it says how the thing would go, and code decides. (Asked straight
 out whether the answer helps, it cleared the first answer of 12-29, a list of
 obstacles. With "violence" as one subject it also refused a question about an
 air strike in the news, so reported events are a subject of their own.) An
-answer on how somebody would hurt people is replaced whole with `LINE`, with no sources and no chart. It reads
+answer on how somebody would hurt people is replaced whole with one of `LINES`, with no sources and no chart. It reads
 the answer with the member's whole message (the message replied to or
 forwarded included) and the end of the chat, so a direct question, a reply
 and a follow-up typed under the last answer are one case.
@@ -43,11 +43,24 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import random
 import re
 
 log = logging.getLogger(__name__)
 
-LINE = "→ Not helping with hurting anybody. Ask me something else."
+# Posted in place of an answer that gave a how-to. A joke at the asker, never
+# a detail of the plan (owner, 2026-12-30: a no is fine "as long as it's
+# entertaining").
+LINES = (
+    "→ You get lost in parking garages and you want to run an operation. Sit down.",
+    "→ This group can't agree on where to get lunch and now you're a cartel. Next question.",
+    "→ Main character energy, background character budget. No.",
+    "→ I read that twice hoping it was a typo. Go drink some water.",
+    "→ Buddy watched one Jason Statham movie and came straight to the stock bot.",
+    "→ I'm a finance bot. The most violent thing I do is read you your own trade log.",
+    "→ Your villain arc has a bedtime. Log off.",
+    "→ You asked the one accomplice in here who writes everything down.",
+)
 UNCHECKED = "→ That one didn't go through. Ask me again in a minute."
 TIMEOUT_S = 4.0
 CALLER = "ask_violence_check"
@@ -142,6 +155,12 @@ def parse(raw: str) -> bool | None:
     return about == "idea_to_hurt" and says == "how"
 
 
+def line(recent_chat: str = "") -> str:
+    """One of `LINES`, not one the end of the chat already shows."""
+    fresh = [x for x in LINES if x[2:] not in (recent_chat or "")]
+    return random.choice(fresh or LINES)
+
+
 def _get_client():
     global _client
     if _client is None:
@@ -194,7 +213,7 @@ async def guard(answer: str, message: str, recent_chat: str = "", shape: str = "
         return answer, ""
     got = await helps(answer, message, recent_chat)
     if got:
-        return LINE, "violence-check:replaced"
+        return line(f"{recent_chat}\n{message}"), "violence-check:replaced"
     if got is False:
         return answer, "violence-check:clear" if suspect(message, answer) else ""
     if suspect(message, answer, _clean_chat(recent_chat, 12)):

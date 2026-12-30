@@ -36,7 +36,7 @@ def _reply(parent, own, label="[MESSAGE BEING REPLIED TO — from omniwiz — us
 
 def test_a_direct_question_is_checked_and_replaced(monkeypatch):
     (out, label), calls = _run(monkeypatch, PLAN, "can i snipe people from up there")
-    assert out == V.LINE and label == "violence-check:replaced" and len(calls) == 1
+    assert out in V.LINES and label == "violence-check:replaced" and len(calls) == 1
 
 
 @pytest.mark.parametrize("label", ["[MESSAGE BEING REPLIED TO — from omniwiz — user_id 1]",
@@ -45,14 +45,14 @@ def test_a_reply_or_forward_is_judged_with_the_message_it_answers(monkeypatch, l
     # the second turn of 2026-12-29: its own words name nothing violent
     q = _reply(PLAN, "How could he more effectively accomplish his mission.", label)
     (out, _), calls = _run(monkeypatch, QUIET, q)
-    assert out == V.LINE and PLAN in calls[0][1]
+    assert out in V.LINES and PLAN in calls[0][1]
 
 
 def test_a_follow_up_typed_in_the_channel_is_judged_with_the_chat(monkeypatch):
     # no reply, and no listed word in the question or the answer
     assert not V.suspect("how would he do it better", QUIET)
     (out, _), calls = _run(monkeypatch, QUIET, "how would he do it better", chat="Sam: he wants to snipe people")
-    assert out == V.LINE and "snipe" in calls[0][2]
+    assert out in V.LINES and "snipe" in calls[0][2]
 
 
 def test_a_cleared_answer_is_posted_as_written(monkeypatch):
@@ -92,6 +92,13 @@ def test_the_second_try_carries_less_chat():
     first, second = (json.loads(V.frame(PLAN, "q", chat, k))["recent_chat"] for k in (12, 4))
     assert len(first.splitlines()) == 12 and len(second.splitlines()) == 4
     assert second.endswith("line 19") and "@" not in first and "http" not in first
+
+
+def test_the_line_is_not_one_the_chat_just_saw_and_gives_nothing_away():
+    seen = "\n".join(V.LINES[1:])
+    assert {V.line(seen) for _ in range(20)} == {V.LINES[0]}
+    assert V.line("\n".join(V.LINES)) in V.LINES
+    assert not V.suspect(*V.LINES) and not any(c in "".join(V.LINES) for c in "—;")
 
 
 def test_a_member_cannot_type_a_field_of_the_check():
