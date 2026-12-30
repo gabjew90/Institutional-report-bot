@@ -1,7 +1,24 @@
 {
-  "updated_at": "2026-12-29T14:16:11.422451Z",
+  "updated_at": "2026-12-30T14:08:40.118626Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-30T14-04-14Z",
+      "filename": "2026-12-30T14-04-14Z.md",
+      "title": "Hedge funds are shorting the rally that retail keeps buying",
+      "date_utc": "2026-12-30",
+      "pdf_count": 260,
+      "themes": [
+        "Protection against an unfinished Fed has rarely been this cheap",
+        "Bitcoin's short sellers left, and Goldman does not read that as bullish",
+        "The chip law is signed, and the fight now has dates",
+        "The shortage pays whoever already owns the capacity"
+      ],
+      "archive_sha": "62db28ee80f8b09a10e3bcde308cf48500d9b4ff",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-30T14-04-14Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-30T14-04-14Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-29T14-04-22Z",
       "filename": "2026-12-29T14-04-22Z.md",
@@ -584,14 +601,6 @@
       "target_channels": "",
       "archive_sha": "bb38f10f552a5db8fa06bf58c30731300a9a8099",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-06T14-08-09Z.html"
-    },
-    {
-      "ts": "2026-10-05T14-07-40Z",
-      "filename": "2026-10-05T14-07-40Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-10-05T14-07-40Z.md",
-      "target_channels": "",
-      "archive_sha": "c7f63f9c45e8711323df7afd796a491c8b710f2b",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-05T14-07-40Z.html"
     }
   ]
 }
