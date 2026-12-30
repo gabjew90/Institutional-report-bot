@@ -5369,3 +5369,23 @@ The owner picked one structured check on the words over more word patterns. `dis
 **Third live test, the same evening: 6 of 12 right, so not merged.** The word check ran on 10 of the 11 charts and removed nothing. Three of those charts said something false: Bitcoin "dragged straight down" through a half in which it was 1.2% below its start in late September, NVDA's peak given as $234 over candles that print $243.37, and r = -0.30 called a textbook inverse correlation. The other three: a correlation under a chart was refused five times because the model typed the count and the index by hand, "weekly" was drawn by the day, and a joke chart's bar names were cut.
 
 The owner picked: code writes the title and the facts, the model writes the joke. The check is deleted, not tuned. The code-written titles and sentences were rebuilt from the stored figures of all 36 answers and read one by one, with no model call. What that cannot show is whether the jokes land under the new instruction, because the old one asked for sentences with figures in them, and most of those are now dropped. Known limits: the joke filter reads words, so a false claim in words it does not list passes. A chart that mixes real and invented series keeps the model's words. A joke with a figure in it is lost. What a chart leaves out or stands in for goes in the tool's `caveat` field, which code posts, so a model that says it only in its reply can lose it.
+
+## 2026-12-30: the omni-calendar review, checked against the posted sheets
+
+The owner passed on an outside review of the calendar. Each claim was checked against the code and the 60 sheets with a stored lineup (10-05 to 12-30).
+
+**Held up, and fixed.**
+- **A report time nobody confirmed was stated as fact.** The sheet put such a name under After Close with an asterisk, and the X caption had no asterisk: 21 of 60 captions did it (HSBC, BHP, ARM, PDD, GameStop, Conagra). Of the 49 rows, compared with Yahoo's report dates, about 5 were after the close that day, about 6 before the open, about 20 on another date, and the rest could not be told. The sheet now has a "Time Not Confirmed" section, the caption leaves those names out, and /ask's slate line says it. Rebuilt with the new code, 0 of 60 captions state one.
+- **A large name only Finnhub lists** is dropped when Yahoo dates its report elsewhere, close to the rule Nasdaq-only names have had since 12-01. Yahoo silent, down or listing only an old report keeps it.
+- **ISM's 2027 dates** are in the schedule, from ISM's own page. They matter for a Friday sheet covering a Monday, which is past the live feed's week.
+- **The Nasdaq-100 list** was a year old: 17 symbols joined and 15 left. Over 38 past days it would have changed the conference rows on 6 or 7.
+- **An implied move could come from the wrong expiry** when Yahoo's second reply no longer listed the one asked for. No record says whether it ever happened.
+- **A tall day was cropped at 1,620 px.** It had not happened (the tallest needed 1,618). Three of the 60 sheets are now 1,642 to 1,644 because of the new section.
+
+**True of the code, no effect in production.** The refresh faults: the refresh has been off since 09-02, by the owner's choice, and there is one channel. CLAUDE.md said it was running, which is corrected. Finnhub down means no earnings section: 0 of 60 sheets.
+
+**Left for the owner:** the redesign, past earnings moves, room relevance, a weekly sheet, conferences beyond the Nasdaq-100. For November 2027: `fed_projections.PROJECTION_MONTHS` expects a December meeting, and the Fed's 2027 calendar has none.
+
+## 2026-12-30: the morning check says when Gemini stepped in for Claude
+
+The owner asked why Gemini had to read so many research notes in December and why the health check never said so. The check did not cover it. It now counts, from the worker's log, the notes each of them finished, and reports it when Gemini took at least ten and more than 1 in 20, with the cause. The nightly member profiles are covered the same way. Tried on the seven days to 12-30: Claude 422, Gemini 7, all seven after three failed attempts, so nothing to report. The roughly 305 notes of 12-01 would have been.

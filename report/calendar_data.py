@@ -9,7 +9,7 @@ import re
 import logging
 import threading
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import db
@@ -125,7 +125,8 @@ class EarnRow:
     #                          not a URL: the renderer must never touch
     #                          the network.
     session_confirmed: bool = False  # False = Finnhub hour was blank/dmh —
-    #                          rendered with the * flag. Verified
+    #                          drawn under "Time Not Confirmed" and left
+    #                          out of the X caption (2026-12-30). Verified
     #                          2026-08-20: ~40-60% of rows are blank
     #                          even in final historical data, so the
     #                          flag is load-bearing, not cosmetic.
@@ -153,17 +154,20 @@ def earn_is_important(symbol: str, cap_musd: float, covered: set | None) -> bool
 # --- industry events (conference sessions from the corpus) -------------
 # Spec docs/superpowers/specs/2026-09-09-conference-sessions-from-corpus.md,
 # owner approved 2026-09-10. Admission universe: NASDAQ-100 constituents,
-# refreshed BY HAND after the annual December reconstitution. A stale
-# list costs a new entrant its row, never a false row.
-NDX_AS_OF = "2025-12-22"
+# refreshed BY HAND after the annual December reconstitution. The index also
+# changes during the year (ten joined in 2026), so a stale list costs a new
+# entrant its row and lets a departed name keep one. As of 2026-12-21 this is
+# a published list after the reconstitution, checked against an earlier list
+# plus Nasdaq's announced changes: both give the same 101 symbols.
+NDX_AS_OF = "2026-12-21"
 NDX_TICKERS = frozenset("""
-AAPL MSFT NVDA AMZN META AVGO GOOGL GOOG TSLA NFLX COST PLTR ASML CSCO TMUS
-AMD AZN LIN PEP INTU ISRG SHOP BKNG APP QCOM AMGN ADBE PDD TXN ARM GILD HON
-MU PANW CMCSA ADP AMAT CRWD VRTX LRCX KLAC MELI ADI SBUX CEG DASH INTC MSTR
-CDNS SNPS ORLY MDLZ MRVL CTAS PYPL MAR REGN FTNT ABNB CSX ADSK MNST WDAY
-AXON NXPI CHTR ROP AEP PCAR IDXX PAYX FAST CPRT ROST FANG TTWO ZS DDOG EA
-BKR XEL CCEP EXC CSGP TEAM KDP VRSK GEHC DXCM WBD LULU MCHP KHC ALNY CIEN
-INSM MPWR STX WDC
+AAPL ABNB ADBE ADI ADP ADSK AEP ALAB AMAT AMD AMGN AMZN ANT APP ARM
+ASML AVGO AXON BKNG BKR CCEP CDNS CEG CMCSA COST CPRT CRWD CSCO CSX CTAS
+DASH DDOG EXC FANG FAST FER FTNT GEHC GILD GM GOOG GOOGL HLT HON HONA
+IDXX INTC INTU ISRG KDP KLAC KMB LIN LITE LRCX MAR MDLN MDLZ MELI META
+MNST MPWR MRNA MRVL MSFT MSTR MU NBIS NFLX NVDA NXPI ORLY PANW PAYX PCAR
+PDD PEP PLTR PYPL QCOM REGN RKLB ROP ROST SBUX SHOP SNDK SNPS SPCX STX
+TER TMUS TRI TSLA TTWO TXN VRTX WDAY WDC WMT XEL
 """.split())
 MAX_CONF_ROWS = 4   # a fifth conference on one day is an admission-list bug
 
@@ -278,6 +282,8 @@ class CalendarDay:
     listed_elsewhere: dict = field(default_factory=dict)
     # Nasdaq-only names not added because Yahoo lists other report dates
     nasdaq_only_refused: dict = field(default_factory=dict)
+    # Large Finnhub-only names dropped for the same reason (2026-12-30)
+    finnhub_only_refused: dict = field(default_factory=dict)
 
 
 def _weekday_label(date_iso: str) -> str:
@@ -827,11 +833,12 @@ def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
     symbols) -> {SYM: date}` says which of the large names Nasdaq lacks for
     this date it lists on a nearby one (default `nasdaq_listed_elsewhere`).
     `report_dates(symbols) -> {SYM: {dates}}` is the third source for a name
-    only Nasdaq lists (default `yahoo_report_dates`): one Yahoo lists with
-    other dates and not this one is not added. Returns bmo / amc symbol
+    only one of the two lists (default `yahoo_report_dates`): one Yahoo lists
+    with other dates and not this one is left out. Returns bmo / amc symbol
     lists, `confirmed` sessions, `caps`, and the QC lists."""
     out = {"date_unconfirmed": [], "nasdaq_only_added": [], "session_from_nasdaq": [],
-           "finnhub_only_kept": [], "listed_elsewhere": {}, "nasdaq_only_refused": {}}
+           "finnhub_only_kept": [], "listed_elsewhere": {}, "nasdaq_only_refused": {},
+           "finnhub_only_refused": {}}
     raw = list(raw or [])
     # Second source on the report DATE (2026-09-14, Cracker Barrel: Finnhub
     # kept a stale Monday date after the company announced 9/23). A row
@@ -880,6 +887,43 @@ def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
                                     and (r.get("symbol") or "").strip() in moved)]
                 big_unconfirmed = [s for s in big_unconfirmed if s not in moved]
                 off.extend(moved)
+        # The other direction (2026-09-16): a name Nasdaq lists that
+        # Finnhub has on another date (General Mills, estimated 9/15 by
+        # Finnhub, announced 9/23) never reached the sheet, because the
+        # check only removes rows. A Nasdaq-only name at or above the cap
+        # floor (on Nasdaq's own cap) is added with Nasdaq's session, and
+        # Nasdaq's cap and name stand in when the profile fetch fails.
+        have = {(r.get("symbol") or "").strip().upper() for r in kept_raw}
+        candidates = [sym for sym, info in nasdaq_rows.items()
+                      if sym not in have and float(info.get("cap") or 0) >= MIN_CAP_ALWAYS_SHOW]
+        # A third source for a name only one of the two lists: Yahoo's report
+        # dates, read once for both. Yahoo silent or unreachable: kept.
+        ask = big_unconfirmed + candidates
+        try:
+            ydates = ((report_dates or yahoo_report_dates)(ask) or {}) if ask else {}
+        except Exception as e:
+            log.warning(f"calendar: Yahoo report-date check failed for {date_iso} ({e})")
+            ydates = {}
+        if big_unconfirmed:
+            # A Finnhub-only name goes when Yahoo dates this report elsewhere:
+            # Conagra went out on the 12-17 sheet and its X post from Finnhub
+            # alone and reports January 6. Last quarter's date alone says
+            # nothing about this one, so older dates are not read.
+            since = (datetime.strptime(date_iso, "%Y-%m-%d") - timedelta(days=21)).strftime("%Y-%m-%d")
+            refused = {}
+            for s in big_unconfirmed:
+                near = sorted(d for d in ydates.get(s.upper()) or () if d >= since)
+                if near and date_iso not in near:
+                    refused[s] = near[-1]
+            if refused:
+                out["finnhub_only_refused"] = refused
+                log.info(f"calendar: Finnhub-only name(s) for {date_iso} dropped, Yahoo "
+                         f"lists other report dates: {refused}")
+                kept_raw = [r for r in kept_raw
+                            if not (r.get("_date_unconfirmed")
+                                    and (r.get("symbol") or "").strip() in refused)]
+                big_unconfirmed = [s for s in big_unconfirmed if s not in refused]
+                off.extend(refused)
         if off:
             out["date_unconfirmed"] = sorted(set(off))
             log.info(f"calendar: {len(off)} Finnhub row(s) for {date_iso} "
@@ -889,24 +933,7 @@ def reconcile_earnings(date_iso: str, raw: list[dict], nasdaq_rows: dict | None,
             log.info(f"calendar: kept {out['finnhub_only_kept']} for {date_iso} "
                      "although Nasdaq does not list them yet (large companies)")
         raw = kept_raw
-        # The other direction (2026-09-16): a name Nasdaq lists that
-        # Finnhub has on another date (General Mills, estimated 9/15 by
-        # Finnhub, announced 9/23) never reached the sheet, because the
-        # check only removes rows. A Nasdaq-only name at or above the cap
-        # floor (on Nasdaq's own cap) is added with Nasdaq's session, and
-        # Nasdaq's cap and name stand in when the profile fetch fails.
-        have = {(r.get("symbol") or "").strip().upper() for r in raw}
         added = []
-        candidates = [sym for sym, info in nasdaq_rows.items()
-                      if sym not in have and float(info.get("cap") or 0) >= MIN_CAP_ALWAYS_SHOW]
-        # A third source for a name only Nasdaq lists: Yahoo's report dates.
-        # Listed by Yahoo on other dates and not this one, it is not added.
-        # Yahoo silent or unreachable: added as before.
-        try:
-            ydates = (report_dates or yahoo_report_dates)(candidates) if candidates else {}
-        except Exception as e:
-            log.warning(f"calendar: Yahoo report-date check failed for {date_iso} ({e})")
-            ydates = {}
         for sym, info in nasdaq_rows.items():
             if sym not in candidates:
                 continue
@@ -1096,6 +1123,7 @@ def build_calendar_day(date_iso: str) -> CalendarDay:
     day.finnhub_only_kept = rec["finnhub_only_kept"]
     day.listed_elsewhere = rec["listed_elsewhere"]
     day.nasdaq_only_refused = rec["nasdaq_only_refused"]
+    day.finnhub_only_refused = rec["finnhub_only_refused"]
     bmo_syms, amc_syms = rec["bmo"], rec["amc"]
     confirmed, caps = rec["confirmed"], rec["caps"]
 

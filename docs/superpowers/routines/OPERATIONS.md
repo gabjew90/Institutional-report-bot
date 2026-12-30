@@ -184,7 +184,7 @@ Everything else recovers by itself. Checked 2026-12-16.
 | Dropbox refresh token, Discord bot token, X keys | Railway variables | No date. They end when revoked | Ops pings |
 | Gemini, Finnhub, FRED, BLS, BEA keys | Railway variables | No date known | The feature that uses the key goes quiet or pings |
 
-**Once a year, in December**, in `world_context.py`: the holidays, early closes and bond closes (covered through 2027) and the release dates (CPI, jobs, PPI, PCE and the Fed through 2027). **ISM's dates end with December 2026**: the live calendar feed is the first source, so a gap shows only when that feed is down.
+**Once a year, in December**, in `world_context.py`: the holidays, early closes and bond closes (covered through 2027) and the release dates (CPI, jobs, PPI, PCE, the Fed and ISM through 2027). In `report/calendar_data.py`: the Nasdaq-100 list (`NDX_TICKERS`, as of 2026-12-21), after Nasdaq announces the yearly change. The index also changes during the year, and a company missing from the list loses its conference row.
 
 **When it happens:** a new Fed chair (`FED_CHAIR` in `world_context.py`). A Gemini or Claude model is retired (`config.py`, `scripts/pilot_config.py`, the Railway variables). The fantasy league gets a new id each season (`SLEEPER_LEAGUE_ID`).
 
@@ -225,7 +225,7 @@ The end of the stabilization program. From here the intervention policy decides 
 | Gemini's monthly cap | Google can overrun it by about ten minutes of use | Keep the cap set at ai.studio/spend |
 | Spend estimate | Cached input is priced as new, so `/status` reads high. Embedding tokens are estimated. A call the bot stopped waiting for is not in it | AI Studio is the bill |
 | Research store | About 400 MB a month; every job downloads it whole | When "Checkout pilot-data" takes over two minutes |
-| Release calendar | ISM dates end December 2026, the rest December 2027 | The December upkeep above |
+| Release calendar | All dates end December 2027 | The December upkeep above |
 | Third-morning editions | Built from older and MEDIUM notes, they can read stale | `MEDIUM_FILL = False`, no tuning |
 | Wrong file contents from the uploader | A note can carry the wrong bank or date | Upload the right file under a new name |
 | Member names in about 100 public code, test and note files | Accepted by the owner | Nothing |

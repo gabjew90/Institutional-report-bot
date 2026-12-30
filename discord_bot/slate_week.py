@@ -40,7 +40,7 @@ def short_name(name: str) -> str:
 
 
 def week_outline(days: list[dict], per_session: int = PER_SESSION) -> list[dict]:
-    """[{date, session, symbols, names, caps, date_unconfirmed}] for each
+    """[{date, session, symbols, names, caps, date_unconfirmed, time_unconfirmed}] for each
     session of a week slate that has names, in date order, biggest names
     first. `caps` is in millions of dollars, 0 when the feed has none."""
     out: list[dict] = []
@@ -52,7 +52,7 @@ def week_outline(days: list[dict], per_session: int = PER_SESSION) -> list[dict]
         except ValueError:
             continue
         for key, _label in _SESSIONS:
-            seen, syms, names, caps, unconfirmed = set(), [], [], [], []
+            seen, syms, names, caps, unconfirmed, untimed = set(), [], [], [], [], []
             for r in d.get(key) or []:
                 nm = short_name(r.get("name") or "") or r["symbol"]
                 if nm.lower() in seen:
@@ -63,11 +63,14 @@ def week_outline(days: list[dict], per_session: int = PER_SESSION) -> list[dict]
                 caps.append(float(r.get("market_cap_musd") or 0))
                 if r.get("date_confirmed") is False:
                     unconfirmed.append(r["symbol"])
+                elif r.get("session_confirmed") is False:
+                    untimed.append(r["symbol"])
                 if len(syms) == per_session:
                     break
             if syms:
                 out.append({"date": dt.isoformat(), "session": key, "symbols": syms,
-                            "names": names, "caps": caps, "date_unconfirmed": unconfirmed})
+                            "names": names, "caps": caps, "date_unconfirmed": unconfirmed,
+                            "time_unconfirmed": untimed})
     return out
 
 
@@ -142,8 +145,10 @@ def block_lines(outline: list[dict], today: date, morning_reported: bool = False
         if not big and biggest_if_none:
             big = list(zip(s["names"], s["symbols"]))[:PER_SESSION]
         odd = set(s.get("date_unconfirmed") or [])
+        untimed = set(s.get("time_unconfirmed") or [])
         body = (", ".join((f"{n} ({sym})" if n != sym else sym)
-                          + (" (date not confirmed)" if sym in odd else "") for n, sym in big)
+                          + (" (date not confirmed)" if sym in odd else
+                             " (time not confirmed)" if sym in untimed else "") for n, sym in big)
                 or f"nothing above ${floor_b}B")
         lines.append(f"→ **{dt:%a %b} {dt.day}, {labels[s['session']]}:** {body}")
     return lines

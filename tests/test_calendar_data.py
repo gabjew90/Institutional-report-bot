@@ -1152,9 +1152,11 @@ def test_with_no_feed_the_monday_sheet_reads_the_agencies_schedule():
     assert R._econ_partial_note(ppi) == R.ECON_SCHEDULE_NOTE
     assert R.render_calendar_png(ppi)[1:4] == b"PNG"
     assert [(r.time_et, r.event) for r in _schedule_day("2026-12-09").econ] == [("14:00", "FOMC Statement")]
-    # ISM's 2027 dates are not in the table, and the text does not claim them
+    # ISM's 2027 dates joined the table on 2026-12-30, so the text covers them
     assert R._econ_empty_text(_schedule_day("2027-01-11")) == (
-        "no CPI, jobs, PPI, PCE or FOMC release scheduled \u00b7 others not checked")
+        "no CPI, jobs, PPI, PCE, FOMC or ISM release scheduled \u00b7 others not checked")
+    assert [(r.time_et, r.event) for r in _schedule_day("2027-02-01").econ] == [
+        ("10:00", "ISM Manufacturing PMI")]
 
 
 def test_a_date_outside_the_agencies_schedule_is_still_unavailable():

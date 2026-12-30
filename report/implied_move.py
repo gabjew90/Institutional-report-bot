@@ -156,6 +156,12 @@ def implied_move_pct(symbol: str, report_date_iso: str,
         except Exception as e:
             log.info(f"implied move {symbol}: expiry refetch failed ({e})")
             return None
+        # The fetcher answers with the nearest expiry when the one asked for
+        # is missing from its second read. That one can end before the report.
+        if chain.get("expiration_iso") != target:
+            log.info(f"implied move {symbol}: asked for the {target} expiry, got "
+                     f"{chain.get('expiration_iso')}, not priced")
+            return None
     calls = chain.get("calls") or []
     puts = chain.get("puts") or []
     if not calls or not puts:
