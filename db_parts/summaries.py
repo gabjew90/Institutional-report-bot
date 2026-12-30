@@ -902,19 +902,35 @@ def receipts_ceiling_from_points(points: int) -> int:
     return 100
 
 
+WAL_TRUNCATE_WAIT_MS = 5000
+
+
 def vacuum_db() -> dict:
     """VACUUM the database (weekly, quiet hour). Reclaims pages freed by
     the retention purges so the file — and the OS page cache Railway
     meters as memory — shrinks. Returns before/after page counts.
-    Cannot run inside a transaction; brief write lock."""
+    Cannot run inside a transaction; brief write lock.
+
+    VACUUM writes the whole database through the -wal file, which SQLite then
+    keeps at that size for reuse. Railway bills the cached copy of it: about
+    0.5 GB after every Sunday run in December 2026, until the next restart.
+    The checkpoint empties the file. It waits at most WAL_TRUNCATE_WAIT_MS for
+    readers, because writers wait with it, and gives up with `wal_busy` 1: the
+    file then stays until the next run or restart, as before."""
     conn = _db.get_connection()
     before = conn.execute("PRAGMA page_count").fetchone()[0]
     free_before = conn.execute("PRAGMA freelist_count").fetchone()[0]
     conn.commit()
     conn.execute("VACUUM")
     after = conn.execute("PRAGMA page_count").fetchone()[0]
+    wait_ms = conn.execute("PRAGMA busy_timeout").fetchone()[0]
+    conn.execute(f"PRAGMA busy_timeout={WAL_TRUNCATE_WAIT_MS}")
+    try:
+        wal_busy = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
+    finally:
+        conn.execute(f"PRAGMA busy_timeout={wait_ms}")
     return {"pages_before": before, "freelist_before": free_before,
-            "pages_after": after}
+            "pages_after": after, "wal_busy": wal_busy}
 
 
 def _stale_note(last_seen: str | None, days: int = 30) -> str:

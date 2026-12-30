@@ -47,7 +47,7 @@ newest `cost report |` lines in the worker's log, one per day), and Railway's
 | Spend the bot did not record: the bill less that day's production and tests | Above $0.50. Leave yesterday out until its bill is complete |
 | Theme rebuild loop | `embed_m` above 0.5 |
 | Railway memory | The median of the hourly values is above 1.3 on two days running |
-| Test spending this month: `tests` in the month line, plus unrecorded days traced to tests | $4 of the provisional $5 a month |
+| Test spending this month: `tests` in the month line, plus unrecorded days traced to tests | $4 of the $5 a month (CLAUDE.md, Cost Monitoring). `ask-qc/test-spend.jsonl` says what each run was for |
 
 For each one, find the cause before you report it: the callers named in the `cost
 report |` line, the day's deploys and merges, the Gemini count above. When Gemini
