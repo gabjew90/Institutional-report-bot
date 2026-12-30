@@ -148,7 +148,8 @@ def run_stage(turns: list[dict], bundle: dict, keys: list[str], mode: str, stage
     wrong = {r["kind"] for r in results} - {kind}
     if wrong:
         raise RuntimeError(f"{path} holds {wrong} results. Use another folder for a {kind} run.")
-    results = [r for r in results if r["status"] not in ("budget", "failed")]
+    again = {t["id"] for t in turns}
+    results = [r for r in results if r["turn"] not in again or r["status"] not in ("budget", "failed")]
     done = {(r["turn"], r["config"]) for r in results}
     cfgs, secrets = [], {}
     for key in [k for k in PRIORITY if k in keys]:

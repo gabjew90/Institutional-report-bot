@@ -16,7 +16,7 @@ python -m model_eval judge    --data <folder> --stage calibration --live
 python -m model_eval report   --data <folder> --stage calibration --live
 ```
 
-Then the same with `--stage full`, which cannot be approved until the calibration has run. A stopped run continues where it was. `judge` writes one packet a question and pass. A Claude session reads each packet's `BRIEF.md`, `turn.json` and charts and writes its verdict to `raw/<packet>.json`, and running `judge` again checks and stores them. `--judge-by cli` uses `claude -p` where that is signed in.
+Then the same with `--stage full`, which cannot be approved until the calibration has run. A stopped run continues where it was. `--questions q08,q11` runs a few chosen questions inside the stage's limit. `judge` and `report` cover the questions named, so name the earlier ones too to keep them in. `judge` writes one packet a question and pass. A Claude session reads each packet's `BRIEF.md`, `turn.json` and charts and writes its verdict to `raw/<packet>.json`, and running `judge` again checks and stores them. `--judge-by cli` uses `claude -p` where that is signed in.
 
 ## The two tests
 

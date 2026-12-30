@@ -40,6 +40,7 @@ def main(argv=None) -> int:
     p.add_argument("--stage", choices=["calibration", "full"], default="calibration")
     p.add_argument("--mode", choices=["evidence", "tools"], default="evidence")
     p.add_argument("--models", default=",".join(PRIORITY))
+    p.add_argument("--questions", help="question ids, comma-separated, instead of the stage's own set")
     p.add_argument("--live", action="store_true", help="call the providers and spend money")
     p.add_argument("--ceiling", type=float, help="lower the spending limit for this run")
     p.add_argument("--by")
@@ -56,7 +57,13 @@ def main(argv=None) -> int:
     unknown = [k for k in keys if k not in CONFIGS]
     if unknown:
         p.error(f"unknown models: {unknown}. Known: {list(CONFIGS)}")
-    if a.stage == "calibration":
+    if a.questions:
+        wanted = a.questions.split(",")
+        missing = set(wanted) - {t["id"] for t in turns}
+        if missing:
+            p.error(f"unknown questions: {sorted(missing)}")
+        turns = [t for t in turns if t["id"] in wanted]
+    elif a.stage == "calibration":
         turns = calibration(turns)
     elif a.mode == "tools":
         turns = with_lookups(turns)
@@ -104,6 +111,10 @@ def main(argv=None) -> int:
         rows = runner.load_results(runs / f"results-{a.mode}.jsonl")
         out = runs / f"judge-{a.mode}"
         graded = judge.combine(out) if judge.key_file(out).exists() else {}
+        # answers and grades for the same questions, or the averages mix two sets
+        ids = {t["id"] for t in turns}
+        rows = [r for r in rows if r["turn"] in ids]
+        graded = {t: g for t, g in graded.items() if t in ids}
         dest = runs / f"report-{a.mode}.html"
         dest.write_text(report.build(turns, rows, graded, budget.committed(budget.entries()), budget.ceiling,
                                      runs, a.mode), encoding="utf-8")

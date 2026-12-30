@@ -444,3 +444,41 @@ def test_the_owners_decision_rules(helium, cost, says):
 
 def test_few_questions_give_no_conclusion():
     assert "Too few" in ruling(n=10, **{INCUMBENT: (70, 70), "helium": (100, 100)})
+
+
+def test_chosen_questions_replace_the_stages_own_set(monkeypatch, tmp_path):
+    from model_eval import __main__ as cli
+    seen = {}
+    monkeypatch.setattr(cli.build, "load", lambda data: ([turn(i, calibration=i < 3) for i in range(1, 6)], BUNDLE))
+    monkeypatch.setattr(cli.runner, "run_stage",
+                        lambda turns, *a: seen.update(ids=[t["id"] for t in turns], stage=a[3]) or [])
+    args = ["run", "--data", str(tmp_path), "--models", "helium"]
+    assert cli.main([*args, "--questions", "q04,q02"]) == 0
+    assert seen == {"ids": ["q02", "q04"], "stage": "calibration"}
+    cli.main(args)
+    assert seen["ids"] == ["q01", "q02"]
+    with pytest.raises(SystemExit):
+        cli.main([*args, "--questions", "q02,q99"])
+
+
+def test_a_run_of_other_questions_keeps_an_earlier_failure(tmp_path):
+    failed = {"turn": "q09", "config": "luna", "status": "failed", "kind": "fake", "usd": 0.0}
+    (tmp_path / "results-evidence.jsonl").write_text(json.dumps(failed) + "\n")
+    rows = runner.run_stage([turn(1)], BUNDLE, ["luna"], "evidence", "calibration",
+                            books(tmp_path), tmp_path, live=False)
+    assert [r["turn"] for r in rows] == ["q09", "q01"]
+
+
+def test_a_report_covers_one_set_of_questions(monkeypatch, tmp_path):
+    from model_eval import __main__ as cli
+    got = {}
+    monkeypatch.setattr(cli.build, "load", lambda data: ([turn(i) for i in range(1, 4)], BUNDLE))
+    monkeypatch.setattr(cli.runner, "load_results", lambda p: [{"turn": f"q{i:02d}", "config": INCUMBENT} for i in (1, 2, 3)])
+    monkeypatch.setattr(cli.judge, "combine", lambda out: {"q01": {}, "q03": {}})
+    monkeypatch.setattr(cli.report, "build", lambda turns, rows, graded, *a: got.update(
+        rows=[r["turn"] for r in rows], graded=list(graded)) or "")
+    runs = tmp_path / "runs" / "fake-calibration"
+    runs.mkdir(parents=True)
+    (runs / "judge-evidence-key.json").write_text("{}")
+    cli.main(["report", "--data", str(tmp_path), "--questions", "q01,q02"])
+    assert got == {"rows": ["q01", "q02"], "graded": ["q01"]}
