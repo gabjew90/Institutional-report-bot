@@ -97,7 +97,7 @@ def test_values_nobody_saw_are_refused_unless_they_are_a_joke_or_sourced():
     assert turn.png and turn.spec["invented"]
     out, turn = run({**call, "source": "Fed SCF"}, evidence=lambda: "nothing")
     # the publisher is the model's word alone, so the image does not carry its name
-    assert out["sources"] == [ct.UNVERIFIED] and any("credit no publisher" in x for x in out["reading"])
+    assert out["sources"] == [ct.UNVERIFIED] and "no source verified" in out["posted_by_the_system"]
     out, turn = run({**call, "source": "Fed SCF"}, evidence=lambda: "104 and 71")
     assert out["sources"] == ["Fed SCF"]
 
@@ -160,24 +160,11 @@ def test_several_symbols_are_compared_by_change(prices):
 
 # ---------------------------------------------------------------- the words
 
-def test_a_title_quotes_only_the_charts_figures(prices):
-    call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
-    out, turn = run(call)
-    out, turn = run({"title": "MU up 300%"}, turn)
-    assert "the title" in out["left_off"] and "300" not in out["left_off"] and turn.png
-    assert "title" not in turn.spec and "300" not in turn.chart.title
-    for good in ("S&P 500 members since July 2026", "MU topped at $7,686 in August", "Down 1.3% in six months"):
-        _, turn = run(call)
-        out, _ = run({"title": good}, turn)
-        assert "left_off" not in out, good
-
-
-def test_a_note_with_a_wrong_figure_is_left_off(prices):
+def test_a_note_sits_on_a_bar_the_chart_has(prices):
     call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
     res = asyncio.run(ct.resolve(call, "", TODAY))
-    ok, bad = ct._notes({"notes": [{"at": "max", "text": "Everyone bought here"}, {"at": "Nov", "text": "$9,999"},
-                                   {"at": "Smarch", "text": "nope"}]}, res, "7686.14")
-    assert ok == [(1, "Everyone bought here")] and bad == ["$9,999"]
+    assert ct._notes({"notes": [{"at": "max", "text": "Everyone bought here"}, "bad", {"at": "Smarch", "text": "nope"}]},
+                     res) == [(1, "Everyone bought here")]
 
 
 def test_the_text_under_the_chart(prices):
@@ -525,21 +512,6 @@ def test_a_change_since_january_starts_from_the_last_close_of_december(monkeypat
     assert asyncio.run(ct._price("^NDX", "2025-12-29", "", "week"))["base"] == 25644.0      # a Monday: the bar before
 
 
-def test_a_title_written_before_the_data_is_left_off(prices):
-    """"Inverse correlation holds as equities grind higher", over a SPY down 4.42%."""
-    call = {"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"}
-    out, turn = run({**call, "title": "MU grinds higher"})
-    assert "title" not in turn.spec and "`title`" in out["next"] and turn.png
-    out, turn = run({"title": "MU goes to the moon"}, turn)          # sarcasm over a falling line is the bot's to make
-    assert turn.spec["title"] == "MU goes to the moon"
-    prior = {"spec": turn.spec, "figures": turn.figures}
-    _, again = run({"kind": "bar"}, ct.Turn(wanted=True, prior=prior))
-    assert again.spec["title"] == "MU goes to the moon"              # same data in another form keeps it
-    _, typed = run({"kind": "bar", "labels": ["a", "b"], "invented": True, "title": "Peak IQ",
-                    "data": [{"name": "IQ", "values": [130, 85]}]})
-    assert typed.spec["title"] == "Peak IQ"
-
-
 def test_the_volatility_index_gets_its_own_panel(prices):
     _, turn = run({"kind": "line", "data": [{"symbol": "SPY"}, {"symbol": "^VIX"}], "start": "2026-07-01", "by": "month"})
     assert [r["unit"] for r in turn.figures["series"]] == ["$", ""]
@@ -548,22 +520,13 @@ def test_the_volatility_index_gets_its_own_panel(prices):
     assert [r["unit"] for r in turn.figures["series"]] == ["%", "%", ""]
 
 
-def test_the_reading_says_how_much_a_correlation_is_worth(prices):
-    out, _ = run({"kind": "line", "labels": MONTHS, "correlate": True, "data": [
-        {"name": "Messages", "values": [15, 27, 22, 31, 12, 21]}, {"symbol": "SPX"}]},
-        evidence=lambda: "15 27 22 31 12 21")
-    said = " | ".join(out["reading"])
-    assert "the correlation is strong, but 6 points prove nothing" in said and "do not peak together" in said
-    assert "S&P 500 ends lower" in said
-
-
 def test_a_falling_yield_is_not_said_to_rise(monkeypatch):
     bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
     monkeypatch.setattr(market_data, "fetch_price_history", lambda sym, a, b, interval, adj: [
         bar("2026-07-01", 4.6), bar("2026-08-01", 4.3), bar("2026-09-01", 4.1)])
     out, _ = run({"kind": "line", "data": [{"symbol": "^TNX"}, {"symbol": "^TYX"}], "start": "2026-07-01",
                   "end": "2026-09-30", "by": "month"})
-    assert sum("ends lower" in x for x in out["reading"]) == 2
+    assert out["posted_by_the_system"].count("went from **4.6%** (Jul) to **4.1%** (Sep)") == 2
 
 
 def test_four_series_with_a_level_among_them_still_fit(prices):
@@ -593,12 +556,6 @@ def test_a_verified_source_survives_a_reply():
     assert out["sources"] == ["Fed SCF"]
 
 
-def test_a_title_written_from_the_figures_survives_a_new_form(prices):
-    _, turn = run({"kind": "line", "data": [{"symbol": "MU"}], "start": "2026-07-01", "by": "month"})
-    _, turn = run({"kind": "bar", "title": "MU gives it all back"}, turn)
-    assert turn.spec["title"] == "MU gives it all back"
-
-
 def test_a_missing_base_is_asked_for_twice_and_then_said(monkeypatch):
     bar = lambda d, c: {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
     asked = []
@@ -611,7 +568,7 @@ def test_a_missing_base_is_asked_for_twice_and_then_said(monkeypatch):
     monkeypatch.setattr(market_data, "fetch_price_history", fetch)
     out, _ = run({"kind": "line", "data": [{"symbol": "MU", "show": "change"}], "start": "2026-01-01",
                   "end": "2026-01-31", "by": "week"})
-    assert asked == ["2026-01-01"] * 2 and "approximate" in out["reading"][0]
+    assert asked == ["2026-01-01"] * 2 and "since" not in out["figures"] and "approximate" in out["posted_by_the_system"]
 
 
 def test_a_change_is_measured_from_where_the_line_begins(monkeypatch):

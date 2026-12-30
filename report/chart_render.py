@@ -477,7 +477,8 @@ def _plot_ranked(p: _Pen, c: Chart, top, bottom):
     x2 = W - _M - (side if hi > 0 else 0)
     slot = min((bottom - top) / len(rows), 128)
     thick = min(60.0, slot * 0.6)
-    noted = {i for i, _ in c.notes} or {max(rows, key=lambda r: r[1])[2]}
+    # the biggest loss among losses, else the leader
+    noted = {i for i, _ in c.notes} or {(min if hi <= 0 else max)(rows, key=lambda r: r[1])[2]}
     text = dict(c.notes)
     fn = _font("SemiBold", 26)
     zero = x1 + (0 - lo) / ((hi - lo) or 1) * (x2 - x1)

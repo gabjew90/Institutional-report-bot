@@ -359,7 +359,7 @@ TOOL_DOCS["draw_chart"] = (
     "returns every plotted figure with its total, high, low, change and, "
     "for two series, Pearson's r. It fetches prices and runs the SQL "
     "itself. Calling it again with only what changes redraws the last "
-    "chart: a new `start`, another `kind`, a better `title`.\n"
+    "chart: a new `start`, another `kind`.\n"
     "A market series is always a `symbol`; typed values for one are "
     "refused. For a leaderboard use kind=ranked, sorted by the system."
 )

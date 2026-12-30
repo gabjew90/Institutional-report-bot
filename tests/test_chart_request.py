@@ -27,6 +27,16 @@ def test_a_chart_is_asked_for(q):
     assert C.wanted(q)
 
 
+@pytest.mark.parametrize("q,yes", [
+    ("I got wrecked with candles", False), ("I don't have a chart for that", False), ("have you seen the chart", False),
+    ("get off the charts bro", False), ("your stupidity is off the charts", False), ("can I have a chart of MU", True),
+    ("NVDA this year with candles", True), ("can we get a chart of NVDA this year", True), ("don't see a chart, chart MU", True),
+    ("compare NVDA and AMD with a chart", True), ("back that up with a chart", True), ("i'd like to have a chart of MU", True),
+    ("lets have a graph of slurs", True)])
+def test_a_remark_about_a_chart_is_no_order(q, yes):
+    assert C.wanted(q) is yes
+
+
 @pytest.mark.parametrize("q", NOT_ASKED)
 def test_no_chart_is_asked_for(q):
     assert not C.wanted(q)

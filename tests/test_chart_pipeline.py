@@ -104,14 +104,14 @@ def guards(room):
 def test_a_chart_request_posts_the_drawn_chart(room, monkeypatch):
     text, files, client = ask(monkeypatch, [
         draw(kind="bar", data=[{"name": "Messages saying bigger", "sql": SQL}], start=room["start"], by="month"),
-        draw(title="The room is running out of bigger"),
-        say("→ From 5 down to 3. The cycle has peaked."),
+        say("→ From 5 down to 3. It tracks volatility. Buy a thesaurus."),
     ], "Give me a chart of who says bigger by month")
-    assert files and "peaked" in text
+    assert files and "peaked at **5**" in text and "Buy a thesaurus" in text and "volatility" not in text
+    assert "chart-words:joke" in guards(room)
     assert "chart-request" in guards(room) and "chart:drawn:bar" in guards(room)
     kept = room["log"]["ledger"]["chart"]
     assert [p[1] for p in kept["figures"]["series"][0]["points"]] == [5, 3]
-    assert "running out of bigger" in room["log"]["meta"]["chart_line"]
+    assert "Messages saying bigger peaked at 5" in room["log"]["meta"]["chart_line"]
 
 
 def test_an_answer_without_the_chart_is_pushed_to_draw_it(room, monkeypatch):
@@ -212,11 +212,11 @@ def test_a_dark_joke_keeps_the_chart_it_asked_for(room, monkeypatch):
         return "→ Log off."
     monkeypatch.setattr(vg, "fresh_joke", no_joke)
     script = lambda: [draw(kind="bar", data=[{"name": "Threats", "sql": SQL}], start=room["start"], by="month"),
-                      draw(title="Broker survival rate"), say("→ From 5 down to 3. The broker lives.")]
+                      say("→ From 5 down to 3. The broker lives.")]
     seen_as = ["joke"]
     text, files, _ = ask(monkeypatch, script(), "chart how often we threaten to kill the broker")
     assert files and "broker lives" in text and "[on the chart]" not in text
-    assert "Broker survival rate" in seen[0]                      # what the picture says was read too
+    assert "Threats" in seen[0].split("[on the chart]")[1]                      # what the picture says was read too
     seen_as[0] = "how"
     text, files, _ = ask(monkeypatch, script(), "chart how often we threaten to kill the broker")
     assert not files and "Log off" in text and "broker lives" not in text
@@ -226,24 +226,3 @@ def test_a_dark_joke_keeps_the_chart_it_asked_for(room, monkeypatch):
                          "chart how often we threaten to kill the broker")
     assert not files and chart_tool.FAILED_LINE in text
 
-
-def test_a_false_title_and_sentence_are_not_posted(room, monkeypatch):
-    from discord_bot import chart_words as cw
-    asked = []
-
-    async def read(lines, question, chart, worked_out, other="", client=None, pictures=()):
-        asked.append(lines)
-        return {i for i, (_, text) in enumerate(lines) if "volatility" in text}
-    monkeypatch.setattr(cw, "read", read)
-    drawn = {}
-    real = chart_tool.cr.render
-    monkeypatch.setattr(chart_tool.cr, "render", lambda c: drawn.update(title=c.title) or real(c))
-    text, files, _ = ask(monkeypatch, [
-        draw(kind="bar", data=[{"name": "Messages saying bigger", "sql": SQL}], start=room["start"], by="month"),
-        draw(title="Bigger follows volatility"),
-        say("→ From 5 down to 3. It tracks volatility. Buy a thesaurus."),
-    ], "chart how often we say bigger")
-    assert files and "volatility" not in text and "Buy a thesaurus" in text and "5 down to 3" in text
-    assert drawn["title"].startswith("Messages saying bigger peaked at 5")
-    assert {"chart-words:on-chart:title", "chart-words:dropped:1"} <= set(guards(room))
-    assert asked[0][0] == ("title", "Bigger follows volatility")

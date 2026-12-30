@@ -23,8 +23,9 @@ _VERB_RE = re.compile(
 # "give me a chart", "show me the same graph", "make that a bar chart"
 _ASK_NOUN_RE = re.compile(
     r"\b(?:give|gimme|show|make|draw|create|build|generate|produce|render|do|send|post|get|drop|need|want|run|"
-    r"turn|convert|put|throw|redo|update|add|see|with|have)\b[^.?!\n]{0,60}?\b" + _NOUN + r"\b", re.I)
-_FORM_RE = re.compile(r"\b(?:on|in|into|as|to)\s+(?:an?|the|one|chart|graph)?\s*(?:\w+\s+)?" + _NOUN
+    r"turn|convert|put|throw|redo|update|add|see|(?:(?:can|could|may)\s+(?:i|we)|like\s+to|let'?s|gotta)\s+(?:pls\s+|please\s+)?have)\b[^.?!\n]{0,60}?\b" + _NOUN + r"\b", re.I)
+_FORM_RE = re.compile(r"^\s*(?-i:\$[A-Za-z]{1,5}|[A-Z]{2,5})\b[^.?!\n]{0,40}\bwith\s+candle\w*\s*[.!?]*\s*$|"
+                      r"\bwith\s+an?\s+(?:\w+\s+)?" + _NOUN + r"\s*[.!?]*\s*$|\b(?:on|in|into|as|to)\s+(?:an?|the|one|chart|graph)?\s*(?:\w+\s+)?" + _NOUN
                       + r"(?:\s+form(?:at)?)?\s*[.!?]*\s*$", re.I)
 # "MU chart", "$NVDA 1 year chart?", "graph of slurs by month"
 _BARE_RE = re.compile(r"^\s*(?:\$[A-Za-z]{1,5}|\^?[A-Z]{1,5})(?:\s+(?:vs\.?|and|\d+|one|six|daily|weekly|monthly|day|"
@@ -54,11 +55,12 @@ _CLEAR_RE = re.compile(
 
 # "don't give me a chart, just tell me", "no more charts"
 _NOT_RE = re.compile(
-    r"\b(?<!why )(?:do\s?n'?o?t|do\s+not|never|stop|quit)\s+(?:need|want|give|gimme|send|sending|make|making|show|draw|"
+    r"\b(?<!why )(?:do\s?n'?o?t|do\s+not|never|stop|quit)\s+(?:need|want|have|see|give|gimme|send|sending|make|making|show|draw|"
     r"drawing|do|post|posting|drop|get|with|bother\s+with)\s+(?:(?:me|us|any|more|an?|the|another|your|that|this|these|"
     r"those|damn|stupid|\w+ing)\s+){0,4}" + _NOUN + r"\b"
     r"|\b(?:do\s?n'?o?t|do\s+not|stop)\s+(?:chart|graph|plot)(?:ing)?\b"
     r"|\bno\s+(?:more\s+|need\s+(?:for|to)\s+)?(?:an?\s+|the\s+)?(?:chart|graph|plot)s?\b"
+    r"|\b(?:off|broke|top(?:ping|ped|s)?)\s+the\s+charts\b"
     r"|\bwithout\s+(?:an?\s+|the\s+|any\s+)?" + _NOUN + r"\b", re.I)
 
 
