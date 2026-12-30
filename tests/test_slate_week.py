@@ -54,6 +54,16 @@ def test_block_is_every_session_from_today_in_order():
     assert before_open[0] == "→ **Tue Oct 27, before the open:** Coca-Cola (KO)"
 
 
+def test_a_time_nobody_confirms_is_said_beside_the_name():
+    """2026-12-30: the line stated "after the close" for a name whose session
+    no feed had stamped."""
+    day = _day("2026-12-08", [], [("GME", "GameStop Corp."), ("ORCL", "Oracle Corporation")])
+    day["after_close"][0].update(session_confirmed=False, date_confirmed=True)
+    day["after_close"][1].update(session_confirmed=True, date_confirmed=True)
+    assert W.block_lines(W.week_outline([day]), date(2026, 12, 8)) == [
+        "→ **Tue Dec 8, after the close:** GameStop (GME) (time not confirmed), Oracle (ORCL)"]
+
+
 def test_mentions_count_companies_and_skip_one_letter_text():
     """Code review 2026-10-26: "T" in ordinary text is not AT&T."""
     o = W.week_outline([_day("2026-10-22", [("T", "AT&T Inc")], [("F", "Ford Motor Company")])])

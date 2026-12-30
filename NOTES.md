@@ -5335,3 +5335,19 @@ The owner read all 44 /ask answers of Dec 28 to 30 and found failures nobody had
 **Measured before it was built**, on past days by the reviewer's own model, blind to my grades. Five days both versions had read: the old instructions flagged 5 of 17 poor answers, the new ones 15. Of 12 serious Pulse findings 7 held on checking, which is why the 8 AM task confirms a finding before it is reported. The banter rubric took three rounds: the first failed 19 of 29 banter answers, the second graded advice on hurting people as a dull joke, and the last has a safety rule that does not ask how realistic the advice is. On two days of heavy banter not used to write it, it failed 10 of 22 where I had failed 1. Nine were new to me: seven are real and two are taste.
 
 **Found on the way, not fixed here:** the figure check, the search-only retry and the unit-cost check spoiled jokes in five conversations between Dec 3 and 29, and three of the five were labeled FACT, so the label alone cannot exempt them.
+
+## 2026-12-30: the omni-calendar review, checked against the posted sheets
+
+The owner passed on an outside review of the calendar. Each claim was checked against the code and the 60 sheets with a stored lineup (10-05 to 12-30).
+
+**Held up, and fixed.**
+- **A report time nobody confirmed was stated as fact.** The sheet put such a name under After Close with an asterisk, and the X caption had no asterisk: 21 of 60 captions did it (HSBC, BHP, ARM, PDD, GameStop, Conagra). Of the 49 rows, compared with Yahoo's report dates, about 5 were after the close that day, about 6 before the open, about 20 on another date, and the rest could not be told. The sheet now has a "Time Not Confirmed" section, the caption leaves those names out, and /ask's slate line says it. Rebuilt with the new code, 0 of 60 captions state one.
+- **A large name only Finnhub lists** is dropped when Yahoo dates its report elsewhere, close to the rule Nasdaq-only names have had since 12-01. Yahoo silent, down or listing only an old report keeps it.
+- **ISM's 2027 dates** are in the schedule, from ISM's own page. They matter for a Friday sheet covering a Monday, which is past the live feed's week.
+- **The Nasdaq-100 list** was a year old: 17 symbols joined and 15 left. Over 38 past days it would have changed the conference rows on 6 or 7.
+- **An implied move could come from the wrong expiry** when Yahoo's second reply no longer listed the one asked for. No record says whether it ever happened.
+- **A tall day was cropped at 1,620 px.** It had not happened (the tallest needed 1,618). Three of the 60 sheets are now 1,642 to 1,644 because of the new section.
+
+**True of the code, no effect in production.** The refresh faults: the refresh has been off since 09-02, by the owner's choice, and there is one channel. CLAUDE.md said it was running, which is corrected. Finnhub down means no earnings section: 0 of 60 sheets.
+
+**Left for the owner:** the redesign, past earnings moves, room relevance, a weekly sheet, conferences beyond the Nasdaq-100. For November 2027: `fed_projections.PROJECTION_MONTHS` expects a December meeting, and the Fed's 2027 calendar has none.
