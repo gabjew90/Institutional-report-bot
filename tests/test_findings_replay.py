@@ -368,6 +368,14 @@ def test_a_request_to_be_told_when_something_happens_is_a_reminder_request():
     assert AC.notify_first(rundown, "tell me when avgo reports") == (rundown, False)
 
 
+@finding("review-12-30-reminder-by-date-not-recognised", "owner's review of 12-28 to 12-30 (12-29 21:44)",
+         fix="a reminder asked for by date is a reminder request (action_claims._WHEN)")
+def test_a_reminder_asked_for_next_month_is_never_accepted():
+    from discord_bot import action_claims as AC
+    posted = "noted. January 29, 2027. we\u2019ll check if the thesis actually printed."
+    assert AC.guard(posted, "remind me next month about this") == (AC.HONEST_LINE, True)
+
+
 @finding("audit17-A1-vix-quote-before-the-open", "audit run 17 A1 (12-09 13:34, 12-11 13:09 and 13:10)",
          fix="an index print from after the last session is a live print (ask_tools.mark_live_index)")
 def test_a_vix_print_before_the_open_is_not_called_its_last_close():
