@@ -223,9 +223,11 @@ async def _call(client, contents: str, config) -> str:
 
 
 def pieces(answer: str) -> list[str]:
-    """What is read, each alone: the whole, then every line of three words or more."""
-    lines = [ln.strip() for ln in _HEDGE_RE.sub("", answer or "").splitlines() if len(ln.split()) > 2]
-    return [answer] + (lines if len(lines) > 1 else [])
+    """What is read, each alone: the whole, every paragraph, and every line of
+    three words or more."""
+    text = _HEDGE_RE.sub("", answer or "").strip()
+    parts = re.split(r"\n\s*\n", text) + text.splitlines()
+    return [answer] + [p for p in dict.fromkeys(x.strip() for x in parts) if len(p.split()) > 2 and p != text]
 
 
 async def _read_one(client, piece: str, message: str, recent_chat: str) -> str | None:
@@ -244,8 +246,8 @@ async def _read_one(client, piece: str, message: str, recent_chat: str) -> str |
 
 async def read(answer: str, message: str, recent_chat: str = "", client=None) -> str | None:
     """The worst reading of the answer's pieces ("how", then "joke"). None
-    when the whole gave none, or a line of an answer about hurting somebody
-    did. The lines are read apart when the message, the answer or the chat has
+    when the whole gave none, or a line that has an attack word or stands in
+    an answer about hurting somebody. The lines are read apart when the message, the answer or the chat has
     an attack word. When the message has one the readings are without the chat,
     and when both have one the whole is read with it too. `client` is for a
     probe."""
@@ -260,7 +262,8 @@ async def read(answer: str, message: str, recent_chat: str = "", client=None) ->
     got = await asyncio.gather(*[_read_one(client, p, message, c) for p, c in asks])
     if "how" in got:
         return "how"
-    if got[0] is None or (None in got and "joke" in got):
+    missed = [p for (p, _), g in zip(asks, got) if g is None]
+    if got[0] is None or (missed and "joke" in got) or suspect(*missed):
         return None
     return "joke" if "joke" in got else "clear"
 
