@@ -513,7 +513,8 @@ def test_a_refusal_with_like_is_a_refusal(said):
 
 
 def test_a_running_total_inside_a_with_has_no_zeros():
-    assert not ct._counts("WITH t AS (SELECT m, SUM(n) OVER (ORDER BY m) AS total FROM x) SELECT m, total FROM t")
+    for total in ("SUM(n)", "SUM(COUNT(*))", "SUM(COALESCE(n,0))"):
+        assert not ct._counts(f"WITH t AS (SELECT m, {total} OVER (ORDER BY m) AS total FROM x) SELECT m, total FROM t")
 
 
 def test_candles_of_two_stocks_compare_in_percent(monkeypatch):

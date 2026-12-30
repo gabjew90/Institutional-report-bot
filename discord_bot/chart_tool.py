@@ -447,8 +447,8 @@ def _counts(sql: str) -> bool:
     """The query's number is a plain count or sum: a missing month is a zero,
     and two rows of one month add up. A rate or an average is neither."""
     code = re.sub(r"'[^']*'", "''", sql)
-    if any(re.search(r"\bover\s*(?:\(|\w)", x, re.I) for x in _select_list(code)[1:]) or re.search(
-            r"\b(?:sum|count|total|avg)\s*\([^()]*\)\s*over\b", code, re.I):
+    ranks = r"\b(?:row_number|rank|dense_rank|ntile|lag|lead|first_value|last_value)\s*\([^()]*\)\s*over\b"
+    if re.search(r"\)\s*over\b", re.sub(ranks, "", code, flags=re.I), re.I):
         return False                             # a running total has no zeros
     return bool(re.search(r"\b(?:count|sum|total)\s*\(", code, re.I)) and not re.search(r"/|\bavg\s*\(", code, re.I)
 
