@@ -465,14 +465,18 @@ def _plot_ranked(p: _Pen, c: Chart, top, bottom):
     s = c.series[0]
     rows = [(lab, v, i) for i, (lab, v) in enumerate(zip(c.labels, s.values)) if v is not None][:MAX_RANKED]
     f, fv = _font("SemiBold", 31), _font("Bold", 31)
-    names = [p.fit(lab, f, 330) for lab, _, _ in rows]
+    # a long name gets a second line while the rows are tall enough for two
+    two = (bottom - top) / len(rows) >= 76
+    small = _font("SemiBold", 28)
+    names = [[lab] if p.width(lab, f) <= 330 else p.wrap(lab, small, 360, 2) if two else [p.fit(lab, f, 360)]
+             for lab, _, _ in rows]
     vals = [num(v, s.unit) for _, v, _ in rows]
     lo, hi = min(0.0, min(v for _, v, _ in rows)), max(0.0, max(v for _, v, _ in rows))
     side = max(p.width(t, fv) for t in vals) + 20
-    x1 = _M + max(p.width(n, f) for n in names) + 24 + (side if lo < 0 else 0)
+    x1 = _M + max(p.width(ln, f if len(n) < 2 else small) for n in names for ln in n) + 24 + (side if lo < 0 else 0)
     x2 = W - _M - (side if hi > 0 else 0)
-    slot = min((bottom - top) / len(rows), 96)
-    thick = min(52.0, slot * 0.66)
+    slot = min((bottom - top) / len(rows), 128)
+    thick = min(60.0, slot * 0.6)
     noted = {i for i, _ in c.notes} or {max(rows, key=lambda r: r[1])[2]}
     text = dict(c.notes)
     fn = _font("SemiBold", 26)
@@ -480,7 +484,8 @@ def _plot_ranked(p: _Pen, c: Chart, top, bottom):
     for r, ((_, v, i), name, t) in enumerate(zip(rows, names, vals)):
         y = top + slot * (r + 0.5)
         end = x1 + (v - lo) / ((hi - lo) or 1) * (x2 - x1)
-        p.text(_M, y, name, f, TEXT, "lm")
+        for k, ln in enumerate(name):
+            p.text(_M, y + (k - (len(name) - 1) / 2) * 34, ln, f if len(name) < 2 else small, TEXT, "lm")
         if abs(end - zero) >= 1:
             p.bar(zero, y - thick / 2, end, y + thick / 2, GREEN if i in noted else CONTEXT,
                   "right" if v >= 0 else "left")

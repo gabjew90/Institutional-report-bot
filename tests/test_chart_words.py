@@ -525,3 +525,73 @@ def test_candles_of_two_stocks_compare_in_percent(monkeypatch):
     asyncio.run(ct.execute({"kind": "candles", "start": "2026-01-01", "by": "month",
                             "data": [{"symbol": "NVDA"}, {"symbol": "MU"}]}, turn, TODAY))
     assert turn.png and all(s.unit == "%" for s in turn.chart.series)
+
+
+# ------------------------------------------------------ the third live test
+
+SQL = "SELECT strftime('%Y-%m', posted_at), COUNT(*) FROM chat_messages WHERE content LIKE '%bigger%' GROUP BY 1 ORDER BY 1"
+
+
+def _market(monkeypatch, by="1mo"):
+    from report import market_data
+    asked = []
+
+    def fetch(s, a, b, i, adj):
+        asked.append((s, i))
+        step = 7 if i == "1wk" else 1
+        if i == "1mo":
+            return [{"date": f"2026-{m:02d}-01", "open": 100, "high": 130, "low": 90, "close": 100 + m, "volume": 5} for m in range(5, 13)]
+        d0 = date(2026, 9, 28)
+        return [{"date": (d0 + ct.timedelta(days=k * step)).isoformat(), "open": 100, "high": 130, "low": 90, "close": 100 + k, "volume": 5}
+                for k in range(0, 13 if step == 7 else 90)]
+    monkeypatch.setattr(market_data, "fetch_price_history", fetch)
+    return asked
+
+
+def test_a_correlation_typed_out_from_the_last_chart_is_drawn(monkeypatch):
+    """Five calls were refused: the count was copied by hand and the index typed."""
+    async def rows(q, start, end):
+        return ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], [("n", [15, 27, 22, 31, 12, 21])]
+    monkeypatch.setattr(ct, "_query", rows)
+    asked = _market(monkeypatch)
+    first = ct.Turn(wanted=True)
+    asyncio.run(ct.execute({"kind": "line", "start": "2026-07-01", "data": [{"name": "Mentions", "unit": "count", "sql": SQL}]}, first, TODAY))
+    for labels in ({}, {"labels": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "invented": True, "source": "Yahoo"}):
+        turn = ct.Turn(wanted=True, prior=ct.stored(first), question="Now correlate that with the sp500 same timeframe")
+        out = asyncio.run(ct.execute({"kind": "line", "correlate": True, "start": "2026-07-01", "end": "2026-12-31", "data": [
+            {"name": "Mentions", "unit": "count", "values": [15, 27, 22, 31, 12, 21]},
+            {"name": "S&P 500 Change %", "unit": "%", "values": [-0.13, 2.62, -0.45, -0.93, -3.1, -0.3]}], **labels}, turn, TODAY))
+        assert out["status"] == "ok", out
+        assert turn.figures["correlation"]["n"] >= 5 and asked[-1][0] == "^GSPC"
+        assert turn.spec["data"][0]["sql"] == SQL and turn.spec["data"][1] == {"symbol": "^GSPC"}
+
+
+def test_a_typed_series_that_copies_nothing_is_still_checked():
+    turn = ct.Turn(wanted=True)
+    out = asyncio.run(ct.execute({"kind": "line", "labels": ["2024", "2025"], "data": [{"name": "Tacos", "values": [3, 9]}]}, turn, TODAY))
+    assert out["status"] == "error" and not turn.png
+
+
+@pytest.mark.parametrize("said,by", [("now just since october, weekly", "week"), ("chart it by month", "month"),
+                                     ("daily candles please", "day"), ("chart NVDA this year", ""),
+                                     ("weekly or monthly", ""), ("Do it from January to December", "")])
+def test_the_bar_size_the_asker_named(said, by):
+    assert ct._bar_asked(said) == by
+
+
+def test_weekly_is_drawn_weekly(monkeypatch):
+    _market(monkeypatch)
+    turn = ct.Turn(wanted=True, question="now just since october, weekly")
+    asyncio.run(ct.execute({"kind": "candles", "start": "2026-10-01", "data": [{"symbol": "NVDA"}]}, turn, TODAY))
+    assert turn.figures["by"] == "week" and turn.spec["by"] == "week"
+
+
+def test_long_bar_names_are_whole(monkeypatch):
+    from report import chart_render as cr
+    said = []
+    real = cr._Pen.text
+    monkeypatch.setattr(cr._Pen, "text", lambda self, x, y, t, *a, **k: (said.append(t), real(self, x, y, t, *a, **k))[1])
+    names = ["Buying weekly lottos near resistance", "Holding past theta death", "Averaging down on a red day", "Closing right before the rip"]
+    cr.render(cr.Chart(kind="ranked", title="t", subtitle="", labels=names, series=[cr.Series("Share", [48, 27, 15, 10], "%")],
+                       notes=[], stat="", footer=""))
+    assert "\u2026" not in "".join(said) and all(set(n.split()) <= set(" ".join(said).split()) for n in names)

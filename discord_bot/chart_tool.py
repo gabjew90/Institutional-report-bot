@@ -296,7 +296,8 @@ async def _query(sql: str, start: str, end: str) -> tuple[list, list]:
             low = re.sub(rf"(['\"]?):{word}\b\1", f"'{val}'", low)
     res = await _execute_query_data({"sql": low})
     if res.get("status") != "ok":
-        raise ChartError(str(res.get("error") or "the query failed"))
+        wrong = str(res.get("error") or "the query failed")
+        raise ChartError(wrong + (". Prices are in no table: send the ticker as `symbol`" if "lookup_" in wrong else ""))
     rows, cols = res.get("rows") or [], res.get("columns") or []
     if not rows:
         raise NoData("the query returned no rows for that window")
@@ -1007,8 +1008,54 @@ async def execute(args: dict, turn: Turn, today: date | None = None) -> dict:
         return {"status": "error", "error": "the chart could not be drawn from that call. Try a plainer one."}
 
 
+_BAR_ASKED_RE = re.compile(r"\b(dai|week|month)ly\b|\b(?:by|per|each|every)\s+(day|week|month)\b", re.I)
+
+
+def _bar_asked(question: str) -> str:
+    """The one bar size the asker's words name, or nothing."""
+    got = {{"dai": "day"}.get(w, w) for m in _BAR_ASKED_RE.finditer(question or "") for w in [(m[1] or m[2]).lower()]}
+    return got.pop() if len(got) == 1 else ""
+
+
+def _sourced(spec: dict, prior: dict | None) -> dict:
+    """The spec with typed-out series put back to what they are a copy of: a
+    row of the earlier chart (its query), an index or a coin by its name (its
+    ticker). Code fetches those, so a copy is no reason to refuse the call."""
+    from discord_bot import price_stats
+    rows = (((prior or {}).get("figures") or {}).get("series") or [])
+    old = (((prior or {}).get("spec") or {}).get("data") or [])
+    known = {}
+    for d in old if len(old) == len(rows) else []:
+        row = rows[old.index(d)]
+        if (d.get("sql") or d.get("symbol")) and not row.get("points_shown"):
+            known[tuple(p[1] for p in row.get("points") or [])] = d
+    start = spec.get("start") or ((prior or {}).get("spec") or {}).get("start")
+    data, swapped = [], False
+    for d in spec.get("data") or []:
+        if isinstance(d, dict) and d.get("values") and not d.get("sql") and not d.get("symbol"):
+            vals, name = tuple(_number(v) for v in d["values"]), str(d.get("name") or "")
+            sym = next((s for rx, s, _ in price_stats._NAME_RES if rx.search(name)), "")
+            if len(vals) > 1 and vals in known:
+                d, swapped = dict(known[vals]), True
+            elif sym and start and is_market_history(name, spec.get("labels") or ["2026-01", "2026-02"]):
+                d, swapped = {"symbol": sym}, True
+        data.append(d)
+    if not swapped:
+        return spec
+    spec = {**spec, "data": data, "start": start or ""}
+    if not any(isinstance(d, dict) and d.get("values") for d in data):
+        spec.pop("labels", None)
+        for k in ("invented", "source"):
+            spec.pop(k, None)
+    return spec
+
+
 async def _execute(args: dict, turn: Turn, today: date) -> dict:
     spec = merged(args, turn.spec or (turn.prior or {}).get("spec"), loose=turn.loose and not turn.spec)
+    spec = _sourced(spec, turn.prior)
+    asked_bar = _bar_asked(turn.question)
+    if asked_bar and (not spec.get("by") or not any(isinstance(d, dict) and d.get("sql") for d in spec.get("data") or [])):
+        spec["by"] = asked_bar                   # "since october, weekly" was drawn by the day
     if spec.get("invented") and spec.get("source"):
         # ten years of real prices from memory were marked invented to get past
         # the source check, and the reply gave them as fact
