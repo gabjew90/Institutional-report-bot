@@ -58,11 +58,19 @@ def x_length(text: str) -> int:
     return sum(2 if ord(ch) > 0xFFFF else 1 for ch in text)
 
 
+def _confirmed(rows) -> list:
+    """The rows whose date and session a source confirms. The caption has no
+    room for the sheet's "time not confirmed" section, so a row outside this
+    list is on the image only (2026-12-30: 21 of 60 captions had put one
+    under "After the close", HSBC and BHP among them)."""
+    return [r for r in rows if getattr(r, "session_confirmed", False)]
+
+
 def cashtag_name(day) -> str | None:
     """The one name that gets a `$`: the bold earnings row with the
     largest market cap, else the first bold conference name (on the
     major-ticker list, which is what bolds it on the sheet), else None."""
-    bold = [r for r in list(day.bmo) + list(day.amc) if getattr(r, "important", False)]
+    bold = [r for r in _confirmed(day.bmo) + _confirmed(day.amc) if getattr(r, "important", False)]
     if bold:
         return max(bold, key=lambda r: float(getattr(r, "cap_musd", 0) or 0)).symbol
     from report.news_data import _MAJOR_TICKERS
@@ -99,12 +107,13 @@ def _heading(day, today_iso: str | None) -> str:
 
 def _earn_lines(day, max_each: int, lead: str | None) -> list[str]:
     out = []
-    if day.bmo:
+    bmo, amc = _confirmed(day.bmo), _confirmed(day.amc)
+    if bmo:
         out.append(f"{ICON_BMO} Before the open: "
-                   + _tags((r.symbol for r in day.bmo[:max_each]), lead))
-    if day.amc:
+                   + _tags((r.symbol for r in bmo[:max_each]), lead))
+    if amc:
         out.append(f"{ICON_AMC} After the close: "
-                   + _tags((r.symbol for r in day.amc[:max_each]), lead))
+                   + _tags((r.symbol for r in amc[:max_each]), lead))
     return out
 
 
@@ -149,9 +158,14 @@ def calendar_caption(day, today_iso: str | None = None) -> str:
         (True, 4, 0), (True, 3, 0), (True, 2, 0), (True, 0, 0),
     ]
     lead = cashtag_name(day)
-    earn_syms = {r.symbol for r in list(day.bmo) + list(day.amc)}
+    bmo, amc = _confirmed(day.bmo), _confirmed(day.amc)
+    earn_syms = {r.symbol for r in bmo + amc}
+    if not (earn_syms or day.econ or getattr(day, "conferences", None)) and (day.bmo or day.amc):
+        # nothing but unconfirmed names: say so, a bare title is not a post
+        return title + "\n\nEarnings, time not confirmed: " + _tags(
+            r.symbol for r in (list(day.bmo) + list(day.amc))[:8])
     for important_only, max_each, max_conf in variants:
-        shown = {r.symbol for r in list(day.bmo[:max_each]) + list(day.amc[:max_each])}
+        shown = {r.symbol for r in bmo[:max_each] + amc[:max_each]}
         # the `$` lands exactly once: in the earnings lines when the lead
         # is shown there, else in the conference line
         conf_lead = lead if lead not in shown else None

@@ -2,7 +2,8 @@
 network I/O; the only file reads are committed assets (fonts, logo).
 
 render_calendar_png(day) -> PNG bytes, 1080 wide, height adaptive
-to content (700 min, 1620 max), drawn at 2x and downsampled.
+to content (700 min, over 1620 only when the day needs it), drawn at
+2x and downsampled.
 
 Fonts are committed OFL files in assets/fonts/ (the Railway container
 has no system fonts). A missing font is a DEPLOY defect and raises at
@@ -34,7 +35,7 @@ TEXT = "#E8F0EA"
 WHITE = "#FFFFFF"
 
 _S = 2                       # supersample factor
-_W, _H = 1080 * _S, 1620 * _S  # 1620 = 2:3 hard max; the
+_W, _H = 1080 * _S, 1620 * _S  # 1620 = 2:3, the usual max; the
 # adaptive crop in _finish keeps typical days ~1100-1250 tall
 # (4:5 or shorter). Only a packed econ day + two full 15-row
 # columns stretches past 1350.
@@ -194,8 +195,21 @@ def _econ_empty_text(day) -> str:
 
 
 def render_calendar_png(day: CalendarDay) -> bytes:
+    """The sheet at its own height. One that needs more than the usual
+    canvas is drawn again on a taller one: the canvas used to crop it,
+    footer first, and the sheet went out anyway (2026-12-30)."""
+    img, footer_y = _draw(day, _H)
+    want = footer_y + 56 * _S
+    if want > _H:
+        log.warning(f"calendar render: content needs {want // _S}px, over the usual "
+                    f"{_H // _S}px, drawn on a taller canvas")
+        img, footer_y = _draw(day, want)
+    return _finish(img, footer_y)
+
+
+def _draw(day: CalendarDay, canvas_h: int) -> tuple[Image.Image, int]:
     f = _Fonts.get()
-    img = Image.new("RGB", (_W, _H), GROUND)
+    img = Image.new("RGB", (_W, canvas_h), GROUND)
     d = ImageDraw.Draw(img)
     y = 54 * _S
 
@@ -260,7 +274,7 @@ def render_calendar_png(day: CalendarDay) -> bytes:
         if day.econ:
             y += 20 * _S
             y = _econ_block(d, day, f, y, col_w, x_l, x_r)
-        return _finish(img, _footer(d, f, y))
+        return img, _footer(d, f, y)
 
     # 5. ECONOMIC (+ INDUSTRY EVENTS beside it when the corpus carries a
     # verified conference schedule for the day, spec 2026-09-09; the
@@ -283,103 +297,44 @@ def render_calendar_png(day: CalendarDay) -> bytes:
     # 6. BEFORE OPEN / AFTER CLOSE
     any_flag = False
     any_move = False
+    no_date = set(getattr(day, "finnhub_only_kept", None) or [])
     if not day.earnings_available:
         y = _band(d, "Earnings", _MARGIN, _W - _MARGIN, y, f)
         d.text((_MARGIN, y), "unavailable tonight", font=f["ev"],
                fill=_dim(TEXT, 0.5))
         y += 52 * _S
     else:
-        yl = _band(d, "Before Open", x_l, x_l + col_w, y, f)
-        _band(d, "After Close", x_r, x_r + col_w, y, f)
-        col_bottom = yl
-        for cx, rows, dropped in (
-            (x_l, day.bmo, day.dropped_bmo),
-            (x_r, day.amc, day.dropped_amc),
-        ):
-            cy = yl
-            # Name layout for the whole column first (2026-09-14). Names
-            # wrap to two lines, but only while the column still ends
-            # above the footer: twenty wrapped rows add ~520px and would
-            # push the footer off the fixed 2:3 canvas (the footer sits
-            # 34px under the content and _finish needs 56px after it), so
-            # a column that would overflow keeps one-line truncation.
-            _plans = []
-            for r in rows:
-                _mv = (f"±{r.implied_move:.1f}%"
-                       if r.implied_move is not None else "—")
-                _mv_w = d.textlength(_mv, font=f["mv"])
-                _nmf = f["nmb"] if getattr(r, "important", False) else f["nm"]
-                _nm = r.name.title() if r.name.isupper() else r.name
-                _w = ((cx + col_w - _mv_w - 14 * _S)
-                      - (cx + _LOGO_GUTTER + 108 * _S))
-                _raw = _wrap(d, _nm, _nmf, _w)
-                if len(_raw) > 2:
-                    _raw = [_raw[0], " ".join(_raw[1:])]
-                # a single word wider than the column must still fit
-                _plans.append(([_truncate(d, ln, _nmf, _w) for ln in _raw],
-                               _truncate(d, _nm, _nmf, _w)))
-            _n_wrapped = sum(1 for lines, _one in _plans if len(lines) > 1)
-            _wrap_ok = (yl + len(rows) * 40 * _S + _n_wrapped * 26 * _S
-                        <= _H - 90 * _S)
-            for _ri, r in enumerate(rows):
-                sym = r.symbol + ("" if r.session_confirmed else "*")
-                any_flag = any_flag or not r.session_confirmed
-                any_move = any_move or r.implied_move is not None
-                # The logo gutter is reserved UNCONDITIONALLY and the
-                # logo is drawn into it only when present. Sizing the
-                # row to the logo instead would left-align rows
-                # differently depending on whether Finnhub happened to
-                # have artwork, and a column whose symbols do not line
-                # up reads as a rendering bug.
-                _draw_logo(img, getattr(r, "logo", b""), cx, cy)
-                d.text((cx + _LOGO_GUTTER, cy), sym, font=f["sym"],
-                       fill=TEXT)
-                # Implied move, right-aligned at the column edge. A name
-                # with no honest straddle gets a dash, never a guess
-                # (2026-08-25) — same discipline as the session flag.
-                mv = (f"±{r.implied_move:.1f}%"
-                      if r.implied_move is not None else "—")
-                mv_w = d.textlength(mv, font=f["mv"])
-                d.text((cx + col_w - mv_w, cy + 2 * _S), mv, font=f["mv"],
-                       fill=GOLD if r.implied_move is not None
-                       else _dim(TEXT, 0.28))
-                _nm_x = cx + _LOGO_GUTTER + 108 * _S
-                # Important rows (major-ticker list, mega-cap, or a
-                # bank wrote earnings content about it this week) get
-                # the semibold name at full brightness; the rest stay
-                # regular and dimmed (owner call 2026-09-02).
-                _imp = getattr(r, "important", False)
-                nm_font = f["nmb"] if _imp else f["nm"]
-                # Wrapped to two lines (owner, 2026-09-14: "Cracker
-                # Barrel Old Co…"), or the one-line truncation when the
-                # column would overflow the canvas; see the plan pass.
-                _lines = _plans[_ri][0] if _wrap_ok else [_plans[_ri][1]]
-                for _i, _line in enumerate(_lines):
-                    d.text((_nm_x, cy + 1 * _S + _i * 26 * _S), _line,
-                           font=nm_font, fill=(TEXT if _imp else _dim(TEXT, 0.55)))
-                cy += 40 * _S + (26 * _S if len(_lines) > 1 else 0)
-            if not rows:
-                # An empty band says so (2026-09-17: the mid-September
-                # sheets were blank between earnings seasons and read as
-                # a feed failure). The feed-down case above has its own
-                # line; this one means the sources agree nobody at scale
-                # reports in this session.
-                d.text((cx + _LOGO_GUTTER, cy), EMPTY_BAND_TEXT, font=f["nm"],
-                       fill=_dim(TEXT, 0.4))
-                cy += 40 * _S
-            # "+N more" is NOT rendered (owner call 2026-08-27). The
-            # dropped counts stay in CalendarDay and the pipeline event
-            # for QC, but the published sheet shows only the names that
-            # earned a row.
-            _ = dropped
-            col_bottom = max(col_bottom, cy)
-        y = col_bottom
+        # A row no source confirms the date and session of is drawn in a
+        # section of its own, never under Before Open or After Close
+        # (2026-12-30: of 49 such rows on 60 sheets, five were an
+        # after-close report on the day the sheet said).
+        known = [[r for r in rows if r.session_confirmed] for rows in (day.bmo, day.amc)]
+        loose = [r for r in day.bmo + day.amc if not r.session_confirmed]
+        _half = (len(loose) + 1) // 2
+        # room the third section takes, kept out of the name wrapping above it
+        _below = (24 + 60 + 40 * _half) * _S if loose else 0
+        sections = [("Before Open", "After Close", known[0], known[1])]
+        if loose:
+            sections.append(("Time Not Confirmed", None, loose[:_half], loose[_half:]))
+        for label_l, label_r, rows_l, rows_r in sections:
+            if label_r:
+                yl = _band(d, label_l, x_l, x_l + col_w, y, f)
+                _band(d, label_r, x_r, x_r + col_w, y, f)
+            else:
+                yl = _band(d, label_l, _MARGIN, _W - _MARGIN, y + 24 * _S, f)
+            y = yl
+            for cx, rows in ((x_l, rows_l), (x_r, rows_r)):
+                if rows or label_r:
+                    y = max(y, _earnings_column(img, d, f, rows, cx, col_w, yl, no_date,
+                                                _below if label_r else 0))
+            any_flag = any_flag or any(r.symbol in no_date for r in rows_l + rows_r)
+            any_move = any_move or any(r.implied_move is not None for r in rows_l + rows_r)
 
     footer_y = _footer(d, f, y)
     if any_flag:
         # footer baseline, left-aligned — the centered ALL TIMES ET
         # leaves the left margin clear
-        d.text((_MARGIN, footer_y), "* session not confirmed",
+        d.text((_MARGIN, footer_y), "* date not confirmed",
                font=f["note"], fill=_dim(TEXT, 0.4))
     if any_move:
         # Name the method: a bare ±% invites "implied by what?".
@@ -388,7 +343,84 @@ def render_calendar_png(day: CalendarDay) -> bytes:
         lw = d.textlength(legend, font=f["note"])
         d.text((_W - _MARGIN - lw, footer_y), legend,
                font=f["note"], fill=_dim(TEXT, 0.34))
-    return _finish(img, footer_y)
+    return img, footer_y
+
+
+def _earnings_column(img, d, f, rows, cx, col_w, yl, no_date, below=0) -> int:
+    """One column of earnings rows from `yl` down. Returns the bottom.
+    `below` is the height still to be drawn under it, the footer aside.
+    `no_date` are the names kept although Nasdaq lists them on no nearby
+    date: those carry the * the footer explains."""
+    cy = yl
+    # Name layout for the whole column first (2026-09-14). Names
+    # wrap to two lines, but only while the column still ends
+    # inside the usual 2:3 sheet: twenty wrapped rows add ~520px
+    # (the footer sits 34px under the content and _finish needs
+    # 56px after it), so a column that would pass it keeps
+    # one-line truncation and the sheet stays that size.
+    _plans = []
+    for r in rows:
+        _mv = (f"±{r.implied_move:.1f}%"
+               if r.implied_move is not None else "—")
+        _mv_w = d.textlength(_mv, font=f["mv"])
+        _nmf = f["nmb"] if getattr(r, "important", False) else f["nm"]
+        _nm = r.name.title() if r.name.isupper() else r.name
+        _w = ((cx + col_w - _mv_w - 14 * _S)
+              - (cx + _LOGO_GUTTER + 108 * _S))
+        _raw = _wrap(d, _nm, _nmf, _w)
+        if len(_raw) > 2:
+            _raw = [_raw[0], " ".join(_raw[1:])]
+        # a single word wider than the column must still fit
+        _plans.append(([_truncate(d, ln, _nmf, _w) for ln in _raw],
+                       _truncate(d, _nm, _nmf, _w)))
+    _n_wrapped = sum(1 for lines, _one in _plans if len(lines) > 1)
+    _wrap_ok = (yl + len(rows) * 40 * _S + _n_wrapped * 26 * _S
+                <= _H - 90 * _S - below)
+    for _ri, r in enumerate(rows):
+        sym = r.symbol + ("*" if r.symbol in no_date else "")
+        # The logo gutter is reserved UNCONDITIONALLY and the
+        # logo is drawn into it only when present. Sizing the
+        # row to the logo instead would left-align rows
+        # differently depending on whether Finnhub happened to
+        # have artwork, and a column whose symbols do not line
+        # up reads as a rendering bug.
+        _draw_logo(img, getattr(r, "logo", b""), cx, cy)
+        d.text((cx + _LOGO_GUTTER, cy), sym, font=f["sym"],
+               fill=TEXT)
+        # Implied move, right-aligned at the column edge. A name
+        # with no honest straddle gets a dash, never a guess
+        # (2026-08-25) — same discipline as the session flag.
+        mv = (f"±{r.implied_move:.1f}%"
+              if r.implied_move is not None else "—")
+        mv_w = d.textlength(mv, font=f["mv"])
+        d.text((cx + col_w - mv_w, cy + 2 * _S), mv, font=f["mv"],
+               fill=GOLD if r.implied_move is not None
+               else _dim(TEXT, 0.28))
+        _nm_x = cx + _LOGO_GUTTER + 108 * _S
+        # Important rows (major-ticker list, mega-cap, or a
+        # bank wrote earnings content about it this week) get
+        # the semibold name at full brightness; the rest stay
+        # regular and dimmed (owner call 2026-09-02).
+        _imp = getattr(r, "important", False)
+        nm_font = f["nmb"] if _imp else f["nm"]
+        # Wrapped to two lines (owner, 2026-09-14: "Cracker
+        # Barrel Old Co…"), or the one-line truncation when the
+        # column would overflow the canvas; see the plan pass.
+        _lines = _plans[_ri][0] if _wrap_ok else [_plans[_ri][1]]
+        for _i, _line in enumerate(_lines):
+            d.text((_nm_x, cy + 1 * _S + _i * 26 * _S), _line,
+                   font=nm_font, fill=(TEXT if _imp else _dim(TEXT, 0.55)))
+        cy += 40 * _S + (26 * _S if len(_lines) > 1 else 0)
+    if not rows:
+        # An empty band says so (2026-09-17: the mid-September
+        # sheets were blank between earnings seasons and read as
+        # a feed failure). The feed-down case above has its own
+        # line; this one means the sources agree nobody at scale
+        # reports in this session.
+        d.text((cx + _LOGO_GUTTER, cy), EMPTY_BAND_TEXT, font=f["nm"],
+               fill=_dim(TEXT, 0.4))
+        cy += 40 * _S
+    return cy
 
 
 def _econ_block(d, day: CalendarDay, f, y, col_w, x_l, x_r) -> int:
@@ -521,23 +553,9 @@ def _draw_logo(img: Image.Image, png: bytes, cx: int, cy: int) -> None:
 
 
 def _finish(img: Image.Image, footer_y: int) -> bytes:
-    """Crop to content height (min 700px, max the full 2:3 1620px),
-    then downsample from the 2x supersample.
-
-    The docstring said "4:5 1350px" until 2026-08-26. The canvas has
-    been 2:3 / 1620 since the aspect change, so the comment described a
-    crop bound that had not existed for some time -- exactly the kind of
-    stale note that gets trusted instead of the code.
-    """
-    want = footer_y + 56 * _S
-    if want > _H:
-        # The min() below silently crops whatever does not fit, so the
-        # footer legend disappears with no error anywhere. Say so.
-        log.warning(
-            f"calendar render: content needs {want // _S}px but the "
-            f"canvas is {_H // _S}px — the footer is being cropped off. "
-            f"Reduce TOP_N or raise the canvas.")
-    h2 = min(_H, max(700 * _S, want))
+    """Crop to content height (min 700px), then downsample from the 2x
+    supersample."""
+    h2 = max(700 * _S, footer_y + 56 * _S)
     img = img.crop((0, 0, _W, h2))
     img = img.resize((1080, h2 // _S), Image.LANCZOS)
     buf = io.BytesIO()

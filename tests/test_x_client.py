@@ -46,8 +46,8 @@ def _day(n_bmo=2, n_amc=2, conf=True, econ=5):
               EconRow("10:00", "Prelim UoM Consumer Sentiment", "medium", False),
               EconRow("10:00", "Prelim UoM Inflation Expectations", "low", False),
               EconRow("14:00", "Federal Budget Balance", "low", False)][:econ],
-        bmo=[EarnRow(symbol=f"B{i}", name="x", cap_musd=1) for i in range(n_bmo)],
-        amc=[EarnRow(symbol=f"A{i}", name="x", cap_musd=1) for i in range(n_amc)],
+        bmo=[EarnRow(symbol=f"B{i}", name="x", cap_musd=1, session_confirmed=True) for i in range(n_bmo)],
+        amc=[EarnRow(symbol=f"A{i}", name="x", cap_musd=1, session_confirmed=True) for i in range(n_amc)],
         conferences=[ConfRow("GS Communacopia + Technology Conference", "14:50",
                              "MSFT AMAT BKNG CMCSA CDNS PYPL ADSK ROP CHTR CSGP".split(), True)] if conf else [],
     )
@@ -96,8 +96,8 @@ def test_one_cashtag_on_the_biggest_bold_name_and_no_hashtags():
     from report.calendar_caption import cashtag_name
     cash = lambda t: _re.findall(r"\$([A-Za-z]+)", t)
     d = _day()
-    d.bmo[1] = EarnRow(symbol="KR", name="Kroger", cap_musd=40_000, important=True)
-    d.amc[0] = EarnRow(symbol="ORCL", name="Oracle", cap_musd=650_000, important=True)
+    d.bmo[1] = EarnRow(symbol="KR", name="Kroger", cap_musd=40_000, important=True, session_confirmed=True)
+    d.amc[0] = EarnRow(symbol="ORCL", name="Oracle", cap_musd=650_000, important=True, session_confirmed=True)
     assert cashtag_name(d) == "ORCL", "largest cap among the bold names"
     text = calendar_caption(d, today_iso=EVE)
     assert cash(text) == ["ORCL"]
@@ -109,12 +109,12 @@ def test_one_cashtag_on_the_biggest_bold_name_and_no_hashtags():
     assert cash(calendar_caption(_day(conf=False), today_iso=EVE)) == []
     # the lead is listed in earnings AND a conference: still one `$`
     d2 = _day()
-    d2.bmo[0] = EarnRow(symbol="MSFT", name="Microsoft", cap_musd=3_000_000, important=True)
+    d2.bmo[0] = EarnRow(symbol="MSFT", name="Microsoft", cap_musd=3_000_000, important=True, session_confirmed=True)
     assert cash(calendar_caption(d2, today_iso=EVE)) == ["MSFT"]
     # crowded day: never more than one
     busy = _day(n_bmo=15, n_amc=15)
     for i in range(6):
-        busy.bmo[i] = EarnRow(symbol=f"BIG{i}", name="x", cap_musd=100_000 + i, important=True)
+        busy.bmo[i] = EarnRow(symbol=f"BIG{i}", name="x", cap_musd=100_000 + i, important=True, session_confirmed=True)
     t = calendar_caption(busy, today_iso=EVE)
     assert len(cash(t)) <= 1 and x_length(t) <= X_LIMIT
 
