@@ -5389,3 +5389,13 @@ The owner passed on an outside review of the calendar. Each claim was checked ag
 ## 2026-12-30: the morning check says when Gemini stepped in for Claude
 
 The owner asked why Gemini had to read so many research notes in December and why the health check never said so. The check did not cover it. It now counts, from the worker's log, the notes each of them finished, and reports it when Gemini took at least ten and more than 1 in 20, with the cause. The nightly member profiles are covered the same way. Tried on the seven days to 12-30: Claude 422, Gemini 7, all seven after three failed attempts, so nothing to report. The roughly 305 notes of 12-01 would have been.
+
+## 2026-12-30: the cost audit, the weekly VACUUM and a test-run budget
+
+The owner asked for a read-only audit of what the system costs. Google's bill for 11-30 to 12-30 was $25.90 at list price: about $8.40 of normal production, $8.80 of test runs (12-08, 12-09, 12-13, 12-15), $4.80 of Gemini reading notes for Claude (12-01, 12-15 and 16), $3.00 of theme embeddings rebuilt every 20 minutes until the recycle limit was raised on 12-18, and $0.90 of the retired 3.8 Flash judge. Railway was $10.93 for the period to 12-23.
+
+**The weekly VACUUM left about 0.5 GB in billed memory.** On 12-27 at 09:45 UTC the container went from 1,170 to 1,679 MB in a minute while both processes stayed flat, and stayed there until the deploy of 12-29. The other three December Sundays show the same step, about 142 hours in all. VACUUM writes the whole database through the -wal file, SQLite keeps the file at that size, and Railway bills its cached copy. `vacuum_db` now empties it with `wal_checkpoint(TRUNCATE)`. On a 198 MB test database the file went from 199 MB cached to zero. Worth about $1 for December and up to $5 in a month with no deploys. To check: memory at 11:00 UTC on Sunday 2027-01-03 within about 100 MB of 09:00, and `'wal_busy': 0` in the `weekly VACUUM` log line.
+
+**Test runs now have a budget** ($5 a month, the owner's choice, in CLAUDE.md under Cost Monitoring). The December runs used bare clients, so none of them was in the call log.
+
+Looked at and left: a persistent embedding cache (theme grouping is about $0.40 a month since 12-19), sending late notes to Claude after the pulse closes (the backup pulse needs them sooner), /ask prompt caching (52% of its input is already cached).

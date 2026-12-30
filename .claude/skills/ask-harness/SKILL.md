@@ -83,6 +83,9 @@ during /ask that the harness does not know about. Add a capturing stub in
   request against the 5,000/month free pool. One run costs about a cent;
   do not loop it over a list of questions. For regression across many
   questions use `scripts/ask_fixture_run.py` (stubbed payloads, one command).
+- Paid runs share a $5 monthly budget (CLAUDE.md, Cost Monitoring). Replay the
+  change first with `scripts/ask_replay.py`, which is free, and log the paid run
+  in `ask-qc/test-spend.jsonl` in the private repository.
 - Read-only means read-only. Never pass a writable path, never `import db`
   from a second process with the default connection on the worker
   (CLAUDE.md: the schema `executescript` takes the write lock).
