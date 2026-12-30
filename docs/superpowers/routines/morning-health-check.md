@@ -19,6 +19,18 @@ that makes the bot more accurate and duller has a cost: say so.
   missing answers yourself with `ask-qc-headless.md`.
 - A Pulse that posted late has no report under `pulse-output/qc-headless/`, because
   the review waits ten minutes for it. Review it yourself with `pulse-qc-headless.md`.
+- Claude read the research. Gemini steps in when a note cannot go to Claude or does
+  not come back. Count both since your last run in the worker's log. Claude's notes:
+  the sum of `ingested` in the `claude lane pull:` lines. Gemini's: the sum of the
+  first number in the `claude lane: Gemini fallback N/M done` lines, plus each note
+  named once in a `Gemini runs` or `Gemini triages` line. The cause is in those
+  lines and in `-> Gemini (<reason>)`. A few that Claude gave up on after three
+  attempts are normal and stay out of the message. Report it when Gemini took at
+  least ten notes and more than 1 in 20. Notes that neither has read are worse:
+  report any `Budget exhausted`, `waits for the budget reset` or `Gemini fallback
+  failed` line, whatever the count. For member profiles, report it when the
+  nightly `Claude lane: N of M drafts` line (about 02:00 UTC) is short by more than
+  one, or gives a problem in place of the counts.
 
 ## 2. What the review found
 
@@ -82,6 +94,8 @@ worth knowing and nothing needs doing)
   out when there is nothing.
 - A table of what matters: priority, finding, recommendation. Three rows at most.
 - **Pulse:** its grade, and any error with the corrected sentence.
+- **Gemini stepped in:** only when section 1 says to report it. One line: how many
+  notes or profiles, out of how many, and why.
 - **Earlier fixes:** used N times since, held or came back. Leave out if none.
 - **Recommended:** one line each, with a link to its implementation prompt.
 
