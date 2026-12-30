@@ -26,6 +26,8 @@ from discord_bot import rank_evidence as _rank_evidence
 from discord_bot.sender import send_embeds
 import data_access
 import db
+from ai_analysis import usage_ledger as _usage_ledger
+from ai_analysis.usage_ledger import total_tokens as _total_tokens
 
 log = logging.getLogger(__name__)
 
@@ -4458,6 +4460,11 @@ def _ask_pipeline_source() -> str:
     return chr(10).join(parts)
 
 
+def _turn_tokens() -> str:
+    turn = _usage_ledger.current_turn()
+    return turn.summary() if turn else ""
+
+
 class _AskEarly:
     """A phase decided the answer early (budget refusal); the caller
     returns .value in place of the pipeline result."""
@@ -4482,11 +4489,9 @@ class _RetryTally:
 
     def __call__(self, resp) -> None:
         try:
-            um = resp.usage_metadata
-            self.total += (
-                (um.prompt_token_count or 0)
-                + (um.candidates_token_count or 0)
-            )
+            if resp.usage_metadata is None:
+                return
+            self.total += _total_tokens(resp)
             self.calls += 1
         except Exception:
             pass
@@ -5952,10 +5957,7 @@ async def _ask_02_call_model_with_tools(
         # what we really spent rather than the reservation.
         try:
             um = response.usage_metadata
-            _ask_actual_total += (
-                (um.prompt_token_count or 0)
-                + (um.candidates_token_count or 0)
-            )
+            _ask_actual_total += _total_tokens(response)
         except Exception:
             pass
         # Pull function_call parts off the response, if any.
@@ -6047,11 +6049,7 @@ async def _ask_02_call_model_with_tools(
                 # Tally inline — _tally_retry_usage is defined
                 # later in this function, after the tool loop.
                 try:
-                    _um = _cap_resp.usage_metadata
-                    _ask_actual_total += (
-                        (_um.prompt_token_count or 0)
-                        + (_um.candidates_token_count or 0)
-                    )
+                    _ask_actual_total += _total_tokens(_cap_resp)
                 except Exception:
                     pass
                 try:
@@ -9067,7 +9065,8 @@ async def _ask_10_log_and_render(
         _at_trace = await asyncio.to_thread(
             _at.trace, answer[:max(0, 4000 - len(_footers))], _at_ev, data_evidence=_at_data,
             posted=_at_posted, question=_at_asker(question))
-        _at_id = _at.new_id()
+        _turn = _usage_ledger.current_turn()
+        _at_id = _turn.id if _turn else _at.new_id()
         _ask_meta["trace"] = _at.summary(_at_trace, _at_id)
         _at_tools, _at_blocks = _at.ledger_parts(contents, user_content)
         _at_sources = []
@@ -9087,6 +9086,8 @@ async def _ask_10_log_and_render(
             "chart": _chart_tool.stored(_ask_meta.get("chart")),
             "route": {k: _ask_meta.get(k) for k in ("route", "kind", "route_shape",
                                                       "route_reason", "guards")},
+            # every Gemini call of the turn: tokens, thinking, why it stopped
+            "calls": _turn.calls if _turn else [],
             "tool_trace": _ask_tool_trace, "tools": _at_tools, "blocks": _at_blocks,
             "grounding": {"passages": _ask_meta.get("grounded_passages") or [],
                           "backed": _at_sup(grounding_metadata), "sources": _at_sources},
@@ -9108,6 +9109,8 @@ async def _ask_10_log_and_render(
         log.debug(f"/ask token_budget record_actual non-fatal: {e}")
 
     await asyncio.to_thread(db.record_ask_query, user_id)
+
+    _ask_meta["tokens"] = _turn_tokens()
 
     # QC log: append every interaction to /data/ask-logs/YYYY-MM-DD.md
     # so the daily publish job can push to GitHub for browseable review.
@@ -9331,6 +9334,10 @@ async def _answer_with_gemini(
             color=0xE74C3C,
         )
 
+    # Every Gemini call from here on carries this turn's id. The one
+    # automatic retry below is the same turn.
+    if not (_transient_retry and _usage_ledger.current_turn()):
+        _usage_ledger.begin_turn()
     try:
         (_prior_bot_answer_texts, config, cross_window_block, profiles_block, safety_settings, types, _ask_route) = await _ask_00_setup_tools_and_context(
             channel_id=channel_id,
@@ -9643,6 +9650,7 @@ async def _answer_with_gemini(
                 question=question,
                 answer=f"(failed: {type(e).__name__}: {str(e)[:200]})",
                 interaction_type="failed",
+                meta={"tokens": _turn_tokens()},
             )
         except Exception:
             pass

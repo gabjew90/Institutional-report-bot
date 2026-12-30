@@ -9,8 +9,8 @@ five-minute window before production, that is disqualifying.
 
 The worker runs APScheduler on a real clock. These jobs POST
 `workflow_dispatch` at the times the workflow files declare. The
-workflows keep their `schedule:` blocks as a fallback; `concurrency`
-groups in each workflow make a double fire harmless.
+workflows declare no `schedule:` of their own (2026-09-18: a cron and a
+dispatch in the same minute cancelled each other).
 
 Requires the worker's GITHUB_TOKEN to carry Actions: read and write
 (a fine-grained PAT without it answers 403, which pages ops once an
@@ -43,6 +43,10 @@ PILOT_WORKFLOWS = {
     # in one burst that a 30-minute clock, silent overnight and two-hourly at
     # weekends, could not serve inside the lane's timeout.
     "pilot-analysis.yml": [],
+    # The daily review of /ask and the pulse: half an hour after the pulse
+    # posts (about 14:04 UTC) and before the 8 AM Pacific health check, in
+    # winter and in summer. GitHub's own clock ran it 4 to 9 hours late.
+    "ask-qc.yml": [(14, 35, "*")],
 }
 
 
@@ -123,7 +127,7 @@ def dispatch(workflow_file: str, ref: str = DEFAULT_REF,
                 ops_alert_sync(
                     f"Workflow dispatch for {workflow_file} answered HTTP {status}: "
                     "the worker's GITHUB_TOKEN needs Actions: read and write. "
-                    "Pilot jobs are falling back to GitHub's cron.",
+                    "The jobs it starts do not run until then.",
                     dedupe_key="workflow-dispatch-auth")
             except Exception as ae:
                 log.warning(f"dispatch alert failed: {ae}")
