@@ -227,6 +227,17 @@ def test_a_guide_is_the_only_difference_between_the_two_versions(tmp_path):
         runner.run_stage([turn()], BUNDLE, ["flash_lite_styled"], "evidence", "style", books(tmp_path), tmp_path, live=False)
 
 
+def test_the_jokes_page_reaches_banter_turns_only(tmp_path):
+    cfg, bundle = CONFIGS["flash_lite_jokes"], {**BUNDLE, "guides": {"jokes-guide.md": "BE FUNNY"}}
+    banter, fact = turn(kind="BANTER"), turn(2, kind="FACT")
+    assert (cfg.page_for(banter), cfg.page_for(fact)) == ("jokes-guide.md", "")
+    b = books(tmp_path)
+    b.approve("style", "owner", "ref")
+    for _ in range(2):  # a second run accepts the turn that never had the page
+        rows = runner.run_stage([banter, fact], bundle, [cfg.key], "evidence", "style", b, tmp_path, live=False)
+    assert {r["turn"]: bool(r["guide"]) for r in rows} == {banter["id"]: True, fact["id"]: False}
+
+
 def test_answers_under_an_edited_guide_are_not_passed_off_as_new(tmp_path):
     def run(page):
         b = books(tmp_path)

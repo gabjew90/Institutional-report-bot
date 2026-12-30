@@ -58,12 +58,12 @@ def page_mark(bundle: dict, guide: str) -> str:
 
 def run_one(turn: dict, cfg: Config, mode: str, bundle: dict, budget: Budget, stage: str,
             outdir: Path, api_key: str = "", client=None, sleep=time.sleep) -> dict:
-    system, parts, tools = build_request(turn, mode, bundle, cfg.guide)
+    system, parts, tools = build_request(turn, mode, bundle, cfg.page_for(turn))
     st = request_settings(cfg, turn["shape"], bool(turn.get("analysis") or turn.get("wants_chart")))
     s = SESSIONS[cfg.provider](cfg, api_key, system, tools, st, client)
     s.start(parts)
     replay = Replay(turn.get("recorded") or [], outdir / "charts" / mode / cfg.key / turn["id"])
-    out = {"turn": turn["id"], "config": cfg.key, "model": cfg.model, "mode": mode, "stage": stage, "guide": page_mark(bundle, cfg.guide),
+    out = {"turn": turn["id"], "config": cfg.key, "model": cfg.model, "mode": mode, "stage": stage, "guide": page_mark(bundle, cfg.page_for(turn)),
            "settings": st, "text": "", "status": "", "error": "", "refusal": "", "usd": 0.0,
            "seconds": 0.0, "calls": 0, "retries": 0,
            "usage": {k: 0 for k in ("input", "cached", "cache_write", "output", "thinking")}}
@@ -165,7 +165,7 @@ def run_stage(turns: list[dict], bundle: dict, keys: list[str], mode: str, stage
         cfg = CONFIGS[key]
         if cfg.guide and cfg.guide not in bundle.get("guides", {}):
             raise RuntimeError(f"{cfg.label} needs {cfg.guide} in the data folder")
-        if cfg.guide and any(r["config"] == key and r.get("guide") != page_mark(bundle, cfg.guide) for r in results):
+        if cfg.guide and any(r["config"] == key and r.get("guide") not in ("", page_mark(bundle, cfg.guide)) for r in results):
             raise RuntimeError(f"{path} holds answers written under another version of {cfg.guide}. "
                                "Give the new page its own name and Config, so both stay on record.")
         secrets[key] = os.environ.get(cfg.key_env, "") if live else ""
@@ -224,7 +224,7 @@ def estimate(turns: list[dict], bundle: dict, keys: list[str], mode: str,
         exp = hi = 0.0
         shared = (len(bundle["system"]) + (len(json.dumps(bundle["tools"])) if mode == "tools" else 0)) / 4
         for i, t in enumerate(turns):
-            system, parts, tools = build_request(t, mode, bundle, cfg.guide)
+            system, parts, tools = build_request(t, mode, bundle, cfg.page_for(t))
             chars = len(system) + sum(map(len, parts)) + len(json.dumps(tools))
             heavy = bool(t.get("analysis") or t.get("wants_chart"))
             st = request_settings(cfg, t["shape"], heavy)

@@ -17,7 +17,8 @@ from .settings import CATEGORIES, CONFIGS, INCUMBENT, OVERALL_WEIGHTS, PRICES_RE
 
 LETTERS = "ABCDEFGH"
 SHORT = {"flash_lite_now": "Flash-Lite now", "flash_lite_tuned": "Flash-Lite tuned",
-         "flash_lite_styled": "Flash-Lite styled", "helium": "Helium",
+         "flash_lite_styled": "Flash-Lite styled",
+         "flash_lite_jokes": "Flash-Lite jokes page", "helium": "Helium",
          "grok": "Grok 4.7", "luna": "GPT-6 Luna"}
 
 
