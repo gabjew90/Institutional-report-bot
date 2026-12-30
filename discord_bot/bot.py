@@ -6857,7 +6857,7 @@ async def _ask_05_strip_asker_mockery(
                                 _build_runtime_system_instruction(_prompt_extra)
                             ),
                             safety_settings=safety_settings,
-                            max_output_tokens=800,
+                            max_output_tokens=2000,  # 800 cut the sentence off in two live runs
                             temperature=0.3,
                             thinking_config=types.ThinkingConfig(thinking_budget=256),
                         ),
@@ -9542,15 +9542,18 @@ async def _answer_with_gemini(
         _vg_shown = _chart_tool.shown_text(_chart)
         _vg_read = f"{answer}\n\n[on the chart] {_vg_shown}" if _vg_shown else answer
         _vg_out, _vg_label = await _vg.guard(_vg_read, question, chat_context,
-                                             "" if _vg_shape == "chart" else _vg_shape)
+                                             "" if _vg_shape == "chart" else _vg_shape, asker_display_name,
+                                             "protected-member" in _ask_meta["guards"])
         if _vg_out != _vg_read:
-            answer = _vg_out
+            answer = _vg_out.split("\n\n[on the chart] ")[0]
         if _vg_label:
             _ask_meta["guards"].append(_vg_label)
-        if answer in (_vg.LINE, _vg.UNCHECKED):
+        if _vg_label in _vg.BARE:
             # no sources, evidence or chart under it
             _ask_meta["withheld"] = True
-            _code_images = []
+            # a chart drawn for a dark joke was read with it and stays
+            if not (_vg_label == "violence-check:joke" and _chart is not None and _chart.png):
+                _code_images = []
         elif _chart is not None and _chart.wanted and not _code_images:
             # Asked for and not delivered: say so in one line, unless the
             # data does not exist, which the answer says itself.

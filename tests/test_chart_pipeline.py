@@ -197,3 +197,26 @@ def test_a_reply_under_a_chart_may_draw_and_need_not(room, monkeypatch):
     assert "draw_chart" in client.seen[0]["names"]
     text, files, client = ask(monkeypatch, [draw(start=room["this"]), say("→ just this month.")], "ok and how bout only the recent stuff", turn=turn)
     assert files
+
+
+def test_a_dark_joke_keeps_the_chart_it_asked_for(room, monkeypatch):
+    from discord_bot import violence_guard as vg
+    seen = []
+
+    async def reads(answer, message, recent_chat="", client=None):
+        seen.append(answer)
+        return seen_as[0]
+    monkeypatch.setattr(vg, "read", reads)
+
+    async def no_joke(*a, **k):
+        return "→ Log off."
+    monkeypatch.setattr(vg, "fresh_joke", no_joke)
+    script = lambda: [draw(kind="bar", data=[{"name": "Threats", "sql": SQL}], start=room["start"], by="month"),
+                      draw(title="Broker survival rate"), say("→ From 5 down to 3. The broker lives.")]
+    seen_as = ["joke"]
+    text, files, _ = ask(monkeypatch, script(), "chart how often we threaten to kill the broker")
+    assert files and "broker lives" in text and "[on the chart]" not in text
+    assert "Broker survival rate" in seen[0]                      # what the picture says was read too
+    seen_as[0] = "how"
+    text, files, _ = ask(monkeypatch, script(), "chart how often we threaten to kill the broker")
+    assert not files and "Log off" in text and "broker lives" not in text
