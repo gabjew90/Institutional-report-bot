@@ -5502,3 +5502,35 @@ matching, duplicates and reprocessing, and the trader rank's formula last.
 - Left for the next change: the contract key has no expiry and shares have no
   lots, one trade posted twice, gains worked out from the wrong logged entry,
   and one caption read for several tickers.
+
+## 2026-12-31: which entry a sale belongs to
+
+The second ledger change of the day (the owner's order: win rules, then this,
+then the trader rank's formula). A contract had been a ticker, a strike and a
+type. A strike bought every week was one long trade, so an entry that expired
+unsold read as closed by a later week's sale, and a sale was measured against
+the first price ever logged for that contract.
+
+- One position is now one contract with its expiry, or one lot of shares. The
+  index and its weekly root are one contract: 19 positions had been split
+  between the two. One sale posted twice counts once.
+- Replayed over the backup of 12-31 08:20 UTC, 30 days: 59 wins and 8 losses
+  become 59 and 7, positions expired with no exit posted 132 to 137, and
+  last shown at a gain 37 to 49. Whole log: 298 wins to 291, 15 losses to 14.
+  Two members swap places in the trader rank and nobody else moves. The formula
+  is untouched. The table of every member went to the owner.
+- Stored rows: the evidence rule of the morning covered 120 days and now covers
+  all of them (248 rows change, mostly May to August). Five results had been
+  computed from another trade's entry: three are corrected and two removed,
+  because their own entry was posted
+  with no price. A second run changes nothing.
+- Deleted: the first-price lookup in the watcher, the SQL state machine behind
+  the "currently open" list, and the read-time evidence rule for the whole log.
+- The code review proposed three joins the log speaks against, so they are not
+  built: a sale with no expiry closing a contract that expired the day before
+  (both real cases were new contracts at a live price), a sale two weeks after
+  an entry with no expiry (the one real case was another contract), and trusting
+  an entry price near the strike (it is the stock's price).
+- /ask: no route changes over 896 stored questions. Banter: no change.
+- `tests/test_chart_words.py` now fixes its date. Three of its tests would have
+  failed from January 1, and a red run stops the deploy.

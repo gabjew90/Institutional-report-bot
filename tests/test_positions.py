@@ -9,10 +9,20 @@ import pathlib
 import sys
 from datetime import date, datetime, timedelta
 
+import pytest
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import db  # noqa: E402,F401
 from analyst_log import positions as P  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _any_day_is_a_session(monkeypatch):
+    """The stored rows are moved to end today, so an expiry can land on a
+    weekend, which the log would read as the Friday before."""
+    monkeypatch.setattr(P, "_expires_on", lambda day: day)
+
 
 TODAY = date(2026, 11, 11)
 

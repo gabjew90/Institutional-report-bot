@@ -1725,6 +1725,8 @@ from db_parts.analyst import (  # noqa: E402,F401
     known_trade_caller_names,
     mark_expired_analyst_positions,
     recheck_exits,
+    entry_price_for_exit,
+    rederive_exits,
     expired_rows_missing_close,
     set_expiry_closes,
     expiry_closes_stored,

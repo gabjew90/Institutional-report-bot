@@ -13,6 +13,17 @@ import db as _db  # noqa: E402
 log = logging.getLogger("db")
 
 
+# What analyst_log/positions.py reads of a row: `caption` and
+# `extraction_source` tell a stated expiry from a guessed one.
+_POSITION_COLS = ("id", "author_id", "author", "caller", "tracking_mode", "ticker", "contract_type",
+                  "strike", "expiry", "action", "gain_pct", "price", "posted_at", "caption",
+                  "extraction_source")
+# The contract can still be sold on the New York day of the bound time.
+# "Jan 2027" is stored as January 1 and runs to the third Friday.
+_NOT_EXPIRED = ("date({0}, CASE WHEN substr({0}, 6, 5) = '01-01' THEN '+20 days' ELSE '+0 days' END)"
+                " >= date(?, '-5 hours')")
+
+
 def analyst_trade_exists(discord_message_id: int, discord_attachment_id: int) -> bool:
     """Dedup check before OCR'ing an image we've already processed."""
     row = _db.get_connection().execute(
@@ -62,6 +73,7 @@ def _find_inheritable_entry(
              AND (? IS NULL OR COALESCE(o.contract_type, '') = COALESCE(?, ''))
              AND o.posted_at < ?
              AND o.posted_at > datetime(?, '-45 days')
+             AND (o.expiry IS NULL OR {_NOT_EXPIRED.format('o.expiry')})
              {scope_o}
              AND NOT EXISTS (
                  SELECT 1 FROM analyst_trades c
@@ -76,7 +88,7 @@ def _find_inheritable_entry(
              )
            ORDER BY o.posted_at DESC
            LIMIT 1""",
-        (ticker, contract_type, contract_type, posted_at, posted_at)
+        (ticker, contract_type, contract_type, posted_at, posted_at, posted_at)
         + sp + sp,
     ).fetchone()
     return dict(row) if row else None
@@ -238,10 +250,12 @@ def record_analyst_trade(
                  AND action IN ('open', 'add')
                  AND posted_at < ?
                  AND posted_at > datetime(?, '-14 days')
+                 -- a contract that has expired is not the one just sold
+                 AND {_NOT_EXPIRED.format('expiry')}
                  {scope_clause}
                ORDER BY posted_at DESC
                LIMIT 1""",
-            (ticker, contract_type, strike, posted_at, posted_at) + scope_params,
+            (ticker, contract_type, strike, posted_at, posted_at, posted_at) + scope_params,
         ).fetchone()
         if inferred_expiry:
             expiry = inferred_expiry[0]
@@ -362,13 +376,19 @@ def _message_ocr_text(discord_message_id: int) -> str | None:
     return row[0]
 
 
+_OCR_WAIT_DAYS = 2
+
+
 def recheck_exits(discord_message_id: int | None = None, days: int | None = None) -> int:
     """Apply the evidence rule (analyst_log/exit_evidence.py) to stored
     screenshot rows: an exit with none shown becomes a mark, a partial sale
     a trim, and a percentage that is no result is removed. Runs when a
     message's OCR lands (one message) and at the start of the daily expiry
-    sweep (the last `days`, default the sweep's lookback), so rows written
-    before their OCR, and rows written before a rule, are decided too.
+    sweep (the whole log, or the last `days`), so rows written before their
+    OCR, and rows written before a rule, are decided too.
+    A screenshot whose text never arrived proves no sale: after
+    _OCR_WAIT_DAYS it is decided on the words of the message alone, and
+    again if the text does arrive.
     What was read first is kept in `gemini_json`. Returns the number of
     rows changed."""
     import json as _json
@@ -376,29 +396,35 @@ def recheck_exits(discord_message_id: int | None = None, days: int | None = None
     conn = _db.get_connection()
     where = ["a.is_trade = 1", "(a.action IN ('close', 'trim') OR a.gain_pct IS NOT NULL)",
              "(a.image_url IS NOT NULL OR a.discord_attachment_id > 0)",
-             "m.image_ocr_status = 'success'"]
+             f"(m.image_ocr_status = 'success' OR a.posted_at < datetime('now', '-{_OCR_WAIT_DAYS} days'))"]
     params: list = []
     if discord_message_id is not None:
+        where[1] = f"({where[1]} OR a.action = 'mark')"
         where.append("a.discord_message_id = ?")
         params.append(int(discord_message_id))
-    else:
-        where.append(f"a.posted_at > datetime('now', '-{int(days or SWEEP_LOOKBACK_DAYS)} days')")
+    elif days:
+        where.append(f"a.posted_at > datetime('now', '-{int(days)} days')")
     rows = conn.execute(
-        f"""SELECT a.id, a.action, a.caption, a.gemini_json, m.image_ocr_text, a.gain_pct, a.price
+        f"""SELECT a.id, a.action, a.caption, a.gemini_json,
+                   CASE WHEN m.image_ocr_status = 'success' THEN COALESCE(m.image_ocr_text, '') ELSE '' END,
+                   a.gain_pct, a.price
             FROM analyst_trades a
-            JOIN chat_messages m ON m.discord_message_id = a.discord_message_id
+            LEFT JOIN chat_messages m ON m.discord_message_id = a.discord_message_id
             WHERE {' AND '.join(where)}""", tuple(params)).fetchall()
     changes = []
     for rid, action, caption, gj, ocr, gain, price in rows:
-        new_action, new_gain, notes = exit_evidence.checked(
-            action, from_image=True, caption=caption, ocr_text=ocr, gain=gain)
-        if not notes:
-            continue
         try:
             g = _json.loads(gj) if gj else {}
         except Exception:
             g = {}
         g = g if isinstance(g, dict) else {}
+        read = g.get("action_read") if action == "mark" else None
+        new_action, new_gain, notes = exit_evidence.checked(
+            read or action, from_image=True, caption=caption, ocr_text=ocr, gain=gain)
+        if (new_action, new_gain) == (action, gain):
+            continue
+        if read and new_action != "mark":
+            g.pop("exit_check", None)       # the text that came late shows the sale
         if "gain_read" in notes and g.get("price_source") == "derived_from_gain_and_open":
             price = None            # worked out from the figure just removed
         g = {**g, **notes}
@@ -411,6 +437,84 @@ def recheck_exits(discord_message_id: int | None = None, days: int | None = None
         conn.commit()
         log.info(f"analyst_trades: {len(changes)} screenshot rows corrected by the evidence rule")
     return len(changes)
+
+
+def entry_price_for_exit(*, ticker: str, contract_type: str | None, strike, expiry: str | None,
+                         caller: str | None = None, author_id: int | None = None,
+                         tracking_mode: str | None = "caller") -> float | None:
+    """The logged entry price of the position a sale posted now would close,
+    or None when that position's entry carries no price."""
+    from analyst_log import positions as P
+    syms = P.symbols_of(ticker)
+    where = ["is_trade = 1", f"UPPER(ticker) IN ({','.join('?' * len(syms))})"]
+    params: list = [*syms]
+    if caller:
+        where.append("LOWER(COALESCE(caller, '')) = ?")
+        params.append(caller.strip().lower())
+    if author_id is not None:
+        where.append("author_id = ?")
+        params.append(int(author_id))
+    if tracking_mode is not None:
+        where.append("tracking_mode = ?")
+        params.append((tracking_mode or "").strip().lower() or "caller")
+    rows = [dict(r) for r in _db.get_connection().execute(
+        f"SELECT {', '.join(_POSITION_COLS)} FROM analyst_trades WHERE {' AND '.join(where)} "
+        "ORDER BY posted_at ASC", params).fetchall()]
+    sale = {"id": -1, "ticker": ticker, "contract_type": contract_type, "strike": strike, "expiry": expiry,
+            "action": "close", "posted_at": datetime.utcnow().isoformat()}
+    if not contract_type or strike is None:
+        # a card that leaves one of them out: the one contract held that fits
+        fits = {(p["contract_type"], p["strike"]) for p in P.build(rows)
+                if p["status"] == "open" and p["expiry"] == P.expiry_of(sale)[0]
+                and (strike is None or p["strike"] == strike)
+                and (not contract_type or p["contract_type"] == contract_type.strip().lower())}
+        if len(fits) == 1:
+            sale["contract_type"], sale["strike"] = fits.pop()
+    return P.entry_price(P.position_of(P.build([*rows, sale]))[-1])
+
+
+def rederive_exits() -> int:
+    """Work out again every percentage the log computed from a logged entry
+    price, and every sale price it computed from a percentage
+    (`gain_source`, `price_source`), from the entry of the position the
+    sale belongs to. The writer had used the first price ever logged for
+    the contract, so a re-entry's sale was measured against the trade
+    before it. With no price logged for its own entry the figure is
+    removed: it is unknown. What was stored first is kept in `gemini_json`.
+    Runs in the daily expiry sweep. Returns the rows changed."""
+    import json as _json
+    from analyst_log import positions as P, tally as T
+    conn = _db.get_connection()
+    by: dict = {}
+    for r in conn.execute(
+            f"SELECT {', '.join(_POSITION_COLS)}, gemini_json FROM analyst_trades WHERE is_trade = 1 "
+            "AND action IN ('open', 'add', 'trim', 'close', 'mark') ORDER BY posted_at ASC").fetchall():
+        by.setdefault(T.trader_of(dict(r)), []).append(dict(r))
+    changed = 0
+    for rows in by.values():
+        derived = [(r, _json.loads(r["gemini_json"])) for r in rows
+                   if r["action"] in P.EXITS and "_and_open" in (r["gemini_json"] or "")]
+        if not derived:
+            continue
+        of = P.position_of(P.build(rows))
+        for r, blob in derived:
+            entry = P.entry_price(of[r["id"]], before=r["posted_at"])
+            if blob.get("gain_source") == "derived_from_price_and_open" and r["price"]:
+                col, new = "gain_pct", entry and round((r["price"] - entry) / entry * 100.0, 2)
+            elif blob.get("price_source") == "derived_from_gain_and_open" and r["gain_pct"] is not None:
+                col, new = "price", entry and round(entry * (1 + r["gain_pct"] / 100.0), 2)
+            else:
+                continue
+            if new == r[col]:
+                continue
+            blob.setdefault(f"{col}_first_stored", r[col])
+            conn.execute(f"UPDATE analyst_trades SET {col} = ?, gemini_json = ? WHERE id = ?",
+                         (new, _json.dumps(blob), r["id"]))
+            changed += 1
+    if changed:
+        conn.commit()
+        log.info(f"analyst_trades: {changed} computed results worked out again from their own entry")
+    return changed
 
 
 def insert_text_extracted_trade_if_not_dup(
@@ -518,8 +622,8 @@ def insert_text_extracted_trade_if_not_dup(
               (discord_message_id, discord_attachment_id, author,
                author_id, posted_at, ticker, contract_type, strike,
                expiry, action, gain_pct, price, is_trade,
-               tracking_mode, extraction_source, gemini_json)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)""",
+               tracking_mode, extraction_source, gemini_json, caption)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?)""",
         (
             int(discord_message_id), -1, author_username, int(author_id),
             posted_at, ticker, contract_type, strike, expiry, action,
@@ -527,6 +631,7 @@ def insert_text_extracted_trade_if_not_dup(
             "member",  # text rows are always member-mode by definition
             extracted.get("extraction_source") or "text",
             json.dumps(extracted),
+            (_src[0] if _src else None) or None,
         ),
     )
     conn.commit()
@@ -671,107 +776,46 @@ def get_current_analyst_positions(
     caller: str | None = None,
     tracking_mode: str | None = "caller",
 ) -> list[dict]:
-    """Currently-open positions, computed as a state machine over the event
-    chain: the LATEST action per (ticker, contract_type, strike, expiry)
-    determines whether the position is still alive.
+    """A caller's (or every caller's) positions still held: options with an
+    entry or a partial sale posted, no close, and an expiry ahead, read from
+    analyst_log/positions.py like every other reader. Soonest expiry first.
 
-    - latest action in {open, add, trim} → position is live
-    - latest action == 'close' → position is fully exited
+    Until 2026-12-31 this read the latest row per exact expiry in SQL, so a
+    close stored under a misread expiry left the position on the book.
 
-    This replaces an earlier SUM-CASE +/-1 arithmetic model that incorrectly
-    treated `trim` the same as `close` (so `open -> trim` netted to 0 and
-    dropped the position from "currently open" even though Abe was still
-    holding the remaining half). A trim reduces size but does NOT end the
-    position; only an explicit `close` action does.
-
-    `last_gain_pct` reflects the LATEST event's gain pill (not MAX across
-    all events) so the bot reports the current state rather than a stale
-    peak. Expired positions are excluded via the `expired_unknown`
-    inferred_status set by the daily expire sweep.
-    """
-    # Caller filter is parametrized into both CTEs so positions stay
-    # hard-separated per caller. None = all callers (legacy behavior).
-    # tracking_mode defaults to 'caller' so member rows never bleed into
-    # the /ask "currently open" block; pass None to read across both.
-    caller_clause_ranked = ""
-    caller_clause_entries = ""
-    ranked_params: tuple = ()
-    entries_params: tuple = ()
+    `last_gain_pct` and `last_price` are the newest event's. After 21:00 UTC
+    a contract that expires today is settled and left out."""
+    from analyst_log import positions as P
+    where = ["is_trade = 1", "action IN ('open', 'add', 'close', 'trim', 'mark')", "ticker IS NOT NULL"]
+    params: list = []
     if caller:
-        caller_clause_ranked += " AND LOWER(caller) = ?"
-        caller_clause_entries += " AND LOWER(caller) = ?"
-        ranked_params = ranked_params + (caller.strip().lower(),)
-        entries_params = entries_params + (caller.strip().lower(),)
+        where.append("LOWER(caller) = ?")
+        params.append(caller.strip().lower())
     if tracking_mode is not None:
-        tm = (tracking_mode or "").strip().lower() or "caller"
-        caller_clause_ranked += " AND tracking_mode = ?"
-        caller_clause_entries += " AND tracking_mode = ?"
-        ranked_params = ranked_params + (tm,)
-        entries_params = entries_params + (tm,)
-    params = ranked_params + entries_params
-    rows = _db.get_connection().execute(
-        f"""WITH ranked AS (
-            SELECT ticker, contract_type, strike, expiry,
-                   action AS latest_action,
-                   posted_at AS last_activity,
-                   gain_pct AS last_gain_pct,
-                   price AS last_price,
-                   ROW_NUMBER() OVER (
-                       PARTITION BY ticker, contract_type, strike, expiry
-                       ORDER BY posted_at DESC
-                   ) AS rn
-            FROM analyst_trades
-            WHERE is_trade = 1
-              AND action IN ('open', 'add', 'close', 'trim', 'mark')
-              AND (inferred_status IS NULL OR inferred_status != 'expired_unknown')
-              AND ticker IS NOT NULL
-              AND expiry IS NOT NULL
-              -- After 21:00 UTC (~5pm ET, post-cash-close), drop today's
-              -- expiries from "currently open" — they're settled. The
-              -- daily expire-sweep cron will mark them expired_unknown
-              -- at 04:00 ET, but for the next ~11h after close they'd
-              -- otherwise still show in the bot's "currently open" list.
-              AND (
-                  date(expiry) > date('now')
-                  OR (date(expiry) = date('now')
-                      AND CAST(strftime('%H', 'now') AS INTEGER) < 21)
-              )
-              {caller_clause_ranked}
-        ),
-        entries AS (
-            -- The original open's price = entry price for the position.
-            -- Picks the earliest open/add per contract so trims don't
-            -- overwrite the entry valuation.
-            SELECT ticker, contract_type, strike, expiry,
-                   price AS entry_price,
-                   ROW_NUMBER() OVER (
-                       PARTITION BY ticker, contract_type, strike, expiry
-                       ORDER BY posted_at ASC
-                   ) AS rn
-            FROM analyst_trades
-            WHERE is_trade = 1
-              AND action IN ('open', 'add')
-              AND price IS NOT NULL
-              AND ticker IS NOT NULL
-              AND expiry IS NOT NULL
-              {caller_clause_entries}
-        )
-        SELECT r.ticker, r.contract_type, r.strike, r.expiry,
-               r.latest_action, r.last_activity, r.last_gain_pct,
-               r.last_price, e.entry_price
-        FROM ranked r
-        LEFT JOIN entries e
-          ON e.ticker = r.ticker
-         AND COALESCE(e.contract_type,'') = COALESCE(r.contract_type,'')
-         AND COALESCE(e.strike,-1) = COALESCE(r.strike,-1)
-         AND e.expiry = r.expiry
-         AND e.rn = 1
-        WHERE r.rn = 1
-          AND r.latest_action IN ('open', 'add', 'trim', 'mark')
-        ORDER BY date(r.expiry) ASC, r.last_activity DESC""",
-        params,
-    ).fetchall()
-    return [dict(r) for r in rows]
+        where.append("tracking_mode = ?")
+        params.append((tracking_mode or "").strip().lower() or "caller")
+    by: dict = {}
+    for r in _db.get_connection().execute(
+            f"SELECT {', '.join(_POSITION_COLS)} FROM analyst_trades WHERE {' AND '.join(where)} "
+            "ORDER BY posted_at ASC", params).fetchall():
+        r = dict(r)
+        who = (r["caller"] or "").lower() if (r["tracking_mode"] or "caller") == "caller" else r["author_id"]
+        by.setdefault(who, []).append(r)
+    now = datetime.utcnow()
+    settled = (now.date() if now.hour >= 21 else now.date() - timedelta(days=1)).isoformat()
+    out = []
+    for rows in by.values():
+        for p in P.build(rows):
+            if p["closed"] or not p["expiry"] or p["expiry"] <= settled:
+                continue
+            last = p["rows"][-1]
+            out.append({"ticker": p["ticker"], "contract_type": p["contract_type"], "strike": p["strike"],
+                        "expiry": p["expiry"], "latest_action": last["action"],
+                        "last_activity": last["posted_at"], "last_gain_pct": last["gain_pct"],
+                        "last_price": last["price"], "entry_price": P.entry_price(p)})
+    out.sort(key=lambda x: x["last_activity"] or "", reverse=True)
+    out.sort(key=lambda x: x["expiry"])
+    return out
 
 
 # The trade log is kept in full for this many days (PURGE_MIN_AGE_DAYS,
@@ -836,16 +880,9 @@ def trade_tally(
             "SELECT DISTINCT author_id FROM analyst_trades "
             "WHERE LOWER(caller) = ? AND author_id IS NOT NULL", (name,)).fetchall()]
 
-    cols = ("at.id, at.author_id, at.author, at.caller, at.tracking_mode, at.ticker, "
-            "at.contract_type, at.strike, at.expiry, at.action, at.gain_pct, at.price, at.posted_at, "
-            "at.expiry_close")
+    cols = ", ".join(f"at.{c}" for c in (*_POSITION_COLS, "expiry_close"))
     join = ""
-    if whole_log:
-        # rows older than the sweep's lookback were never put through the
-        # evidence rule, so it is applied as they are read
-        cols += (", at.caption, (at.image_url IS NOT NULL OR at.discord_attachment_id > 0) AS from_image"
-                 ", CASE WHEN cm.image_ocr_status = 'success' THEN cm.image_ocr_text END AS ocr")
-    if channel_id is not None or whole_log:
+    if channel_id is not None:
         cols += ", cm.channel_id"
         join = " LEFT JOIN chat_messages cm ON cm.discord_message_id = at.discord_message_id"
     where = ["at.is_trade = 1", "at.action IN ('open', 'add', 'trim', 'close', 'mark')", "at.posted_at > ?"]
@@ -862,13 +899,6 @@ def trade_tally(
     rows = [dict(r) for r in conn.execute(
         f"SELECT {cols} FROM analyst_trades at{join} WHERE {' AND '.join(where)} "
         "ORDER BY at.posted_at ASC", params).fetchall()]
-    if whole_log:
-        from analyst_log import exit_evidence
-        for r in rows:
-            r["action"], r["gain_pct"], _ = exit_evidence.checked(
-                r["action"], from_image=bool(r.pop("from_image")), caption=r.pop("caption"),
-                # a screenshot nothing was read from proves no sale
-                ocr_text=r.pop("ocr") or "", gain=r["gain_pct"])
     if name:
         # a caller is one trader, whatever name or id a row was stored under
         for r in rows:
@@ -1061,18 +1091,20 @@ def find_matching_open_expiry(
     """
     if not ticker:
         return None
-    params: list = [ticker.upper()]
-    sql = """WITH ranked AS (
+    from analyst_log import positions as P
+    syms = P.symbols_of(ticker)
+    params: list = [*syms, datetime.utcnow().isoformat()]
+    sql = f"""WITH ranked AS (
         SELECT expiry, action, posted_at,
                ROW_NUMBER() OVER (
-                   PARTITION BY ticker, contract_type, strike, expiry
+                   PARTITION BY contract_type, strike, expiry
                    ORDER BY posted_at DESC
                ) AS rn
         FROM analyst_trades
         WHERE is_trade = 1
-          AND UPPER(ticker) = ?
+          AND UPPER(ticker) IN ({','.join('?' * len(syms))})
           AND action IN ('open', 'add', 'close', 'trim', 'mark')
-          AND expiry IS NOT NULL
+          AND {_NOT_EXPIRED.format('expiry')}
           AND (inferred_status IS NULL OR inferred_status != 'expired_unknown')
     """
     if contract_type:
@@ -1418,13 +1450,12 @@ def mark_expired_analyst_positions() -> list[dict]:
     # was written are checked first (exit_evidence, 2026-12-01)
     try:
         _db.recheck_exits()
+        _db.rederive_exits()
     except Exception as e:
         log.warning(f"expire sweep: exit re-check failed: {e}")
     conn = _db.get_connection()
     rows = [dict(r) for r in conn.execute(
-        f"""SELECT id, ticker, contract_type, strike, expiry, action,
-                  gain_pct, price, posted_at, inferred_status,
-                  tracking_mode, caller, author_id
+        f"""SELECT {', '.join(_POSITION_COLS)}, inferred_status
            FROM analyst_trades
            WHERE is_trade = 1
              AND action IN ('open', 'add', 'trim', 'close', 'mark')
@@ -1526,10 +1557,6 @@ def correct_expiry_closes(fixes: dict[int, tuple[float, float]]) -> int:
     return n
 
 
-_HOLDING_COLS = ("id, author_id, author, caller, tracking_mode, ticker, contract_type, strike, "
-                 "expiry, action, gain_pct, price, posted_at")
-
-
 def room_holdings(*, ticker: str | None = None, days: int = 30) -> dict:
     """Who holds what, from the trade log read as positions
     (analyst_log/holdings.py has the rule and the incident).
@@ -1540,7 +1567,7 @@ def room_holdings(*, ticker: str | None = None, days: int = 30) -> dict:
     so an exit finds its open. Returns holdings.build's dict plus
     `window_days` and `ticker`.
     """
-    from analyst_log import holdings as H
+    from analyst_log import holdings as H, positions as P
     days = max(1, min(int(30 if days is None else days), 90))
     now = datetime.utcnow()
     since = (now - timedelta(days=days)).isoformat()
@@ -1549,14 +1576,15 @@ def room_holdings(*, ticker: str | None = None, days: int = 30) -> dict:
     params: list = []
     sym = (ticker or "").strip().upper().lstrip("$")
     if sym:
-        where.append("UPPER(ticker) = ?")
-        params.append(sym)
+        syms = P.symbols_of(sym)
+        where.append(f"UPPER(ticker) IN ({','.join('?' * len(syms))})")
+        params += syms
     else:
         # every ticker: far enough back that a close in the window has its open
         where.append("posted_at > ?")
         params.append((now - timedelta(days=days + PURGE_MIN_AGE_DAYS)).isoformat())
     rows = [dict(r) for r in _db.get_connection().execute(
-        f"SELECT {_HOLDING_COLS} FROM analyst_trades WHERE {' AND '.join(where)} "
+        f"SELECT {', '.join(_POSITION_COLS)} FROM analyst_trades WHERE {' AND '.join(where)} "
         "ORDER BY posted_at ASC", params).fetchall()]
     out = H.build(rows, since=since)
     out.update(window_days=days, ticker=sym or None)
@@ -1596,6 +1624,7 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
     holds it. Every answer should say so.
     """
     from collections import defaultdict
+    from analyst_log import positions as P
     conn = _db.get_connection()
     # None means default; 0 is a real (nonsensical) value and clamps to
     # 1 rather than silently becoming 14 via `or`.
@@ -1633,6 +1662,7 @@ def get_room_positions(days: int = 14, min_members: int = 2, limit: int = 12) ->
     # entries included puts (2026-10-08 audit).
     side: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
     for ticker, author_id, action, ctype in rows:
+        ticker = P.root(ticker)
         active.add(author_id)
         if action in ("open", "add", "mark"):
             entered[ticker].add(author_id)
