@@ -184,11 +184,13 @@ Everything else recovers by itself. Checked 2026-12-16.
 | Dropbox refresh token, Discord bot token, X keys | Railway variables | No date. They end when revoked | Ops pings |
 | Gemini, Finnhub, FRED, BLS, BEA keys | Railway variables | No date known | The feature that uses the key goes quiet or pings |
 
-**Once a year, in December**, in `world_context.py`: the holidays, early closes and bond closes (covered through 2027) and the release dates (CPI, jobs, PPI, PCE and the Fed through 2027). **ISM's dates end with December 2026**: the live calendar feed is the first source, so a gap shows only when that feed is down.
+**Once a year, in December**, in `world_context.py`: the holidays, early closes and bond closes (covered through 2027) and the release dates (CPI, jobs, PPI, PCE, the Fed and ISM through 2027). In `report/calendar_data.py`: the Nasdaq-100 list (`NDX_TICKERS`, as of 2026-12-21), after Nasdaq announces the yearly change. The index also changes during the year, and a company missing from the list loses its conference row.
 
 **When it happens:** a new Fed chair (`FED_CHAIR` in `world_context.py`). A Gemini or Claude model is retired (`config.py`, `scripts/pilot_config.py`, the Railway variables). The fantasy league gets a new id each season (`SLEEPER_LEAGUE_ID`).
 
 **Accounts to keep in credit or within quota:** Claude's weekly allowance, Gemini's prepaid credit and spend cap, Railway, the bot's Dropbox space. **The bot's Dropbox account is over its quota** (2,313 of 2,048 MB on 2026-12-15). Ingestion was not affected through 2026-12-21: polls succeed and 2,167 and 1,152 notes were registered on 12-15 and 12-20. The bot only reads `/Current`, a folder another account shares with it. Dropbox's help page says an account that stays over its limit is warned by email and then loses its least recently modified files, and a shared folder it does not own is removed from its Dropbox (the folder itself is not deleted). If that happens to `/Current` the polls fail and ops is paged after two in a row. The fix is the owner's: free space in the bot's account or move it to a plan with more.
+
+**The worker's build and restart settings** are in Railway, on the `worker` service: builder Nixpacks, start command `python main.py`, restart on failure at most 5 times, no health check. They were in `railway.toml` until Railway stopped reading that file on 2027-01-01. `nixpacks.toml` belongs to the builder and is still read: it pins Python 3.12 and adds the system libraries. Railway's default builder, Railpack, ignores it, and moves Python from `/opt/venv`, the path every worker command here uses. Railway calls Nixpacks its legacy builder and gives no removal date. When it announces one, test the bot on Railpack or a Dockerfile first.
 
 **Correcting a file that was uploaded wrong:** upload it under a new name. A file at a path the bot already knows is not read again.
 
@@ -204,7 +206,7 @@ The end of the stabilization program. From here the intervention policy decides 
 |---|---|---|
 | Bot: `/ask`, print alerts, calendar, posting the pulse | Railway, the bot process | Discord and X; the database on `/data` |
 | Batch: Dropbox, note analysis, pulse context, profiles, nightly room read, backup | Railway, the batch process | the database; the context and the logs to the private repository |
-| Note triage and analysis, claim cards, the Omnipulse editor, profiles, the daily review | GitHub Actions in this repository (free because it is public), started by the worker's clock except the daily review | the private repository; job logs print counts |
+| Note triage and analysis, claim cards, the Omnipulse editor, profiles, the daily review | GitHub Actions in this repository (free because it is public), started by the worker's clock | the private repository; job logs print counts |
 | The morning pulse | a Claude.ai routine, 14:00 UTC on market days | working files to the private repository; the worker posts the pulse and archives it here |
 | Backup pulse, 10:45 ET | Railway | Discord, when the routine's pulse did not come |
 | Nightly database backup, 3:20 AM ET | Railway | a release asset of the private repository, proven by a restore, 14 kept |
@@ -225,9 +227,9 @@ The end of the stabilization program. From here the intervention policy decides 
 | Gemini's monthly cap | Google can overrun it by about ten minutes of use | Keep the cap set at ai.studio/spend |
 | Spend estimate | Cached input is priced as new, so `/status` reads high. Embedding tokens are estimated. A call the bot stopped waiting for is not in it | AI Studio is the bill |
 | Research store | About 400 MB a month; every job downloads it whole | When "Checkout pilot-data" takes over two minutes |
-| Release calendar | ISM dates end December 2026, the rest December 2027 | The December upkeep above |
+| Release calendar | All dates end December 2027 | The December upkeep above |
 | Third-morning editions | Built from older and MEDIUM notes, they can read stale | `MEDIUM_FILL = False`, no tuning |
 | Wrong file contents from the uploader | A note can carry the wrong bank or date | Upload the right file under a new name |
 | Member names in about 100 public code, test and note files | Accepted by the owner | Nothing |
-| A consequential mistake nobody sees | The daily review reads yesterday's answers and the day's pulse. It misses some (it passed five false answers before 2026-12-16) | The monthly sample |
-| The model's own sentences in `/ask` | Code owns most figures, not the wording: errors still reach the room | The monthly accuracy sample measures it |
+| A consequential mistake nobody sees | The daily review grades every answer and every claim of the day's pulse. It misses some: in the test of 2026-12-30 it caught 27 of 30 poor answers | Tell a session. The 8 AM health check records it and looks for the cause |
+| The model's own sentences in `/ask` | Code owns most figures, not the wording: errors still reach the room | The daily review grades every answer (`ask-qc/summary.md`, private) |

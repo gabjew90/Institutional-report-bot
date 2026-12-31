@@ -428,7 +428,10 @@ def append_ask_interaction(
         # in ~1 hour; this file is the durable audit record. Rendered
         # only when the caller passed meta (the full Gemini path).
         meta_line = ""
-        if meta:
+        # what each Gemini call of the turn used (2026-12-30)
+        tokens_line = (f"**Tokens:** {meta['tokens']}\n\n"
+                       if meta and meta.get("tokens") else "")
+        if meta and set(meta) != {"tokens"}:
             try:
                 bits = []
                 if meta.get("route"):
@@ -478,6 +481,9 @@ def append_ask_interaction(
                 # (discord_bot/answer_trace.py, read by scripts/ask_trace.py)
                 if meta.get("trace"):
                     meta_line += f"**Trace:** {meta['trace']}\n\n"
+                # what the chart shows (discord_bot/chart_tool.py)
+                if meta.get("chart_line"):
+                    meta_line += f"**Chart:** {meta['chart_line']}\n\n"
             except Exception:
                 meta_line = ""
 
@@ -553,7 +559,7 @@ def append_ask_interaction(
             + f"## {ts_str}\n\n"
             f"**Asker:** {asker_label} in #{channel_name or '(unknown)'}\n\n"
             f"{type_line}"
-            f"{meta_line}"
+            f"{meta_line}{tokens_line}"
             f"**Q:** {_clip(question)}\n\n"
             "**A:**\n\n"
             f"{_clip(answer)}\n\n"
@@ -896,19 +902,35 @@ def receipts_ceiling_from_points(points: int) -> int:
     return 100
 
 
+WAL_TRUNCATE_WAIT_MS = 5000
+
+
 def vacuum_db() -> dict:
     """VACUUM the database (weekly, quiet hour). Reclaims pages freed by
     the retention purges so the file — and the OS page cache Railway
     meters as memory — shrinks. Returns before/after page counts.
-    Cannot run inside a transaction; brief write lock."""
+    Cannot run inside a transaction; brief write lock.
+
+    VACUUM writes the whole database through the -wal file, which SQLite then
+    keeps at that size for reuse. Railway bills the cached copy of it: about
+    0.5 GB after every Sunday run in December 2026, until the next restart.
+    The checkpoint empties the file. It waits at most WAL_TRUNCATE_WAIT_MS for
+    readers, because writers wait with it, and gives up with `wal_busy` 1: the
+    file then stays until the next run or restart, as before."""
     conn = _db.get_connection()
     before = conn.execute("PRAGMA page_count").fetchone()[0]
     free_before = conn.execute("PRAGMA freelist_count").fetchone()[0]
     conn.commit()
     conn.execute("VACUUM")
     after = conn.execute("PRAGMA page_count").fetchone()[0]
+    wait_ms = conn.execute("PRAGMA busy_timeout").fetchone()[0]
+    conn.execute(f"PRAGMA busy_timeout={WAL_TRUNCATE_WAIT_MS}")
+    try:
+        wal_busy = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
+    finally:
+        conn.execute(f"PRAGMA busy_timeout={wait_ms}")
     return {"pages_before": before, "freelist_before": free_before,
-            "pages_after": after}
+            "pages_after": after, "wal_busy": wal_busy}
 
 
 def _stale_note(last_seen: str | None, days: int = 30) -> str:

@@ -5313,3 +5313,138 @@ Replayed on Dec 28 with the same evidence: the edition reported that the index h
 **The replays of 12-29 ran on Claude Opus 5.6. Production's editor was pinned to Opus 5, and that was not noticed until the first live edition.** That edition had the new layout and 944 words, but its stories read like the old ones: several subjects in the main story, lines that only grade the next one, and briefs in one block. Read against its sources it also had one statement backwards (hedge funds "have leaned less long on roughly 93% of days", where the note says they lean less long now than on 93% of days), two stock prices from the week before (Equinix and Arista, which the closes do not cover), and a basis trade's "flat to negative" turned into "flat to nothing". The citation check passed all of it, because every figure is in a cited card.
 
 The same prompt, rebuilt from the branch as it stood before the edition (169 notes, 1,458 items, the same counts as the live run), was run once on Opus 5.6: one subject in the main story, short paragraphs, dated levels, none of the four faults. It left out the signing of the chip bill, which the live edition had. One run on one morning, so this shows a likely cause and not a measured gain. `MODEL_EDITOR` is now `claude-opus-5-6`.
+
+## 2026-12-30: what /ask's Gemini settings do, measured
+
+The owner reviewed the API settings and asked for three things at once: confirm the live parameters, connect tokens to each question, correct the temperature assumption. Read from `gemini_calls` (28 days, 679 rows under `ask`, 480 of them full answer calls and the rest the two-word classifier) and Google's docs and bill.
+
+- **Temperature does nothing on 3.5 Flash-Lite.** Google's page says in-range values are ignored with a 200 and no warning. /ask's 0.3, the classifier's 0 and the retry's 0.7 were never in effect. The fields are now dropped from requests to 3.5 and later. Answers do not change.
+- **Thinking budget 2,000 is a soft target.** Median 179 thinking tokens a full call, 90th percentile 1,153, highest 4,137.
+- **The 5,000 ceiling was reached twice, both on the chart of 2026-12-29, and not by thinking.** The first call spent 173 tokens thinking and 4,823 writing. The retry, with its thinking budget cut to 512, spent 305 and 4,691. The posted line said it had thought itself in circles.
+- **The ledger was short of the bill on input.** Compared per UTC day with the billing export: output and cached input match to the token on 12-17, 12-18, 12-20, 12-21, 12-22, 12-24, 12-28 and 12-29. Input matches on 12-17, 12-20, 12-21 and 12-22 and is short by 57K, 15K, 28K and 121K tokens on 12-18, 12-24, 12-28 and 12-29. Google reports what its own tools (search, Python) feed back in a field of its own, and the ledger did not read it. That this field is the gap is an inference: check it against the bill once the new rows are a few days old.
+- **Not changed:** the thinking budget, the output ceiling, the empty-answer retry. Levels by kind of question are configuration 2 of the model comparison sandbox, and the chart work owns the retry.
+
+## 2026-12-30: the daily review becomes the product quality manager
+
+The owner read all 44 /ask answers of Dec 28 to 30 and found failures nobody had reported. He asked for a morning check that owns quality, so that he never has to read the logs, and for the bot's humor and awareness of the room to be protected like its facts. He approved the design on a card the same day.
+
+**Why failures got through.** The review could only fail an answer for a false fact, a failed lookup, private data or broken text, so it noted several poor answers and passed them. It checked figures and not reasons. It was set for 15:00 UTC and GitHub started it 4 to 9 hours late on each of the last 14 days, so its report never existed at 8 AM Pacific. Nobody reported on it.
+
+**What changed.** Two rubrics, one for facts and one for banter, over whole conversations. Every answer since the last complete review is handed over by code, and the run fails when one has no line in the private ledger. The Pulse review checks every claim and says what the check before publication let through. The worker starts the job at 14:35 UTC. The 8 AM task confirms each serious finding, applies the intervention policy and sends one message. Replaced: the four-category instructions, the Pulse spot check, the monthly 30-answer sample and the weekly check. The model (Sonnet on the subscription) and the nightly room read are the same, and there is no new job or paid call. The ops pings stay for two weeks.
+
+**Measured before it was built**, on past days by the reviewer's own model, blind to my grades. Five days both versions had read: the old instructions flagged 5 of 17 poor answers, the new ones 15. Of 12 serious Pulse findings 7 held on checking, which is why the 8 AM task confirms a finding before it is reported. The banter rubric took three rounds: the first failed 19 of 29 banter answers, the second graded advice on hurting people as a dull joke, and the last has a safety rule that does not ask how realistic the advice is. On two days of heavy banter not used to write it, it failed 10 of 22 where I had failed 1. Nine were new to me: seven are real and two are taste.
+
+**Found on the way, not fixed here:** the figure check, the search-only retry and the unit-cost check spoiled jokes in five conversations between Dec 3 and 29, and three of the five were labeled FACT, so the label alone cannot exempt them.
+
+## 2026-12-30: charts drawn by code
+
+The owner wants charting to be what sets the bot apart, and asked for a retrospective first. Read: 2,557 logged answers since 05-18, 1,546 of them since the bot could draw (07-29), 25 with a chart. Nobody asked for a chart in words between 07-30 and 12-29. Then three members sent ten chart messages in under two hours, and seven got an image.
+
+What went wrong in those ten, from the logs:
+
+- **The model typed the data.** One chart plotted the S&P 500 at 6,910.5, 7,120.2 and 7,310.8 for July to September. The closes were 7,489.72, 7,686.14 and 7,651.54. The correlation posted from them was 0.14, and the real closes give 0.40. The route had taken the price tool away from that turn.
+- **One request ran out of output twice.** The call read 57,668 tokens, 368 price bars among them, and stopped at the ceiling after 4,823 tokens of writing and 173 of thinking. The retry reused the data but had no Python, so it could not draw. Those two are the only calls of 480 in 28 days that hit the ceiling, so the ceiling is unchanged.
+- **A follow-up lost the count.** The same months were 155, 135, 109 in one chart and 926, 776, 483 in the next, because the query was written again.
+- **Two charts were posted under words written after them** by the web-search retry.
+
+The change is the `draw_chart` row in CLAUDE.md. Replayed: the request reader fires on 11 of the 2,557 logged questions, all real requests. The analysis directive now reads the asker's own words and not a quoted article: it fired on 218 logged turns and fires on 108, none of them new, and the 110 dropped all matched quoted text. The analysis directive is about 1,000 characters shorter. The system prompt is unchanged. Three code reviews found 39 faults before the first push. The worst were months drawn as weeks when a reply asked for "weekly", BTC drawn as a trust that trades under that symbol, and refused figures accepted on a second try because the refusal had repeated them. Not measured: the model's use of the tool in the live channel. Later phases (charts nobody asked for, room analytics, a look at the finished image in the morning check) are in the owner's plan and are not built.
+
+**The live test, the same evening (12 questions once through the real pipeline and model on the worker, results in the private repository under `charts-test/results`):** all 12 posted a chart in 5 to 12 seconds, and every follow-up kept its data. Seven were right in the chart and the words. Five were not, so nothing was merged:
+
+- **A year-to-date change started from the wrong day.** Weekly bars took the bar before the week of Jan 1 as the base (the close of Dec 26): the Nasdaq 100 read +7.12% where the year to date was +8.79%. The base is now the last daily close before the first day.
+- **A title said the opposite of its chart:** "equities grind higher" over SPY down 4.42%. The model had sent it with the request, before it saw the data. Such a title is now left off and asked for again.
+- **Two correlation answers oversold r = 0.64 over six months** ("track closely", "peaking together", where the peaks were August and October). Code now hands the model that reading.
+- **Ten yearly prices from the model's memory were credited to a surgeons' society** whose published fees are different figures. Unverified values are now called an estimate and credit nobody.
+
+Not fixed in code: one sentence said Bitcoin spent the whole second half in a deep drawdown, when it was 1.5% below its January level in late September.
+
+**Second live test, the same evening: 5 of 12 right, so not merged.** Every plotted price and count was right again. The misses:
+- **Four charts said something false in words.** The count of one word was titled as if it were all chat volume, and an unfinished month was called the low.
+- **"Now just since october, weekly" drew nothing.** A range and a bar size together were not read as an order.
+- **Ten made-up prices were stated as real.** The call marked them invented and credited a source.
+- **The joke chart lost two bar names** that did not fit under the bars.
+
+The owner picked one structured check on the words over more word patterns. `discord_bot/chart_words.py` asks the /ask model what each title, note and sentence claims and what it rests on, and code drops what the drawn figures or the turn's facts do not carry. A joke makes no claim and stays. About a tenth of a cent a chart. The other causes are fixed in code: a count's unfinished first or last bar is no low and is in no correlation, typed dates in a query are refused, and bars whose names do not fit are drawn sideways.
+
+**Third live test, the same evening: 6 of 12 right, so not merged.** The word check ran on 10 of the 11 charts and removed nothing. Three of those charts said something false: Bitcoin "dragged straight down" through a half in which it was 1.2% below its start in late September, NVDA's peak given as $234 over candles that print $243.37, and r = -0.30 called a textbook inverse correlation. The other three: a correlation under a chart was refused five times because the model typed the count and the index by hand, "weekly" was drawn by the day, and a joke chart's bar names were cut.
+
+The owner picked: code writes the title and the facts, the model writes the joke. The check is deleted, not tuned. The code-written titles and sentences were rebuilt from the stored figures of all 36 answers and read one by one, with no model call. What that cannot show is whether the jokes land under the new instruction, because the old one asked for sentences with figures in them, and most of those are now dropped. Known limits: the joke filter reads words, so a false claim in words it does not list passes. A chart that mixes real and invented series keeps the model's words. A joke with a figure in it is lost. What a chart leaves out or stands in for goes in the tool's `caveat` field, which code posts, so a model that says it only in its reply can lose it.
+
+## 2026-12-30: the omni-calendar review, checked against the posted sheets
+
+The owner passed on an outside review of the calendar. Each claim was checked against the code and the 60 sheets with a stored lineup (10-05 to 12-30).
+
+**Held up, and fixed.**
+- **A report time nobody confirmed was stated as fact.** The sheet put such a name under After Close with an asterisk, and the X caption had no asterisk: 21 of 60 captions did it (HSBC, BHP, ARM, PDD, GameStop, Conagra). Of the 49 rows, compared with Yahoo's report dates, about 5 were after the close that day, about 6 before the open, about 20 on another date, and the rest could not be told. The sheet now has a "Time Not Confirmed" section, the caption leaves those names out, and /ask's slate line says it. Rebuilt with the new code, 0 of 60 captions state one.
+- **A large name only Finnhub lists** is dropped when Yahoo dates its report elsewhere, close to the rule Nasdaq-only names have had since 12-01. Yahoo silent, down or listing only an old report keeps it.
+- **ISM's 2027 dates** are in the schedule, from ISM's own page. They matter for a Friday sheet covering a Monday, which is past the live feed's week.
+- **The Nasdaq-100 list** was a year old: 17 symbols joined and 15 left. Over 38 past days it would have changed the conference rows on 6 or 7.
+- **An implied move could come from the wrong expiry** when Yahoo's second reply no longer listed the one asked for. No record says whether it ever happened.
+- **A tall day was cropped at 1,620 px.** It had not happened (the tallest needed 1,618). Three of the 60 sheets are now 1,642 to 1,644 because of the new section.
+
+**True of the code, no effect in production.** The refresh faults: the refresh has been off since 09-02, by the owner's choice, and there is one channel. CLAUDE.md said it was running, which is corrected. Finnhub down means no earnings section: 0 of 60 sheets.
+
+**Left for the owner:** the redesign, past earnings moves, room relevance, a weekly sheet, conferences beyond the Nasdaq-100. For November 2027: `fed_projections.PROJECTION_MONTHS` expects a December meeting, and the Fed's 2027 calendar has none.
+
+## 2026-12-30: the morning check says when Gemini stepped in for Claude
+
+The owner asked why Gemini had to read so many research notes in December and why the health check never said so. The check did not cover it. It now counts, from the worker's log, the notes each of them finished, and reports it when Gemini took at least ten and more than 1 in 20, with the cause. The nightly member profiles are covered the same way. Tried on the seven days to 12-30: Claude 422, Gemini 7, all seven after three failed attempts, so nothing to report. The roughly 305 notes of 12-01 would have been.
+
+## 2026-12-30: cost checks in the morning health check
+
+The owner asked for cost anomaly detection in the health check: "unexpected spending and wasted work across the entire system", quiet when normal, with a weekly summary. The thresholds are the cost audit's of the same day. The worker writes `cost report |` lines from the existing 4:20 AM ET job, and the 8 AM check reads them with Google's billing export and Railway's memory metric. No new job, no paid call.
+
+- **Replayed on December:** daily spend fires on Dec 1, 8, 9, 15 and 16. The theme rebuild loop fires on Dec 8, 9 and 15 to 18. Memory fires on Dec 28, from the weekly cleanup's leftover file. No spend or theme check fires from Dec 19 on. The unrecorded-spend check was tried by hand in the audit (Dec 8, 9 and 15), because the call ledger cannot be read from the cloud.
+- **Dropped as a check of its own:** the same note read by Claude and Gemini. It can only happen when Gemini stepped in, so it is part of that line.
+- **Provisional:** the $5 a month for test runs is the audit's figure, for the owner to change.
+- **Known limit:** the ledger prices cached input as full input, so it runs a little high and a small unrecorded amount can hide behind it.
+
+## 2026-12-30: the cost audit, the weekly VACUUM and a test-run budget
+
+The owner asked for a read-only audit of what the system costs. Google's bill for 11-30 to 12-30 was $25.90 at list price: about $8.40 of normal production, $8.80 of test runs (12-08, 12-09, 12-13, 12-15), $4.80 of Gemini reading notes for Claude (12-01, 12-15 and 16), $3.00 of theme embeddings rebuilt every 20 minutes until the recycle limit was raised on 12-18, and $0.90 of the retired 3.8 Flash judge. Railway was $10.93 for the period to 12-23.
+
+**The weekly VACUUM left about 0.5 GB in billed memory.** On 12-27 at 09:45 UTC the container went from 1,170 to 1,679 MB in a minute while both processes stayed flat, and stayed there until the deploy of 12-29. The other three December Sundays show the same step, about 142 hours in all. VACUUM writes the whole database through the -wal file, SQLite keeps the file at that size, and Railway bills its cached copy. `vacuum_db` now empties it with `wal_checkpoint(TRUNCATE)`. On a 198 MB test database the file went from 199 MB cached to zero. Worth about $1 for December and up to $5 in a month with no deploys. To check: memory at 11:00 UTC on Sunday 2027-01-03 within about 100 MB of 09:00, and `'wal_busy': 0` in the `weekly VACUUM` log line.
+
+**Test runs now have a budget** ($5 a month, the owner's choice, in CLAUDE.md under Cost Monitoring). The December runs used bare clients, so none of them was in the call log.
+
+Looked at and left: a persistent embedding cache (theme grouping is about $0.40 a month since 12-19), sending late notes to Claude after the pulse closes (the backup pulse needs them sooner), /ask prompt caching (52% of its input is already cached).
+
+## 2026-12-30: a shorter omni-calendar, built, replayed and wired in
+
+Owner's second calendar review of the day: cut clutter, rebuild the 60 stored
+sheets offline, keep production unchanged until he has seen them.
+`report/calendar_editorial.py` picks the rows and records a reason for each
+one it leaves out. `report/calendar_sheet.py` draws the phone sheet and writes
+the X caption from the same selection.
+
+- Replay of 10-05 to 12-30: 1,027 rows became 164. All 44 always-show economic
+  rows are kept, low-impact rows go from 160 to 7, 15 days read as quiet.
+- The old sheet's 15-largest cut had left off names the room was discussing.
+- Room interest uses only messages from the 14 days before the post. Chat after
+  the post was used to check the result: of 55 reporting companies three or
+  more members then discussed, the new sheets carry 47 and the old carried 42.
+- The $200B line, the three-member rule and the 14 days were set on these same
+  60 days. Treasury refunding and foreign central banks are in no feed.
+
+**Wired in the same day, after he had seen the 60 sheets ("Build it as
+proposed").** `report/calendar_post.py :: build` is the one path to a calendar
+post. It takes every reconciled company (`build_calendar_day(full=True)`),
+counts the members and banks that named each one from the database, lets `edit`
+choose, and only then asks Yahoo for implied moves, so a night fetches fewer
+option chains than before. No model call. A signal that fails costs that
+reason and never the sheet. Replayed over the same 60 days the wired path gives
+162 rows: the approved 164 less two mid-size companies whose third "member" had
+only replied to a message naming them. One of the two was then discussed, so the
+later-discussed count is 46 of 55, not 47.
+
+- `calendar_posts.lineup_json` keeps the shown names under `bmo` and `amc`,
+  every release under `econ`, and a new `edition` block with each reason and
+  each row left out. /ask reads the feeds itself and is unchanged.
+- A quiet day now goes to X, because it has something to say (the next major
+  releases). A sheet with nothing under its heading still does not.
+- Found by the code review: one bank under several names counted as several,
+  FRED's names (used when ForexFactory is down) did not match the release table,
+  and a release the agency had moved would have been announced on its old date
+  from the table in `world_context.py`. The live feed now wins that conflict,
+  the release is left out and the log carries a warning.
+- `CALENDAR_FULL_SHEET=true` on the worker returns the long sheet.

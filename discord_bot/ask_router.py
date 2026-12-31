@@ -57,6 +57,7 @@ TICKER_OPINION = "ticker_opinion"
 # (discord_bot/follow_up.py, 2026-11-02).
 FOLLOW_UP = "follow_up"
 UNKNOWN = "unknown"
+CHART = "chart"
 
 # A ledger or chat lookup is a data question too: it gets the straight-
 # answer directive and the asker-mockery strip, not the banter path
@@ -107,9 +108,13 @@ T_ROOM_SAID = "room_said"
 # Prefetch only: discord_bot/event_search.py, one search run in code for the
 # reported event or deal a question is about (2026-12-12).
 T_EVENT = "event_search"
+# Draws a chart from named data (discord_bot/chart_tool.py, 2026-12-30).
+# Offered only on a turn that asks for a chart or an analysis, or that
+# replies to a chart (Route.chart).
+T_DRAW = "draw_chart"
 ALL_TOOLS = {T_GOOGLE, T_CHAT, T_PROFILE, T_TRADES, T_PRICE, T_CHAIN, T_ECON, T_EDATE,
              T_SLATE, T_QUERY, T_HISTORY, T_FANTASY, T_ROOM, T_RESEARCH, T_SNAPSHOT,
-             T_AUCTION}
+             T_AUCTION, T_DRAW}
 
 # Which function tools a shape may see. Google is a separate flag.
 # Chat search is a ROOM tool: it appears only where the question is
@@ -142,8 +147,12 @@ TOOL_POLICY: dict[str, set[str]] = {
     ROOM_CROWDING: {T_ROOM, T_TRADES, T_QUERY, T_PRICE},
     TICKER_OPINION: {T_EDATE, T_PRICE, T_CHAIN} | _STOCK,
     FOLLOW_UP: {T_EDATE, T_PRICE, T_CHAIN, T_HISTORY} | _STOCK,
-    BANTER: ALL_TOOLS - {T_GOOGLE},
-    UNKNOWN: ALL_TOOLS - {T_GOOGLE, T_CHAT},
+    BANTER: ALL_TOOLS - {T_GOOGLE, T_DRAW},
+    UNKNOWN: ALL_TOOLS - {T_GOOGLE, T_CHAT, T_DRAW},
+    # A chart can be about anything, and its data must be fetchable: on
+    # 2026-12-30 a chart asked under a room count had no price tool, and the
+    # model drew S&P 500 closes from memory.
+    CHART: ALL_TOOLS - {T_GOOGLE},
 }
 GOOGLE_POLICY: dict[str, bool] = {
     EARNINGS_SLATE: False, EARNINGS_DATE: True, PRICE: True, OPTIONS_CHAIN: True,
@@ -199,6 +208,10 @@ class Route:
     # under it, so a target set on a shape is not met by moving questions
     # out of the shape.
     pattern_shape: str = ""
+    # "asked": the asker wants a chart, or changes one. "analysis": an
+    # analysis that may draw one. "earlier": a reply under a chart, which may
+    # ask to change it. Set by the caller (chart_route).
+    chart: str = ""
 
     @property
     def deterministic(self) -> bool:
@@ -215,7 +228,8 @@ class Route:
             NEWS_EVENT, HISTORICAL_STAT, COMPANY_PROFILE, TICKER_OPINION, FOLLOW_UP)
 
     def allowed_tools(self) -> set[str]:
-        return set(TOOL_POLICY.get(self.shape, ALL_TOOLS - {T_GOOGLE}))
+        return (set(TOOL_POLICY.get(self.shape, ALL_TOOLS - {T_GOOGLE, T_DRAW}))
+                | ({T_DRAW} if self.chart else set()))
 
     def google_allowed(self) -> bool:
         return GOOGLE_POLICY.get(self.shape, True)
@@ -3060,6 +3074,20 @@ def reply_parent_tickers(question: str) -> list[str]:
              if is_stock(t) and t.lower() not in _COMMON_WORDS
              and (listed(t) or "$" + t in text)]
     return found if 1 <= len(found) <= 2 else []
+
+
+# Data a chart may be drawn from and that the router fetches better than the
+# model asks for it: the league, a print, a trade record, a slate.
+_CHART_PREFETCH = {T_FANTASY, T_ECON, T_TRADES, T_SLATE, T_AUCTION}
+
+
+def chart_route(r: Route) -> Route:
+    """The route of a turn that asks for a chart. Every tool, no stock
+    rundown and no lines posted by code: the chart is the answer."""
+    return Route(CHART, tickers=list(r.tickers), chart="asked",
+                 prefetch=[(t, a) for t, a in r.prefetch if t in _CHART_PREFETCH],
+                 reason=f"chart asked for ({r.reason or r.shape})",
+                 pattern_shape=r.pattern_shape or r.shape)
 
 
 def filter_tools(route: Route, tools: list, *, google_tool=None) -> list:

@@ -7,6 +7,7 @@ from unittest.mock import patch, AsyncMock
 
 import scheduler.jobs as jobs
 from report.calendar_data import CalendarDay
+from report.calendar_post import Post
 
 
 def _ok(msg):
@@ -47,10 +48,8 @@ def _run(day, already_posted=False, bot=object()):
                       lambda d: already_posted), \
          patch.object(db, "record_pipeline_event",
                       lambda *a, **kw: events.append((a, kw))), \
-         patch("report.calendar_data.build_calendar_day",
-               lambda d: day), \
-         patch("report.calendar_render.render_calendar_png",
-               lambda d: b"\x89PNG fakebytes"), \
+         patch("report.calendar_post.build",
+               lambda d: Post(day, None, b"\x89PNG fakebytes", None)), \
          patch.object(sender, "send_file_collect_ids", _fake_send_file), \
          patch.object(sender, "send_plain_messages", _fake_send_plain), \
          patch.object(jobs.settings, "discord_channel_id", "123,456"):

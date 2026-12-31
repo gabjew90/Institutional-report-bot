@@ -447,7 +447,11 @@ def test_the_schedule_runs_through_2027():
         if d.startswith("2027"):
             for k in keys:
                 by_key[k] = by_key.get(k, 0) + 1
-    assert by_key == {"jobs": 12, "cpi": 12, "ppi": 12, "pce": 12, "fomc": 8}
+    assert by_key == {"jobs": 12, "cpi": 12, "ppi": 12, "pce": 12, "fomc": 8,
+                      "ism_manufacturing": 12, "ism_services": 12}
+    # ISM's own calendar, read 2026-12-30: January's first report moves to the 5th
+    assert O["2027-01-05"] == ("ism_manufacturing",) and O["2027-01-07"] == ("ism_services",)
+    assert O["2027-09-03"] == ("jobs", "ism_services") == O["2027-12-03"]
     assert [s.key for s in PW.due_releases("2027-01-08", [], "08:30")] == ["jobs"]
 
 

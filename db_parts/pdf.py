@@ -1285,15 +1285,22 @@ def research_for_ticker(symbol: str, days: int = 14, limit: int = 12) -> list[di
 
 
 def recently_covered_tickers(days: int = 7) -> set[str]:
+    """The tickers of `earnings_coverage`: a bank wrote earnings content on
+    them in the last `days`."""
+    return set(earnings_coverage(days))
+
+
+def earnings_coverage(days: int = 7) -> dict[str, set[str]]:
     """Tickers a bank wrote EARNINGS content about in the last `days`
     (owner call 2026-09-02, for the calendar's bold rows): the latest
     analysis per PDF whose earnings_insights is non-empty, or whose
     title reads as a preview, contributes every ticker it names in
-    entities_mentioned. Best-effort, never raises."""
+    entities_mentioned. Maps each ticker to the sources that wrote it.
+    Best-effort, never raises."""
     import json as _json
     import re as _re
     preview = _re.compile(r"(earnings? preview|preview|into the print|ahead of (?:earnings|results|the print)|what to expect|results? preview)", _re.I)
-    out: set[str] = set()
+    out: dict[str, set[str]] = {}
     try:
         rows = _db.get_connection().execute(
             """SELECT a.analysis_json FROM pdf_analyses a
@@ -1301,7 +1308,7 @@ def recently_covered_tickers(days: int = 7) -> set[str]:
                  AND a.created_at >= datetime('now', ?)""",
             (f"-{int(days)} days",)).fetchall()
     except Exception as e:
-        log.warning(f"recently_covered_tickers query failed: {e}")
+        log.warning(f"earnings_coverage query failed: {e}")
         return out
     for r in rows:
         try:
@@ -1326,7 +1333,7 @@ def recently_covered_tickers(days: int = 7) -> set[str]:
                 continue
             if _re.search(r"(?<![a-z0-9$])\$?" + _re.escape(t.lower()) + r"(?![a-z0-9])", hay) or \
                (len(name) >= 4 and name in hay):
-                out.add(t)
+                out.setdefault(t, set()).add(str(a.get("source") or "").strip())
     return out
 
 

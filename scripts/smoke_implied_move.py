@@ -109,12 +109,23 @@ def test_batch_skips_bad_symbols():
 
 
 def test_renderer_shows_dash_and_legend():
-    import inspect
+    from PIL import ImageDraw
     from report import calendar_render as cr
-    src = inspect.getsource(cr.render_calendar_png)
-    assert '"—"' in src, "unpriced names must render a dash"
-    assert "implied_move" in src, "renderer must read the field"
-    assert "ATM STRADDLE" in src, "legend names the method"
+    from report.calendar_data import CalendarDay, EarnRow
+    drawn, real = [], ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *a, **k):
+        drawn.append(str(text))
+        return real(self, xy, text, *a, **k)
+
+    day = CalendarDay(date_iso="2026-09-14", weekday_label="MONDAY 9/14", is_holiday=False,
+                      bmo=[EarnRow("AAA", "Priced Corp", 9e3, implied_move=6.4, session_confirmed=True),
+                           EarnRow("BBB", "Unpriced Corp", 8e3, session_confirmed=True)])
+    with patch.object(ImageDraw.ImageDraw, "text", spy):
+        cr.render_calendar_png(day)
+    assert "—" in drawn, "unpriced names must render a dash"
+    assert "±6.4%" in drawn, "renderer must read the field"
+    assert any("ATM STRADDLE" in t for t in drawn), "legend names the method"
     _ok("renderer: dash for unpriced, straddle legend present")
 
 

@@ -46,8 +46,8 @@ def _day(n_bmo=2, n_amc=2, conf=True, econ=5):
               EconRow("10:00", "Prelim UoM Consumer Sentiment", "medium", False),
               EconRow("10:00", "Prelim UoM Inflation Expectations", "low", False),
               EconRow("14:00", "Federal Budget Balance", "low", False)][:econ],
-        bmo=[EarnRow(symbol=f"B{i}", name="x", cap_musd=1) for i in range(n_bmo)],
-        amc=[EarnRow(symbol=f"A{i}", name="x", cap_musd=1) for i in range(n_amc)],
+        bmo=[EarnRow(symbol=f"B{i}", name="x", cap_musd=1, session_confirmed=True) for i in range(n_bmo)],
+        amc=[EarnRow(symbol=f"A{i}", name="x", cap_musd=1, session_confirmed=True) for i in range(n_amc)],
         conferences=[ConfRow("GS Communacopia + Technology Conference", "14:50",
                              "MSFT AMAT BKNG CMCSA CDNS PYPL ADSK ROP CHTR CSGP".split(), True)] if conf else [],
     )
@@ -96,8 +96,8 @@ def test_one_cashtag_on_the_biggest_bold_name_and_no_hashtags():
     from report.calendar_caption import cashtag_name
     cash = lambda t: _re.findall(r"\$([A-Za-z]+)", t)
     d = _day()
-    d.bmo[1] = EarnRow(symbol="KR", name="Kroger", cap_musd=40_000, important=True)
-    d.amc[0] = EarnRow(symbol="ORCL", name="Oracle", cap_musd=650_000, important=True)
+    d.bmo[1] = EarnRow(symbol="KR", name="Kroger", cap_musd=40_000, important=True, session_confirmed=True)
+    d.amc[0] = EarnRow(symbol="ORCL", name="Oracle", cap_musd=650_000, important=True, session_confirmed=True)
     assert cashtag_name(d) == "ORCL", "largest cap among the bold names"
     text = calendar_caption(d, today_iso=EVE)
     assert cash(text) == ["ORCL"]
@@ -109,12 +109,12 @@ def test_one_cashtag_on_the_biggest_bold_name_and_no_hashtags():
     assert cash(calendar_caption(_day(conf=False), today_iso=EVE)) == []
     # the lead is listed in earnings AND a conference: still one `$`
     d2 = _day()
-    d2.bmo[0] = EarnRow(symbol="MSFT", name="Microsoft", cap_musd=3_000_000, important=True)
+    d2.bmo[0] = EarnRow(symbol="MSFT", name="Microsoft", cap_musd=3_000_000, important=True, session_confirmed=True)
     assert cash(calendar_caption(d2, today_iso=EVE)) == ["MSFT"]
     # crowded day: never more than one
     busy = _day(n_bmo=15, n_amc=15)
     for i in range(6):
-        busy.bmo[i] = EarnRow(symbol=f"BIG{i}", name="x", cap_musd=100_000 + i, important=True)
+        busy.bmo[i] = EarnRow(symbol=f"BIG{i}", name="x", cap_musd=100_000 + i, important=True, session_confirmed=True)
     t = calendar_caption(busy, today_iso=EVE)
     assert len(cash(t)) <= 1 and x_length(t) <= X_LIMIT
 
@@ -245,7 +245,7 @@ def test_the_request_job_is_idle_without_a_flag_and_clears_it_before_posting():
          patch("config.settings.db_path", str(Path(td) / "reports.db")):
         d = jobs._x_request_dir()
         # no flag: nothing built, nothing posted
-        with patch("report.calendar_data.build_calendar_day",
+        with patch("report.calendar_post.build",
                    side_effect=AssertionError("built without a request")):
             asyncio.run(jobs._x_test_post_request_job())
 
@@ -260,9 +260,8 @@ def test_the_request_job_is_idle_without_a_flag_and_clears_it_before_posting():
             seen["force"] = force
             return "777"
 
-        with patch("report.calendar_data.build_calendar_day", return_value=object()), \
-             patch("report.calendar_render.render_calendar_png", return_value=b"png"), \
-             patch("report.calendar_caption.calendar_caption", return_value="caption"), \
+        from report.calendar_post import Post
+        with patch("report.calendar_post.build", return_value=Post(None, None, b"png", "caption")), \
              patch("report.x_client.post_image", side_effect=fake_post):
             asyncio.run(jobs._x_test_post_request_job())
         assert seen == {"flag_present": False, "force": True}
@@ -302,12 +301,11 @@ def test_an_empty_calendar_is_not_posted_to_x():
     from types import SimpleNamespace
     from unittest.mock import patch
     from report import x_client as X
-    empty = SimpleNamespace(bmo=[], amc=[], econ=[])
+    assert X.calendar_is_empty(SimpleNamespace(bmo=[], amc=[], econ=[]))
+    assert not X.calendar_is_empty(SimpleNamespace(bmo=[object()], amc=[], econ=[]))
     with patch.object(X, "post_image") as post:
-        assert X.post_calendar("2026-10-12", empty, b"png") is None
+        assert X.post_calendar("2026-10-12", None, b"png") is None
         post.assert_not_called()
-    busy = SimpleNamespace(bmo=[object()], amc=[], econ=[])
-    with patch.object(X, "post_image", return_value="123") as post, \
-            patch("report.calendar_caption.calendar_caption", return_value="cap"):
-        assert X.post_calendar("2026-10-09", busy, b"png") == "123"
+    with patch.object(X, "post_image", return_value="123") as post:
+        assert X.post_calendar("2026-10-09", "cap", b"png") == "123"
         post.assert_called_once()

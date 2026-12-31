@@ -90,8 +90,9 @@ def test_directive_demands_code_and_visual():
     assert "axes labeled" in low or ("label" in low and "axes" in low), (
         "directive must require labeled axes"
     )
-    assert "whitespace" in low and "tight_layout" in low, (
-        "directive must require a tight, no-wasted-space layout"
+    # the common forms are drawn in code since 2026-12-30 (chart_tool.py)
+    assert "draw_chart" in low and "tight_layout" in low, (
+        "directive must use the house chart tool, and a tight layout in Python"
     )
     _ok("directive demands run-code + eyeballing ban + rich labeled visual")
 
