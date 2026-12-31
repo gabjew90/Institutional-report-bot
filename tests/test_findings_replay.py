@@ -830,3 +830,23 @@ def test_an_entry_on_the_index_and_a_sale_on_its_weekly_root_are_one_trade():
                  dict(base, id=2, ticker="SPXW", action="close", gain_pct=95.0, posted_at="2026-12-23T20:46:00")],
                 since="2026-12-01", today=date(2026, 12, 31))
     assert (t["wins"], t["callout_wins"], t["expired_no_exit"]) == (1, 1, 0)
+
+
+@finding("ledger-evidence-block-under-a-joke", "ask log 12-03 05:18, 12-30 00:27 and 20:21",
+         fix="rank_evidence.wanted, 2026-12-31")
+def test_a_lookup_that_fed_a_joke_puts_no_record_under_it():
+    """A member asked whether someone deserved to be fired. The model looked
+    the asker up for material, and the joke went out over the asker's racism
+    rank, trade record and two of their messages."""
+    from discord_bot import rank_evidence as E
+    looked_up = {"mode": "single_user", "users": [{
+        "display_name": "M", "user_id": 1, "trader_rank": 14, "trader_rank_total": 61,
+        "trader_evidence": {"wins": 0, "losses": 0, "ghosted": 3, "receipt_points": 0, "window_days": 21},
+        "racism_rank": 2, "racism_rank_total": 31,
+        "racism_evidence": {"race_edged": 147, "racial_slurs": 73, "messages": 2639, "per_100": 5.6,
+                            "window_days": 30, "coverage": 1.0, "examples": [{"date": "2026-12-30", "text": "x"}]}}]}
+    joke = ("playing roulette with your Q4 bonus on 0DTE micron puts while your boss thinks you're modeling DCFs "
+            "is a quick way to find out what severance looks like.")
+    assert E.footer(joke, [looked_up], "Deserves to get fire ?") == ""
+    # the next question that night asked for the rank, and keeps its record
+    assert "racism #2/31" in E.footer("you're right behind him at #2.", [looked_up], "Who is ranked #1 in chat")

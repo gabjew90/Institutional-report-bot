@@ -174,11 +174,15 @@ def payload_figs(text: str) -> set[str]:
 def _used(entry: dict, answer: str | None) -> bool:
     if answer is None or str(entry.get("tool") or "") not in NUMERIC_TOOLS:
         return True
-    figs = entry.get("figs")
-    if figs is None:            # no payload numbers recorded for this entry
+    if entry.get("figs") is None:            # no payload numbers recorded for this entry
         return True
-    mine = _loose(payload_figs(answer))
-    return bool((_loose(figs) | _rounded(figs)) & mine)
+    return carries_a_figure(entry, answer)
+
+
+def carries_a_figure(entry: dict, answer: str) -> bool:
+    """Whether the answer uses a number of this entry's payload."""
+    figs = entry.get("figs") or ()
+    return bool((_loose(figs) | _rounded(figs)) & _loose(payload_figs(answer)))
 
 
 def footer(tool_trace: list[dict] | None, answer: str | None = None) -> str:

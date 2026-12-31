@@ -226,3 +226,21 @@ def test_a_dark_joke_keeps_the_chart_it_asked_for(room, monkeypatch):
                          "chart how often we threaten to kill the broker")
     assert not files and chart_tool.FAILED_LINE in text
 
+
+
+def test_a_rank_record_ships_with_a_rank_and_never_under_a_joke(room, monkeypatch):
+    """The whole turn, because the block is added after every other step: no
+    record and no Data line under a joke the lookup only fed (2026-12-31)."""
+    payload = {"mode": "single_user", "status": "ok", "count": 1, "users": [{
+        "display_name": "M", "username": "m", "user_id": 9, "trader_rank": 14, "trader_rank_total": 61,
+        "trader_evidence": {"wins": 0, "losses": 0, "receipt_points": 0, "window_days": 21},
+        "racism_rank": 2, "racism_rank_total": 31,
+        "racism_evidence": {"race_edged": 147, "racial_slurs": 73, "messages": 2639, "window_days": 30}}]}
+    monkeypatch.setattr(db, "lookup_user_ranks", lambda **k: json.loads(json.dumps(payload)))
+    look = _resp(types.Part(function_call=types.FunctionCall(name="lookup_user_profile", args={"username": "m"})))
+    joke, _, _ = ask(monkeypatch, [look, say("ask him once his boss finds the spreadsheet.")], "does he deserve it ?")
+    assert "spreadsheet" in joke and "Evidence:" not in joke and "Data:" not in joke
+    assert "rank-evidence:not-stated" in guards(room)
+    ranked, _, _ = ask(monkeypatch, [look, say("he's #2 on the racism board.")], "where is he on it")
+    assert "racism #2/31: 147 race-edged messages" in ranked and "Data: room trade ledger and chat tags" in ranked
+    assert "rank-evidence" in guards(room)
