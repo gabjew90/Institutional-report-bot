@@ -19,7 +19,9 @@ counted its own way:
 
 `build` is the one count. Positions come from `analyst_log/positions.py`,
 built per trader from every row that trader posted in any channel, so an
-exit is matched to its open wherever each was posted.
+exit is matched to its open wherever each was posted. One position is one
+trade: which entry a sale belongs to, and whether it is a sale already
+counted, are decided there and nowhere else.
 
 Three things are counted apart (2026-12-31, owner: "selling a quarter of a
 position four times shouldn't earn four wins"). Until then every close with
@@ -103,34 +105,6 @@ def _zero() -> dict:
             "expired_in_money": 0, "shown_up_no_exit": 0, "open": 0, "opened": 0}
 
 
-def _expiry_of(r: dict) -> str | None:
-    """A row's expiry, unless it lies before the post (a misread year)."""
-    x = (r.get("expiry") or "")[:10]
-    return x if len(x) == 10 and x >= (r.get("posted_at") or "")[:10] else None
-
-
-def trades_of(p: dict) -> list[dict]:
-    """The trades one position holds: its exits, split where they name
-    different expiries. The contract key leaves expiry out, so the same
-    strike sold on two expiry days is one position there and two trades
-    here. Each: `exits` in order, `entries` the opens that can belong to
-    it."""
-    named = [x for x in dict.fromkeys(_expiry_of(e) for e in p["exits"]) if x]
-    if len(named) < 2 or p["key"][2] == "":
-        groups = [(named[0] if named else None, list(p["exits"]))]
-    else:
-        by: dict = {x: [] for x in named}
-        last = named[0]
-        for e in p["exits"]:
-            last = _expiry_of(e) or last
-            by[last].append(e)
-        groups = list(by.items())
-    opens = [r for r in p["opens"] if (r.get("action") or "").lower() in P.OPENS]
-    return [{"expiry": x, "exits": ex,
-             "entries": [o for o in opens if not x or not _expiry_of(o) or _expiry_of(o) == x]}
-            for x, ex in groups if ex]
-
-
 def _gain(r: dict, contract_type, has_entry: bool) -> float | None:
     """A row's gain when it can be a result: possible at all, and not an
     option gain over the writer's cap with no entry logged, which older
@@ -168,30 +142,32 @@ def _posted_before(entries: list[dict], exits: list[dict]) -> bool:
     return any(_ts(o.get("posted_at")) < first for o in entries)
 
 
-def _trade(p: dict, t: dict | None, res: dict | None, trader) -> dict:
-    last = t["exits"][-1] if t else None
+def _entries(p: dict) -> list[dict]:
+    """The entries posted for a position: a screenshot of it held shows
+    there was one, and is not one."""
+    return [r for r in p["opens"] if (r.get("action") or "").lower() in P.OPENS]
+
+
+def _trade(p: dict, res: dict | None, trader) -> dict:
+    last = p["exits"][-1] if res else None
     ref = last or p["entry"]
-    # the entry price of this trade, never of another expiry's
-    ep = P.entry_price(p if t is None else {"entry": (t["entries"] or [None])[0], "opens": t["entries"]})
     out = {
         "trader": trader,
         "ticker": p["ticker"] or None,
         "contract_type": p["contract_type"],
         "strike": p["strike"],
-        "expiry": (t or {}).get("expiry") or p["expiry"],
+        "expiry": p["expiry"],
         "posted_at": ref.get("posted_at"),
-        "entry_price": ep,
+        "entry_price": P.entry_price(p),
     }
-    if t is not None:
-        one = len(t["exits"]) == 1
+    if res:
+        one = len(p["exits"]) == 1
         out["gain_pct"] = res["gain_pct"]
         out["gain_range"] = res.get("gain_range")
-        out["exits"] = len(t["exits"])
+        out["exits"] = len(p["exits"])
         out["exit_price"] = (last.get("price") or None) if one else None
-        out["usd_per_contract"] = (P.dollars_per_contract({**p, "entry": (t["entries"] or [None])[0],
-                                                           "opens": t["entries"]}, last, res["gain_pct"])
-                                   if one else None)
-        out["callout"] = _posted_before(t["entries"], t["exits"])
+        out["usd_per_contract"] = P.dollars_per_contract(p, last, res["gain_pct"]) if one else None
+        out["callout"] = _posted_before(_entries(p), p["exits"])
     return out
 
 
@@ -232,7 +208,7 @@ def build(rows: list[dict], *, since: str, until: str | None = None, today: date
         by_trader.setdefault(trader_of(r), []).append(r)
 
     want = (contract_type or "").lower()[:1]
-    tick = (ticker or "").upper()
+    tick = P.root(ticker)
     total = _zero()
     kinds = {k: _zero() for k in KINDS}
     traders: dict = {}
@@ -264,37 +240,31 @@ def build(rows: list[dict], *, since: str, until: str | None = None, today: date
                         add("winning_exits" if g > 0 else "losing_exits")
                         exits.append({"trader": trader, "ticker": p["ticker"] or None,
                                       "contract_type": p["contract_type"], "strike": p["strike"],
-                                      "expiry": _expiry_of(e), "posted_at": e.get("posted_at"),
+                                      "expiry": p["expiry"], "posted_at": e.get("posted_at"),
                                       "gain_pct": g})
-            for t in trades_of(p):
-                if not _in(t["exits"][-1]):
-                    continue
-                if not any((e.get("action") or "").lower() == "close" for e in t["exits"]):
-                    # its own expiry: another expiry of the strike may run on
-                    if (t["expiry"] < today.isoformat()) if t["expiry"] else p["expired"]:
-                        add("sold_in_part")
-                    continue
-                res = result_of(t["exits"], p["contract_type"], bool(t["entries"]))
+            if p["closed"] and _in(p["exits"][-1]):
+                res = result_of(p["exits"], p["contract_type"], bool(_entries(p)))
                 if res["kind"] == "discarded":
                     discarded += 1
-                    continue
-                if res["kind"] in ("flat", "unsettled"):
+                elif res["kind"] in ("flat", "unsettled"):
                     add(res["kind"])
-                    continue
-                won = res["kind"] == "win"
-                trade = _trade(p, t, res, trader)
-                add("wins" if won else "losses")
-                if won and trade["callout"]:
-                    add("callout_wins")
-                (wins if won else losses).append(trade)
-                if not t["entries"]:
-                    no_entry += 1
+                else:
+                    won = res["kind"] == "win"
+                    trade = _trade(p, res, trader)
+                    add("wins" if won else "losses")
+                    if won and trade["callout"]:
+                        add("callout_wins")
+                    (wins if won else losses).append(trade)
+                    if not _entries(p):
+                        no_entry += 1
+            elif p["status"] == "expired_after_trim" and _in(p["exits"][-1]):
+                add("sold_in_part")
             shown = P.last_mark_gain(p) if entered and p["status"] == "expired_no_exit" else None
             if shown is not None and shown > 0:
                 # last seen on a screenshot at a gain, no exit ever posted
                 # (owner, 2026-12-01): its own count, in no win rate
                 add("shown_up_no_exit")
-                shown_up.append({**_trade(p, None, None, trader), "last_shown_gain_pct": shown})
+                shown_up.append({**_trade(p, None, trader), "last_shown_gain_pct": shown})
             elif entered and p["status"] == "expired_no_exit":
                 add("expired_no_exit")
                 # what the contract was worth at expiry, when the sweep
@@ -303,7 +273,7 @@ def build(rows: list[dict], *, since: str, until: str | None = None, today: date
                 at = X.state(p["contract_type"], p["strike"], close)
                 if at:
                     add("expired_worthless" if at == X.WORTHLESS else "expired_in_money")
-                silent.append({**_trade(p, None, None, trader), "expiry_close": close, "at_expiry": at})
+                silent.append({**_trade(p, None, trader), "expiry_close": close, "at_expiry": at})
             elif entered and p["status"] == "open":
                 add("open")
 

@@ -191,7 +191,8 @@ def test_the_average_drops_gains_that_cannot_be_results():
     conn.execute("CREATE TABLE analyst_trades (id INTEGER PRIMARY KEY, author_id INTEGER, "
                  "gain_pct REAL, contract_type TEXT, action TEXT, posted_at TEXT, ticker TEXT, "
                  "strike REAL, price REAL, is_trade INTEGER DEFAULT 1, author TEXT, caller TEXT, "
-                 "tracking_mode TEXT DEFAULT 'member', expiry TEXT, expiry_close REAL)")
+                 "tracking_mode TEXT DEFAULT 'member', expiry TEXT, expiry_close REAL, "
+                 "caption TEXT, extraction_source TEXT)")
     # five tickers, so five trades: sales of one name are one trade
     for t, g, ct in [("APLD", 2009.0, "stock"), ("T1", -600.0, "unclear"), ("T2", -107.0, "unclear"),
                      ("T3", -45.0, "stock"), ("T4", -30.0, "unclear")]:

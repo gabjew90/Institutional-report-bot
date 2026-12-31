@@ -375,8 +375,10 @@ def _lookup_open_price(
     author_id: int | None = None,
     tracking_mode: str | None = "caller",
 ) -> float | None:
-    """Look up the earliest recorded open/add price for the matching
-    contract under this caller (or author_id in member mode). Used to
+    """The logged entry price of the position a sale posted now belongs to
+    (analyst_log/positions.py), under this caller (or author_id in member
+    mode). Until 2026-12-31 it was the first price ever logged for the
+    contract, so a re-entry was measured against the trade before it. Used to
     derive close-side price or gain% when one side is missing on a
     CLOSE/TRIM screenshot. Returns None if no open price is on file.
 
@@ -386,45 +388,12 @@ def _lookup_open_price(
     """
     if not ticker or not expiry:
         return None
-    params: list[Any] = [ticker.upper(), expiry]
-    sql = (
-        "SELECT price FROM analyst_trades "
-        "WHERE is_trade = 1 "
-        "  AND UPPER(ticker) = ? "
-        "  AND expiry = ? "
-        "  AND action IN ('open', 'add') "
-        "  AND price IS NOT NULL "
-        "  AND price != 0"
-    )
-    if contract_type:
-        sql += " AND LOWER(COALESCE(contract_type,'')) = ?"
-        params.append(contract_type.strip().lower())
-    if strike is not None:
-        try:
-            sql += " AND COALESCE(strike,-1) = ?"
-            params.append(float(strike))
-        except (TypeError, ValueError):
-            return None
-    if caller:
-        sql += " AND LOWER(COALESCE(caller,'')) = ?"
-        params.append(caller.strip().lower())
-    if author_id is not None:
-        sql += " AND author_id = ?"
-        params.append(int(author_id))
-    if tracking_mode is not None:
-        sql += " AND tracking_mode = ?"
-        params.append((tracking_mode or "").strip().lower() or "caller")
-    sql += " ORDER BY posted_at ASC LIMIT 1"
     try:
-        row = db.get_connection().execute(sql, tuple(params)).fetchone()
+        return db.entry_price_for_exit(
+            ticker=ticker, contract_type=contract_type, strike=strike, expiry=expiry,
+            caller=caller, author_id=author_id, tracking_mode=tracking_mode)
     except Exception as e:
         log.debug(f"_lookup_open_price query failed: {e}")
-        return None
-    if row is None or row[0] is None:
-        return None
-    try:
-        return float(row[0])
-    except (TypeError, ValueError):
         return None
 
 

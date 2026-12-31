@@ -10,6 +10,15 @@ import pytest
 from discord_bot import chart_request, chart_tool as ct, chart_words as cw
 
 TODAY = date(2026, 12, 30)
+
+
+@pytest.fixture(autouse=True)
+def _the_day_is_fixed(monkeypatch):
+    """A date in another year is written with its year, so in January 2027
+    three of these would fail, and a red run stops the deploy."""
+    monkeypatch.setattr(cw, "date", type("Fixed", (date,), {"today": classmethod(lambda cls: TODAY)}))
+
+
 MONTHS = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]
 BIGGER = [15, 27, 22, 31, 12, 21]
 

@@ -805,3 +805,28 @@ def test_performance_cannot_be_counted_from_the_models_sql():
     assert D.trade_result_error("SELECT author, ticker, posted_at, entry_price FROM analyst_trades") is None
     desc = str(A._build_query_data_tool())
     assert "analyst_trades" in desc and "trade_scoreboard" not in desc
+
+
+@finding("ledger-2026-12-21-first-price", "audit 12-31", fix="positions._lot_for, rederive_exits, 2026-12-31")
+def test_a_sale_is_measured_from_its_own_entry_and_not_the_first_one_logged():
+    from analyst_log import positions as P
+    base = {"ticker": "XYZ", "contract_type": "call", "strike": 800.0, "extraction_source": "image", "caption": ""}
+    log = [("12-14T15:10", "open", "2026-12-14", 2.6), ("12-21T15:25", "open", "2026-12-21", 2.0),
+           ("12-21T15:34", "close", "2026-12-21", 2.5), ("12-21T15:45", "open", "2026-12-21", None),
+           ("12-21T15:51", "close", "2026-12-21", 4.6)]
+    rows = [dict(base, id=i, posted_at=f"2026-{at}:00", action=a, expiry=x, price=px, gain_pct=None)
+            for i, (at, a, x, px) in enumerate(log)]
+    got = P.position_of(P.build(rows))
+    assert [P.entry_price(got[i]) for i in (0, 2, 4)] == [2.6, 2.0, None]
+    assert got[0]["status"] == "expired_no_exit"        # the first week's was never sold
+
+
+@finding("ledger-2026-12-23-weekly-root", "audit 12-31", fix="positions.root, 2026-12-31")
+def test_an_entry_on_the_index_and_a_sale_on_its_weekly_root_are_one_trade():
+    from datetime import date
+    from analyst_log import tally as T
+    base = {"author_id": 7, "contract_type": "call", "strike": 7000.0, "expiry": "2026-12-23"}
+    t = T.build([dict(base, id=1, ticker="SPX", action="open", posted_at="2026-12-23T20:44:00"),
+                 dict(base, id=2, ticker="SPXW", action="close", gain_pct=95.0, posted_at="2026-12-23T20:46:00")],
+                since="2026-12-01", today=date(2026, 12, 31))
+    assert (t["wins"], t["callout_wins"], t["expired_no_exit"]) == (1, 1, 0)
