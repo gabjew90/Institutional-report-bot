@@ -1582,7 +1582,7 @@ def build_pulse_context(
 
     analyses_json = _analyses_to_json(analyses)
     market_snapshot = fetch_market_snapshot()
-    news_snapshot = fetch_news_snapshot(since_hours=48, limit=15)
+    news_snapshot = fetch_news_snapshot(since_hours=48)
     earnings_calendar = fetch_earnings_calendar(days_ahead=7)
     economic_calendar = fetch_economic_calendar(days_ahead=7)
 
@@ -1767,7 +1767,7 @@ async def synthesize_daily_pulse(
 
     analyses_json = _analyses_to_json(analyses)
     market_snapshot = fetch_market_snapshot()
-    news_snapshot = fetch_news_snapshot(since_hours=48, limit=15)
+    news_snapshot = fetch_news_snapshot(since_hours=48)
     earnings_calendar = fetch_earnings_calendar(days_ahead=7)
     economic_calendar = fetch_economic_calendar(days_ahead=7)
 
