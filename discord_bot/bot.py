@@ -9030,6 +9030,25 @@ async def _ask_10_log_and_render(
     elif answer:
         from discord_bot.data_footer import strip_model_data as _smd
         answer = _smd(answer)
+    # A rank never ships without the record behind it (owner, 2026-09-26).
+    # Rendered from the tool payloads, not the answer. A lookup that only fed
+    # a joke gets no record and no Data line for it (owner, 2026-12-31).
+    evidence_footer = ""
+    _cited_trace = _ask_tool_trace
+    try:
+        from discord_bot.ask_router import asker_text as _ev_asker
+        _rank_payloads = _ask_meta.get("rank_payloads")
+        evidence_footer = _rank_evidence.footer(
+            answer, _rank_payloads, _ev_asker(question))
+        if evidence_footer:
+            _ask_meta["guards"].append("rank-evidence")
+        elif _rank_payloads:
+            _ask_meta["guards"].append("rank-evidence:not-stated")
+            from discord_bot.data_footer import carries_a_figure as _ev_used
+            _cited_trace = [t for t in _ask_tool_trace or []
+                            if t.get("tool") != "lookup_user_profile" or _ev_used(t, answer)]
+    except Exception as e:
+        log.warning(f"/ask: rank evidence footer failed (non-fatal): {e}")
     try:
         from discord_bot import data_footer as _data_footer
         # A banter reply with no figure cites nothing: Google links under a
@@ -9041,24 +9060,13 @@ async def _ask_10_log_and_render(
         # and the news prefetch's links are cited when the answer uses a
         # figure from it (data_footer.compose, 2026-09-30/10-08).
         _with_data = _data_footer.compose(
-            sources_footer, answer, _ask_meta.get("news"), _ask_tool_trace,
+            sources_footer, answer, _ask_meta.get("news"), _cited_trace,
             cite_news=bool(_ask_meta.get("cite_news")))
         if _with_data != sources_footer:
             _ask_meta["guards"].append("data-footer")
         sources_footer = _with_data
     except Exception as e:
         log.warning(f"/ask: data footer failed (non-fatal): {e}")
-    # A rank never ships without the record behind it (owner,
-    # 2026-09-26). Rendered from the tool payloads, not the answer, so it
-    # holds whatever the model chose to mention.
-    evidence_footer = ""
-    try:
-        evidence_footer = _rank_evidence.footer(
-            answer, _ask_meta.get("rank_payloads"))
-    except Exception as e:
-        log.warning(f"/ask: rank evidence footer failed (non-fatal): {e}")
-    if evidence_footer:
-        _ask_meta["guards"].append("rank-evidence")
     # The footers are the receipts: when the whole post runs past
     # Discord's 4,000-character embed limit, the answer gives up the
     # room, not the evidence.

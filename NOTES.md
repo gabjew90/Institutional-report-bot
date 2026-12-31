@@ -5534,3 +5534,26 @@ the first price ever logged for that contract.
 - /ask: no route changes over 896 stored questions. Banter: no change.
 - `tests/test_chart_words.py` now fixes its date. Three of its tests would have
   failed from January 1, and a red run stops the deploy.
+
+2026-12-31 the Evidence block under jokes (owner approved the fix). The block
+was added whenever the model had looked a member up, and an answer with no
+rank word in it got both ranks. Three such posts in 28 days: 12-03 05:18,
+12-30 00:27 and 12-30 20:21.
+
+- `rank_evidence.wanted`: all three were lookups of one member. Such a lookup
+  now needs a rank or a count in the answer, or a question that asked for one.
+  The question half goes past the proposal and keeps the rule of 09-26 (a
+  member who asks for a rank gets the record) when the answer words the rank
+  in a way the patterns miss. A ranking keeps its record with no word read,
+  because it runs only when the conversation asked for one.
+- The Data line leaves the lookup out when the block is left out.
+- Replayed over the 2,573 logged answers since 05-18, 45 of them with a member
+  lookup that returned data. Of the 8 posts that carried the block, the three
+  jokes lose it and the five others keep it. Of the 37 with no block (most from
+  before it existed), 34 state or asked for a rank or a count and 3 would get
+  none, all roasts.
+- The code review broke the first version, which read words for every lookup
+  ("in the first place" was a rank, a stock's 147% was 147 messages, "one win"
+  was no count). Each case is a test.
+- /ask: no route, prompt or model call changes. Banter: three posts lose a
+  footer, and no joke's words change.
