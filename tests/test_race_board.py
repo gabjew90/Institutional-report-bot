@@ -143,7 +143,7 @@ def test_a_racism_answer_carries_the_count_and_receipts():
 
 
 def test_an_unranked_member_is_shown_as_zero():
-    out = E.footer("you're clean on slurs", [_single(None, 0, 1709)])
+    out = E.footer("you're clean on slurs", [_single(None, 0, 1709)], "how racist am i")
     assert "racism unranked: 0 race-edged messages of 1,709 in 30d" in out
 
 
@@ -155,6 +155,74 @@ def test_a_trader_answer_carries_the_ledger():
 
 def test_no_payload_no_footer():
     assert E.footer("anything", None) == "" and E.footer("x", []) == ""
+
+
+# (answer, the asker's own words, whether the record belongs under it)
+@pytest.mark.parametrize("answer,asked,shown", [
+    # a lookup that fed a joke
+    ("betting your bonus on 0DTE puts at work is how you learn what severance looks like.", "deserves it ?", False),
+    ("you buy two 10-packs of accounts on black friday and wipe them in real time.", "oh I see, you ranked us", False),
+    ("December slowed to **109 mentions** through the 29th, down **-19.3%**.", "we have been slacking", False),
+    ("when he's red the bot is public enemy number one.", "who cries the most in this chat", False),
+    ("he's down 3 accounts and $100 since the 11th.", "is he cooked", False),
+    ("a room full of unbridled slurs and facebook ragebait.", "who's the biggest clown", False),
+    ("nobody asked why you bought it in the first place.", "is he cooked", False),
+    ("rule number one: don't hold those overnight.", "", False),
+    ("top 10 anime betrayals.", "", False),
+    ("after 3 months of losses he still logs in. no more wins for you.", "", False),
+    ("micron ran 147% without you.", "is he cooked", False),
+    ("the chips one, obviously.", "rank these stocks: NVDA MU", False),
+    ("a gravestone.", "what's nvidia's record high", False),
+    ("no loss too big for him, the #1 reason he's broke.", "", False),
+    ("put 3100k on it.", "", False),
+    # a rank
+    ("you're 14th of 59.", "", True),
+    ("he's 8/59 and calls it a dynasty.", "", True),
+    ("you're #2, one behind him.", "", True),
+    ("you're second, right behind him.", "", True),
+    ("dead last.", "", True),
+    ("top 5 in here and proud.", "", True),
+    ("he takes the top spot and you're sitting at number four.", "", True),
+    ("3rd place, somehow.", "", True),
+    ("still unranked.", "", True),
+    # a count
+    ("147 race-edged messages, the room notices.", "", True),
+    ("you dropped **12 racial slurs** this month.", "", True),
+    ("9W/6L and still talking.", "", True),
+    ("three wins and a lot of screenshots.", "", True),
+    ("you've got one win all month.", "", True),
+    ("3 expired and nobody claimed the bodies.", "", True),
+    ("a **60%** win rate, frame it.", "", True),
+    ("still 3,100. go outside.", "how about now ?", True),
+    # neither, and the asker wanted one
+    ("clean as a whistle.", "am i racist", True),
+    ("lower half.", "where do i stand", True),
+    ("lower half.", "where does @Big Name (big.name) rank", True),
+    ("lower half.", "what's @Big Name (big.name)'s rank", True),
+    ("mid.", "what's my W/L", True),
+    ("mid.", "how many slurs have i said", True),
+    ("grim.", "I mean his racism rank", True),
+    ("arithmetic gets violent with cheap contracts.", "how can he have an average win of 16,000%", True),
+    ("grim.", "what's my win rate", True),
+])
+def test_the_record_needs_a_rank_or_a_count(answer, asked, shown):
+    """2026-12-31: three of the eight posts with an Evidence block were
+    jokes that named no rank. One ranking had named its places in words."""
+    p = _single(2, 147, 3100)
+    p["users"][0]["trader_evidence"]["avg_gain_pct_on_closes"] = -10
+    assert bool(E.footer(answer, [p], asked)) is shown
+
+
+def test_a_ranking_keeps_its_record_however_the_answer_words_it():
+    """A ranking runs only when the conversation asked for one."""
+    p = {"mode": "top_n", "metric": "racism", "users": [
+        {"rank": 1, "rank_total": 44, "metric": "racism", "display_name": "m1", "user_id": 1,
+         "racism_evidence": {"race_edged": 49, "messages": 900, "window_days": 30, "coverage": 1.0}}]}
+    assert "m1 · racism #1/44: 49" in E.footer("the belt is his by a landslide.", [p], "who has the crown")
+
+
+def test_a_message_count_that_looks_like_a_year_is_a_count():
+    assert E.wanted("2,012 messages and not one worth reading.", [_single(2, 147, 2012)])
 
 
 def test_a_leaderboard_lists_every_row_with_its_count():

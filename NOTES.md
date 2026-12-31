@@ -5543,6 +5543,29 @@ Earlier mornings, rebuilt from the news blocks of successive context dumps: on 1
 
 The cut is gone. Every story the same one request returns inside the 48-hour window goes in, at most 100. A Reuters summary that repeats its headline is no longer printed, so the block grows from about 3,000 characters to about 12,000. No request is added. The opening was edited again offline for 12-28 and 12-31 with the full list, one run each on Opus 5.6: both picked up the missing fact, and both openings stayed within length with no unrelated world news in them. The routine's own model was not tested. Known limit: Finnhub sends about a day of news, so on a Monday Friday's stories may be gone.
 
+2026-12-31 the Evidence block under jokes (owner approved the fix). The block
+was added whenever the model had looked a member up, and an answer with no
+rank word in it got both ranks. Three such posts in 28 days: 12-03 05:18,
+12-30 00:27 and 12-30 20:21.
+
+- `rank_evidence.wanted`: all three were lookups of one member. Such a lookup
+  now needs a rank or a count in the answer, or a question that asked for one.
+  The question half goes past the proposal and keeps the rule of 09-26 (a
+  member who asks for a rank gets the record) when the answer words the rank
+  in a way the patterns miss. A ranking keeps its record with no word read,
+  because it runs only when the conversation asked for one.
+- The Data line leaves the lookup out when the block is left out.
+- Replayed over the 2,573 logged answers since 05-18, 45 of them with a member
+  lookup that returned data. Of the 8 posts that carried the block, the three
+  jokes lose it and the five others keep it. Of the 37 with no block (most from
+  before it existed), 34 state or asked for a rank or a count and 3 would get
+  none, all roasts.
+- The code review broke the first version, which read words for every lookup
+  ("in the first place" was a rank, a stock's 147% was 147 messages, "one win"
+  was no count). Each case is a test.
+- /ask: no route, prompt or model call changes. Banter: three posts lose a
+  footer, and no joke's words change.
+
 ## 2026-12-31: a scheduled workflow start is tried again when GitHub fails
 
 GitHub answered HTTP 500 to the worker's 14:35 UTC start of the daily review.

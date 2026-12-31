@@ -5,8 +5,14 @@ people ask their ranks it should come with the evidence").
 (db.lookup_user_ranks: `racism_evidence`, `trader_evidence`). The model is
 free to phrase the answer, but the record is rendered here in code and
 appended after it, so a rank never ships without its counts regardless
-of what the model chose to mention. Built from the tool payloads the
-answer was written from, never from the answer text.
+of what the model chose to mention. The lines are built from the tool
+payloads the answer was written from, never from the answer text.
+
+The block needs a rank or a count to be the record of (owner, 2026-12-31).
+The model also looks a member up to write a joke about them, and until
+that date the lookup alone brought the block: of the eight posts that
+carried one, three were jokes with the member's slur tally and two of
+their messages under the punchline. `wanted` is the test.
 """
 from __future__ import annotations
 
@@ -14,6 +20,40 @@ import re
 
 _RACISM_WORDS = re.compile(r"\b(racis\w*|slur\w*|racial|race|n-word)\b", re.I)
 _TRADER_WORDS = re.compile(r"\b(trader?s?|trading|trade[sd]?|win\w*|loss\w*|ledger)\b", re.I)
+
+# A lookup by member name runs for any reason, so its record waits for the
+# words. The answer gives someone a place: "#2", "ranked", "number four",
+# "3rd place", "dead last". "In the first place" and "rule number one" do not.
+_WORD_N = r"(?:one|two|three|four|five|six|seven|eight|nine|ten)"
+_NTH = r"(?:second|third|fourth|fifth|\d{1,2}(?:nd|rd|th|st))"
+_RANK_RE = re.compile(
+    r"#\s?\d{1,3}\b(?!\s+(?:reason|rule|way|cause|thing|source))|\b(?:un)?rank(?:s|ed|ings?)?\b|\bleader\s?board\b|\btop\s+spot\b|\bdead\s+last\b"
+    rf"|(?<!enemy )(?<!rule )\b(?:number|no\.)\s+(?:\d{{1,2}}|{_WORD_N})\b(?!\s+rule)"
+    rf"|\btop\s+(?:\d{{1,2}}|{_WORD_N})\b(?=\s*(?:[.,;!?]|$|in\b|on\b|racist|trader))"
+    rf"|\b{_NTH}\s+(?:place|spot)\b|(?<!the )\bfirst\s+(?:place|spot)\b"
+    r"|(?:'re|'s|\bis|\bsits?|\bsitting|\bin)\s+(?:second|third|fourth|fifth)(?=\s*(?:[.,;!]|$)|\s+(?:on|behind)\b)",
+    re.I)
+# The answer counts what the record counts: "12 racial slurs", "one win",
+# "9W/6L", "3 expired", "a 75% win rate", "averaging +83%".
+_COUNT_RE = re.compile(
+    rf"\b(?:\d[\d,]*|zero|no(?!\s+(?:win|loss|slur)\b)|{_WORD_N})\s+(?:(?:racial|recorded|documented|logged|confirmed|winning|losing|closed"
+    r"|straight|opened\s+and)\s+)?(?:race-edged|slurs?|n-words?|n-bombs?|wins?|loss(?:es)?|expired|ghosted)\b"
+    r"|\b\d+\s?W\s?[/-]\s?\d+\s?L\b"
+    r"|\d%?\s+win\s?rate|\bwin\s?rate[^.\n]{0,20}\d|\b(?:averag\w*|avg)[^.\n]{0,20}\d%", re.I)
+# The asker wants a member's rank or record, whatever the answer made of it.
+_ASKED_RE = re.compile(
+    r"\b(?:my|his|her|their|your|[\w@]+'s)\s+(?:\w+\s+)?rank(?:ings?|s)?\b|\bwhat\s+rank\b|\brank\s+(?:me|him|her)\b"
+    r"|\bwhere\s+(?:do|does|am|is|did)\s+\S+\s+(?:rank|stand|fall)\b|\b(?:am\s+i|is\s+\S+)\s+ranked\b"
+    r"|\bleader\s?board\b|\b(?:how|more)\s+racist\b|\b(?:am\s+i|is\s+(?:he|she|@\S+))\s+(?:\w+\s+){0,3}(?:racist|trader)\b"
+    r"|\bhow\s+good\s+of\s+a\s+trader\b|\bhow\s+many\s+(?:racial\s+)?slurs\b|\bam\s+i\s+in\s+slurs\b"
+    r"|\bwin\s?rate\b|\bw\s?/\s?l\b|\b(?:average|avg)\s+(?:%\s+)?(?:win|gain|loss|profit)"
+    r"|\b(?:my|his|her|their|[\w@]+'s)\s+(?:trad(?:e|ing)\s+)?record\b(?!\s+(?:high|low|close|earnings|revenue))",
+    re.I)
+_PLACE_OF_RE = re.compile(r"\b\d{1,3}(?:st|nd|rd|th)?\s*(?:/|(?:out\s+)?of)\s*(\d{1,3})\b", re.I)
+# A tag reaches here as "@Name (username)": one token for the patterns above.
+_MENTION_RE = re.compile(r"@[^@()\n]{1,40}\([\w.]+\)")
+# "500k" and "5.6x" measure something else.
+_NUMBER_RE = re.compile(r"(?<![$\w.,])(\d[\d,]*(?:\.\d+)?)(?![\d.,]*[a-z])(\s?%)?", re.I)
 
 MAX_LINES = 12
 _QUOTE_CAP = 90
@@ -77,10 +117,49 @@ def _quotes(u: dict, n: int = 2) -> list[str]:
     return out
 
 
-def footer(answer: str, payloads: list[dict] | None) -> str:
-    """Render the evidence block for every ranked user the answer's tool
-    calls returned. Empty string when there is nothing to show."""
+def _states_a_figure(text: str, payloads: list[dict]) -> bool:
+    """One of the record's own numbers with no noun beside it ("still 349"),
+    or a place out of the record's own total ("14th of 61", "14/61").
+    Three digits or a decimal, since any joke can hold a 3, and a percentage
+    only against the record's percentages: a stock's 147% is not 147 messages."""
+    counts, rates = set(), set()
+    for p in payloads:
+        for u in p.get("users") or []:
+            race, trades = u.get("racism_evidence") or {}, u.get("trader_evidence") or {}
+            counts |= {race.get(k) for k in ("race_edged", "racial_slurs", "messages", "prior_race_edged")}
+            rates |= {race.get("per_100"), trades.get("avg_gain_pct_on_closes")}
+    totals = {str(u[k]) for p in payloads for u in p.get("users") or []
+              for k in ("trader_rank_total", "racism_rank_total") if u.get(k)}
+    if any(m.group(1) in totals for m in _PLACE_OF_RE.finditer(text)):
+        return True
+    counts = {float(v) for v in counts if v is not None and v >= 100}
+    rates = {float(abs(v)) for v in rates if v is not None and (abs(v) >= 100 or v != int(v))}
+    for m in _NUMBER_RE.finditer(text):
+        n = float(m.group(1).replace(",", ""))
+        if n in rates or (n in counts and not m.group(2)):
+            return True
+    return False
+
+
+def wanted(answer: str, payloads: list[dict] | None, asked: str = "") -> bool:
+    """Whether the record belongs under the answer. A ranking runs only when
+    the conversation asked for one (`room_rank.gate`), so its record always
+    does. One member's lookup is often material for a joke: it does when the
+    answer states a rank or a count, or the asker's own words wanted one."""
     if not payloads:
+        return False
+    if any(p.get("mode") in ("top_n", "rank_position") for p in payloads):
+        return True
+    text = (answer or "").replace("*", "").replace("\u2019", "'")
+    return bool(_RANK_RE.search(text) or _COUNT_RE.search(text) or _states_a_figure(text, payloads)
+                or _ASKED_RE.search(_MENTION_RE.sub("@member", asked or "")))
+
+
+def footer(answer: str, payloads: list[dict] | None, asked: str = "") -> str:
+    """Render the evidence block for every ranked user the answer's tool
+    calls returned. Empty string when there is nothing to show, or no rank
+    or count to show it for (`wanted`)."""
+    if not payloads or not wanted(answer, payloads, asked):
         return ""
     wants_racism = bool(_RACISM_WORDS.search(answer or ""))
     wants_trader = bool(_TRADER_WORDS.search(answer or ""))
