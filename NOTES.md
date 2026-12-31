@@ -5565,3 +5565,17 @@ rank word in it got both ranks. Three such posts in 28 days: 12-03 05:18,
   was no count). Each case is a test.
 - /ask: no route, prompt or model call changes. Banter: three posts lose a
   footer, and no joke's words change.
+
+## 2026-12-31: a scheduled workflow start is tried again when GitHub fails
+
+GitHub answered HTTP 500 to the worker's 14:35 UTC start of the daily review.
+Nothing tried again, and the review has had no clock of its own since 12-30, so
+it did not run until it was started by hand at 16:26. It was the only failed
+start in seven days of log. The Omnipulse editor's one start a day (13:55) goes
+through the same call and would have cost the day's body.
+
+`workflow_dispatch.dispatch` takes `retry_waits`, and every clock slot passes 15
+and 60 seconds. It tries again on a 5xx or a lost connection, not on a refusal
+(401, 403, 422), and not when the workflow has a run created since the first
+try or GitHub cannot say: a second editor run would rewrite an edition the pulse may already have
+taken. The analysis lane asks on its own five-minute clock and is unchanged.
