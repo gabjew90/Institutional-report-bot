@@ -20,8 +20,10 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 from config import settings
 
@@ -50,6 +52,12 @@ PILOT_WORKFLOWS = {
 }
 
 
+# A slot fires once a day or once an hour, so one refused request lost the
+# whole run: GitHub answered 500 to the daily review's start on 2026-12-31.
+# Seconds to wait before each further try, for a clock slot only. The
+# analysis lane calls dispatch() on its own clock and needs none.
+SLOT_RETRY_WAITS_S = (15, 60)
+
 # GitHub's run states for "created, not yet running": `pending` is the
 # concurrency hold, `queued` is waiting for a runner.
 WAITING_STATUSES = frozenset({"pending", "queued", "waiting", "requested"})
@@ -62,15 +70,16 @@ def _headers(tok: str) -> dict:
             "User-Agent": "omnibeta-worker-dispatch"}
 
 
-def has_queued_run(workflow_file: str, tok: str, repo: str) -> bool:
-    """True when the workflow already has a run waiting to start.
+def has_queued_run(workflow_file: str, tok: str, repo: str, since: str = "") -> bool | None:
+    """True when the workflow already has a run waiting to start, or, with
+    `since` (UTC, as GitHub writes it), a run of any status created since then.
 
     A concurrency group holds one running and one queued run; a second
     queued run cancels the first (GitHub's rule, not ours). The hourly
     reader dispatch stacked on a long run does exactly that, and the
     ops record showed 'cancelled' runs that were never failures
-    (2026-09-16, 21:00 and 21:56 UTC). Any error answers False so a
-    flaky GET never suppresses a dispatch."""
+    (2026-09-16, 21:00 and 21:56 UTC). Any error answers None (not
+    known), which never suppresses a first dispatch."""
     # No status filter: a run held by the concurrency group is
     # `pending`, not `queued` (review 2026-09-17), and the filter takes
     # one value. The newest five runs cover every waiting state.
@@ -82,24 +91,46 @@ def has_queued_run(workflow_file: str, tok: str, repo: str) -> bool:
         with urllib.request.urlopen(req, timeout=20) as r:
             data = json.loads(r.read())
         return any((run.get("status") or "") in WAITING_STATUSES
+                   or (since and (run.get("created_at") or "") >= since)
                    for run in (data or {}).get("workflow_runs") or [])
     except Exception as e:
         log.warning(f"workflow dispatch {workflow_file}: queued-run check failed ({e})")
-        return False
+        return None
 
 
 def dispatch(workflow_file: str, ref: str = DEFAULT_REF,
-             inputs: dict | None = None) -> int:
+             inputs: dict | None = None, retry_waits: tuple = ()) -> int:
     """POST a workflow_dispatch. Returns the HTTP status (204 = queued,
     0 = not sent). Never raises: a failed dispatch is logged and, on
-    401/403, paged. A workflow with a run already queued is left alone."""
+    401/403, paged. A workflow with a run already queued is left alone.
+    A 5xx or a lost connection is tried again after each of `retry_waits`,
+    unless the failed request started a run after all: a second editor run
+    would rewrite an edition the pulse may already have taken."""
+    # 30 seconds of slack for the two clocks
+    first_try = (datetime.now(timezone.utc) - timedelta(seconds=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = ""
+    for wait in retry_waits:
+        status = _dispatch_once(workflow_file, ref, inputs, since)
+        if status is not None and status < 500:
+            return status
+        time.sleep(wait)
+        since = first_try
+    return _dispatch_once(workflow_file, ref, inputs, since) or 0
+
+
+def _dispatch_once(workflow_file: str, ref: str, inputs: dict | None,
+                   since: str) -> int | None:
+    """One attempt. None = the request got no answer."""
     tok = (settings.github_token or "").strip()
     if not tok:
         log.error("workflow dispatch: GITHUB_TOKEN not set")
         return 0
     repo = settings.github_repo.strip().strip("/")
-    if has_queued_run(workflow_file, tok, repo):
-        log.info(f"workflow dispatch {workflow_file}: a run is already queued, skipped")
+    queued = has_queued_run(workflow_file, tok, repo, since)
+    if queued is None and since:
+        return None         # the failed try may have started a run: wait, do not send
+    if queued:
+        log.info(f"workflow dispatch {workflow_file}: a run is already queued or started, skipped")
         return 0
     body = {"ref": ref}
     if inputs:
@@ -116,7 +147,7 @@ def dispatch(workflow_file: str, ref: str = DEFAULT_REF,
         status = e.code
     except Exception as e:
         log.error(f"workflow dispatch {workflow_file}: {type(e).__name__}: {e}")
-        return 0
+        return None
     if status == 204:
         log.info(f"workflow dispatch {workflow_file}: queued")
     else:
@@ -148,7 +179,7 @@ def register_jobs(scheduler) -> int:
                                     timezone=pytz.utc),
                 id=f"dispatch:{wf}:{hour:02d}{minute:02d}:{dow}",
                 name=f"Dispatch {wf} at {hour:02d}:{minute:02d} UTC",
-                kwargs={"workflow_file": wf},
+                kwargs={"workflow_file": wf, "retry_waits": SLOT_RETRY_WAITS_S},
                 max_instances=1,
                 misfire_grace_time=600,
             )

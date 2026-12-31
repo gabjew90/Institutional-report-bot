@@ -130,6 +130,69 @@ def test_a_queued_run_suppresses_the_dispatch_and_a_failed_check_does_not():
         urllib.request.urlopen = orig
     assert status == 204 and calls == ["GET", "POST"]
 
+
+def _run_against(answers, runs=(), **kw):
+    """dispatch() against scripted POST answers: a status, or an exception.
+    `runs` is GitHub's run list, None when it cannot be read.
+    Returns (result, POSTs made, seconds waited)."""
+    posts, waited = [], []
+
+    def fake_open(req, timeout=0):
+        if req.get_method() == "GET":
+            if runs is None:
+                raise OSError("no run list")
+            r = _Resp(200)
+            r.read = lambda: json.dumps({"workflow_runs": list(runs)}).encode()
+            return r
+        posts.append(1)
+        a = answers[len(posts) - 1]
+        if isinstance(a, Exception):
+            raise a
+        if a != 204:
+            raise urllib.error.HTTPError(req.full_url, a, "x", {}, None)
+        return _Resp(a)
+    orig_open, orig_sleep = urllib.request.urlopen, W.time.sleep
+    urllib.request.urlopen, W.time.sleep = fake_open, waited.append
+    try:
+        return _with_token(lambda: W.dispatch("ask-qc.yml", **kw)), len(posts), waited
+    finally:
+        urllib.request.urlopen, W.time.sleep = orig_open, orig_sleep
+
+
+def test_a_slot_tries_again_when_github_fails_and_not_when_it_refuses():
+    # 2026-12-31 14:35 UTC: one HTTP 500 and the daily review never ran
+    waits = W.SLOT_RETRY_WAITS_S
+    assert _run_against([500, 204], retry_waits=waits) == (204, 2, [15])
+    assert _run_against([OSError("reset"), 502, 204], retry_waits=waits) == (204, 3, [15, 60])
+    assert _run_against([500, 500, 500], retry_waits=waits) == (500, 3, [15, 60])
+    assert _run_against([OSError("x")] * 3, retry_waits=waits) == (0, 3, [15, 60])
+    assert _run_against([422], retry_waits=waits) == (422, 1, [])
+    assert _run_against([500]) == (500, 1, [])            # the analysis lane's call
+
+
+def test_a_failed_start_that_did_start_a_run_is_not_repeated():
+    from datetime import datetime, timedelta, timezone
+    at = lambda **ago: (datetime.now(timezone.utc) - timedelta(**ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_running = [{"status": "in_progress", "created_at": at(seconds=1)}]
+    an_hour_old = [{"status": "in_progress", "created_at": at(hours=1)}]
+    waits = W.SLOT_RETRY_WAITS_S
+    # the first try ignores a run already working, a later one does not
+    assert _run_against([500, 204], runs=now_running, retry_waits=waits) == (0, 1, [15])
+    assert _run_against([500, 204], runs=an_hour_old, retry_waits=waits) == (204, 2, [15])
+    # GitHub cannot say whether a run started: nothing more is sent
+    assert _run_against([500, 204], runs=None, retry_waits=waits) == (0, 1, [15, 60])
+    assert _run_against([204], runs=None, retry_waits=waits) == (204, 1, [])
+
+
+def test_every_clock_slot_carries_the_retry():
+    class _Sched:
+        def __init__(self): self.jobs = []
+        def add_job(self, fn, **kw): self.jobs.append(kw)
+    s = _Sched()
+    W.register_jobs(s)
+    assert all(j["kwargs"]["retry_waits"] == W.SLOT_RETRY_WAITS_S for j in s.jobs)
+
+
 def test_no_pilot_workflow_keeps_a_cron_and_the_worker_covers_every_slot():
     """The worker's clock is the only scheduler for the pilot (2026-09-18).
 
