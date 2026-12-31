@@ -5448,3 +5448,26 @@ later-discussed count is 46 of 55, not 47.
   from the table in `world_context.py`. The live feed now wins that conflict,
   the release is left out and the log carries a warning.
 - `CALENDAR_FULL_SHEET=true` on the worker returns the long sheet.
+
+## 2026-12-30: a page of instructions for jokes, and the sandbox it was tested in
+
+The owner graded 47 blind answers in five quizzes. No model beat Flash-Lite by
+enough to pay for, so the work moved to the instructions (`model_eval/`).
+
+- A full style page on every turn: he picked today's bot 6 times, the page 5.
+  It won on room jokes and lost on follow-ups.
+- A page for jokes only: page 7, today 3, neither 2, median 18 words against 33.
+  Twelve jokes, one run each, so a sign and not proof.
+- The page tells the model to leave real questions alone. It did not: three of
+  four earlier follow-ups came back as a joke. Code decides now
+  (`discord_bot/jokes_guide.py :: applies`).
+- The page shipped here differs from the one he picked in its three example
+  lines (the originals came from the room, and this repository is public). Ten
+  of the jokes were run again under the new wording: 11 to 18 words, no lists.
+- Known: it can still stretch the truth about a member, as today's
+  instructions do. In the quiz answers three of its seven wins held a wrong
+  detail, and in the rerun it placed Valaris in London.
+- "Give me some broke calls" got a joke in the quiz and he liked it. In the live
+  bot that is a request, so it keeps today's answer.
+- This adds about 2,500 characters to about one turn in ten and removes none
+  from the prompt: the tone dial and register text still serve the other turns.

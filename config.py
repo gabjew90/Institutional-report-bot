@@ -87,6 +87,11 @@ class Settings(BaseSettings):
     # them (ask_router.apply_ticker_veto, 2026-12-19). Runs only while
     # ask_request_shadow is on. False returns them to the patterns.
     ask_ticker_veto_enabled: bool = True
+    # A message that asks for nothing (a joke, a gif, a reaction) gets the
+    # jokes page on top of the instructions (discord_bot/jokes_guide.py,
+    # 2026-12-30). Runs only while ask_request_shadow is on.
+    # ASK_JOKES_GUIDE_ENABLED=false takes the page away.
+    ask_jokes_guide_enabled: bool = True
     # The nightly read of how each /ask answer was received
     # (discord_bot/room_outcome.py). false stops the job.
     room_outcome_enabled: bool = True
