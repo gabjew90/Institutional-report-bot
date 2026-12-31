@@ -101,8 +101,14 @@ def _fetch_json(url: str, timeout: float = 8.0) -> list | dict | None:
         return None
 
 
-def fetch_news_snapshot(since_hours: int = 48, limit: int = 15) -> str:
+def fetch_news_snapshot(since_hours: int = 48) -> str:
     """Return a human-readable digest of recent market news for the prompt.
+
+    Every story the one request returns inside the window goes in (Finnhub
+    sends at most 100, about a day of news). It was cut to the newest 15
+    until 2026-12-31, which on a busy night reached back only to 3:25 AM ET:
+    the previous afternoon's Fed minutes were 52nd and never reached the
+    pulse.
 
     Returns a string; if no key is set or fetch fails, returns a placeholder.
     """
@@ -120,7 +126,6 @@ def fetch_news_snapshot(since_hours: int = 48, limit: int = 15) -> str:
     fresh = [n for n in data if n.get("datetime", 0) >= cutoff_ts]
     # Sort newest first
     fresh.sort(key=lambda n: n.get("datetime", 0), reverse=True)
-    fresh = fresh[:limit]
 
     if not fresh:
         return f"LIVE NEWS (last {since_hours}h): no fresh stories from Finnhub."
@@ -133,9 +138,14 @@ def fetch_news_snapshot(since_hours: int = 48, limit: int = 15) -> str:
         source = n.get("source", "").strip()
         summary = (n.get("summary") or "").strip()[:200]
         lines.append(f"  [{ts}] {source}: {headline}")
-        if summary:
+        # Reuters rows carry the headline again as the summary.
+        if summary and _words(summary)[:6] != _words(headline)[:6]:
             lines.append(f"    {summary}")
     return "\n".join(lines)
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
 
 
 def fetch_earnings_calendar(days_ahead: int = 7) -> str:

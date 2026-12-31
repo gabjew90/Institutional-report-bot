@@ -5312,7 +5312,7 @@ Replayed on Dec 28 with the same evidence: the edition reported that the index h
 
 **The replays of 12-29 ran on Claude Opus 5.6. Production's editor was pinned to Opus 5, and that was not noticed until the first live edition.** That edition had the new layout and 944 words, but its stories read like the old ones: several subjects in the main story, lines that only grade the next one, and briefs in one block. Read against its sources it also had one statement backwards (hedge funds "have leaned less long on roughly 93% of days", where the note says they lean less long now than on 93% of days), two stock prices from the week before (Equinix and Arista, which the closes do not cover), and a basis trade's "flat to negative" turned into "flat to nothing". The citation check passed all of it, because every figure is in a cited card.
 
-The same prompt, rebuilt from the branch as it stood before the edition (169 notes, 1,458 items, the same counts as the live run), was run once on Opus 5.6: one subject in the main story, short paragraphs, dated levels, none of the four faults. It left out the signing of the chip bill, which the live edition had. One run on one morning, so this shows a likely cause and not a measured gain. `MODEL_EDITOR` is now `claude-opus-5-6`.
+The same prompt, rebuilt from the branch as it stood before the edition (169 notes, 1,458 items, the same counts as the live run), was run once on Opus 5.6: one subject in the main story, short paragraphs, dated levels, none of the four faults. The live edition also said the chip bill had been signed, which was false (corrected the same day), and the rerun did not. One run on one morning, so this shows a likely cause and not a measured gain. `MODEL_EDITOR` is now `claude-opus-5-6`.
 
 ## 2026-12-30: what /ask's Gemini settings do, measured
 
@@ -5534,3 +5534,11 @@ the first price ever logged for that contract.
 - /ask: no route changes over 896 stored questions. Banter: no change.
 - `tests/test_chart_words.py` now fixes its date. Three of its tests would have
   failed from January 1, and a red run stops the deploy.
+
+## 2026-12-31: the pulse reads the whole news feed, not the newest 15 stories
+
+**The 12-31 pulse said the contents of the Fed minutes were "not in hand" 19 hours after their release.** The story was in the feed. `fetch_news_snapshot` cut Finnhub's reply to its newest 15 stories, and overnight world news had pushed the window back only to 3:25 AM ET. The minutes were 52nd of 100.
+
+Earlier mornings, rebuilt from the news blocks of successive context dumps: on 12-18 Micron's results were past the cut, on 12-24 the market's reaction to the inflation report, and on 12-28 the president's decision to let the chip bill become law unsigned (that edition printed his older "We'll see").
+
+The cut is gone. Every story the same one request returns inside the 48-hour window goes in, at most 100. A Reuters summary that repeats its headline is no longer printed, so the block grows from about 3,000 characters to about 12,000. No request is added. The opening was edited again offline for 12-28 and 12-31 with the full list, one run each on Opus 5.6: both picked up the missing fact, and both openings stayed within length with no unrelated world news in them. The routine's own model was not tested. Known limit: Finnhub sends about a day of news, so on a Monday Friday's stories may be gone.
