@@ -140,7 +140,7 @@ TOOL_POLICY: dict[str, set[str]] = {
     COMPANY_PROFILE: {T_PRICE} | _STOCK,
     # no raw SQL on a member record: the trade log computes it (2026-10-26 A6)
     MEMBER_LEDGER: {T_TRADES, T_PROFILE, T_PRICE, T_CHAT},
-    CHAT_HISTORY: {T_CHAT, T_PROFILE, T_QUERY},
+    CHAT_HISTORY: {T_CHAT, T_PROFILE, T_QUERY, T_TRADES},
     FANTASY: {T_FANTASY, T_CHAT},
     HISTORICAL_STAT: {T_HISTORY},
     NEWS_EVENT: {T_PRICE, T_EDATE, T_CHAIN} | _STOCK,

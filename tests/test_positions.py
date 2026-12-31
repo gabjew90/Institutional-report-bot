@@ -158,8 +158,10 @@ def test_the_tally_the_sweep_and_the_trade_block_agree():
     _insert(conn, ABE, shift)
     try:
         wl = db.compute_caller_win_loss_summary(days=30, caller=CALLER)
-        assert (wl["wins"], wl["losses_documented"], wl["losses_silent_expiry"]) == (13, 0, 6)
-        assert wl["decided"] == 19 and wl["win_rate_pct"] == 68.4 and wl["avg_win_pct"] == 164.6
+        assert (wl["wins"], wl["losses_documented"], wl["losses_silent_expiry"]) == (12, 0, 6)
+        # ORCL 140C was sold twice: one win, with no single percentage
+        assert next(t for t in wl["win_trades"] if t["ticker"] == "ORCL")["gain_pct"] is None
+        assert wl["decided"] == 18 and wl["win_rate_pct"] == 66.7 and wl["exits"] == 14
         fslr = next(t for t in wl["win_trades"] if t["ticker"] == "FSLR")
         assert (fslr["entry_price"], fslr["exit_price"], fslr["usd_per_contract"]) == (1.79, 8.05, 626.0)
         assert sorted(t["ticker"] for t in wl["silent_expiry_trades"]) == [
@@ -181,7 +183,7 @@ def test_the_tally_the_sweep_and_the_trade_block_agree():
 
         text = db.format_analyst_trades_for_context(hours=24 * 30, limit=80, caller=CALLER,
                                                     display="Abe", kind="all")
-        assert "**13W / 6L** (documented: 0L, silent expiry: 6L)" in text
+        assert "**12W / 6L** (documented: 0L, silent expiry: 6L)" in text
         lines = text.split("\n")
         opens = [ln for ln in lines if " open PLTR 160C" in ln or " open LULU 105C" in ln]
         assert len(opens) == 2 and not any("no close alert" in ln for ln in opens)
@@ -230,7 +232,7 @@ def test_the_member_record_counts_trades_only_and_each_once():
         s = db.member_ledger_summary(940002, days=21, points={})
         assert s["avg_gain_pct"] == 75.0
         st = db.member_close_stats(940002, days=30)
-        assert (st["closes_counted"], st["wins"], st["avg_gain_pct"]) == (2, 2, 75.0)
+        assert (st["completed_trades_with_a_result"], st["wins"], st["avg_gain_pct"]) == (2, 2, 75.0)
     finally:
         conn.execute("DELETE FROM analyst_trades WHERE author_id = 940002")
         conn.commit()

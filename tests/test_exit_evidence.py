@@ -54,13 +54,27 @@ def test_a_position_screen_with_no_exit_words_is_a_mark():
 
 def test_exit_words_keep_the_close():
     for caption in ("Sold", "Exitedddd", "I’m out, have fun", "🚀 out 🙏", "IM ALL THE WAY OUT",
-                    "Out for the day", "bailing out on this one",
-                    "Took 1/2", "2/3 off here", "Half off", "Cut half", "Took p",
+                    "Out for the day", "bailing out on this one", "Took p",
                     "Taking the scalp", "Sl hit", "secure bags",
-                    "we clip this", "Okay we’re done here", "Only 5 of these left",
-                    "Already rolling", "1 runner here", "derisked heavy", "BING BONG",
+                    "we clip this", "Okay we’re done here",
+                    "Already rolling", "BING BONG", "Closed some perps",
                     "Papered again", "Took the L"):
         assert _check(caption, RH_POSITION) == "close", caption
+
+
+def test_a_part_sold_is_a_trim_and_a_runner_is_still_held():
+    for caption in ("Took 1/2", "2/3 off here", "Half off", "Cut half", "Only 5 of these left",
+                    "derisked heavy", "Leaving this runner", "One off", "Sold some"):
+        assert _check(caption, RH_POSITION) == "trim", caption
+    for caption in ("1 runner here", "Runners"):
+        assert _check(caption, RH_POSITION) == "mark", caption
+
+
+def test_a_sale_wished_for_or_denied_is_no_sale():
+    for caption in ("I'd like to sell these for 20", "I will close it tomorrow", "Might sell at 10",
+                    "Not selling", "never sold it", "gonna trim into the open"):
+        assert _check(caption, RH_POSITION) == "mark", caption
+    assert _check("didn't sell at 5, finally sold", RH_POSITION) == "close"
 
 
 def test_an_exit_on_the_screen_keeps_the_close():
@@ -210,5 +224,112 @@ def test_a_strikeless_mark_takes_the_open_contract():
         row = conn.execute("SELECT strike, expiry FROM analyst_trades WHERE discord_message_id = ?",
                            (95151509,)).fetchone()
         assert tuple(row) == (50.0, "2026-12-18")
+    finally:
+        _clean(conn)
+
+
+# ---- which field the percentage belongs to (2026-12-31) --------------------
+# Invented screens in the shapes that were misread.
+
+QUOTE_CARD = "TEXT:\n9,000 Call\n$90.00 +\nBreakeven\n9,090.00\nTo breakeven\n+0.05%\n+1,200,000.00% Today"
+PERP_OPEN = ("TEXT:\nXYZUSDT Short 10X\nMark Price\n80.00\nUnrealized PnL(ROE)\n+200.00 USDT\n(+30.50%)\n"
+             "Realized PnL\n+900.00 USDT\nEntry Price\n84.00\nQty\nClose\nFlash Close")
+PERP_CLOSED = "TEXT:\nXYZUSDT Short 10X\nClosed\nRealized PnL\n+900.00 USDT\n(+41.20%)\nEntry Price\n84.00"
+HELD_TODAY = ("TEXT:\nSPY\nValue\n$60.00\nToday's return\n+$40.00 (+200.00%)\nTotal return\n+$39.00 (+186.40%)\n"
+              "SPY $700 Call\nExpires today · 3 Buys")
+
+
+def _stored(caption, screen, gain, action="close"):
+    out, g, notes = E.checked(action, from_image=True, caption=caption, ocr_text=screen, gain=gain)
+    return out, g, notes.get("gain_check")
+
+
+def test_a_percentage_is_read_with_the_field_it_stands_under():
+    assert E.percent_field(QUOTE_CARD, 1200000) == E.QUOTE
+    assert E.percent_field(PERP_OPEN, 30.5) == E.UNREALIZED
+    assert E.percent_field(PERP_CLOSED, 41.2) == E.REALIZED
+    assert E.percent_field(HELD_TODAY, 200) == E.QUOTE and E.percent_field(HELD_TODAY, 186.4) == E.POSITION
+    assert E.percent_field("TEXT:\nXYZ\n24\n+79\n$362.68", 79) == E.QUANTITY
+    # not on the screen, or under no label the rule knows
+    assert E.percent_field(PERP_OPEN, 99) is None and E.percent_field(None, 5) is None
+
+
+def test_the_days_change_of_a_quote_is_nobodys_gain():
+    for action in ("mark", "close", "open"):
+        assert _stored("", QUOTE_CARD, 1200000.0, action)[1] is None
+    # even when the poster says he is out
+    assert _stored("out", QUOTE_CARD, 1200000.0)[:2] == ("close", None)
+
+
+def test_a_screen_with_realized_and_unrealized_fields():
+    """The position is open and the figure is its unrealized return: a mark,
+    not a win, although the screen also carries a realized amount and
+    buttons that say Close."""
+    out, g, why = _stored("ended up fine", PERP_OPEN, 30.5)
+    assert (out, g, why) == ("mark", 30.5, None)
+    # the poster says part was sold: the sale stands, the open part's return is not its result
+    out, g, why = _stored("closed half", PERP_OPEN, 30.5)
+    assert out == "trim" and g is None and "still open" in why
+    # a closed position's realized return is the result
+    assert _stored("", PERP_CLOSED, 41.2) == ("close", 41.2, None)
+
+
+def test_the_days_return_gives_way_to_the_total_return():
+    assert _stored("she's a runner", HELD_TODAY, 200.0)[:2] == ("mark", 186.4)
+    assert _stored("out", HELD_TODAY, 200.0)[:2] == ("close", 186.4)
+    assert _stored("out", HELD_TODAY, 186.4) == ("close", 186.4, None)
+
+
+def test_a_share_count_is_not_a_percentage():
+    screen = "TEXT:\nXYZ\n24\n+79\n$362.68\n\nABC\n10\n-12\n$44.00"
+    assert _stored("sold", screen, 79.0)[1] is None
+    assert _stored("sold", screen.replace("+79\n", "+79%\n"), 79.0)[1] == 79.0
+
+
+def test_an_expiry_is_not_a_fraction_and_days_left_are_not_contracts():
+    for whole in ("Sold 12/18 282c", "took 1/3 95c here", "sold 1/16 $40c"):
+        assert not E.caption_says_part(whole), whole
+    for part in ("sold 1/2", "2/3 off", "took 1/4 here", "only 2 left"):
+        assert E.caption_says_part(part) and E.caption_says_exit(part), part
+    assert not E.caption_says_part("only 2 days left on these")
+    # "took" an expiry and a strike is an entry
+    assert not E.caption_says_exit("took 12/18 282c")
+
+
+def test_regret_is_not_a_sale():
+    for t in ("wish I trimmed", "should have sold", "So should I sell these rn", "would've closed it"):
+        assert not E.caption_says_exit(t) and not E.caption_says_part(t), t
+    assert E.caption_says_exit("never should have sold")
+
+
+def test_a_label_names_the_first_percentage_after_it():
+    screen = "TEXT:\nTo breakeven\n+0.50%\nXYZ 100 Call\n+170.00%"
+    assert E.percent_field(screen, 170) is None
+    assert E.percent_field("TEXT:\nUnrealized PnL(ROE)\n+258 USDT (+37.46%)", 37.46) == E.UNREALIZED
+
+
+def test_the_total_return_takes_the_sign_of_its_dollars():
+    assert E.total_return("TEXT:\nTotal return\n-$120.00 (40.00%)") == -40.0
+    assert E.total_return("TEXT:\nTotal return\n+$120.00 (40.00%)") == 40.0
+    assert E.total_return("TEXT:\nTotal return\n$120.00 (40.00%)") is None
+
+
+def test_a_close_stored_as_a_partial_sale_still_finds_its_contract():
+    conn = db.get_connection()
+    _clean(conn)
+    try:
+        db.record_analyst_trade(
+            discord_message_id=95151601, discord_attachment_id=0, author="t", author_id=AUTHOR,
+            posted_at="2026-11-29T15:00:00+00:00", image_url="", caption="", is_trade=True, gemini_json={},
+            ticker="XYZ", contract_type="call", strike=100.0, expiry="2026-12-18", action="open",
+            tracking_mode="member")
+        db.record_analyst_trade(
+            discord_message_id=95151603, discord_attachment_id=95151604, author="t", author_id=AUTHOR,
+            posted_at="2026-11-30T15:00:00+00:00", image_url="https://x/y.png", caption="sold half",
+            is_trade=True, gemini_json={}, ticker="XYZ", action="close", gain_pct=50.0,
+            tracking_mode="member")
+        assert tuple(conn.execute(
+            "SELECT action, contract_type, strike, expiry FROM analyst_trades WHERE discord_message_id = ?",
+            (95151603,)).fetchone()) == ("trim", "call", 100.0, "2026-12-18")
     finally:
         _clean(conn)

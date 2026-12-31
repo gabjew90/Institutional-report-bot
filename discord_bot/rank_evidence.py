@@ -61,7 +61,9 @@ def _trader_line(u: dict, rank, total) -> str:
     if ev.get("ghosted"):
         body += f", {ev['ghosted']} opened and expired with no exit posted"
     if ev.get("avg_gain_pct_on_closes") is not None:
-        body += f", avg {ev['avg_gain_pct_on_closes']:+d}% on closes"
+        body += f", avg {ev['avg_gain_pct_on_closes']:+d}% a completed trade"
+        of, n = ev.get("avg_covers_trades"), (ev.get("wins") or 0) + (ev.get("losses") or 0)
+        body += f" (over {of} of {n})" if of is not None and of < n else ""
     return f"{head}: {body}"
 
 

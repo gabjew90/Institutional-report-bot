@@ -186,15 +186,18 @@ def record_analyst_trade(
     # position still held (analyst_log/exit_evidence.py, 2026-12-01). When
     # the room's OCR of the image has not landed yet the row is stored as
     # read, and recheck_exits decides once it does.
+    read_as = action
     if is_trade and (image_url or (discord_attachment_id or 0) > 0):
         from analyst_log import exit_evidence
-        checked = exit_evidence.checked_action(
+        action, gain_pct, notes = exit_evidence.checked(
             action, from_image=True, caption=caption,
-            ocr_text=_message_ocr_text(discord_message_id))
-        if checked == exit_evidence.MARK and (action or "").lower() != exit_evidence.MARK:
-            gemini_json = {**(gemini_json or {}), "action_read": action,
-                           "exit_check": exit_evidence.MARK_NOTE}
-            action = exit_evidence.MARK
+            ocr_text=_message_ocr_text(discord_message_id), gain=gain_pct)
+        if notes:
+            if "gain_read" in notes and (gemini_json or {}).get("price_source") == "derived_from_gain_and_open":
+                price = None        # worked out from the figure just removed
+            gemini_json = {**(gemini_json or {}), **notes}
+    # a close stored as a trim or a mark needs its entry's contract as much
+    exits_entry = action in ("close", "mark") or read_as == "close"
 
     # Expiry-fill from prior open: when a close screenshot doesn't show
     # the expiry (Robinhood close-confirmation cards sometimes show only
@@ -224,7 +227,7 @@ def record_analyst_trade(
     # A mark (a screenshot of the position held) takes the open's contract
     # fields the same way a close does: P&L cards often show neither strike
     # nor expiry, and a mark with no expiry would read as open forever.
-    if is_trade and action in ("close", "mark") and expiry is None and ticker:
+    if is_trade and exits_entry and expiry is None and ticker:
         inferred_expiry = conn.execute(
             f"""SELECT expiry FROM analyst_trades
                WHERE is_trade = 1
@@ -254,7 +257,7 @@ def record_analyst_trade(
     # the same ticker (45d) whose position has no close yet. Extracted
     # values are never overwritten; a close that names a contract_type
     # only matches entries of that type.
-    if is_trade and action in ("close", "mark") and ticker and strike is None:
+    if is_trade and exits_entry and ticker and strike is None:
         _cand = _db._find_inheritable_entry(
             conn,
             ticker=ticker,
@@ -360,16 +363,18 @@ def _message_ocr_text(discord_message_id: int) -> str | None:
 
 
 def recheck_exits(discord_message_id: int | None = None, days: int | None = None) -> int:
-    """Store as marks the screenshot closes and trims whose message and
-    screen show no exit (analyst_log/exit_evidence.py). Runs when a
+    """Apply the evidence rule (analyst_log/exit_evidence.py) to stored
+    screenshot rows: an exit with none shown becomes a mark, a partial sale
+    a trim, and a percentage that is no result is removed. Runs when a
     message's OCR lands (one message) and at the start of the daily expiry
     sweep (the last `days`, default the sweep's lookback), so rows written
-    before their OCR, and rows written before this rule, are decided too.
-    Returns the number of rows changed."""
+    before their OCR, and rows written before a rule, are decided too.
+    What was read first is kept in `gemini_json`. Returns the number of
+    rows changed."""
     import json as _json
     from analyst_log import exit_evidence
     conn = _db.get_connection()
-    where = ["a.is_trade = 1", "a.action IN ('close', 'trim')",
+    where = ["a.is_trade = 1", "(a.action IN ('close', 'trim') OR a.gain_pct IS NOT NULL)",
              "(a.image_url IS NOT NULL OR a.discord_attachment_id > 0)",
              "m.image_ocr_status = 'success'"]
     params: list = []
@@ -379,28 +384,32 @@ def recheck_exits(discord_message_id: int | None = None, days: int | None = None
     else:
         where.append(f"a.posted_at > datetime('now', '-{int(days or SWEEP_LOOKBACK_DAYS)} days')")
     rows = conn.execute(
-        f"""SELECT a.id, a.action, a.caption, a.gemini_json, m.image_ocr_text
+        f"""SELECT a.id, a.action, a.caption, a.gemini_json, m.image_ocr_text, a.gain_pct, a.price
             FROM analyst_trades a
             JOIN chat_messages m ON m.discord_message_id = a.discord_message_id
             WHERE {' AND '.join(where)}""", tuple(params)).fetchall()
     changes = []
-    for rid, action, caption, gj, ocr in rows:
-        if exit_evidence.checked_action(action, from_image=True, caption=caption,
-                                        ocr_text=ocr) != exit_evidence.MARK:
+    for rid, action, caption, gj, ocr, gain, price in rows:
+        new_action, new_gain, notes = exit_evidence.checked(
+            action, from_image=True, caption=caption, ocr_text=ocr, gain=gain)
+        if not notes:
             continue
         try:
             g = _json.loads(gj) if gj else {}
         except Exception:
             g = {}
-        g = {**(g if isinstance(g, dict) else {}), "action_read": action,
-             "exit_check": exit_evidence.MARK_NOTE}
-        changes.append((_json.dumps(g), int(rid)))
+        g = g if isinstance(g, dict) else {}
+        if "gain_read" in notes and g.get("price_source") == "derived_from_gain_and_open":
+            price = None            # worked out from the figure just removed
+        g = {**g, **notes}
+        changes.append((new_action, new_gain, price, new_action, _json.dumps(g), int(rid)))
     if changes:
         conn.executemany(
-            "UPDATE analyst_trades SET action = 'mark', inferred_status = NULL, "
+            "UPDATE analyst_trades SET action = ?, gain_pct = ?, price = ?, "
+            "inferred_status = CASE WHEN ? = 'mark' THEN NULL ELSE inferred_status END, "
             "gemini_json = ? WHERE id = ?", changes)
         conn.commit()
-        log.info(f"analyst_trades: {len(changes)} screenshot exits with no exit shown stored as marks")
+        log.info(f"analyst_trades: {len(changes)} screenshot rows corrected by the evidence rule")
     return len(changes)
 
 
@@ -782,6 +791,7 @@ def trade_tally(
     until: str | None = None,
     contract_type: str | None = None,
     ticker: str | None = None,
+    whole_log: bool = False,
 ) -> dict:
     """The record of a scope of the trade log, counted once, in code
     (analyst_log/tally.py has the rule and the incident).
@@ -795,8 +805,11 @@ def trade_tally(
       (none)      the whole room
 
     `since` (a UTC timestamp) wins over `days`. Neither reaches back more
-    than TALLY_MAX_DAYS. Returns analyst_log.tally.build's dict plus
-    `since`, `until` and `days`.
+    than TALLY_MAX_DAYS: the weekly purge deletes unclosed opens past that
+    age, so an older win rate would have lost its losses. `whole_log` lifts
+    the limit for a question about single closed trades (`biggest_trades`)
+    and nothing else. Returns analyst_log.tally.build's dict plus `since`,
+    `until` and `days`.
     """
     from analyst_log import tally as T
     now = datetime.utcnow()
@@ -809,8 +822,9 @@ def trade_tally(
             start = None
     if start is None:
         start = now - timedelta(days=max(1, int(days or 30)))
-    capped = start < floor
-    start = max(start, floor)
+    capped = start < floor and not whole_log
+    if not whole_log:
+        start = max(start, floor)
     # positions are built from rows older than the window, so a close inside
     # it finds its open; only events inside the window are counted
     build_from = (start - timedelta(days=PURGE_MIN_AGE_DAYS)).isoformat()
@@ -826,7 +840,12 @@ def trade_tally(
             "at.contract_type, at.strike, at.expiry, at.action, at.gain_pct, at.price, at.posted_at, "
             "at.expiry_close")
     join = ""
-    if channel_id is not None:
+    if whole_log:
+        # rows older than the sweep's lookback were never put through the
+        # evidence rule, so it is applied as they are read
+        cols += (", at.caption, (at.image_url IS NOT NULL OR at.discord_attachment_id > 0) AS from_image"
+                 ", CASE WHEN cm.image_ocr_status = 'success' THEN cm.image_ocr_text END AS ocr")
+    if channel_id is not None or whole_log:
         cols += ", cm.channel_id"
         join = " LEFT JOIN chat_messages cm ON cm.discord_message_id = at.discord_message_id"
     where = ["at.is_trade = 1", "at.action IN ('open', 'add', 'trim', 'close', 'mark')", "at.posted_at > ?"]
@@ -843,6 +862,13 @@ def trade_tally(
     rows = [dict(r) for r in conn.execute(
         f"SELECT {cols} FROM analyst_trades at{join} WHERE {' AND '.join(where)} "
         "ORDER BY at.posted_at ASC", params).fetchall()]
+    if whole_log:
+        from analyst_log import exit_evidence
+        for r in rows:
+            r["action"], r["gain_pct"], _ = exit_evidence.checked(
+                r["action"], from_image=bool(r.pop("from_image")), caption=r.pop("caption"),
+                # a screenshot nothing was read from proves no sale
+                ocr_text=r.pop("ocr") or "", gain=r["gain_pct"])
     if name:
         # a caller is one trader, whatever name or id a row was stored under
         for r in rows:
@@ -869,6 +895,21 @@ def trade_tally(
     return out
 
 
+def biggest_trades(*, loss: bool = False, callouts: bool = False, limit: int = 3, since: str | None = None, **scope) -> dict:
+    """The largest single winning (or losing) trades of a scope
+    (`trade_tally`'s), over the whole log unless `since` is given, with
+    `log_starts`, the day of the first logged trade."""
+    from analyst_log import tally as T
+    first = _db.get_connection().execute(
+        "SELECT MIN(posted_at) FROM analyst_trades WHERE is_trade = 1").fetchone()[0]
+    if not first:
+        return {"trades": [], "callout": None, "exit": None, "uncalled": None, "log_starts": None}
+    out = T.biggest(trade_tally(since=since or first[:10] + "T00:00:00", whole_log=True, **scope),
+                    loss=loss, callouts=callouts, limit=limit)
+    out["log_starts"] = first[:10]
+    return out
+
+
 def compute_caller_win_loss_summary(
     days: int = 30,
     caller: str | None = None,
@@ -876,11 +917,13 @@ def compute_caller_win_loss_summary(
 ) -> dict:
     """A caller's W/L tally over the last N days, read from `trade_tally`:
 
-    - Win  = a close with gain_pct > 0
-    - Loss = a close with gain_pct < 0, or an alert that expired with no
-             exit posted (he opened and never posted a close: treated as a
-             loss, outcome unknown)
-    - Flat = a close with no gain logged
+    - Win  = a completed trade with a positive result, one win however
+             many exits it had
+    - Loss = a completed trade with a negative one, or an alert that
+             expired with no exit posted (he opened and never posted a
+             close: treated as a loss, outcome unknown)
+    - Flat = a completed trade with no gain logged. `unsettled` and
+             `sold_in_part` are the others whose result is unknown
 
     Until 2026-11-11 the silent losses were every open row the daily sweep
     had marked `expired_unknown`, and the sweep marked every row past its
@@ -893,7 +936,7 @@ def compute_caller_win_loss_summary(
     every position with a row of `tracking_mode` (the legacy single-caller
     reading).
 
-    Returns counts, win rate, avg win, avg loss, and the winning closes
+    Returns counts, win rate, avg win, avg loss, and the winning trades
     and silent expiries as lists. Each listed trade carries the logged
     entry price and, for a win, what one contract made, so a dollar
     question is answered from the log and not from an assumed price.
@@ -912,7 +955,8 @@ def compute_caller_win_loss_summary(
         if ids:
             e = trade_tally(author_ids=ids, days=days)
             everywhere = {k: e[k] for k in ("wins", "losses", "expired_no_exit", "expired_worthless",
-                                            "expired_in_money", "shown_up_no_exit", "flat", "open")}
+                                            "expired_in_money", "shown_up_no_exit", "flat", "unsettled",
+                                            "sold_in_part", "callout_wins", "exits", "open")}
     return {
         "everywhere": everywhere,
         "days": days,
@@ -926,6 +970,10 @@ def compute_caller_win_loss_summary(
         "silent_expiry_in_money": t["expired_in_money"],
         "total_losses": total_losses,
         "flat": t["flat"],
+        "unsettled": t["unsettled"],
+        "sold_in_part": t["sold_in_part"],
+        "callout_wins": t["callout_wins"],
+        "exits": t["exits"],
         "decided": t["decided"],
         "win_rate_pct": t["win_rate_pct"] or 0.0,
         "avg_win_pct": t["avg_win_pct"],
@@ -1202,12 +1250,12 @@ def member_ledger_summary(author_id: int, days: int = 21,
     One place to read a member's record, so the dossier the writer sees
     and the check that grades the draft cannot disagree (2026-09-19).
 
-    `wins` and `losses` are closes with a result. Until 2026-11-20 they
+    `wins` and `losses` are completed trades with a known result. Until 2026-11-20 they
     came from the points ledger, which counts a close with no gain logged
     as a loss outside the gains channel: BK's line read "45W/15L" on a day
     his rows held one losing close. `points` is accepted and ignored.
 
-    `avg_gain_pct` averages the closes with a result, and is None when
+    `avg_gain_pct` averages the trades with one known result, and is None when
     nothing closed in the window: an open position has no outcome yet.
     """
     t = trade_tally(author_ids=[int(author_id)], days=int(days))
@@ -1218,12 +1266,19 @@ def member_ledger_summary(author_id: int, days: int = 21,
         "shown_up_no_exit": t["shown_up_no_exit"],
         "tickers": member_recent_tickers(int(author_id), days=days),
         "avg_gain_pct": t["avg_close_pct"],
+        "avg_of": t["avg_close_of"],
         # The window travels with the numbers. A separate `days` argument
         # on the renderer lets a 30-day summary print "documented 21d",
         # which is a false receipt in the one block whose whole job is
         # being the true one.
         "days": int(days),
     }
+
+
+def avg_coverage(of: int | None, trades: int) -> str:
+    """" (over 1 of 6)" beside an average that leaves trades out: one sold
+    at several percentages has no single figure."""
+    return f" (over {of} of {trades})" if of is not None and of < trades else ""
 
 
 def format_member_ledger_line(summary: dict) -> str:
@@ -1255,7 +1310,7 @@ def format_member_ledger_line(summary: dict) -> str:
         bits.append(f"{shown} shown at a gain then expired with no exit posted")
     avg = summary.get("avg_gain_pct")
     if avg is not None:
-        bits.append(f"avg {avg:+.0f}% on closes")
+        bits.append(f"avg {avg:+.0f}% a completed trade" + avg_coverage(summary.get("avg_of"), wins + losses))
     if tickers:
         shown = ", ".join(tickers[:8])
         more = f" (+{len(tickers) - 8} more)" if len(tickers) > 8 else ""
@@ -1273,7 +1328,8 @@ def compute_member_points(author_id: int, days: int = 21) -> dict:
     position still held, stored as a close, scored. That last rule gave BK
     rank #1 on 67 points while his record held 12 winning exits. Now the
     wins are `trade_tally`'s, the same count the record line, the profile's
-    trade line and /ask's record answers read: a close with a gain above 0.
+    trade line and /ask's record answers read: a completed trade with a positive
+    result, one win however many exits it had (2026-12-31).
     A screenshot of a position still held (a mark) scores nothing, and a
     position last shown at a gain that expired with no exit posted is
     counted apart (`shown_up_no_exit`) and scores nothing either.
@@ -1301,7 +1357,7 @@ def compute_member_points(author_id: int, days: int = 21) -> dict:
         recent = _ts(w.get("posted_at")) > _ts(recent_cutoff)
         out["wins_recent" if recent else "wins_older"] += 1
         out["breakdown"].append({
-            "kind": f"winning exit ({'+2, last 7d' if recent else '+1, older'})",
+            "kind": f"winning trade ({'+2, last 7d' if recent else '+1, older'})",
             "points": 2 if recent else 1,
             "ticker": w.get("ticker"),
             "gain_pct": w.get("gain_pct"),
@@ -1726,7 +1782,7 @@ def member_batch_context(channel, author_id: int, before: str,
 def member_close_stats(author_id: int, days: int = 30,
                        contract_type: str | None = None) -> dict:
     """A member's record computed in code, from `trade_tally`: winning and
-    losing closes, positions that expired with no exit posted, positions
+    losing completed trades, winning callouts, exits posted, positions that expired with no exit posted, positions
     still open, both win rates and the average gain, impossible gains
     removed. `contract_type` 'call' or 'put' narrows it.
 
@@ -1734,12 +1790,15 @@ def member_close_stats(author_id: int, days: int = 30,
     raw query that included a 50,900% row on ticker "unclear", and printed
     "46 wins, 100% win rate, +1,919.7% avg"."""
     t = trade_tally(author_ids=[int(author_id)], days=int(days), contract_type=contract_type)
-    closes = t["wins"] + t["losses"]
+    closes = t["wins"] + t["losses"]        # completed trades with a known result
     return {
         "days": t["days"], "contract_type": contract_type or "all",
-        "closes_counted": closes, "closes_discarded_as_impossible": t["discarded"],
-        "closes_with_no_result_logged": t["flat"],
+        "completed_trades_with_a_result": closes, "discarded_as_impossible": t["discarded"],
+        "result_unknown": t["flat"] + t["unsettled"] + t["sold_in_part"],
         "wins": t["wins"], "losses": t["losses"],
+        # wins whose entry was posted before the first exit
+        "winning_callouts": t["callout_wins"],
+        "exits_posted_trims_included": t["exits"],
         "opened": t["opened"], "expired_with_no_exit_posted": t["expired_no_exit"],
         # a screenshot showed it at a gain, then it expired with no exit
         # posted: counted in no win rate (owner, 2026-12-01)
@@ -1749,9 +1808,9 @@ def member_close_stats(author_id: int, days: int = 30,
         "of_those_contract_expired_worthless": t["expired_worthless"],
         "of_those_contract_expired_in_the_money": t["expired_in_money"],
         "still_open": t["open"],
-        "win_rate_pct_of_closes": round(100.0 * t["wins"] / closes, 1) if closes else None,
+        "win_rate_pct_of_completed_trades": round(100.0 * t["wins"] / closes, 1) if closes else None,
         "win_rate_pct_counting_expiries_as_losses": t["win_rate_pct"],
         "win_rate_pct_counting_worthless_expiries_as_losses": t["win_rate_worthless_pct"],
-        "avg_gain_pct": t["avg_close_pct"],
+        "avg_gain_pct": t["avg_close_pct"], "avg_gain_covers_trades": t["avg_close_of"],
     }
 

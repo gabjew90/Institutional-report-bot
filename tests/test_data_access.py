@@ -224,3 +224,45 @@ def test_no_route_to_a_private_server(monkeypatch):
     out, calls = asyncio.run(go())
     assert hits == [] and not any(isinstance(x, int) for x in out), out
     assert len(calls) == 2, "the redirect opened a second connection and it was checked"
+
+
+# ---- the trade log without its results (2026-12-31) ------------------------
+
+def _trade_conn(tmp_path):
+    p = tmp_path / "t.db"
+    c = sqlite3.connect(p)
+    c.executescript("""
+        CREATE TABLE analyst_trades (id INTEGER PRIMARY KEY, posted_at TEXT, author TEXT, author_id INTEGER,
+            caller TEXT, tracking_mode TEXT, is_trade INTEGER, action TEXT, ticker TEXT, contract_type TEXT,
+            strike REAL, expiry TEXT, price REAL, gain_pct REAL, inferred_status TEXT, gemini_json TEXT,
+            expiry_close REAL);
+        INSERT INTO analyst_trades (posted_at, author, author_id, is_trade, action, ticker, price, gain_pct)
+        VALUES ('2026-12-01', 'x', 7, 1, 'open', 'XYZ', 1.5, NULL), ('2026-12-02', 'x', 7, 1, 'close', 'XYZ', 9.9, 560);
+    """)
+    c.commit()
+    c.close()
+    return str(p)
+
+
+def test_the_models_sql_sees_history_and_no_results(tmp_path):
+    conn = D.open_limited(_trade_conn(tmp_path))
+    rows = [tuple(r) for r in conn.execute(
+        "SELECT author, action, ticker, entry_price FROM analyst_trades ORDER BY id")]
+    # an entry's price is history. An exit's is half a result
+    assert rows == [("x", "open", "XYZ", 1.5), ("x", "close", "XYZ", None)]
+    cols = [d[0] for d in conn.execute("SELECT * FROM analyst_trades").description]
+    assert set(cols) == set(D.TRADE_COLUMNS) | {"entry_price"}
+    for col in ("gain_pct", "price", "inferred_status", "gemini_json", "expiry_close"):
+        with pytest.raises(sqlite3.DatabaseError):
+            conn.execute(f"SELECT {col} FROM analyst_trades").fetchall()
+    with pytest.raises(sqlite3.DatabaseError):
+        conn.execute("SELECT * FROM trade_scoreboard").fetchall()
+
+
+def test_sql_that_asks_for_a_result_is_told_where_results_are():
+    for q in ("SELECT AVG(gain_pct) FROM analyst_trades", "select * from trade_scoreboard",
+              "SELECT author, price FROM analyst_trades_real WHERE action='close'"):
+        assert "lookup_trade_log" in D.trade_result_error(q), q
+    for q in ("SELECT ticker, entry_price FROM analyst_trades WHERE action='open'",
+              "SELECT content FROM chat_messages WHERE content LIKE '%price%'"):
+        assert D.trade_result_error(q) is None, q
