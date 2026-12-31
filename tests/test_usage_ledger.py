@@ -260,7 +260,10 @@ def test_no_call_site_builds_a_client_the_ledger_does_not_see():
     files = subprocess.run(["git", "ls-files", "*.py"], cwd=root, capture_output=True, text=True).stdout.split()
     assert "chat_ingestion/ocr.py" in files
     way_in = re.compile(r"\bgenai\.Client\(|(?<!discord\.)\bClient\(api_key|generativelanguage\.googleapis")
-    bare = [f"{f}:{n}" for f in files if f != "ai_analysis/usage_ledger.py" and not f.startswith("tests/")
+    # model_eval is offline, has its own key and its own spend ledger, and
+    # tests/test_model_eval.py holds that nothing in the bot imports it
+    bare = [f"{f}:{n}" for f in files if f != "ai_analysis/usage_ledger.py"
+            and not f.startswith(("tests/", "model_eval/"))
             for n, line in enumerate((root / f).read_text(encoding="utf-8").splitlines(), 1) if way_in.search(line)]
     assert not bare, bare
 

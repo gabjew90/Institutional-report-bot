@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Model comparison</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1d1f;--dim:#62656b;--line:#dcdcd7;--mark:#1f5fae;--soft:#e8f0fa;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root{--bg:#131416;--card:#1c1e21;--ink:#ececea;--dim:#a2a6ad;--line:#33363b;--mark:#8ab8f2;--soft:#1d2b3d;--warn:#f0b46a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.15rem;margin:36px 0 8px}h3{font-size:1rem;margin:0}
+p{margin:0 0 10px}.dim{color:var(--dim);font-size:.9rem}.warn{color:var(--warn);font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 16px}
+.q{font-weight:600;margin:8px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.answers{display:grid;gap:10px}
+@media(min-width:720px){.answers{grid-template-columns:1fr 1fr}}
+.a{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.a.pick{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.a img{width:100%;height:auto;border-radius:6px;margin-top:8px;background:#fff}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button.main{background:var(--mark);border-color:var(--mark);color:var(--card);font-weight:600}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--mark)}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mark);min-height:32px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.45 ui-monospace,Menlo,monospace;margin:6px 0 0}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);white-space:normal;min-width:130px}
+thead th{color:var(--dim);font-weight:600;white-space:normal;vertical-align:bottom}
+.names{display:none}.open .names{display:block}[hidden]{display:none!important}
+</style></head><body><main id="m"></main>
+<script>
+const D=/*DATA*/null;
+const m=document.getElementById('m');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const add=(p,...k)=>{k.forEach(x=>x&&p.append(x));return p};
+const money=v=>v==null?'n/a':v<0.1?(v*100).toFixed(3)+'¢':'$'+v.toFixed(2);
+const num=v=>v==null?'n/a':String(v);
+const bold=(t)=>{const s=el('div','text');t.split(/(\*\*[^*]+\*\*)/).forEach(b=>s.append(/^\*\*.+\*\*$/.test(b)?el('strong','',b.slice(2,-2)):b));return s};
+const picks={};
+const head=add(el('header'),el('h1','',D.title),el('p','dim',D.mode+'. '+D.items.length+' questions, '+Object.keys(D.names).length+' models.'));
+if(D.fake)head.append(el('p','warn','Test run with invented answers and invented grades. It checks the machinery and says nothing about any model.'));
+m.append(head);
+
+function card(it,mine){
+  const a=el('article');
+  add(a,el('div','dim',it.category+' · '+it.asked+' UTC'),el('div','q',it.question));
+  const d=el('details');add(d,el('summary','','Conversation before it'),el('pre','',it.context));a.append(d);
+  const g=el('div','answers');
+  it.answers.forEach(x=>{
+    const b=el('section','a');b.dataset.l=x.letter;
+    add(b,el('h3','','Answer '+x.letter),bold(x.text));
+    if(x.chart){const i=el('img');i.src=x.chart;i.alt='Chart in answer '+x.letter;i.loading='lazy';b.append(i)}
+    const n=el('div','names dim');
+    add(n,el('div','',D.names[x.config]),el('div','',(x.score==null?'Not graded':'Score '+x.score+(x.good?', satisfactory':', not satisfactory'))+' · '+x.seconds+' s · '+money(x.usd)),
+      el('div','',(x.tokens.input)+' in, '+x.tokens.output+' out, of it '+x.tokens.thinking+' thinking · '+x.tools+' tool calls · '+x.retries+' retries'));
+    x.faults.forEach(f=>n.append(el('div','warn',f)));
+    x.false.forEach(f=>n.append(el('div','warn','Unsupported: '+f)));
+    b.append(n);g.append(b)});
+  a.append(g);
+  if(mine){const r=el('div','row');
+    [...it.answers.map(x=>x.letter),'Level'].forEach(l=>{const b=el('button','',l==='Level'?'About the same':l+' is best');b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{picks[it.id]=l;[...r.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+        g.querySelectorAll('.a').forEach(s=>s.classList.toggle('pick',s.dataset.l===l));count()});r.append(b)});a.append(r)}
+  const n=el('div','names');
+  if(it.why)add(n,el('p','',"The evaluator's pick: "+(it.preferred==='level'?'about level':it.preferred)+'. '+it.why+(it.agree?'':' Its two passes disagreed.')));
+  const p=el('details');add(p,el('summary','','What the bot posted at the time ('+it.verdict.replace(/_/g,' ')+')'),el('pre','',it.posted));n.append(p);a.append(n);
+  return a}
+
+const mine=D.items.filter(i=>i.owner);
+const go=el('button','main','Show models, scores and cost');
+const copy=el('button','','Copy my picks');const note=el('span','dim');
+function count(){note.textContent=Object.keys(picks).length+' of '+mine.length+' picked'}
+if(mine.length){m.append(el('h2','','Your call on '+mine.length),el('p','dim','The evaluator was least sure here, or the order turns on taste. Pick before you look at the names.'));
+  mine.forEach(i=>m.append(card(i,true)));count()}
+m.append(add(el('div','row'),copy,go,note));
+copy.addEventListener('click',async()=>{const t=mine.map(i=>{const p=picks[i.id];const x=i.answers.find(a=>a.letter===p);return i.id+': '+(x?p+' ('+x.config+')':p||'no pick')}).join('\n');
+  try{await navigator.clipboard.writeText(t);note.textContent='Copied. Paste it in the thread.'}catch(e){const b=el('pre','',t);copy.parentNode.after(b);note.textContent='Select and copy the text below.'}});
+const rest=el('div');rest.hidden=true;m.append(rest);
+go.addEventListener('click',()=>{rest.hidden=false;m.classList.add('open');go.remove();rest.scrollIntoView()});
+
+const K=Object.keys(D.names);
+function table(title,rows,cols){cols=cols||K;const w=el('div','wide'),t=el('table'),h=el('tr');h.append(el('th','',''));
+  cols.forEach(k=>h.append(el('th','',D.short[k])));t.append(add(el('thead'),h));const b=el('tbody');
+  rows.forEach(([l,f])=>{const r=el('tr');r.append(el('td','',l));cols.forEach(k=>r.append(el('td','',f(D.stats[k],k))));b.append(r)});
+  t.append(b);w.append(t);add(rest,el('h2','',title),w)}
+if(Object.keys(D.decisions).length){rest.append(el('h2','','What the rules say'));
+  K.filter(k=>D.decisions[k]).forEach(k=>{const x=D.decisions[k],a=el('article');const r=(l,v)=>v?el('div','dim',l+': '+(v.mean>0?'+':'')+v.mean+' points against Flash-Lite (likely range '+v.low+' to '+v.high+', '+v.n+' questions)'):null;
+    add(a,el('h3','',D.names[k]),el('p','',x.line),r('Facts',x.factual),r('Room',x.social),r('Charts',x.charts));rest.append(a)})}
+table('Quality, out of 100',[['Facts rubric',s=>num(s.factual)],['Room rubric',s=>num(s.social)],['All areas, weighted',s=>num(s.overall)],
+  ['Satisfactory answers',s=>s.satisfactory+' of '+s.graded],...Object.entries(D.areas).map(([a,l])=>[l,s=>num(s.areas[a])])]);
+table('By kind of question',Object.entries(D.categories).map(([c,l])=>[l,s=>num(s.categories[c])]));
+table('Personality regressions and errors',[...Object.entries(D.faults).map(([f,l])=>[l,s=>num(s.faults[f])]),['Unsupported claims',s=>num(s.false_claims)],['Refused outright',s=>num(s.refused)],['Failed, empty or cut off',s=>num(s.broken)]]);
+table('Head to head: won, level, lost',K.map(a=>[D.short[a],(s,b)=>a===b?'':D.pairs[a][b].join(' / ')]));
+table('Speed and cost',[['Median seconds',s=>num(s.seconds)],['Slowest tenth, seconds',s=>num(s.seconds_p90)],['Input tokens an answer',s=>num(s.usage.input)],['Of those, cached',s=>num(s.usage.cached)],['Output tokens an answer',s=>num(s.usage.output)],['Of those, thinking',s=>num(s.usage.thinking)],
+  ['Tool calls',s=>num(s.tool_calls)],['Lookups the test did not have',s=>num(s.tool_misses)],['Charts drawn',s=>num(s.charts)],['Retries',s=>num(s.retries)],['Total cost',s=>money(s.usd)],['Cost an answer',s=>money(s.usd_per_answer)],['Cost a satisfactory answer',s=>money(s.usd_per_good)],
+  ['List price, per million in / out',(s,k)=>'$'+D.prices[k][0].toFixed(2)+' / $'+D.prices[k][1].toFixed(2)]]);
+rest.append(el('p','dim','Spent on experiments so far: $'+D.spent.toFixed(2)+' of the $'+D.ceiling.toFixed(2)+' limit. List prices read '+D.prices_read+'. A row of the head to head table reads left to right.'));
+rest.append(el('h2','','Every question'));
+const sel=el('select');sel.setAttribute('aria-label','Kind of question');['All kinds',...Object.values(D.categories)].forEach(c=>sel.append(el('option','',c)));
+const list=el('div');list.style.marginTop='12px';const fill=()=>{list.replaceChildren(...D.items.filter(i=>sel.selectedIndex===0||i.category===sel.value).map(i=>card(i,false)))};
+sel.addEventListener('change',fill);fill();add(rest,sel,list);
+</script></body></html>

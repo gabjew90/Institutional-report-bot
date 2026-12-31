@@ -5231,7 +5231,25 @@ async def _ask_01_build_prompt(
     except Exception as _de:
         log.warning(f"/ask: tone dial failed (non-fatal): {_de}")
         _dial_level, _dial_extra = None, ""
-    _prompt_extra = _fact_extra + _analysis_extra + _protected_extra + _dial_extra
+    # The jokes page (discord_bot/jokes_guide.py, 2026-12-30), last so it
+    # stands over the dial. The reading was started in phase 0.
+    _jokes_extra = ""
+    _jk_task = getattr(_ask_route, "request_task", None)
+    if settings.ask_jokes_guide_enabled and _jk_task is not None and not _route_is_factual:
+        try:
+            from discord_bot import ask_router as _jk_router, jokes_guide as _jokes_guide
+            _jk_reading = await asyncio.wait_for(asyncio.shield(_jk_task), 2.5)
+            if _jokes_guide.applies(
+                    _jk_router.asker_text(question), _jk_reading,
+                    factual=_route_is_factual, shape=_ask_route.shape,
+                    prefetch=_ask_route.prefetch, analysis=bool(_analysis_extra),
+                    protected=bool(_protected_extra),
+                    handed_over=bool(_ask_route.deferred_question)):
+                _jokes_extra = _jokes_guide.GUIDE
+                _ask_meta["guards"].append("jokes-guide")
+        except Exception as e:
+            log.info(f"/ask: jokes page not used (non-fatal): {e!r}")
+    _prompt_extra = _fact_extra + _analysis_extra + _protected_extra + _dial_extra + _jokes_extra
     if _prompt_extra:
         # The config was built before the router ran — patch the
         # directive(s) in rather than rebuilding the tools.
