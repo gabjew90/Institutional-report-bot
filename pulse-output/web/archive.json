@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-30T19:05:59.493483Z",
+  "updated_at": "2026-12-31T14:08:57.809183Z",
   "count": 58,
   "pulses": [
+    {
+      "ts": "2026-12-31T14-04-19Z",
+      "filename": "2026-12-31T14-04-19Z.md",
+      "title": "Tariffs and AI explain most of the inflation overshoot",
+      "date_utc": "2026-12-31",
+      "pdf_count": 73,
+      "themes": [
+        "The temporary part of inflation will not fade before the Fed meets",
+        "Canadian car tariffs are due to hit 50% tomorrow",
+        "Homebuilder profits are disappearing from the forecasts",
+        "Big Tech's cash recovery depends on SpaceX",
+        "Gold gets a scheduled buyer in January"
+      ],
+      "archive_sha": "1304f59e71a2ced684ca37d10450db8ffd981759",
+      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-12-31T14-04-19Z.md",
+      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-12-31T14-04-19Z.html",
+      "target_channels": ""
+    },
     {
       "ts": "2026-12-30T14-04-14Z",
       "filename": "2026-12-30T14-04-14Z.md",
@@ -593,14 +611,6 @@
       "target_channels": "",
       "archive_sha": "50cd3428d011883961a57ec291431875d07e786b",
       "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-07T14-08-16Z.html"
-    },
-    {
-      "ts": "2026-10-06T14-08-09Z",
-      "filename": "2026-10-06T14-08-09Z.md",
-      "archive_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/archive/2026-10-06T14-08-09Z.md",
-      "target_channels": "",
-      "archive_sha": "bb38f10f552a5db8fa06bf58c30731300a9a8099",
-      "fragment_url": "https://raw.githubusercontent.com/gabjew90/Institutional-report-bot/pulse-data/pulse-output/web/fragments/2026-10-06T14-08-09Z.html"
     }
   ]
 }
