@@ -704,3 +704,104 @@ def test_the_veto_leaves_a_cashtag_an_index_and_a_fund_alone():
     for sym in ("SPX", "SPY"):
         r = R.Route(shape=R.UNKNOWN, tickers=[sym], reason="reaction to an answer about a ticker: price only")
         assert not R.ticker_veto_wanted(r, "so what does this mean for tomorrow")
+
+
+# ---- the trade log read as wins (owner's acceptance criteria, 2026-12-31) ----
+
+_WHO = 960001
+_WHO_CH = 960000001
+
+
+def _screens(cases):
+    """Each (ticker, contract, caption, screen, percentage as read) stored
+    through the writer as a close, then counted. The screens are invented,
+    in the shape of the ones misread."""
+    from datetime import datetime, timedelta, timezone
+
+    import db
+    conn = db.get_connection()
+
+    def clean():
+        conn.execute("DELETE FROM analyst_trades WHERE author_id = ?", (_WHO,))
+        conn.execute("DELETE FROM chat_messages WHERE author_id = ?", (_WHO,))
+        conn.commit()
+    clean()
+    now = datetime.now(timezone.utc)
+    try:
+        for i, (ticker, ct, strike, caption, screen, gain) in enumerate(cases):
+            mid, at = 960000100 + 10 * i, (now - timedelta(hours=20 - i)).isoformat()
+            conn.execute("INSERT INTO chat_messages (discord_message_id, channel_id, channel_name, author_id, "
+                         "author_username, author_display, content, posted_at, image_ocr_text, image_ocr_status) "
+                         "VALUES (?, ?, 'gains', ?, 'm', 'M', ?, ?, ?, 'success')",
+                         (mid, _WHO_CH, _WHO, caption, at, screen))
+            conn.commit()
+            db.record_analyst_trade(
+                discord_message_id=mid, discord_attachment_id=mid + 1, author="m", author_id=_WHO,
+                posted_at=at, image_url="https://x/y.png", caption=caption, is_trade=True, gemini_json={},
+                ticker=ticker, contract_type=ct, strike=strike, action="close", gain_pct=gain,
+                tracking_mode="member")
+        tally = db.trade_tally(author_ids=[_WHO], days=30)
+        return tally, db.biggest_trades(author_ids=[_WHO])
+    finally:
+        clean()
+
+
+@finding("scoreboard-2026-12-30-quote-card", "audit 12-31", fix="exit_evidence.percent_field, 2026-12-31")
+def test_a_million_percent_quote_card_is_no_win():
+    card = "TEXT:\n9,000 Call\n$90.00 +\nBreakeven\n9,090.00\nTo breakeven\n+0.05%\n+{}% Today"
+    t, big = _screens([("SPX", "call", 9000.0, "", card.format("1,200,000.00"), 1200000.0),
+                       ("SPX", "call", 9100.0, "", card.format("2,100,000.00"), 2100000.0)])
+    assert (t["wins"], t["exits"], t["avg_win_pct"]) == (0, 0, None)
+    assert big["trades"] == [] and big["exit"] is None
+
+
+@finding("ledger-2026-12-18-held-screens", "audit 12-31", fix="exit_evidence, 2026-12-31")
+def test_two_screens_of_a_held_position_are_no_close():
+    held = ("TEXT:\nSPY $700 Call\nYour position\nContracts\n+3\nAverage cost\n$0.07\nToday's return\n"
+            "+$40.00 (+180.00%)\nTotal return\n+$39.00 (+170.00%)\nSimulate my returns\nExercise\nTrade")
+    t, _ = _screens([("SPY", "call", 700.0, "look at her go", held, 170.0),
+                     ("SPY", "call", 700.0, "look at her go", held.replace("180.00", "200.00"), 200.0)])
+    assert (t["wins"], t["losses"], t["exits"]) == (0, 0, 0)
+
+
+@finding("ledger-2026-12-17-unrealized-perp", "audit 12-31", fix="exit_evidence.percent_field, 2026-12-31")
+def test_an_unrealized_return_beside_a_realized_amount_is_no_win():
+    perp = ("TEXT:\nXYZUSDT Short 10X\nUnrealized PnL(ROE)\n+200.00 USDT\n(+30.50%)\nRealized PnL\n+900.00 USDT\n"
+            "Entry Price\n84.00\nQty\nClose\nFlash Close")
+    for caption in ("ended up fine", "closed half"):
+        t, big = _screens([("XYZ", "crypto", None, caption, perp, 30.5)])
+        assert (t["wins"], t["winning_exits"], big["trades"], big["exit"]) == (0, 0, [], None), caption
+    # the same screen with the percentage under the realized field, position closed
+    done = perp.replace("Unrealized PnL(ROE)\n+200.00 USDT\n(+30.50%)\n", "").replace(
+        "+900.00 USDT", "+900.00 USDT\n(+41.20%)")
+    t, _ = _screens([("XYZ", "crypto", None, "closed it", done, 41.2)])
+    assert (t["wins"], t["avg_win_pct"]) == (1, 41.2)
+
+
+@finding("ask-2026-12-30-highest-win", "ask log 12-30 20:27", fix="trade_tally big_lines, 2026-12-31")
+def test_the_highest_win_ever_is_one_trade_and_never_an_average():
+    from discord_bot import trade_tally as TT
+    spec = TT.parse("Who has the highest % call out win ever ?")
+    assert spec and spec["big"] == "win" and spec["callouts"]
+    trade = {"trader": 7, "ticker": "XYZ", "contract_type": "call", "strike": 215.0, "gain_pct": 350.0,
+             "posted_at": "2026-11-04T15:00:00", "callout": True}
+    lines = TT.lines({"status": "ok", "big": "win", "callouts": True, "names": {7: "**M**"}, "subject": "",
+                      "window_label": "", "contract_type": None, "ticker": None, "in_channel": "",
+                      "found": {"trades": [trade], "callout": None, "exit": None, "uncalled": None,
+                                "log_starts": "2026-05-03"}})
+    assert lines[0] == "→ Biggest winning callout on record: **M** XYZ 215C, **+350%**, closed Nov 4"
+    assert not any(w in " ".join(lines).lower() for w in ("average", "avg"))
+
+
+@finding("ask-2026-12-30-scoreboard-sql", "ask log 12-30 20:27", fix="data_access.TRADE_COLUMNS, 2026-12-31")
+def test_performance_cannot_be_counted_from_the_models_sql():
+    import data_access as D
+    from discord_bot import ask_tools as A
+    assert "trade_scoreboard" not in D.OPEN_TABLES
+    for q in ("SELECT author, AVG(gain_pct) FROM trade_scoreboard GROUP BY author",
+              "SELECT author, SUM(gain_pct > 0) FROM analyst_trades GROUP BY author"):
+        assert "lookup_trade_log" in D.trade_result_error(q)
+    # who traded what, and when, stays open to it
+    assert D.trade_result_error("SELECT author, ticker, posted_at, entry_price FROM analyst_trades") is None
+    desc = str(A._build_query_data_tool())
+    assert "analyst_trades" in desc and "trade_scoreboard" not in desc

@@ -198,6 +198,14 @@ def format_analyst_trades_for_context(
             out_lines.append(
                 f"- Win rate: {wl['win_rate_pct']}% on {wl['decided']} decided trades"
             )
+            out_lines.append(
+                f"- A trade counts once however many exits it had. {wl.get('callout_wins', 0)} of the wins "
+                f"had an entry posted before the exit.")
+            unknown = wl.get("flat", 0) + wl.get("unsettled", 0) + wl.get("sold_in_part", 0)
+            if unknown:
+                out_lines.append(
+                    f"- {unknown} more have no known result (an exit with no gain, or exits that "
+                    f"disagree; position sizes are not logged): in no rate.")
             if wl.get("silent_expiry_worthless") or wl.get("silent_expiry_in_money"):
                 # the contract's value at expiry, not a result he posted
                 out_lines.append(
@@ -222,7 +230,7 @@ def format_analyst_trades_for_context(
                 # closes).
                 out_lines.append(
                     f"- In every channel he posts in, alerts included: {ev['wins']} winning "
-                    f"closes, {ev['losses']} losing, {ev['expired_no_exit']} positions opened "
+                    f"trades, {ev['losses']} losing, {ev['expired_no_exit']} positions opened "
                     f"and expired with no exit posted. Say which of the two records a figure "
                     f"is from.")
 
@@ -257,17 +265,22 @@ def format_analyst_trades_for_context(
                     bits += f", {'+' if usd >= 0 else '-'}${abs(usd):,.0f} per contract"
                 return bits
 
+            def _gain(w: dict) -> str:
+                if w.get("gain_pct") is not None:
+                    return f" ({w['gain_pct']:+.1f}%)"
+                lo, hi = w.get("gain_range") or (None, None)
+                return "" if lo is None else (
+                    f" (sold in parts, exits from {lo:+.1f}% to {hi:+.1f}%, overall % unknown)")
+
             if wl.get("win_trades"):
-                out_lines.append("- Winning closes (specific contracts):")
+                out_lines.append("- Winning trades (specific contracts):")
                 for w in wl["win_trades"][:25]:
-                    gain = w.get("gain_pct")
-                    gain_str = f" ({gain:+.1f}%)" if gain is not None else ""
+                    gain_str = _gain(w)
                     out_lines.append(f"  · {_fmt_contract(w)}{gain_str}{_money(w)}")
             if wl.get("loss_trades"):
-                out_lines.append("- Losing closes (specific contracts):")
+                out_lines.append("- Losing trades (specific contracts):")
                 for w in wl["loss_trades"][:25]:
-                    gain = w.get("gain_pct")
-                    gain_str = f" ({gain:+.1f}%)" if gain is not None else ""
+                    gain_str = _gain(w)
                     out_lines.append(f"  · {_fmt_contract(w)}{gain_str}{_money(w)}")
             if wl.get("silent_expiry_trades"):
                 out_lines.append(

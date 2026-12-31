@@ -1458,84 +1458,12 @@ def _migrate_pdf_query_surface(conn) -> None:
                 WHERE pdf_file_id = pa.pdf_file_id
             );
 
-        -- Honest trade scoreboard (2026-07-30). The ledger is
-        -- WINS-BIASED: gain_pct only exists where someone POSTED a
-        -- close, and members screenshot winners while silently
-        -- abandoning losers. A naive
-        --   wins / COUNT(gain_pct IS NOT NULL)
-        -- therefore prints 96-100% "win rates" (observed: Sam 100% on
-        -- 8 documented wins while 44 of his trades were opened and
-        -- never closed — 15% once those count as losses). The tool
-        -- description warned about this and the model wrote the naive
-        -- query anyway, so the honest math lives in SQL where it can't
-        -- be skipped. Column names carry the caveat.
-        -- DROP first: the name-grouped version of this view already
-        -- shipped, and CREATE VIEW IF NOT EXISTS would leave it in
-        -- place. Views hold no data, so dropping is free.
+        -- The trade_scoreboard view (2026-07-30 to 2026-12-31) counted
+        -- every row with a gain as a win: 440 of its 1,064 wins were
+        -- screenshots of positions still held. Records come from
+        -- db.trade_tally alone. The DROP removes the view from a
+        -- database that still has it.
         DROP VIEW IF EXISTS trade_scoreboard;
-
-        -- Grouped by author_id, NOT by name: this room renames itself
-        -- constantly, so one trader shows up under many display names
-        -- (423994649317736448 = 'BK' + 'M&AK' + 'bearishkyle';
-        -- 1192771108332650496 = 'abe' + 'abugs bunny' + 'abullish_xyz'
-        -- + 'abearish' + ...). Name-based grouping split BK's 184
-        -- trades into three separate "traders" of 81/73/21 and
-        -- understated everyone (2026-07-30). author_id is populated on
-        -- 885 of 887 trades; the 2 stragglers fall back to the name.
-        CREATE VIEW IF NOT EXISTS trade_scoreboard AS
-            SELECT
-                COALESCE(CAST(author_id AS TEXT),
-                         caller, author)           AS trader_key,
-                (SELECT t2.author FROM analyst_trades t2
-                  WHERE COALESCE(CAST(t2.author_id AS TEXT), t2.caller,
-                                 t2.author)
-                        = COALESCE(CAST(t.author_id AS TEXT), t.caller,
-                                   t.author)
-                    AND t2.is_trade = 1
-                  ORDER BY t2.posted_at DESC LIMIT 1)
-                                                   AS trader,
-                COUNT(*)                           AS logged_trades,
-                SUM(CASE WHEN gain_pct > 0 THEN 1 ELSE 0 END)
-                                                   AS documented_wins,
-                SUM(CASE WHEN gain_pct <= 0 THEN 1 ELSE 0 END)
-                                                   AS documented_losses,
-                -- A close with no percentage is CLOSED, just unscored
-                -- ("sold DELL way too early smh"). 179 of the room's
-                -- 431 closes look like this. Calling them never_closed
-                -- claims the position is still open, which is false.
-                -- Price-scoring them recovers only 4 rows — opens
-                -- almost never record a price — so they get their own
-                -- bucket rather than a guess.
-                SUM(CASE WHEN gain_pct IS NULL
-                          AND action IN ('close', 'trim')
-                         THEN 1 ELSE 0 END)         AS closed_unscored,
-                SUM(CASE WHEN gain_pct IS NULL
-                          AND (action IS NULL
-                               OR action NOT IN ('close', 'trim'))
-                         THEN 1 ELSE 0 END)         AS never_closed,
-                ROUND(100.0 * SUM(CASE WHEN gain_pct > 0 THEN 1 ELSE 0 END)
-                      / NULLIF(SUM(CASE WHEN gain_pct IS NOT NULL
-                                        THEN 1 ELSE 0 END), 0), 1)
-                                   AS win_rate_BIASED_documented_only,
-                -- The fair middle: divide by positions that are
-                -- actually CLOSED (scored + unscored), so a posted
-                -- exit with no number counts against you but a trade
-                -- still running does not. Generous on options, where
-                -- most never_closed rows are probably expirations —
-                -- quote it WITH never_closed, never on its own.
-                ROUND(100.0 * SUM(CASE WHEN gain_pct > 0 THEN 1 ELSE 0 END)
-                      / NULLIF(SUM(CASE WHEN gain_pct IS NOT NULL
-                                          OR action IN ('close', 'trim')
-                                        THEN 1 ELSE 0 END), 0), 1)
-                                   AS win_rate_closed_positions_only,
-                ROUND(100.0 * SUM(CASE WHEN gain_pct > 0 THEN 1 ELSE 0 END)
-                      / NULLIF(COUNT(*), 0), 1)
-                                   AS win_rate_honest_ghosts_as_losses,
-                ROUND(AVG(CASE WHEN gain_pct > 0 THEN gain_pct END), 1)
-                                   AS avg_gain_on_wins_only
-            FROM analyst_trades t
-            WHERE is_trade = 1
-            GROUP BY 1;
 
         CREATE TABLE IF NOT EXISTS pdf_entities (
             analysis_id INTEGER NOT NULL,
@@ -1806,6 +1734,7 @@ from db_parts.analyst import (  # noqa: E402,F401
     record_analyst_trade,
     record_bot_book_post,
     trade_tally,
+    biggest_trades,
     TALLY_MAX_DAYS,
 )
 from db_parts.ask import (  # noqa: E402,F401

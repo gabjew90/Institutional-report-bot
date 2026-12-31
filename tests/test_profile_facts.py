@@ -36,7 +36,7 @@ def test_lines_are_counts_with_no_adjectives():
     assert PF.lines(f) == [
         "- 200 messages in the last 30 days: 95% in #stonks-yapping, 4% in #crypto-yapping.",
         "- Posts most in the afternoon session (noon to 4 PM ET): 40% of messages.",
-        "- Trade log, last 30 days: 3 winning closes, 1 losing close, 2 expired with no exit posted, "
+        "- Trade log, last 30 days: 3 winning trades, 1 losing trade, 2 expired with no exit posted, "
         "4 shown at a gain on a screenshot, then expired with no exit posted, 5 still open.",
         "- Logged trades in: QQQ (6), MU (2).",
         "- Names most in chat: QQQ (40), NVDA (12).",

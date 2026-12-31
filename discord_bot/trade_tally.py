@@ -19,8 +19,16 @@ is read from the question here, counted by `db.trade_tally`
   when    the window the asker named, 30 days when none, never more than
           the 45 days the log is kept in full
 
-Two win rates are posted, each with what it counts: of the closes that
-carry a result, and with every position that expired with no exit posted
+A trade counts once, however many exits it had, and the lines say how many
+wins had an entry posted first and how many trades have no known result
+(analyst_log/tally.py, 2026-12-31).
+
+"Who had the biggest win" (`_BIG_RE`) is one trade out of the whole log,
+posted by `big_lines`. On 2026-12-30 the model answered it with averages
+read from a table that counted open positions as wins.
+
+Two win rates are posted, each with what it counts: of the completed trades
+that carry a result, and with every position that expired with no exit posted
 counted as a loss. Members post results far more often than entries and
 entries far more often than losing exits, so neither figure alone is the
 record, and the lines never grade either one.
@@ -71,6 +79,30 @@ _NOT_A_TALLY_RE = re.compile(
     # a jab or a boast that mentions a record is banter, not a request
     r"|\bthan\s+(?:yours?|you|u|me|mine|his|hers|theirs)\b"
     r"|\b(?:trash|garbage|dogshit|shit|ass|fraud|sucks?|terrible|awful|lol|lmao|bro)\b", re.I)
+# "Who had the biggest win", "my best trade ever", "sam's worst loss": one
+# trade, never an average. A trade to make, a stock's move or the market's
+# top gainers is not that question.
+_BIG_THINGS = (r"(?:wins?(?![\s-]*(?:rates?\b|%|percent|pct\b|/?\s*loss))|winners?|gains?(?!\s*/)|loss(?:es)?"
+               r"|trades?(?!\s+(?:record|deadline|ratio|idea|setup|plan|war|deal|deficit|surplus)s?\b)"
+               r"|callouts?|alerts?|exits?|return)")
+_BIG_RE = re.compile(
+    r"\b(?:biggest|largest|highest|greatest|best|top|fattest|worst|most\s+profitable)\s+"
+    rf"(?:(?!to\b|for\b)[\w%-]+\s+){{0,3}}?{_BIG_THINGS}\b", re.I)
+_BIG_LOSS_RE = re.compile(r"\bworst\b|\bloss(?:es)?\b", re.I)
+_CALLOUT_RE = re.compile(r"\bcall\s*-?outs?\b|\balerts?\b|\bcalled\s+out\b", re.I)
+_NOT_BIG_RE = re.compile(
+    r"\b(?:buy|should|could|would|tomorrow|next|upcoming|average|avg|mean|median|stocks?|sectors?|market|index"
+    r"|etfs?|coins?|earnings|teams?|roster|players?|week\s+ahead|premarket|pre-market|ratio"
+    r"|wall\s+street|hedge\s+funds?|companies|company|history\s+of)\b"
+    # a person, not a trade
+    r"|\bwho(?:'?s|\s+(?:is|are|was))\s+(?:the\s+)?(?:biggest|best|worst|top)\s+(?:winners?|trades?)\b", re.I)
+_EVER_RE = re.compile(r"\bever\b|\ball[\s-]time\b|\bon\s+record\b|\blogged\b|\bin\s+history\b", re.I)
+_WHO_RE = re.compile(r"\bwho(?:'s|s|se)?\b|\b(?:which|what)\s+(?:member|caller|trader|person)\b", re.I)
+_BIG_SELF_RE = re.compile(rf"\bmy\s+(?:[\w%-]+\s+){{0,4}}{_BIG_THINGS}\b", re.I)
+_BIG_NAME_RES = (
+    re.compile(rf"(@?[\w.]{{2,32}})'s?\s+(?:[\w%-]+\s+){{0,4}}{_BIG_THINGS}\b", re.I),
+    re.compile(r"\b(?:did|has|does|by|from|of)\s+(@?[\w.]{2,32})\b", re.I),
+)
 # A request: a question, an instruction, or a bare phrase ("abe win rate").
 _ASK_RE = re.compile(
     r"\?|\b(?:what(?:'s|s)?|how|who(?:'s|s)?|which|show|give|tell|post|pull|get|check|run|calc\w*|comput\w*"
@@ -127,6 +159,7 @@ _CALL_RE = re.compile(
 _MTD_RE = re.compile(r"\bmonth[\s-]+to[\s-]+date\b|\bmtd\b", re.I)
 _LONG_RE = re.compile(r"\bytd\b|\byear[\s-]+to[\s-]+date\b|\bthis\s+year\b|\blifetime\b|\bsince\s+(?:inception|the\s+start)\b",
                       re.I)
+_THIS_YEAR_RE = re.compile(r"\bytd\b|\byear[\s-]+to[\s-]+date\b|\bthis\s+year\b", re.I)
 _CASHTAG_RE = re.compile(r"\$([A-Za-z]{1,5})\b")
 _SLOT_RE = re.compile(r"\b(?:on|in|for|with|of|trading|playing)\s+\$?([A-Za-z]{1,5})\b")
 
@@ -161,7 +194,10 @@ def parse(text: str, channel_id: int | None = None) -> dict | None:
     """What a record question asks for, or None when it is not one this
     module answers. `text` is the asker's own words (ask_router.asker_text)."""
     t = _cc._straight(text).strip()
-    if not t or not _INTENT_RE.search(t) or _NOT_A_TALLY_RE.search(t):
+    big = _BIG_RE.search(t)
+    if big and (_NOT_BIG_RE.search(t) or _fantasy_channel(channel_id)):
+        big = None
+    if not t or not (big or _INTENT_RE.search(t)) or _NOT_A_TALLY_RE.search(t):
         return None
     if not _ASK_RE.search(t) and len(t.split()) > BARE_PHRASE_WORDS:
         return None            # a statement that mentions a record
@@ -172,7 +208,7 @@ def parse(text: str, channel_id: int | None = None) -> dict | None:
     m = _cc._CHAN_ID_RE.search(t)
     chan = int(m.group(1)) if m else next((cid for cid, rx in _CHANNEL_RES if rx.search(t)), None)
     names = []
-    for rx in _NAME_RES:
+    for rx in _BIG_NAME_RES if big else _NAME_RES:
         for m in rx.finditer(t):
             n = m.group(1).lstrip("@").lower()
             if n not in _NOT_A_NAME and n not in names:
@@ -186,14 +222,23 @@ def parse(text: str, channel_id: int | None = None) -> dict | None:
     window = (_cc._window(t) or ({"kind": "this_month"} if _MTD_RE.search(t) else None)
               or ({"kind": "all"} if _LONG_RE.search(t) else None))
     cash = _CASHTAG_RE.search(t)
+    room = bool(_ROOM_RE.search(t))
+    if big:
+        # with nobody named, "who had the biggest win" asks about the room,
+        # and so does any callout. "ever" alone does only for a win: "the
+        # biggest gain bitcoin ever had" is not the room's
+        room = room or bool(_WHO_RE.search(t) or _CALLOUT_RE.search(t)
+                            or (_EVER_RE.search(t) and re.search(r"\bwins?\b", big.group(0), re.I)))
     return {
+        "big": ("loss" if _BIG_LOSS_RE.search(big.group(0)) else "win") if big else None,
+        "callouts": bool(big and _CALLOUT_RE.search(t)),
         "text": t,
         "channel_id": chan,
         "this_channel": chan is None and bool(_THIS_CHAN_RE.search(t)),
-        "self": bool(_SELF_RE.search(t)),
+        "self": bool((_BIG_SELF_RE if big else _SELF_RE).search(t)),
         "names": names,
         "pair_names": pairs[:6],
-        "room": bool(_ROOM_RE.search(t)),
+        "room": room,
         "contract_type": "put" if has_put and not has_call else "call" if has_call and not has_put else None,
         "ticker": cash.group(1).upper() if cash else None,
         "tickers": [] if cash else _ticker_candidates(t),
@@ -223,15 +268,17 @@ def channel_in(text: str) -> int | None:
 
 
 def spec_for(*, scope: str, channel: str | None = None, contract_type: str | None = None,
-             ticker: str | None = None, days: int | None = None) -> dict | None:
+             ticker: str | None = None, days: int | None = None, big: str | None = None,
+             callouts: bool = False) -> dict | None:
     """The spec of a record asked for through the trade-log tool: the room
-    or one channel. None when the channel named is not one the bot knows."""
+    or one channel, or with `big` ('win' | 'loss') their largest single
+    trades. None when the channel named is not one the bot knows."""
     cid = channel_in(channel or "") if scope == "channel" else None
     if scope == "channel" and not cid:
         return None
     ct = (contract_type or "").strip().lower().rstrip("s")
-    return {"text": "", "channel_id": cid, "this_channel": False, "self": False, "names": [],
-            "pair_names": [], "room": scope == "room",
+    return {"big": big, "callouts": callouts, "text": "", "channel_id": cid, "this_channel": False,
+            "self": False, "names": [], "pair_names": [], "room": scope == "room",
             "contract_type": ct if ct in ("call", "put") else None,
             "ticker": (ticker or "").strip().lstrip("$").upper() or None, "tickers": [],
             "window": {"kind": "last", "n": max(1, int(days)), "unit": "d"} if days else None}
@@ -322,8 +369,33 @@ def run(spec: dict, asker_id: int | None, channel_id: int | None,
         return None
     if not ids and not chan and not spec["room"]:
         return None
+    if spec.get("big") and spec["names"] and not ids:
+        return None             # someone this cannot place, never the room's answer
 
     since, until, wlabel = _cc._bounds(spec["window"], now, tz)
+    if spec.get("big") and since is None and _THIS_YEAR_RE.search(spec["text"]):
+        # a record's window is capped at the days the log is kept in full.
+        # One trade is looked for in the whole log, so the year is a bound
+        jan1 = tz.localize(datetime(now.astimezone(tz).year, 1, 1))
+        since, wlabel = jan1.astimezone(timezone.utc).isoformat(), "this year"
+    ticker = spec["ticker"]
+    for cand in ([] if ticker else spec.get("tickers") or []):
+        if cand.lower() in known or db.members_named_in_text(cand):
+            continue            # a member, not a stock
+        ticker = cand
+        break
+    if spec.get("big"):
+        found = db.biggest_trades(loss=spec["big"] == "loss", callouts=bool(spec.get("callouts")),
+                                  author_ids=ids or None, channel_id=chan,
+                                  since=since, until=until, contract_type=spec["contract_type"], ticker=ticker)
+        who = {t["trader"] for t in [*found["trades"], found["callout"], found["exit"], found["uncalled"]]
+               if t and isinstance(t["trader"], int)}
+        people, chans = db.chat_names(author_ids=list(who | set(ids)), channel_ids=[chan] if chan else [])
+        return {"status": "ok", "big": spec["big"], "callouts": bool(spec.get("callouts")), "found": found,
+                "names": {a: _cc._label(people, a, asker_id) for a in who | set(ids)},
+                "subject": " and ".join(_cc._label(people, a, asker_id) for a in ids),
+                "window_label": wlabel if since else "", "contract_type": spec["contract_type"], "ticker": ticker,
+                "in_channel": (f" in #{_cc.short_channel(chans.get(int(chan), '') or str(chan))}" if chan else "")}
     floor = now - timedelta(days=db.TALLY_MAX_DAYS)
     if since is None:
         days = db.TALLY_MAX_DAYS if (spec["window"] or {}).get("kind") == "all" else DEFAULT_DAYS
@@ -332,12 +404,6 @@ def run(spec: dict, asker_id: int | None, channel_id: int | None,
     if datetime.fromisoformat(since) <= floor:
         wlabel = (f"in the last {db.TALLY_MAX_DAYS} days, as far back as the trade log "
                   "is kept in full")
-    ticker = spec["ticker"]
-    for cand in ([] if ticker else spec.get("tickers") or []):
-        if cand.lower() in known or db.members_named_in_text(cand):
-            continue            # a member, not a stock
-        ticker = cand
-        break
     filt = dict(since=since, until=until, contract_type=spec["contract_type"], ticker=ticker)
 
     people, chans = db.chat_names(author_ids=ids, channel_ids=[chan] if chan else [])
@@ -412,12 +478,12 @@ def _lead(label: str, where: str, t: dict) -> str:
     closes = t["wins"] + t["losses"]
     exp = t["expired_no_exit"]
     if not closes:
-        tail = "no close with a result logged"
+        tail = "no completed trade with a known result"
         if exp:
             tail += f", and {_n(exp, 'position')} expired with no exit posted{_at_expiry(t)}"
         return f"→ {label}{where}: {tail}{_shown_up(t)}"
-    out = (f"→ {label}{where}: win rate **{_rate_of_closes(t)}%** of the {_n(closes, 'close')} with a "
-           f"result (**{t['wins']:,}** {'win' if t['wins'] == 1 else 'wins'}, "
+    out = (f"→ {label}{where}: win rate **{_rate_of_closes(t)}%** of the "
+           f"{_n(closes, 'completed trade')} with a known result (**{t['wins']:,}** {'win' if t['wins'] == 1 else 'wins'}, "
            f"**{t['losses']:,}** {'loss' if t['losses'] == 1 else 'losses'})")
     worthless = t.get("expired_worthless", 0)
     if exp and t.get("win_rate_worthless_pct") is not None:
@@ -439,28 +505,39 @@ def _lead(label: str, where: str, t: dict) -> str:
 
 
 def _detail(t: dict, split: bool) -> list[str]:
+    unknown = t["flat"] + t["unsettled"] + t["sold_in_part"]
+    trades = t["wins"] + t["losses"] + unknown + t["discarded"]
     out = []
     bits = []
     if t["opened"]:
         bits.append(f"**{t['opened']:,}** {'position' if t['opened'] == 1 else 'positions'} opened, "
                     f"**{t['open']:,}** still open.")
-    if t["flat"]:
-        bits.append(f"{_n(t['flat'], 'more close')} had no result logged.")
-    if t["closes_without_entry"]:
-        bits.append(f"{t['closes_without_entry']:,} of the closes with a result had no entry logged.")
+    if t["exits"]:
+        bits.append(f"**{t['exits']:,}** {'exit' if t['exits'] == 1 else 'exits'} posted, partial sales "
+                    "included." + (" A trade sold in parts counts once." if t["exits"] > trades else ""))
+    if t["wins"]:
+        n = t["callout_wins"]
+        bits.append(f"**{n:,}** of the {t['wins']:,} wins had the entry posted before the exit." if t["wins"] > 1
+                    else f"The win had {'its' if n else 'no'} entry posted before the exit.")
+    if unknown:
+        bits.append(f"{_n(unknown, 'more trade')} {'has' if unknown == 1 else 'have'} no known result: an exit "
+                    "with no gain, or parts sold at different results with no sizes logged.")
     if t["discarded"]:
-        bits.append(f"{_n(t['discarded'], 'close')} left out: the logged gain cannot be a result.")
+        bits.append(f"{_n(t['discarded'], 'trade')} left out: the logged gain cannot be a result.")
     if bits:
         out.append("→ " + " ".join(bits).rstrip("."))
     if t["avg_win_pct"] is not None or t["avg_loss_pct"] is not None:
         parts = []
         if t["avg_win_pct"] is not None:
-            w = f"Average winning close **{_pct(t['avg_win_pct'])}**"
-            if t["wins"] >= 5 and t["median_win_pct"] is not None:
+            w = f"Average winning trade **{_pct(t['avg_win_pct'])}**"
+            if t["avg_win_of"] < t["wins"]:
+                w += (f" (the {t['avg_win_of']:,} of {t['wins']:,} with one percentage. The others were sold "
+                      "at several, sizes not logged)")
+            elif t["wins"] >= 5 and t["median_win_pct"] is not None:
                 w += f" (median {_pct(t['median_win_pct'])})"
             parts.append(w)
         if t["avg_loss_pct"] is not None:
-            parts.append(("average " if parts else "Average ") + f"losing close **{_pct(t['avg_loss_pct'])}**")
+            parts.append(("average " if parts else "Average ") + f"losing trade **{_pct(t['avg_loss_pct'])}**")
         out.append("→ " + ", ".join(parts))
     if split:
         kinds = []
@@ -483,9 +560,81 @@ def _short(c: dict) -> str:
     return s + (f" {c['shown_up_no_exit']} shown up, no exit" if c.get("shown_up_no_exit") else "")
 
 
+def _contract(t: dict) -> str:
+    strike = t.get("strike")
+    k = "" if strike is None else f" {strike:g}{ {'call': 'C', 'put': 'P'}.get(t.get('contract_type') or '', '')}"
+    return f"{t.get('ticker') or 'an unnamed ticker'}{k}"
+
+
+def _day(ts: str | None) -> str:
+    from discord_bot.holdings_question import _day as day
+    return day(ts)
+
+
+def big_lines(res: dict) -> list[str]:
+    """The largest single trades, one named trade a line."""
+    f, loss = res["found"], res["big"] == "loss"
+    word = ("losing" if loss else "winning") + " callout" if res.get("callouts") else "loss" if loss else "win"
+    filt = "".join(f", {x}" for x in (
+        res.get("ticker"), {"put": "puts", "call": "calls"}.get(res.get("contract_type") or "")) if x)
+    when = f", {res['window_label']}" if res["window_label"] else ""
+
+    def one(t, verb="closed"):
+        who = res["names"].get(t["trader"]) or "a member"
+        return f"{who} {_contract(t)}, **{_pct(t['gain_pct'])}**, {verb} {_day(t['posted_at'])}"
+    out = []
+    if f["trades"]:
+        top = f["trades"][0]
+        entry = "" if loss or res.get("callouts") else (", entry posted before the exit" if top.get("callout")
+                                 else ", with no entry posted before the exit")
+        out.append(f"→ Biggest {word}{'' if when else ' on record'}{filt}{res['in_channel']}{when}: "
+                   f"{one(top)}{entry}")
+        if f["callout"] and not loss and not res.get("callouts"):
+            out.append(f"→ Biggest with the entry posted first: {one(f['callout'])}")
+        if len(f["trades"]) > 1:
+            out.append("→ Next: " + " · ".join(one(t) for t in f["trades"][1:]))
+    else:
+        out.append(f"→ No completed trade with a known {word}"
+                   + (f" for {res['subject']}" if res["subject"] else "") + f"{filt}{res['in_channel']}{when}")
+    if f["uncalled"]:
+        out.append(f"→ Larger, but with no entry posted before the exit: {one(f['uncalled'])}")
+    if f["exit"]:
+        out.append(f"→ {'A larger single exit' if f['trades'] else 'The largest such exit'}, "
+                   f"{one(f['exit'], 'sold')}, was part of a position whose overall "
+                   "result is unknown: position sizes are not logged")
+    if f["log_starts"]:
+        out.append("→ By percentage, from the exits members posted"
+                   + ("" if res["window_label"] else f" since the log began on {_day(f['log_starts'])}"))
+    return out
+
+
+def member_rows(res: dict, cap: int = 40) -> list[dict]:
+    """Every member's count in a room or channel record, most completed
+    trades first: what the model ranks or compares members from, since its
+    SQL carries no results."""
+    import db
+    t = res["subjects"][0]["tally"]
+    rows = sorted(((a, c) for a, c in t["by_trader"].items() if isinstance(a, int)),
+                  key=lambda kv: -(kv[1]["wins"] + kv[1]["losses"] + kv[1]["expired_no_exit"]))[:cap]
+    people, _ = db.chat_names(author_ids=[a for a, _ in rows])
+    gains: dict = {}
+    for w in [*t["win_trades"], *t["loss_trades"]]:
+        if w["gain_pct"] is not None:
+            gains.setdefault(w["trader"], []).append(w["gain_pct"])
+    return [{"member": _cc._label(people, a, None, bold=False), "wins": c["wins"], "losses": c["losses"],
+             "winning_callouts": c["callout_wins"], "win_rate_pct_of_completed_trades": _rate_of_closes(c),
+             "expired_with_no_exit_posted": c["expired_no_exit"],
+             "result_unknown": c["flat"] + c["unsettled"] + c["sold_in_part"], "still_open": c["open"],
+             "avg_gain_pct": round(sum(g) / len(g), 1) if (g := gains.get(a)) else None,
+             "avg_gain_covers_trades": len(gains.get(a) or ())}
+            for a, c in rows]
+
+
 def lines(res: dict) -> list[str]:
     if not res or res.get("status") != "ok":
         return []
+    if res.get("big"):
+        return big_lines(res)
     filt = "".join(f", {x}" for x in (
         res.get("ticker"), {"put": "puts", "call": "calls"}.get(res.get("contract_type") or "")) if x)
     where = f"{filt}{res['in_channel']}, {res['window_label']}"
@@ -494,7 +643,7 @@ def lines(res: dict) -> list[str]:
     for sub in res["subjects"]:
         t = sub["tally"]
         label = sub["label"]
-        if not (t["wins"] or t["losses"] or t["opened"] or t["flat"]):
+        if not (t["wins"] or t["losses"] or t["opened"] or t["exits"]):
             who = "you" if label == "**You**" else label
             out.append(f"→ No trades logged for {who}{where}")
             continue

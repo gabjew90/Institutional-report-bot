@@ -5471,3 +5471,34 @@ enough to pay for, so the work moved to the instructions (`model_eval/`).
   bot that is a request, so it keeps today's answer.
 - This adds about 2,500 characters to about one turn in ten and removes none
   from the prompt: the tone dial and register text still serve the other turns.
+
+## 2026-12-31: what counts as a win
+
+/ask said a member averages +16,343% over 212 wins. It had read the
+`trade_scoreboard` view, which counted every row with a gain as a win: of its
+1,064 wins, 440 were screenshots of positions still held. Two of them were a
+quote card's change for the day, over a million percent each. The owner had the
+whole ledger audited and set the definitions now in CLAUDE.md (realized exit,
+winning trade, winning callout) and the order of work: this change first, then
+matching, duplicates and reprocessing, and the trader rank's formula last.
+
+- Deleted: the view, its smoke test, and every result column from the model's
+  SQL. In 192 days of logs most of its SQL over the trade tables was a win rate
+  or an average gain counted from raw rows.
+- Replayed over the backup of 12-30 08:20 UTC, 30 days: 71 wins and 10 losses
+  become 55 and 9. 119 stored rows change: 29 exits become positions held, 9
+  become partial sales, and 81 others had a percentage that was not a result.
+  50 of the figures removed were share counts. The rank formula is untouched:
+  six members lose trade points and 11 of 61 places change. The table of every
+  member went to the owner, not into this repository.
+- The replay found what the tests had not: "closed some perps" was read as part
+  of one position, and "I'd like to sell" as a sale. Writing the tests found a
+  third: "Unrealized PnL(ROE)" was read as ROE.
+- Banter: no change. Roasts, boasts and "who's the biggest loser in here" still
+  go to the model. Over 1,816 stored questions no route changes.
+- The first expiry sweep after the deploy corrects the stored rows of the last
+  120 days. Older rows are read through the same rule when the biggest win is
+  asked for, and nowhere else.
+- Left for the next change: the contract key has no expiry and shares have no
+  lots, one trade posted twice, gains worked out from the wrong logged entry,
+  and one caption read for several tickers.

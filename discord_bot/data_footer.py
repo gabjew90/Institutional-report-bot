@@ -108,7 +108,7 @@ def _names(entry: dict) -> list[str]:
         args = entry.get("args") or {}
         sql = str(args.get("sql") or "").lower() if isinstance(args, dict) else ""
         named = []
-        if re.search(r"\b(?:analyst_trades|trade_scoreboard)\b", sql):
+        if re.search(r"\banalyst_trades(?:_real)?\b", sql):
             named.append("room trade ledger")
         if re.search(r"\b(?:latest_pdf_analyses|pdf_analyses|pdf_entities|pdf_files|daily_reports)\b", sql):
             named.append("research database")

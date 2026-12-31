@@ -72,7 +72,7 @@ EMPTY = {"wins": 0, "losses": 0, "tickers": set(), "avg_gain_pct": None}
 def test_a_winning_record_is_in_the_dossier():
     out = _render({BK: WINNER})
     assert "17W/3L" in out, out
-    assert "avg +136% on closes" in out
+    assert "avg +136% a completed trade" in out
 
 
 def test_the_traded_tickers_are_named():
@@ -93,7 +93,7 @@ def test_a_member_with_no_logged_trades_gets_no_line():
 def test_a_losing_record_is_reported_as_it_stands():
     out = _render({SUNNY: {"wins": 0, "losses": 13, "tickers": {"PLTR"},
                            "avg_gain_pct": -41.2}})
-    assert "0W/13L" in out and "avg -41% on closes" in out
+    assert "0W/13L" in out and "avg -41% a completed trade" in out
 
 
 def test_a_ledger_read_that_raises_does_not_lose_the_dossier():
@@ -192,12 +192,13 @@ def test_the_average_drops_gains_that_cannot_be_results():
                  "gain_pct REAL, contract_type TEXT, action TEXT, posted_at TEXT, ticker TEXT, "
                  "strike REAL, price REAL, is_trade INTEGER DEFAULT 1, author TEXT, caller TEXT, "
                  "tracking_mode TEXT DEFAULT 'member', expiry TEXT, expiry_close REAL)")
-    for g, ct in [(2009.0, "stock"), (-600.0, "unclear"), (-107.0, "unclear"),
-                  (-45.0, "stock"), (-30.0, "unclear")]:
+    # five tickers, so five trades: sales of one name are one trade
+    for t, g, ct in [("APLD", 2009.0, "stock"), ("T1", -600.0, "unclear"), ("T2", -107.0, "unclear"),
+                     ("T3", -45.0, "stock"), ("T4", -30.0, "unclear")]:
         conn.execute("INSERT INTO analyst_trades (author_id, gain_pct, contract_type, action, "
-                     "posted_at, ticker) VALUES (7, ?, ?, 'close', datetime('now'), 'APLD')",
-                     (g, ct))
+                     "posted_at, ticker) VALUES (7, ?, ?, 'close', datetime('now'), ?)",
+                     (g, ct, t))
     with patch.object(A._db, "get_connection", return_value=conn):
         s = A.member_ledger_summary(7, days=21, points={"entries_lost": 14})
     assert s["avg_gain_pct"] == -37.5
-    assert "avg -38% on closes" in format_member_ledger_line(s)
+    assert "avg -38% a completed trade" in format_member_ledger_line(s)

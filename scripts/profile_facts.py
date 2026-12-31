@@ -176,7 +176,7 @@ def lines(f: dict) -> list[str]:
         out.append(f"- Posts most {label}: {_pct(n, msgs)}% of messages.")
     t = f.get("trades")
     if t and (t["opened"] or t["wins"] or t["losses"] or t["shown_up_no_exit"]):
-        bits = [_n(t["wins"], "winning close"), _n(t["losses"], "losing close")]
+        bits = [_n(t["wins"], "winning trade"), _n(t["losses"], "losing trade")]
         if t["expired_no_exit"]:
             bits.append(f"{t['expired_no_exit']:,} expired with no exit posted")
         if t["shown_up_no_exit"]:

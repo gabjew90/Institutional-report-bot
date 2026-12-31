@@ -636,8 +636,12 @@ def _build_trade_log_tool():
                     "Returns the user's 'Recent trades' snippet from "
                     "their profile. Member-mode fidelity (no W/L "
                     "stitching). Use for non-caller users.\n"
-                    "`kind` ∈ {'open','recent','tally','all'} (default "
-                    "'all'). 'open' = current open positions only. "
+                    "`kind` ∈ {'open','recent','tally','all','biggest'} "
+                    "(default 'all'). 'biggest' = the largest single "
+                    "winning trades by percentage ('biggest_loss' the "
+                    "losing ones) over the whole log, or "
+                    "over `days`, with any anchor: one trade a line, "
+                    "never an average. 'open' = current open positions only. "
                     "'recent' = last N days of trade events. 'tally' = "
                     "W/L summary. 'all' = everything.\n"
                     "`days` overrides defaults (7 for kind=recent, 30 "
@@ -645,9 +649,11 @@ def _build_trade_log_tool():
                     "(c) `scope`: 'room' for every channel, or 'channel' "
                     "with `channel` (\"member alerts\", \"kyle alerts\", "
                     "\"gain loss porn\"), with no caller and no username. "
-                    "Returns `record_lines`: wins, losses, positions that "
-                    "expired with no exit posted and both win rates, counted "
-                    "in code. `contract_type` ('call' | 'put') and `ticker` "
+                    "Returns `record_lines` (wins, losses, positions that "
+                    "expired with no exit posted, both win rates) and "
+                    "`by_member`, the same counts for each member, to rank "
+                    "or compare members. A trade counts once however many "
+                    "exits it had. `contract_type` ('call' | 'put') and `ticker` "
                     "narrow it; `days` up to 45."
                 ),
                 parameters=types.Schema(
@@ -663,7 +669,7 @@ def _build_trade_log_tool():
                         ),
                         "kind": types.Schema(
                             type=types.Type.STRING,
-                            description="open | recent | tally | all (default all)",
+                            description="open | recent | tally | all | biggest | biggest_loss (default all)",
                         ),
                         "days": types.Schema(
                             type=types.Type.INTEGER,
@@ -720,23 +726,37 @@ async def _execute_trade_log(args: dict) -> dict:
     # "returns on puts this month" had been answered from the model's own
     # SQL, which counted rows.
     scope = (args.get("scope") or "").strip().lower()
-    if scope in ("room", "channel"):
+    big = {"biggest": "win", "biggest_loss": "loss"}.get(kind)
+    if big:
+        # a person or a channel named is never answered with the room's
+        scope = ("member" if caller or username else "channel" if (args.get("channel") or "").strip()
+                 else "room")
+    if scope in ("room", "channel") or (big and scope == "member"):
         from discord_bot import trade_tally as _tt
+        by_member = None
         try:
             spec = _tt.spec_for(scope=scope, channel=args.get("channel"),
                                 contract_type=args.get("contract_type"),
                                 ticker=args.get("ticker"),
-                                days=int(days_arg) if days_arg else None)
+                                days=int(days_arg) if days_arg else None, big=big)
+            if scope == "member":
+                # the name goes where a question's own words would put it
+                spec["names"] = [(caller or username).lstrip("@").lower()]
+                spec["text"] = caller or username
             res = await asyncio.to_thread(_tt.run, spec, None, None) if spec else None
             record = _tt.lines(res) if res else []
+            if res and not big:
+                by_member = await asyncio.to_thread(_tt.member_rows, res)
         except Exception as e:
             log.warning(f"lookup_trade_log record path failed: {e}")
             return {"status": "error", "as_of": as_of, "error": f"{type(e).__name__}: {e}"}
         if not record:
             return {"status": "not_found", "as_of": as_of,
-                    "error": f"no channel the bot reads matches {args.get('channel')!r}."}
+                    "error": (f"nobody is logged under {caller or username!r}." if scope == "member" else
+                              f"no channel the bot reads matches {args.get('channel')!r}.")}
         return {"status": "ok", "as_of": as_of, "anchor": {"type": scope},
                 "data_quality": "member", "record_lines": record,
+                **({"by_member": by_member} if by_member else {}),
                 "note": ("Counted in code from the trade log. Give these figures as written. "
                          "Never count wins or compute a win rate yourself.")}
 
@@ -905,14 +925,14 @@ async def _execute_trade_log(args: dict) -> dict:
             "all": await asyncio.to_thread(db.member_close_stats, user_id, max(int(days), 30)),
             "calls": await asyncio.to_thread(db.member_close_stats, user_id, max(int(days), 30), "call"),
             "puts": await asyncio.to_thread(db.member_close_stats, user_id, max(int(days), 30), "put"),
-            "note": ("Counted in code from the trade log: closes with a result, positions that "
+            "note": ("Counted in code from the trade log, one count a completed trade: positions that "
                      "expired with no exit posted, impossible gains removed. Quote these figures "
                      "for a win rate, record or average and say which win rate you are giving; "
                      "never compute one yourself."),
         }
     except Exception as e:
         log.warning(f"lookup_trade_log close stats failed: {e}")
-    if not profile_snippet and not chat_stated_trades and not (record and record["all"]["closes_counted"]):
+    if not profile_snippet and not chat_stated_trades and not (record and record["all"]["completed_trades_with_a_result"]):
         return {
             "status": "empty",
             "as_of": as_of,
@@ -1631,6 +1651,8 @@ async def _execute_query_data(args: dict) -> dict:
                 "truncated": len(data) >= _QUERY_ROW_CAP,
             }
         except _sql.DatabaseError as e:
+            if data_access.trade_result_error(s):
+                return {"status": "error", "error": data_access.trade_result_error(s)}
             if "prohibited" in str(e) or "not authorized" in str(e):
                 return {"status": "error",
                         "error": "that table or column is not available here: use the "
@@ -1684,48 +1706,6 @@ def _build_query_data_tool():
                     "LATEST analysis per PDF and joined to the file "
                     "row — raw pdf_analyses is append-only and will "
                     "double-count reanalyzed PDFs.\n"
-                    "- **trade_scoreboard** (VIEW — USE THIS for ANY "
-                    "win-rate / performance question, never hand-roll "
-                    "it from analyst_trades): trader_key, trader, "
-                    "logged_trades, "
-                    "documented_wins, documented_losses, "
-                    "closed_unscored, never_closed, "
-                    "win_rate_BIASED_documented_only, "
-                    "win_rate_closed_positions_only, "
-                    "win_rate_honest_ghosts_as_losses, "
-                    "avg_gain_on_wins_only. The ledger is WINS-BIASED — "
-                    "gain_pct exists only where someone posted a close, "
-                    "and members screenshot winners while abandoning "
-                    "losers — so wins/COUNT(gain_pct) prints fake "
-                    "96-100% win rates. THREE rates bracket the truth; "
-                    "DEFAULT TO win_rate_closed_positions_only AND "
-                    "ALWAYS say the never_closed count next to it "
-                    "('X% on N closed positions, with M more opened and "
-                    "never closed out'). The BIASED one counts only "
-                    "exits posted WITH a number; the ghosts_as_losses "
-                    "one calls a position opened this morning a loss. "
-                    "Cite either of those only if you say what it does "
-                    "to the denominator. NEVER GROUP analyst_trades BY author OR "
-                    "caller — this room renames constantly and one "
-                    "person posts under many display names (author_id "
-                    "423994649317736448 = 'BK' + 'M&AK' + "
-                    "'bearishkyle'; 1192771108332650496 = 'abe' + "
-                    "'abugs bunny' + 'abullish_xyz' + 'abearish'). "
-                    "Name-grouping split one trader's 184 trades into "
-                    "81/73/21. Group by author_id, or just use the "
-                    "view, which already does.\n"
-                    "- **analyst_trades** is 32.9K rows but only ~887 "
-                    "have is_trade=1 — the rest are messages the "
-                    "extractor read and correctly judged not to be "
-                    "trades. ALWAYS filter is_trade=1; a raw COUNT(*) "
-                    "overstates activity ~37x. The ledger starts "
-                    "2026-05-11, so 'all-time' is only ~3 months.\n"
-                    "- closed_unscored vs never_closed are DIFFERENT: "
-                    "closed_unscored = the member posted an exit with no "
-                    "percentage in it ('sold DELL way too early smh') so "
-                    "it can't be scored; never_closed = they announced "
-                    "an entry and never showed any exit. Don't describe "
-                    "an unscored close as an open position.\n"
                     "- **pdf_entities** (ticker index over the research): "
                     "analysis_id, pdf_file_id, ticker, name, "
                     "asset_class. Join to latest_pdf_analyses on "
@@ -1751,17 +1731,16 @@ def _build_query_data_tool():
                     "by a trait (label results with MAX(author_display) "
                     "per author_id). Per-message racism tags are in "
                     "race_tags (join on id).\n"
-                    "- analyst_trades (32.9K rows, ~887 real — see "
-                    "above): author_username via "
-                    "`author`, author_id, caller, ticker, contract_type "
-                    "('call'/'put'), strike, expiry, action "
-                    "('open'/'add'/'close'/'trim'), gain_pct (ONLY on "
-                    "documented closes/trims), inferred_status "
-                    "('expired_unknown' = a ghost: opened, never closed), "
-                    "posted_at, price. WINS-BIASED — members screenshot "
-                    "winners; losses leak as ghosts — so a naive "
-                    "COUNT(gain_pct>0)/COUNT(*) is NOT a true win rate; "
-                    "note the bias.\n"
+                    "- **analyst_trades_real** (VIEW, the trade log for "
+                    "history and holdings): author, author_id, caller, "
+                    "ticker, contract_type ('call'/'put'), strike, "
+                    "expiry, action ('open'/'add'/'trim'/'close', 'mark' "
+                    "= a screenshot of a position still held), "
+                    "posted_at, entry_price (opens and adds). One "
+                    "position is several rows. Group by author_id, never "
+                    "a name. There are no gains or results here: any win "
+                    "rate, record, average gain, biggest win or ranking "
+                    "of traders is lookup_trade_log's.\n"
                     "- user_profiles (one per user): user_id, "
                     "username, display_name, trader_score, "
                     "message_count_at_update, updated_at.\n"

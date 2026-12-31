@@ -120,8 +120,8 @@ def test_declaration_and_wiring():
     assert "query_data" in decl and "chat_messages" in decl, (
         "declaration must name the tool + expose the schema"
     )
-    assert "wins-biased" in decl.lower() or "wins-bias" in decl.lower(), (
-        "declaration must warn about the wins-biased trade ledger"
+    assert "lookup_trade_log" in decl and "trade_scoreboard" not in decl, (
+        "declaration must send win rates and records to the trade-log tool"
     )
     src = bot._ask_pipeline_source()
     assert '"query_data": _execute_query_data' in src, "not in executor map"

@@ -10,8 +10,8 @@ Two limits:
 
 - **Tables.** `open_limited(path)` opens the connection the model's SQL
   runs on. A statement may read the tables the tool documents
-  (`OPEN_TABLES`) and nothing else, and `user_profiles` only in its
-  documented columns.
+  (`OPEN_TABLES`) and nothing else, `user_profiles` only in its
+  documented columns, and the trade log without its results.
 - **Channels.** `set_for(guild, member)` records, for the turn, the
   channels Discord shows the asker. `chat_clause()` goes into every
   query that returns other people's message text, and the SQL tool reads
@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import contextvars
 import logging
+import re
 import secrets
 import sqlite3
 
@@ -37,12 +38,36 @@ _visible: contextvars.ContextVar[frozenset[int] | None] = contextvars.ContextVar
 
 OPEN_TABLES = frozenset({
     # documented in the tool's description
-    "chat_messages", "analyst_trades", "analyst_trades_real", "trade_scoreboard", "race_tags",
+    "chat_messages", "analyst_trades", "analyst_trades_real", "race_tags",
     "latest_pdf_analyses", "pdf_analyses", "pdf_files", "pdf_entities", "daily_reports", "user_profiles",
     # the bot's own copies of public data
     "report_consensus", "calendar_posts", "ticker_primers", "symbol_market_cap", "sleeper_players",
 })
 PROFILE_COLUMNS = ("user_id", "username", "display_name", "trader_score", "message_count_at_update", "updated_at")
+# The trade log for history and holdings: who logged what, when. The
+# columns a result can be worked out from are left out (2026-12-31, owner:
+# performance questions cannot bypass the one tally through the model's own
+# SQL). In 192 days of logs most of the SQL over these tables was a win
+# rate or an average gain counted from raw rows, and wrong. An entry's
+# price is offered as `entry_price`. Results come from lookup_trade_log.
+TRADE_TABLES = ("analyst_trades", "analyst_trades_real")
+TRADE_COLUMNS = ("id", "posted_at", "author", "author_id", "caller", "tracking_mode", "is_trade", "action",
+                 "ticker", "contract_type", "strike", "expiry")
+TRADE_RESULT_RE = re.compile(
+    r"\b(?:trade_scoreboard|gain_pct|inferred_status|expiry_close|gemini_json|price)\b", re.I)
+TRADE_RESULT_ERROR = (
+    "analyst_trades here has no gains, exit prices or results: SQL over its rows cannot count wins. "
+    "Call lookup_trade_log for any win rate, record, average gain or biggest win (scope 'room' lists "
+    "every member, `username` or `caller` one person, kind 'biggest'). Columns for history and holdings: "
+    + ", ".join(TRADE_COLUMNS) + ", entry_price (opens and adds)")
+
+
+def trade_result_error(sql: str) -> str | None:
+    """The message for SQL that asked the trade tables for a result, or None."""
+    low = (sql or "").lower()
+    if "trade_scoreboard" in low or ("analyst_trades" in low and TRADE_RESULT_RE.search(low)):
+        return TRADE_RESULT_ERROR
+    return None
 
 
 def visible_channels(guild, member) -> frozenset[int]:
@@ -105,6 +130,11 @@ def open_limited(db_path: str, timeout: float = 3.0) -> sqlite3.Connection:
         elif t == "user_profiles":
             have = {r[1] for r in conn.execute(f"PRAGMA {schema}.table_info({t})")}
             cols = ", ".join(c for c in PROFILE_COLUMNS if c in have)
+        elif t in TRADE_TABLES:
+            have = {r[1] for r in conn.execute(f"PRAGMA {schema}.table_info({t})")}
+            cols = ", ".join(c for c in TRADE_COLUMNS if c in have)
+            if "price" in have:
+                cols += ", CASE WHEN action IN ('open', 'add') THEN price END AS entry_price"
         conn.execute(f"CREATE TEMP VIEW {t} AS SELECT {cols} FROM {schema}.{t} WHERE 1{cond}")
     closed = real - OPEN_TABLES
 
