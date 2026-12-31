@@ -14,8 +14,9 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 
 import db
-from report import calendar_data
-from report.calendar_editorial import NOT_IN_FEED, ROOM_DAYS, Edition, edit
+from report import calendar_data, news_data
+from report.calendar_data import EarnRow
+from report.calendar_editorial import BELLWETHERS, NOT_IN_FEED, ROOM_DAYS, Edition, edit, why_shown
 
 log = logging.getLogger(__name__)
 
@@ -35,6 +36,9 @@ _BANK_NAMES = (("j.p. morgan", "jpmorgan"), ("jp morgan", "jpmorgan"), ("jpm", "
                ("ms", "morgan"), ("db", "deutsche"), ("citigroup", "citi"), ("citibank", "citi"),
                ("bank of america", "bofa"), ("baml", "bofa"), ("merrill", "bofa"), ("royal bank of canada", "rbc"),
                ("bank j. safra", "safra"), ("j. safra", "safra"))
+
+# Seconds Yahoo gets for each round of report dates when Nasdaq is down.
+DATE_CHECK_S = 30.0
 
 _LINK_RE = re.compile(r"https?://\S+|<[^>]+>")
 _LOWER_RE = re.compile(r"(?<![\w$@/.])[a-z]{3,5}(?!\w)")
@@ -173,6 +177,79 @@ class Post:
         return json.dumps(data, default=str)
 
 
+def _elsewhere(day) -> list[EarnRow]:
+    """Companies that could belong on the sheet and that Finnhub does not have
+    on this day: those it has within eight days, and the ones always shown,
+    which it can lack altogether (TSMC). Nine of the 111 companies on the 60
+    replayed sheets were there from Nasdaq's list alone."""
+    mid = datetime.strptime(day.date_iso, "%Y-%m-%d")
+    syms = set(BELLWETHERS) | set(news_data._MAJOR_TICKERS)
+    # a few days at a time: Finnhub cuts a long answer at 1,500 rows
+    for a in (-8, -4, 1, 5):
+        span = [(mid + timedelta(days=n)).strftime("%Y-%m-%d") for n in (a, a + 3)]
+        rows = news_data.fetch_earnings_calendar_all(*span) or []
+        if len(rows) >= 1500:
+            log.warning(f"calendar: Finnhub cut its list for {span}, a company on the wrong date can be missed")
+        syms |= {(r.get("symbol") or "").strip() for r in rows}
+    syms = sorted(syms - {""} - {r.symbol for r in day.bmo + day.amc})
+    # Stored sizes only, old ones included: a company this large stays large,
+    # and a season's two weeks hold over a thousand names to look up.
+    caps = db.get_market_caps(syms, max_age_days=120)
+    return [EarnRow(s, str((caps.get(s) or {}).get("name") or s), float((caps.get(s) or {}).get("cap") or 0))
+            for s in syms]
+
+
+def _date_by_yahoo(day, members: dict, houses: dict) -> None:
+    """Nasdaq is the second source on a report's date and session. It stopped
+    answering on 2026-12-29, and Finnhub alone had Delta a day early and
+    JPMorgan after the close (both companies had announced otherwise). On such
+    a day Yahoo decides for every name the sheet could show: one it does not
+    date here is left out like any other unconfirmed one, one it does is added,
+    and its session wins. When Yahoo answers for under half of them it is down
+    too, and Finnhub's rows stand: a sheet with no companies would be the
+    larger error."""
+    def wanted(r):
+        return why_shown(r.symbol, r.cap_musd, int(members.get(r.symbol, 0)), int(houses.get(r.symbol, 0)))
+    ours = [(s, r) for s in ("bmo", "amc") for r in getattr(day, s) if wanted(r)]
+    other = [("", r) for r in _best_effort("other report dates", lambda: _elsewhere(day)) if wanted(r)]
+    listed, ask = [r.symbol for _, r in ours], {r.symbol for _, r in ours + other}
+    # the day's own rows first, and once more for those Yahoo did not answer
+    dates: dict[str, dict] = {}
+    for syms in (listed, [r.symbol for _, r in other], listed):
+        syms = [s for s in syms if s.upper() not in dates]
+        dates.update(calendar_data.yahoo_report_dates(syms, budget_s=DATE_CHECK_S) if syms else {})
+    if 2 * len(dates) < len(ask):
+        log.warning(f"calendar: {day.date_iso}: Nasdaq down, Yahoo answered {len(dates)} of {len(ask)}, "
+                    f"report dates are Finnhub's alone: {listed}")
+        return
+    since = (datetime.strptime(day.date_iso, "%Y-%m-%d") - timedelta(days=21)).strftime("%Y-%m-%d")
+    unknown, refused, added, moved = [], {}, [], []
+    for was, r in ours + other:
+        here = dates.get(r.symbol.upper(), {})
+        if day.date_iso not in here:
+            near = [d for d in here if d >= since]
+            if was and near:               # it reports on another day
+                refused[r.symbol] = max(near)
+                getattr(day, was).remove(r)
+            elif was:
+                unknown.append(r.symbol)
+            continue
+        now = here[day.date_iso]
+        r.session_confirmed = bool(now) or r.session_confirmed
+        if was:
+            if now in ("", was):
+                continue
+            getattr(day, was).remove(r)
+            moved.append(r.symbol)
+        else:
+            added.append(r.symbol)
+        getattr(day, now or "amc").append(r)
+    day.finnhub_only_kept = sorted({*day.finnhub_only_kept, *unknown})
+    day.finnhub_only_refused = {**day.finnhub_only_refused, **refused}
+    log.info(f"calendar: {day.date_iso}: Nasdaq down, {len(ask)} names dated by Yahoo. "
+             f"On another day {refused}, no date {unknown}, added {added}, session changed {moved}")
+
+
 def build(date_iso: str) -> Post:
     """Everything one calendar post needs. Network and database: run it off
     the event loop."""
@@ -183,7 +260,11 @@ def build(date_iso: str) -> Post:
         return Post(day, None, calendar_render.render_calendar_png(day),
                     None if x_client.calendar_is_empty(day) else calendar_caption.calendar_caption(day))
     day = calendar_data.build_calendar_day(date_iso, full=True)
-    e = edit(day, _best_effort("room interest", room_members), _best_effort("bank coverage", bank_coverage))
+    members = _best_effort("room interest", room_members)
+    houses = _best_effort("bank coverage", bank_coverage)
+    if not day.nasdaq_checked:
+        _date_by_yahoo(day, members, houses)
+    e = edit(day, members, houses)
     _price(e, date_iso)
     for _, what, why in e.removed:
         if why == NOT_IN_FEED:

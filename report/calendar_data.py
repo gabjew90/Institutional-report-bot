@@ -307,6 +307,8 @@ class CalendarDay:
     nasdaq_only_refused: dict = field(default_factory=dict)
     # Large Finnhub-only names dropped for the same reason (2026-12-30)
     finnhub_only_refused: dict = field(default_factory=dict)
+    # False when Nasdaq did not answer, so Finnhub alone supplied the dates
+    nasdaq_checked: bool = True
 
 
 def _weekday_label(date_iso: str) -> str:
@@ -797,15 +799,20 @@ _YAHOO_DATES_BUDGET_S = 6.0
 _yahoo_dates_cache: dict = {}
 
 
-def _yahoo_dates_one(sym: str) -> set[str] | None:
+def _session_of(clock: str) -> str:
+    """'07:00' -> bmo, '16:05' -> amc. Midnight is Yahoo's blank."""
+    return "" if clock == "00:00" or "09:30" <= clock < "16:00" else "bmo" if clock < "09:30" else "amc"
+
+
+def _yahoo_dates_one(sym: str) -> dict[str, str] | None:
     import time
     hit = _yahoo_dates_cache.get(sym)
     if hit and time.time() - hit[0] < _YAHOO_DATES_TTL_S:
         return hit[1]
     try:
         import yfinance as yf
-        df = yf.Ticker(sym).get_earnings_dates(limit=4)
-        dates = {str(i)[:10] for i in df.index} if df is not None else set()
+        df = yf.Ticker(sym.replace(".", "-")).get_earnings_dates(limit=4)    # BRK.B is BRK-B there
+        dates = {str(i)[:10]: _session_of(str(i)[11:16]) for i in df.index} if df is not None else {}
     except Exception as e:
         log.info(f"calendar: Yahoo report dates unavailable for {sym} ({e})")
         return None
@@ -815,9 +822,9 @@ def _yahoo_dates_one(sym: str) -> set[str] | None:
     return dates
 
 
-def yahoo_report_dates(symbols: list[str], budget_s: float = _YAHOO_DATES_BUDGET_S) -> dict[str, set[str]]:
+def yahoo_report_dates(symbols: list[str], budget_s: float = _YAHOO_DATES_BUDGET_S) -> dict[str, dict[str, str]]:
     """symbol -> the report dates Yahoo lists for it (recent and next, New
-    York dates), for the symbols Yahoo answered inside the time budget.
+    York dates), each with its session ('bmo', 'amc' or ''), for the symbols Yahoo answered inside the time budget.
 
     2026-12-01 (audit runs 14 and 15): BHP was added to the 11-24 and 12-01
     sheets and their X posts as an after-the-close report from Nasdaq's
@@ -1151,6 +1158,7 @@ def build_calendar_day(date_iso: str, full: bool = False) -> CalendarDay:
     day.listed_elsewhere = rec["listed_elsewhere"]
     day.nasdaq_only_refused = rec["nasdaq_only_refused"]
     day.finnhub_only_refused = rec["finnhub_only_refused"]
+    day.nasdaq_checked = rec.get("nasdaq_checked", True)
     bmo_syms, amc_syms = rec["bmo"], rec["amc"]
     confirmed, caps = rec["confirmed"], rec["caps"]
 
