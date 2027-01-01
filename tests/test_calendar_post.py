@@ -168,3 +168,77 @@ def test_one_bank_is_counted_once_and_a_relay_is_no_bank(monkeypatch):
         "Morgan Stanley", "Bank J. Safra Sarasin", "J. Safra Sarasin", "RBC Capital Markets", "Royal Bank of Canada",
         "Citizens JMP"}})
     assert P.bank_coverage() == {"ZZA": 2, "ZZB": 7}
+
+
+# ---- Nasdaq down (it stopped answering on 2026-12-29) --------------------
+@pytest.fixture
+def no_nasdaq(monkeypatch):
+    """`no_nasdaq(finnhub_nearby, yahoo)` stubs the two sources left."""
+    def go(nearby, yahoo):
+        monkeypatch.setattr(P.news_data, "fetch_earnings_calendar_all", lambda a, b=None: nearby)
+        monkeypatch.setattr(P, "BELLWETHERS", frozenset({"ZZTSM"}))
+        monkeypatch.setattr(P.news_data, "_MAJOR_TICKERS", set())
+        monkeypatch.setattr("report.calendar_editorial.BELLWETHERS", frozenset({"ZZTSM"}))
+        monkeypatch.setattr(db, "get_market_caps", lambda syms, max_age_days=7: {
+            s: {"cap": 300_000.0, "name": s} for s in syms if s != "ZZTINY"})
+        monkeypatch.setattr(cd, "yahoo_report_dates", lambda syms, budget_s=0: {
+            s: yahoo[s] for s in syms if s in yahoo})
+    return go
+
+
+def test_without_nasdaq_yahoo_decides_the_date_and_the_session(feeds, no_nasdaq):
+    d = _day(nasdaq_checked=False)
+    d.amc = [_row("ZZJPM", 800_000), _row("ZZDAL", 300_000), _row("ZZLOST", 300_000), _row("ZZSML")]
+    feeds(d)
+    no_nasdaq([{"symbol": "ZZGE", "hour": "amc"}, {"symbol": "ZZTINY", "hour": "bmo"}],
+              {"ZZJPM": {DAY: "bmo"}, "ZZDAL": {"2026-12-09": "bmo", "2026-09-09": "bmo"},
+               "ZZGE": {DAY: "bmo"}, "ZZTSM": {DAY: "amc"}, "ZZTINY": {DAY: "bmo"}})
+    post = P.build(DAY)
+    assert {p.symbol for p in post.edition.bmo} == {"ZZJPM", "ZZGE"}
+    assert [p.symbol for p in post.edition.amc] == ["ZZTSM"]      # Finnhub had no row for it at all
+    assert d.finnhub_only_refused == {"ZZDAL": "2026-12-09"}
+    assert ("amc", "ZZLOST", "report date not confirmed") in post.edition.removed
+    assert "ZZDAL" not in post.caption and "ZZLOST" not in post.caption
+
+
+def test_the_day_s_own_rows_are_asked_first_and_again_when_yahoo_is_slow(feeds, no_nasdaq, monkeypatch):
+    d = _day(nasdaq_checked=False)
+    d.bmo = [_row("ZZWFC", 300_000)]
+    feeds(d)
+    no_nasdaq([], {})
+    asked = []
+
+    def yahoo(syms, budget_s=0):
+        asked.append(list(syms))
+        return {s: {DAY: "bmo"} for s in syms} if len(asked) > 1 else {}
+    monkeypatch.setattr(cd, "yahoo_report_dates", yahoo)
+    assert "ZZWFC" in {p.symbol for p in P.build(DAY).edition.bmo}
+    assert asked == [["ZZWFC"], ["ZZTSM"], ["ZZWFC"]]
+
+
+def test_a_name_dated_elsewhere_does_not_spoil_a_quiet_day_and_an_undated_one_does(feeds, no_nasdaq):
+    for yahoo, quiet in (({"ZZDAL": {"2026-12-09": "bmo"}, "ZZTSM": {"2027-01-14": "bmo"}}, True),
+                         ({"ZZTSM": {"2027-01-14": "bmo"}}, False)):
+        d = _day(nasdaq_checked=False)
+        d.amc = [_row("ZZDAL", 300_000)]
+        feeds(d)
+        no_nasdaq([], yahoo)
+        assert P.build(DAY).edition.quiet is quiet
+
+
+def test_with_yahoo_down_too_finnhub_stands_and_with_nasdaq_up_nothing_is_asked(feeds, no_nasdaq, monkeypatch):
+    d = _day(nasdaq_checked=False)
+    d.amc = [_row("ZZJPM", 800_000)]
+    feeds(d)
+    no_nasdaq([], {})
+    assert [p.symbol for p in P.build(DAY).edition.amc] == ["ZZJPM"]
+    d = _day()
+    d.amc = [_row("ZZJPM", 800_000)]
+    feeds(d)
+    monkeypatch.setattr(cd, "yahoo_report_dates", lambda *a, **k: pytest.fail("Nasdaq answered"))
+    assert [p.symbol for p in P.build(DAY).edition.amc] == ["ZZJPM"]
+
+
+def test_yahoo_clock_gives_the_session():
+    assert [cd._session_of(t) for t in ("02:00", "08:00", "16:00", "17:30", "12:00", "00:00")] == [
+        "bmo", "bmo", "amc", "amc", "", ""]

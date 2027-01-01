@@ -1078,8 +1078,8 @@ def fetch_economic_calendar(days_ahead: int = 7) -> str:
 # report/calendar_data.py, not a Gemini prompt.
 # ---------------------------------------------------------------------
 
-def fetch_earnings_calendar_all(date_iso: str) -> list[dict] | None:
-    """Every earnings row for one date, UNFILTERED (the pulse fetcher
+def fetch_earnings_calendar_all(date_iso: str, to_iso: str | None = None) -> list[dict] | None:
+    """Every earnings row for one date (or through `to_iso`), UNFILTERED (the pulse fetcher
     above filters to _MAJOR_TICKERS; the calendar graphic ranks the full
     list by market cap instead). Returns None on fetch failure so the
     caller can distinguish 'feed down' from 'zero earnings today'."""
@@ -1088,7 +1088,7 @@ def fetch_earnings_calendar_all(date_iso: str) -> list[dict] | None:
         return None
     url = (
         f"https://finnhub.io/api/v1/calendar/earnings"
-        f"?from={date_iso}&to={date_iso}"
+        f"?from={date_iso}&to={to_iso or date_iso}"
         f"&token={urllib.parse.quote(key)}"
     )
     data = _fetch_json(url, timeout=15.0)

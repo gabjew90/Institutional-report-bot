@@ -5579,3 +5579,35 @@ and 60 seconds. It tries again on a 5xx or a lost connection, not on a refusal
 (401, 403, 422), and not when the workflow has a run created since the first
 try or GitHub cannot say: a second editor run would rewrite an edition the pulse may already have
 taken. The analysis lane asks on its own five-minute clock and is unchanged.
+
+## 2026-12-31: Nasdaq's earnings calendar stopped answering, and Yahoo dates the reports
+
+The first short calendar went out on Discord and X at 3 PM ET for Monday, Jan 4:
+a quiet day, which is right (Finnhub lists nine small companies and funds, and
+ISM's own calendar puts its manufacturing report on Jan 5). Its log had one
+warning, and it was the third day running: Nasdaq's earnings calendar timed out
+at 3 PM on 12-29, 12-30 and 12-31. It answered on 12-28. From the cloud every
+page of nasdaq.com hangs the same way, with any headers. The cause is not known.
+
+Without it Finnhub's date and session went out unchecked. Against the companies'
+own announcements Finnhub is wrong on the first big day of the season: Delta on
+Jan 11 (announced for the 12th) and JPMorgan after the close (announced for
+7 AM). It has no row for TSMC. On the 60 replayed sheets 9 of the 111 companies
+came from Nasdaq's list alone.
+
+`calendar_post._date_by_yahoo` runs only when Nasdaq did not answer. For each
+name the sheet could show, Yahoo's report dates decide the day and the session:
+a name on another day is dropped, one Yahoo has no date for is left out as
+unconfirmed, and one it puts on this day is added, from Finnhub's rows within
+eight days and from the list of names always shown. When Yahoo answers for
+under half of them it is down too, and Finnhub's rows stand.
+
+- Checked: Yahoo has the same date and the same session for all 111 companies
+  of the 60 sheets (its past dates, so this shows its record and not its
+  forecasts). Forward, Jan 11, 12 and 14 were rebuilt: Delta moves to the 12th
+  before the open, and the 14th reads TSM, JPM, MS, WFC and C before the open.
+- Cost: about 75 free Yahoo requests and four free Finnhub ones, under a minute, on a
+  day Nasdaq is down and none otherwise.
+- Known limits: a company neither in Finnhub's rows nor on that list is missed
+  (PM and NVO of the nine). /ask's earnings slate still reads Finnhub alone on
+  such a day and says the dates were not checked.
